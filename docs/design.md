@@ -860,6 +860,13 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **What is true and what is made up:** the kinds of feet (three toes, two for Velociraptor, four for Therizinosaurus, round for the long necks) are real. Real scientists can seldom name the exact dinosaur from a footprint; a Fact or Fib statement says so. The four calls and the colours are guesses, as before.
 - Save: `state.dino.tracks` (id: cases solved).
 
+### v10.23 — Shell Bay, the sea island
+- **A fifth dig site, Shell Bay** (a real place: the chalk of western Kansas, USA, once under a warm sea), with four animals that are **not dinosaurs**, and the game says so: **Tylosaurus** (a mosasaur, cousin of lizards and snakes), **Elasmosaurus** (a long-necked plesiosaur), **Archelon** (the biggest turtle ever) and **Pteranodon** (a flying reptile). It opens after two dinosaurs of River Bend, or at once for someone who has built all sixteen. New dig words: flipper, shell, wing; new foods: clam, squid. Six new Fact or Fib statements.
+- **Swim instead of run:** the three swimmers play the run under water. Each tap is a stroke up, as often as he likes; they sink slowly between taps. Lost babies float in bubbles. Pteranodon flaps the same way over the beach.
+- **A lagoon on his island**, beside the land, as soon as he has built a swimmer: drag the island to the left to see it. Tylosaurus and Elasmosaurus lay no eggs (their babies were born in the water), so at eight feeds a baby just appears; Archelon and Pteranodon lay eggs.
+- **Tracks** leaves the four out: they have no footprint cases.
+- **What is true and what is made up:** sizes, food, live babies and where they were found are real, with a source for each. The colours, the calls and Archelon crunching clams (a guess scientists have made from its beak) are not known for sure.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

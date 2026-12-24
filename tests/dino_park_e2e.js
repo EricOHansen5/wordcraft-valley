@@ -28,7 +28,7 @@ const SHOTS=process.env.DINO_SHOTS;
     [1,3,6,9].forEach(tier=>{state.settings.tierOverride=tier;WCV.dinos.list.forEach(d=>{S.ate=[];const fit=new Set();let last="";for(let i=0;i<40;i++){const q=DinoPark._deal(d.id),w=q.want,b=q.bags.map(x=>x.w);fit.add(w.w);
       if(b.length!==3||new Set(b).size!==3||b.indexOf(w.w)<0)bad.push(d.id+" bags "+b);if(d.diet!=="both"&&w.kind!==d.diet)bad.push(d.id+" eats "+w.w);if(w.w==="egg"||(no[d.id]&&no[d.id].test(w.w)))bad.push(d.id+" wants "+w.w);
       if(b.some(x=>x!==w.w&&twin.test([x,w.w].sort().join())))bad.push("two answers "+b);if(w.w===last)bad.push(d.id+" twice "+w.w);last=w.w;
-      if(w.t>tier+1&&F.filter(f=>f.kind===w.kind&&f.t<w.t).length>4)bad.push(d.id+" too hard "+w.w+" at "+tier);}if(fit.size<2)bad.push(d.id+" always the same");});});
+      if(w.t>tier+1&&F.filter(f=>f.kind===w.kind&&f.t<w.t&&(d.kind==="reptile"||!/clam|squid/.test(f.w))).length>4)bad.push(d.id+" too hard "+w.w+" at "+tier);}if(fit.size<2)bad.push(d.id+" always the same");});});
     state.settings.tierOverride=was;S.ate=[];return bad.slice(0,6);});
   t.ok(!deals.length,"the bags: food it could eat, one right answer, near his level, never the same twice running"+(deals.length?": "+deals.join(" | "):""));
   t.ok(await E(()=>DinoPark.voiceLines().every(s=>!/\d/.test(s)&&s.split(" ").length<=20)),"every spoken line is short, numbers in words");
@@ -115,6 +115,17 @@ const SHOTS=process.env.DINO_SHOTS;
   const r=await E(()=>{const S=DinoPark._S(),z=S.z,o=S.cv.getBoundingClientRect(),x=z.row.find(x=>x.id==="trex");return{x:o.left+(x.x-z.cx)*z.k+S.W/2,y:o.top+z.y-12};});await p.mouse.click(r.x,r.y);
   t.ok(await waitFor(p,()=>DinoPark._S().z.pick&&DinoPark._S().z.pick.id==="trex"),"a tap picks T. rex");await p.waitForTimeout(3500);await shot("sizetrex");
   await p.click('[data-b="done"]');t.ok(await E(()=>DinoPark._S().mode)==="live","back to the island");
+
+  // ---- the lagoon: swimmers stay in it, everyone else stays out, and a Tylosaurus baby is born without an egg ----
+  t.ok(await E(()=>!DinoPark._S().sea&&DinoPark._S().TW===DinoPark._S().WW),"no swimmer yet: no lagoon");
+  await open(["trex","tylo","elasmo","arche","ptera"]);await p.waitForTimeout(400);await E(()=>{DinoPark._S().clock=.2;});
+  t.ok(await E(()=>{const S=DinoPark._S();return S.sea&&S.TW>S.WW+300;}),"a lagoon beside the land");
+  const sea=await E(()=>{const S=DinoPark._S();let bad=0,fly=0;for(let i=0;i<6000;i++){DinoPark._live(.04);S.as.forEach(a=>{const w=!!DinoKit.dino(a.id).swim;if(w?a.x<S.WW-S.U*.1||a.x>S.TW:a.x>S.WW)bad++;if(a.id==="ptera"&&a.alt>0)fly++;});}return{bad,fly};});
+  t.ok(!sea.bad,"four minutes: swimmers in the water, the others on land ("+sea.bad+")");t.ok(sea.fly>0,"and Pteranodon flies ("+sea.fly+")");
+  await E(()=>{DinoS().dinos.tylo.fed=5;DinoPark._S().clock=.2;});t.ok(await feed("tylo"),"Tylosaurus comes to eat");await p.waitForTimeout(500);t.ok(await E(()=>DinoPark._S().feed.want.kind)==="meat","it wants meat");await drag(await E(()=>document.querySelector(".dnp-tray").dataset.ans));
+  t.ok(await waitFor(p,()=>DinoS().dinos.tylo.fed===6)&&(await p.waitForTimeout(4500),await E(()=>!DinoPark._S().eggs.length)),"six feeds and no egg: it does not lay any");
+  await E(()=>{DinoS().dinos.tylo.fed=7;});await feed("tylo");await p.waitForTimeout(500);await drag(await E(()=>document.querySelector(".dnp-tray").dataset.ans));
+  t.ok(await waitFor(p,()=>DinoPark._S().as.some(a=>a.baby&&a.id==="tylo"),{timeout:15000}),"eight feeds: a baby, born in the water");await p.click(".dnp-x");await shot("sea");
 
   // ---- leaving, old and broken saves, small screens ----
   await E(()=>Dino.go("map"));t.ok(await E(()=>DinoPark._S())===null,"leaving puts it all away");

@@ -4,7 +4,7 @@
    (tap, stroke, fling the coconut, make rain, shake a tree). Feeding is the reading: the hungry one THINKS of a picture and
    the bags only have words. "How big?" lines them up at their real sizes beside a six-year-old and a school bus.
    Positions: x in px along the world (0..S.WW), d = depth 0 (back) to 1 (front). Everything timed runs in the loop, so it
-   parks with it; nothing here uses setTimeout. State for the tests: DinoPark._S().
+   parks with it; nothing here uses setTimeout. The swimmers live in a lagoon past the right end of the land (S.WW .. S.TW), half under water. State for the tests: DinoPark._S().
    ================================================================ */
 const DinoPark=(()=>{
   const K=DinoKit,GEMS=10,DAY=170; // gems a day from feeding; seconds in an island day
@@ -16,9 +16,10 @@ const DinoPark=(()=>{
     allo:{h:.3,v:.13,likes:["stalk","play","roar","drink"]},diplo:{h:.32,v:.08,likes:["reach","herd","graze","drink"]},
     raptor:{h:.16,v:.2,likes:["dash","dash","play","drink"]},proto:{h:.14,v:.12,likes:["herd","graze","play","dash"]},
     theri:{h:.37,v:.08,likes:["reach","graze","reach","drink"]},ovi:{h:.18,v:.19,likes:["dash","play","nest","drink"]},
-    para:{h:.33,v:.11,likes:["graze","roar","herd","drink"]},styra:{h:.2,v:.1,likes:["graze","herd","graze","drink"]},gorgo:{h:.32,v:.14,likes:["stalk","play","roar","drink"]},strut:{h:.26,v:.21,likes:["dash","play","dash","drink"]}};
+    para:{h:.33,v:.11,likes:["graze","roar","herd","drink"]},styra:{h:.2,v:.1,likes:["graze","herd","graze","drink"]},gorgo:{h:.32,v:.14,likes:["stalk","play","roar","drink"]},strut:{h:.26,v:.21,likes:["dash","play","dash","drink"]},
+    tylo:{h:.2,v:.13,likes:["cruise","cruise","breach","play"]},elasmo:{h:.27,v:.1,likes:["cruise","cruise","cruise","breach"]},arche:{h:.2,v:.08,likes:["cruise","cruise","breach"]},ptera:{h:.23,v:.15,likes:["soar","soar","drink","soar","dash"]}};
   // true sizes if the facts are not there: length and height in metres
-  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8],para:[9,2.7],styra:[5.5,1.7],gorgo:[8.6,2.7],strut:[4,1.4]};
+  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8],para:[9,2.7],styra:[5.5,1.7],gorgo:[8.6,2.7],strut:[4,1.4],tylo:[13,2.9],elasmo:[10.3,4.2],arche:[4.6,2.7],ptera:[2.6,1.8]};
   const FOODS=[{w:"fern",art:"fern",kind:"plants",t:6,look:[]},{w:"leaf",art:"leaf",kind:"plants",t:7,look:[]},{w:"fish",art:"fish",kind:"meat",t:3,look:[]},{w:"meat",art:"meat",kind:"meat",t:7,look:[]}];
   const TRICKS=[{at:3,id:"spin",icon:"\u{1F300}",name:"Spin"},{at:6,id:"dance",icon:"\u{1F3B5}",name:"Stomp"},{at:9,id:"roar",icon:"\u{1F4E3}",name:"Roar"}];
   const EGG=6,HATCH=8;
@@ -27,23 +28,24 @@ const DinoPark=(()=>{
     feed:"Look at the picture in the bubble. Which bag has it?",drag:"Read the bags. Drag the right one to its mouth!",
     yum:"Yum! Just right!",yum2:"Munch, munch! Thank you!",yum3:"You read it! So yummy!",
     nope:"Sniff, sniff. Not that one. Try a different bag!",plants:"I eat plants! My mouth is made for leaves, not meat.",meat:"I eat meat! My sharp teeth are not made for leaves.",
-    trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",
+    trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",hatch2:"Crack! A baby!",born:"Look! A baby! It was born right in the water!",
     size:"This is about how big they really were! Tap one to hear about it.",bus:"A big school bus is about forty feet long.",kid:"This is about how big you are!",rain:"Rain! The ferns love rain.",
     night:"Shh! Night time. The dinosaurs are sleepy.",friends:"They just wanted to play!"};
-  const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!",para:"Parasaurolophus!",styra:"Styracosaurus!",gorgo:"Gorgosaurus!",strut:"Struthiomimus!"};
+  const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!",para:"Parasaurolophus!",styra:"Styracosaurus!",gorgo:"Gorgosaurus!",strut:"Struthiomimus!",tylo:"Tylosaurus!",elasmo:"Elasmosaurus!",arche:"Archelon!",ptera:"Pteranodon!"};
   const BIG={trex:"T. rex was about as long as a school bus. Its head was longer than you are tall!",tri:"Triceratops could weigh more than an elephant! It had three horns on its face.",
     anky:"Ankylosaurus was low and wide, with bony armor all over its back.",pachy:"The bone on top of its head was thicker than your hand is long!",
     steg:"Stegosaurus was huge, but its brain was only about as big as a plum!",brachi:"Brachiosaurus could look right over the roof of a house!",
     allo:"Allosaurus was about as long as two cars!",diplo:"Diplodocus was about as long as two school buses!",raptor:"Velociraptor was only about as big as a turkey. It had feathers, too!",
     proto:"Protoceratops weighed about as much as a big sheep.",theri:"Therizinosaurus may have had the longest claws of any land animal ever!",ovi:"Oviraptor was about as long as a grown-up is tall.",
-    para:"Parasaurolophus was about as long as two cars, and it had a crest on its head!",styra:"Styracosaurus was heavier than a big car!",gorgo:"Gorgosaurus was about as long as two cars. T. rex was even bigger!",strut:"Struthiomimus was about as long as one car, but a lot of that was tail."};
+    para:"Parasaurolophus was about as long as two cars, and it had a crest on its head!",styra:"Styracosaurus was heavier than a big car!",gorgo:"Gorgosaurus was about as long as two cars. T. rex was even bigger!",strut:"Struthiomimus was about as long as one car, but a lot of that was tail.",
+    tylo:"Tylosaurus was about as long as three cars! It swam in the sea.",elasmo:"Elasmosaurus was about as long as two cars, and most of that was neck!",arche:"Archelon was as long as a car. No turtle has ever been bigger!",ptera:"With its wings open, Pteranodon was wider than a car is long!"};
   const voiceLines=()=>[LINES,NAMES,BIG].reduce((a,o)=>a.concat(Object.keys(o).map(k=>o[k])),[]);
 
   // ---------- small helpers ----------
   const rnd=K.rnd,clamp=K.clamp,lerp=K.lerp,pick=K.pick;
   const sfx=n=>{try{DinoSfx.play(n);}catch(e){}},voice=(id,m)=>{try{DinoSfx.voice(id,m);}catch(e){}};
   const asp=id=>{try{const a=DinoArt.aspect(id);if(a>0)return a;}catch(e){}return 1.8;};
-  const mine=id=>DinoS().dinos[id];
+  const mine=id=>DinoS().dinos[id],swims=a=>!!K.dino(a.id).swim;
   function save_(){const s=DinoS();let p=s.park;if(!p||typeof p!=="object"||Array.isArray(p))p=s.park={};
     if(typeof p.day!=="string")p.day="";if(!(p.gems>=0&&p.gems<=GEMS))p.gems=0;
     const d=new Date(),day=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(p.day!==day){p.day=day;p.gems=0;}return p;}
@@ -70,9 +72,9 @@ const DinoPark=(()=>{
   // ---------- the lie of the land ----------
   const yAt=d=>lerp(S.G,S.bot,d),zAt=d=>.66+.42*d;
   function layout(W,H){
-    const old=S.WW;S.trayH=innerWidth<=560?150:186;wipe();S.W=W;S.H=H;S.U=Math.min(H,W*1.05);S.WW=Math.round(Math.max(W*2.5,S.U*2.5));S.G=Math.round(H*(W>H?.47:.5));S.bot=H-(H<560?74:104);
+    const old=S.WW;S.trayH=innerWidth<=560?150:186;wipe();S.W=W;S.H=H;S.U=Math.min(H,W*1.05);S.WW=Math.round(Math.max(W*2.5,S.U*2.5));S.TW=S.WW+(S.sea?Math.round(Math.max(S.U*1.7,W*.9)):0);S.G=Math.round(H*(W>H?.47:.5));S.bot=H-(H<560?74:104);
     if(old&&old!==S.WW){const k=S.WW/old;S.cam*=k;S.as.forEach(a=>{a.x*=k;if(a.st&&a.st.k==="go")a.st.x*=k;});S.items.forEach(i=>i.x*=k);S.clouds.forEach(q=>q.x*=k);}
-    S.cam=clamp(S.cam,0,S.WW-W);
+    S.cam=clamp(S.cam,0,S.TW-W);
     S.as.forEach(a=>{const q=dry(a,a.x,a.d);a.x=q[0];a.d=q[1];});
     if(S.feed){const a=S.feed.a,q=feedSpot(a);if(a.st&&a.st.k==="go"){a.st.x=q[0];a.st.d=q[1];}else{a.x=q[0];a.d=q[1];}} // the iPad turned: it still stands above the bags
     if(S.mode==="size")sizeLay();
@@ -81,8 +83,8 @@ const DinoPark=(()=>{
   /* Nobody stands on the pond. pool(a) is its rim for an animal this wide: [x,d,half width in px,half depth]; wet() is under 1
      inside it; dry() is the nearest place on the rim. */
   const pool=a=>{const p=S.pond;return[p.x*S.WW,p.d,p.w*S.U*1.6+hOf(a)*asp(a.id)*.2*zAt(p.d),p.h*.72+.03];};
-  const wet=(a,x,d)=>{const q=pool(a);return Math.hypot((x-q[0])/q[2],(d-q[1])/q[3]);};
-  function dry(a,x,d){const k=wet(a,x,d);if(k>=1)return[x,d];const q=pool(a);return k<.05?[q[0],q[1]+q[3]]:[q[0]+(x-q[0])/k,q[1]+(d-q[1])/k];}
+  const wet=(a,x,d)=>{if(swims(a))return 9;const q=pool(a);return Math.hypot((x-q[0])/q[2],(d-q[1])/q[3]);};
+  function dry(a,x,d){if(swims(a)){const w=hOf(a)*asp(a.id)*.55,lo=S.WW+w+S.U*.08;return[clamp(x,lo,Math.max(lo,S.TW-w)),d];}const k=wet(a,x,d);if(k>=1)return[x,d];const q=pool(a);return k<.05?[q[0],q[1]+q[3]]:[q[0]+(x-q[0])/k,q[1]+(d-q[1])/k];}
   function plant(){
     const T=(n,x,d,h)=>({n,x,d,h,tree:h>.3,wob:0,grow:1,left:3});
     S.plants=[T("conifer",.035,.02,.62),T("cycad",.1,.14,.32),T("conifer",.2,.0,.7),T("ginkgo",.31,.05,.52),T("conifer",.4,.0,.56),T("cycad",.63,.08,.34),T("ginkgo",.72,.02,.56),T("conifer",.8,.0,.68),T("cycad",.9,.12,.33),T("conifer",.97,.03,.6),
@@ -95,9 +97,9 @@ const DinoPark=(()=>{
   // ---------- the dinosaurs' own minds: a state is {k:"go"|"do"}, and when it ends think() picks the next ----------
   function actor(id,i,n,baby){const m=ME[id]||{h:.25,v:.1,likes:["graze"]};
     const a={id,baby:!!baby,x:(i+.5)/n*S.WW,d:baby?.6:.2+.62*((i*.618)%1),dir:i%2?1:-1,face:1,t0:i*1.7,st:null,sel:0,shake:0,spin:0,hop:0,m};a.face=a.dir;return a;}
-  const hOf=a=>{const h=Math.min(a.m.h*S.U,S.U*.66/asp(a.id));return Math.max(a.baby?h*.4:h,S.U*.07);},sizeOf=a=>hOf(a)*zAt(a.d)*(a.pop==null?1:a.pop)*(a.big||1);
+  const hOf=a=>{const h=Math.min(a.m.h*S.U,S.U*.66/asp(a.id));return Math.max(a.baby?h*.4:h,S.U*.07);},alt=a=>(a.alt||0)*S.U,sizeOf=a=>hOf(a)*zAt(a.d)*(a.pop==null?1:a.pop)*(a.big||1);
   function doing(a,pose,t,o){a.st=Object.assign({k:"do",pose,t},o||{});}
-  function go(a,x,d,o){const w=hOf(a)*asp(a.id)*.4;const q=dry(a,clamp(x,w,S.WW-w),clamp(d,.06,S.mode==="feed"&&a!==S.feed.a?.32:1));a.st=Object.assign({k:"go",x:q[0],d:q[1],t:16},o||{});}
+  function go(a,x,d,o){const w=hOf(a)*asp(a.id)*.4;const q=dry(a,swims(a)?x:clamp(x,w,S.WW-w),clamp(d,.06,S.mode==="feed"&&a!==S.feed.a?.32:1));a.st=Object.assign({k:"go",x:q[0],d:q[1],t:16},o||{});}
   const seen=a=>{const w=sizeOf(a)*asp(a.id)*.5;return a.x+w>S.cam&&a.x-w<S.cam+S.W;};
   // the wild ones call now and then, never all at once
   function call(a,mood){if(S.quiet>0||!seen(a)||S.mode!=="live")return;S.quiet=7;voice(a.id,mood);}
@@ -113,7 +115,13 @@ const DinoPark=(()=>{
   }
   const near=(a,ok)=>{const v=S.plants.filter(ok).sort((p,q)=>Math.abs(p.x*S.WW-a.x)-Math.abs(q.x*S.WW-a.x));return v[Math.floor(Math.random()*Math.min(3,v.length))];};
   const wander=(a,o)=>go(a,a.x+(Math.random()<.5?-1:1)*rnd(.25,.9)*S.U,rnd(.12,.95),o);
+  const near_=(a,b)=>swims(a)===swims(b);
   const ACTS={
+    // the lagoon: back and forth, and now and then a leap
+    cruise(a){go(a,S.WW+Math.random()*(S.TW-S.WW),rnd(.1,.9));},
+    breach(a){a.dir=Math.random()<.5?1:-1;hop(a);after(.45,()=>{if(seen(a)&&S.mode==="live")sfx("splash");splash(a,9);});doing(a,"jump",1.1);},
+    // up over the island on open wings, and down again
+    soar(a){let n=2;const f=()=>{if(--n<0){return doing(a,"idle",rnd(1.5,3));}go(a,rnd(0,S.WW),rnd(.12,.9),{run:1,fly:1,then:f});};f();},
     graze(a){const p=near(a,p=>!p.tree&&/fern|bush|horsetail/.test(p.n)),s=p.x*S.WW>a.x?1:-1,r=hOf(a)*asp(a.id)*.45*zAt(p.d);
       go(a,p.x*S.WW-s*r,p.d+.02,{then:()=>{a.dir=s;doing(a,"eat",rnd(3,5.5),{tick:()=>{p.wob=.5;}});}});},
     drink(a){const p=S.pond,s=a.x<p.x*S.WW?1:-1,r=hOf(a)*asp(a.id)*.42*zAt(p.d);
@@ -128,7 +136,7 @@ const DinoPark=(()=>{
       go(a,f.x-f.dir*S.U*rnd(.25,.45),f.d+rnd(-.12,.12),{then:()=>{a.dir=f.dir;ACTS.graze(a);}});},
     splash(a){go(a,a.x+rnd(-.2,.2)*S.U,a.d+rnd(-.1,.1),{t:3,run:1,then:()=>doing(a,"jump",rnd(1,1.8),{tick:()=>{puff(a.x,a.d,"#bfe6ff",4);}})});},
     // tag: one runs, the other chases, then they swap
-    play(a){const b=S.as.filter(b=>b!==a&&free(b)&&Math.abs(b.x-a.x)<S.U*1.3&&b.st&&b.st.pose!=="sleep")[0];if(!b)return wander(a);
+    play(a){const b=S.as.filter(b=>b!==a&&free(b)&&near_(a,b)&&Math.abs(b.x-a.x)<S.U*1.3&&b.st&&b.st.pose!=="sleep")[0];if(!b)return wander(a);
       const turn=(it,ru,n)=>{ru.st=null;wander(ru,{run:1,t:3.4,then:()=>wander(ru,{run:1,t:2})});
         it.st={k:"go",run:1,t:4,x:ru.x,d:ru.d,track:()=>[ru.x-ru.dir*S.U*.12,ru.d+.03],then:()=>{if(!free(ru)||n<1){doing(it,"happy",1.4);if(free(ru))doing(ru,"happy",1.4);return;}ru.dir=it.x>ru.x?1:-1;hop(ru);turn(ru,it,n-1);}};};turn(a,b,1);}
   };
@@ -146,6 +154,7 @@ const DinoPark=(()=>{
   function step(a,dt){
     a.shake=Math.max(0,a.shake-dt);a.spin=Math.max(0,a.spin-dt);a.hop=Math.max(0,a.hop-dt);if(a.pop!=null&&a.pop<1)a.pop=Math.min(1,a.pop+dt*1.4);
     const near_=S.feed&&S.feed.a===a?Math.max(1,Math.min(.36*S.U,.62*S.W/asp(a.id))/(hOf(a)*zAt(a.d))):1;a.big=lerp(a.big||1,near_,Math.min(1,dt*3));if(Math.abs(a.big-1)<.01&&near_===1)a.big=1;
+    {const up=a.st&&a.st.fly&&!a.hold?.3:0;a.alt=(a.alt||0)+clamp(up-(a.alt||0),-dt*.22,dt*.2);}
     a.face+=clamp(a.dir-a.face,-dt*9,dt*9);a.v=0;if(a.hold)return;
     const s=a.st;if(!s)return think(a);s.t-=dt;
     if(s.k==="do"){if(s.tick&&(s.n=(s.n||0)+dt)>.6){s.n=0;s.tick();}if(s.t<=0){a.st=null;if(s.end)s.end();if(!a.st)think(a);}return;}
@@ -154,7 +163,8 @@ const DinoPark=(()=>{
     if(Math.abs(dx)>6)a.dir=dx>0?1:-1;
     if(r<=Math.max(m,3)||s.t<=0){a.st=null;if(s.then)s.then();if(!a.st)think(a);return;}
     a.v=v;const nx=a.x+dx/r*m,nd=a.d+dy/r*m/D;if(wet(a,nx,nd)<.999)round(a,s,m,D);else{a.x=nx;a.d=nd;}
-    if(s.run&&(a.dust=(a.dust||0)+dt)>.22){a.dust=0;puff(a.x-a.dir*hOf(a)*.4,a.d,S.rain>0?"#bfe6ff":"rgba(217,195,154,.8)",1);}
+    if(swims(a)){if((a.dust=(a.dust||0)+dt)>.5){a.dust=0;ripple(a.x-a.dir*hOf(a)*.5,a.d);}}
+    else if(s.run&&!s.fly&&(a.dust=(a.dust||0)+dt)>.22){a.dust=0;puff(a.x-a.dir*hOf(a)*.4,a.d,S.rain>0?"#bfe6ff":"rgba(217,195,154,.8)",1);}
   }
 
   // the pond is in the way: along its rim, the short way to where it is going (or straight out, if it is in it)
@@ -171,11 +181,12 @@ const DinoPark=(()=>{
   function ripple(x,d){const X=x-S.cam;if(X>0&&X<S.W)S.fx.add({x:X,y:yAt(d),shape:"ring",size:12,color:"rgba(255,255,255,.8)",life:.8});}
   function leaves(p,n){const X=p.x*S.WW-S.cam;if(X<-80||X>S.W+80)return;for(let i=0;i<n;i++)S.fx.add({x:X+rnd(-.1,.1)*S.U,y:yAt(p.d)-p.h*S.U*rnd(.5,.9),vx:rnd(-30,30),vy:20,g:60,life:1.4,size:9,shape:"chip",color:pick(["#7fbf5a","#a5cf5e","#5c9c48"])});}
   function hearts(a,n){const p=headOf(a);for(let i=0;i<n;i++)S.fx.add({x:p.x+rnd(-22,22),y:p.y+rnd(-10,10),vx:rnd(-30,30),vy:rnd(-90,-45),g:-10,vr:0,life:rnd(.9,1.4),size:rnd(9,16),shape:"heart",color:pick(["#ff5d7a","#ff8fa3","#ffd1da"])});}
-  const box=a=>({x:a.x-S.cam,y:yAt(a.d),h:sizeOf(a)});
+  function splash(a,n){const X=a.x-S.cam;if(X<-60||X>S.W+60)return;for(let i=0;i<n;i++)S.fx.add({x:X+rnd(-30,30),y:yAt(a.d)-hOf(a)*.3,vx:rnd(-110,110),vy:rnd(-230,-70),g:560,life:.8,size:rnd(4,9),color:i%2?"#d8f4ff":"#8fd4ee"});}
+  const box=a=>({x:a.x-S.cam,y:yAt(a.d)-alt(a),h:sizeOf(a)});
   function headOf(a,pose){const b=box(a);try{const m=DinoArt.mouth(a.id,{x:b.x,y:b.y,h:b.h,t:S.t+a.t0,pose:pose||poseOf(a),dir:a.dir,paint:paintOf(a)});if(m&&isFinite(m.x)&&isFinite(m.y))return m;}catch(e){}
     return{x:b.x+a.dir*b.h*asp(a.id)*.42,y:b.y-b.h*.72};}
   const paintId=(id,k)=>{const q=mine(id).paint||{};return{c:(((q.c|0)+(k||0))%8+8)%8,p:((q.p|0)%4+4)%4};},paintOf=a=>paintId(a.id,a.baby?3:0);
-  const poseOf=a=>a.hold==="pet"?"happy":a.spin>0?"happy":a.st&&a.st.k==="go"?(a.v?(a.st.run?"run":"walk"):"idle"):a.st?a.st.pose:"idle";
+  const poseOf=a=>a.hold==="pet"?"happy":a.spin>0?"happy":(a.alt||0)>.02?"power":a.st&&a.st.k==="go"?(a.v?(a.st.run?"run":"walk"):"idle"):a.st?a.st.pose:"idle";
 
   // ---------- drawing ----------
   /* A dinosaur costs 3 to 6 ms to draw, so each has a small canvas of its own: it is painted again a few times a second, a
@@ -198,9 +209,12 @@ const DinoPark=(()=>{
   }
   function drawActor(c,a){
     if(!a.buf)return;const b=box(a),w=b.h*asp(a.id);if(b.x+w*.75<0||b.x-w*.75>S.W)return;
-    c.fillStyle="rgba(20,30,20,.2)";c.beginPath();c.ellipse(b.x,b.y,w*.4,b.h*.07+3,0,0,6.3);c.fill();
+    const wet_=swims(a)&&a.x>S.WW;if(!wet_){c.fillStyle="rgba(20,30,20,.2)";c.beginPath();c.ellipse(b.x,yAt(a.d),w*.4,b.h*.07+3,0,0,6.3);c.fill();}
     const up=a.hop>0?Math.sin((.5-a.hop)/.5*Math.PI)*b.h*.22:0,sh=a.shake>0?Math.sin(a.shake*34)*b.h*.05:0,f=a.spin>0?Math.cos(a.spin*9.42):a.face,k=Math.max(.12,Math.abs(f)),dir=f<0?-1:1;
-    c.save();c.translate(b.x+sh,b.y-up);c.scale(k*dir,1);stamp(c,a.buf,b.h);c.restore();
+    const body=()=>{c.save();c.translate(b.x+sh,b.y-up);c.scale(k*dir,1);stamp(c,a.buf,b.h);c.restore();};
+    if(!wet_)body();else{// the water line: what is above it is clear, what is under it shows through
+      const y=b.y-b.h*(a.id==="arche"?.42:.46),X=b.x-w*1.1,Z=w*2.2;c.save();c.globalAlpha=.34;c.beginPath();c.rect(X,y,Z,b.h);c.clip();body();c.restore();c.save();c.beginPath();c.rect(X,y-b.h*2.5,Z,b.h*2.5);c.clip();body();c.restore();
+      if(up<b.h*.3){c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=2.5;c.beginPath();c.ellipse(b.x,y+2,w*(.36+.02*Math.sin(S.t*2+a.t0)),b.h*.05+3,0,.1,3.04);c.stroke();}}
     if(a.buf.pose==="sleep"&&(a.z=(a.z||0)+S.dt)>1.6){a.z=0;const p=headOf(a);S.fx.add({x:p.x,y:p.y-12,vx:14,vy:-26,life:2,size:20,shape:"text",text:"z",color:"#dfe9ff"});}
   }
   function drawPond(c){
@@ -210,6 +224,11 @@ const DinoPark=(()=>{
     c.fillStyle=n>.5?"#3f77a5":"#86d3ec";c.beginPath();c.ellipse(x-w*.12,y-h*.16,w*.72,h*.55,0,0,6.3);c.fill();
     c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=3;for(let i=0;i<3;i++){const q=(S.t*.12+i/3)%1;c.beginPath();c.moveTo(x-w*.6+q*w*.9,y-h*.4+i*h*.35);c.lineTo(x-w*.6+q*w*.9+w*.16,y-h*.4+i*h*.35);c.stroke();}
   }
+  function drawLagoon(c,W,H){
+    const x=S.WW-S.cam,g=S.G+4;if(!S.sea||x>W+S.U*.1)return;const n=dark()>.5,edge=(o,b)=>{c.beginPath();c.moveTo(W+20,g-b);c.lineTo(x+S.U*.16-o,g-b);c.bezierCurveTo(x-S.U*.05-o,lerp(g,H,.25),x+S.U*.14-o,lerp(g,H,.6),x-S.U*.06-o,H+10);c.lineTo(W+20,H+10);c.closePath();c.fill();};
+    c.fillStyle="rgba(240,222,170,.95)";edge(S.U*.07,2);c.fillStyle="rgba(255,255,255,.75)";edge(S.U*.012+Math.sin(S.t*1.2)*4,0);
+    const q=c.createLinearGradient(0,g,0,H);(n?["#3f77a5","#2f5f8a","#234a70"]:["#8fdcec","#4fb3d9","#2f8fc0"]).forEach((k,i)=>q.addColorStop(i/2,k));c.fillStyle=q;edge(0,0);
+    c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=3;c.beginPath();const L=S.TW-S.WW;for(let i=0;i<22;i++){const d=(i*.618)%1,X=x+S.U*.2+((i*.377*L+S.t*(8+i%5*3))%(L-S.U*.2)),Y=lerp(g+10,H-10,d),z=(12+i%4*8)*(.7+d);if(X<W&&X>-60){c.moveTo(X,Y);c.quadraticCurveTo(X+z/2,Y-5,X+z,Y);}}c.stroke();}
   function drawCloud(c,q){const x=q.x-S.cam*.35,s=q.s*S.U*(1+.12*Math.sin(q.pop*12)*q.pop);q.sx=x;if(x<-s*2||x>S.W+s*2)return;
     c.fillStyle=q.rain>0?"#8b98ab":dark()>.5?"rgba(120,135,175,.75)":"rgba(255,255,255,.93)";c.beginPath();c.arc(x-s*.55,q.y,s*.36,0,6.3);c.arc(x,q.y-s*.2,s*.5,0,6.3);c.arc(x+s*.55,q.y,s*.38,0,6.3);c.rect(x-s*.55,q.y,s*1.1,s*.36);c.fill();
     if(q.rain>0){c.strokeStyle="rgba(205,235,255,.95)";c.lineWidth=3;c.beginPath();const n=saverOn()?34:56;for(let i=0;i<n;i++){const u=((i*.618)%1),v=(S.t*1.5+i*.37)%1,X=x+(u-.5)*s*4.4,Y=lerp(q.y+s*.4,S.bot,v);c.moveTo(X,Y);c.lineTo(X-5,Y+26);}c.stroke();}}
@@ -237,7 +256,7 @@ const DinoPark=(()=>{
     live(dt);
     bg(c,W,H,S.clock%1);drawVolcano(c);S.clouds.forEach(q=>drawCloud(c,q));
     if(S.bow>0&&!night()){S.bow-=dt;c.save();c.globalAlpha=Math.min(.55,S.bow*.3);c.lineWidth=S.U*.016;["#ff6b6b","#ffb347","#ffe66d","#7bd389","#5bb8f0","#a78bfa"].forEach((k,i)=>{c.strokeStyle=k;c.beginPath();c.arc(W*.55,S.G+20,S.U*(.44-i*.016),Math.PI,0);c.stroke();});c.restore();}
-    drawPond(c);
+    drawPond(c);drawLagoon(c,W,H);
     // back to front; a plant and a dinosaur at the same depth keep their order
     repaint(S.as.filter(a=>{const x=a.x-S.cam,w=sizeOf(a)*asp(a.id)*.8;return x+w>0&&x-w<W;}).map(a=>[a,a.id,sizeOf(a),poseOf(a),paintOf(a),a.hold==="pet"||night()?"sleepy":"happy",a.st&&a.st.run?1.5:1]));
     const q=S.q;q.length=0;S.plants.forEach(p=>q.push(p));S.as.forEach(a=>q.push(a));S.items.forEach(i=>q.push(i));S.eggs.forEach(e=>q.push(e));q.sort((a,b)=>a.d-b.d);
@@ -275,12 +294,12 @@ const DinoPark=(()=>{
     S.as.forEach(a=>step(a,dt));
     if(S.mode==="live"&&!S.duel&&(S.duelT-=dt)<0){S.duelT=12;standoff();}
     S.plants.forEach(p=>{p.wob=Math.max(0,p.wob-dt*1.6);if(p.grow>1&&S.rain<=0)p.grow=Math.max(1,p.grow-dt*.012);});
-    S.rain=0;S.clouds.forEach(q=>{q.x+=dt*q.v;if(q.x>S.WW+200)q.x=-200;q.pop=Math.max(0,q.pop-dt);if(q.rain>0){q.rain-=dt;S.rain=Math.max(S.rain,q.rain);const x=q.sx+S.cam;S.plants.forEach(p=>{if(!p.tree&&Math.abs(p.x*S.WW-x)<q.s*S.U*1.6)p.grow=Math.min(1.45,p.grow+dt*.09);});if(q.rain<=0)S.bow=6;}});
+    S.rain=0;S.clouds.forEach(q=>{q.x+=dt*q.v;if(q.x>S.TW+200)q.x=-200;q.pop=Math.max(0,q.pop-dt);if(q.rain>0){q.rain-=dt;S.rain=Math.max(S.rain,q.rain);const x=q.sx+S.cam;S.plants.forEach(p=>{if(!p.tree&&Math.abs(p.x*S.WW-x)<q.s*S.U*1.6)p.grow=Math.min(1.45,p.grow+dt*.09);});if(q.rain<=0)S.bow=6;}});
     S.items.forEach(i=>ball(i,dt));S.items=S.items.filter(i=>!i.gone);
     // the camera: a flick glides on; a place to look at pulls it
-    if(S.look){const x=clamp(S.look(),0,S.WW-S.W);S.cam+=(x-S.cam)*Math.min(1,dt*4);S.vc=0;if(S.lookT!=null&&(S.lookT-=dt)<0)S.look=null;}
+    if(S.look){const x=clamp(S.look(),0,S.TW-S.W);S.cam+=(x-S.cam)*Math.min(1,dt*4);S.vc=0;if(S.lookT!=null&&(S.lookT-=dt)<0)S.look=null;}
     else if(!S.pan){const k=S.keys;if(k)S.vc=lerp(S.vc,k*S.U*1.1,Math.min(1,dt*8));S.cam+=S.vc*dt;S.vc*=Math.pow(.05,dt);}
-    S.cam=clamp(S.cam,0,S.WW-S.W);
+    S.cam=clamp(S.cam,0,S.TW-S.W);
     if(S.hold&&S.hold.k==="pet"){const h=S.hold;h.t+=dt;}
   }
   // the coconut and dropped food: thrown, bounced, chased
@@ -288,13 +307,13 @@ const DinoPark=(()=>{
     if(i.drag)return;const g=S.U*2.1;i.vz-=g*dt;i.z+=i.vz*dt;i.x+=i.vx*dt;i.d+=i.vd*dt;i.rot+=i.vx*dt/(i.r||20);
     if(i.z<=0){i.z=0;if(i.vz<-S.U*.12){if(i.k==="ball"&&i.vz<-S.U*.3)sfx("land");i.vz*=-.52;}else i.vz=0;const f=Math.pow(.18,dt);i.vx*=f;i.vd*=f;}
     if(i.x<i.r){i.x=i.r;i.vx=Math.abs(i.vx)*.7;}if(i.x>S.WW-i.r){i.x=S.WW-i.r;i.vx=-Math.abs(i.vx)*.7;}if(i.d<.05){i.d=.05;i.vd=Math.abs(i.vd);}if(i.d>1){i.d=1;i.vd=-Math.abs(i.vd);}
-    if(i.k==="food"){i.life-=dt;if(i.life<0)i.gone=1;if(i.z===0&&!i.by&&S.mode==="live"&&!night()){const a=S.as.filter(a=>free(a)&&eats(a,i.meat?"meat":"plants")&&Math.abs(a.x-i.x)<S.U).sort((p,q)=>Math.abs(p.x-i.x)-Math.abs(q.x-i.x))[0];if(a){i.by=a;const r=hOf(a)*asp(a.id)*.42*zAt(i.d);go(a,i.x-(a.x<i.x?r:-r),i.d+.01,{then:()=>{if(i.gone||i.drag)return;a.dir=a.x<i.x?1:-1;snack(a,i);}});}}return;}
+    if(i.k==="food"){i.life-=dt;if(i.life<0)i.gone=1;if(i.z===0&&!i.by&&S.mode==="live"&&!night()){const a=S.as.filter(a=>free(a)&&!swims(a)&&eats(a,i.meat?"meat":"plants")&&Math.abs(a.x-i.x)<S.U).sort((p,q)=>Math.abs(p.x-i.x)-Math.abs(q.x-i.x))[0];if(a){i.by=a;const r=hOf(a)*asp(a.id)*.42*zAt(i.d);go(a,i.x-(a.x<i.x?r:-r),i.d+.01,{then:()=>{if(i.gone||i.drag)return;a.dir=a.x<i.x?1:-1;snack(a,i);}});}}return;}
     if(i.chase>0){i.chase-=dt;S.as.forEach(a=>{if(!a.chasing)return;const b=hOf(a)*.45*zAt(a.d);if(Math.abs(a.x-i.x)<b+i.r&&Math.abs(a.d-i.d)<.12&&i.z<hOf(a)*.9&&!(i.cool>0)){
         i.cool=.9;const s=Math.random()<.75?(i.x>a.x?1:-1):(i.x>a.x?-1:1);i.vx=s*S.U*rnd(.4,.8);i.vz=S.U*rnd(.7,1);i.vd=rnd(-.35,.35);sfx("bonk");hop(a);hearts(a,1);}});
       if(i.chase<=0)S.as.forEach(a=>{if(a.chasing){a.chasing=0;doing(a,"happy",1.5);}});}
     i.cool=Math.max(0,(i.cool||0)-dt);
   }
-  function chase(i){i.chase=9;S.as.filter(a=>(free(a)||a.baby)&&Math.abs(a.x-i.x)<S.U*1.6).sort((p,q)=>Math.abs(p.x-i.x)-Math.abs(q.x-i.x)).slice(0,4).forEach((a,n)=>{a.chasing=1;a.bed=0;a.st={k:"go",run:1,t:9,x:i.x,d:i.d,track:()=>[i.x+(n-1)*10,clamp(i.d+(n-1)*.03,.05,1)],then:()=>{doing(a,"idle",.25,{end:()=>{if(a.chasing&&i.chase>0)chase1(a,i,n);}});}};});}
+  function chase(i){i.chase=9;S.as.filter(a=>(free(a)||a.baby)&&!swims(a)&&Math.abs(a.x-i.x)<S.U*1.6).sort((p,q)=>Math.abs(p.x-i.x)-Math.abs(q.x-i.x)).slice(0,4).forEach((a,n)=>{a.chasing=1;a.bed=0;a.st={k:"go",run:1,t:9,x:i.x,d:i.d,track:()=>[i.x+(n-1)*10,clamp(i.d+(n-1)*.03,.05,1)],then:()=>{doing(a,"idle",.25,{end:()=>{if(a.chasing&&i.chase>0)chase1(a,i,n);}});}};});}
   function chase1(a,i,n){a.st={k:"go",run:1,t:i.chase,x:i.x,d:i.d,track:()=>[i.x+(n-1)*10,clamp(i.d+(n-1)*.03,.05,1)],then:()=>doing(a,"idle",.25,{end:()=>{if(a.chasing&&i.chase>0)chase1(a,i,n);}})};}
   const eats=(a,kind)=>{const d=K.dino(a.id).diet;return d==="both"||d===kind||(kind!=="plants"&&d==="meat"&&kind!=="both");};
   function snack(a,i){i.gone=1;a.bed=0;doing(a,"eat",1.6,{end:()=>doing(a,"happy",1)});sfx("munch");voice(a.id,"eat");hearts(a,3);crumbs(a);}
@@ -310,6 +329,7 @@ const DinoPark=(()=>{
     for(const e of S.eggs)if(Math.hypot(x-(e.x*S.WW-S.cam),y-yAt(e.d)+S.U*.05)<50)return{k:"egg",o:e};
     for(const q of S.clouds)if(q.sx!=null&&Math.abs(x-q.sx)<q.s*S.U&&Math.abs(y-q.y)<q.s*S.U*.65)return{k:"cloud",o:q};
     const p=S.pond,px=p.x*S.WW-S.cam;if(Math.hypot((x-px)/(p.w*S.U*1.45),(y-yAt(p.d))/(p.h*(S.bot-S.G)*.62))<1)return{k:"pond",o:p};
+    if(S.sea&&x+S.cam>S.WW+S.U*.1&&y>S.G)return{k:"sea"};
     let tr=null;S.plants.forEach(q=>{const X=q.x*S.WW-S.cam,Y=yAt(q.d),h=Math.max(56,q.h*S.U*zAt(q.d)*(q.tree?1.1:q.grow));if(Math.abs(x-X)<Math.max(34,h*(q.tree?.26:.5))&&y<Y+8&&y>Y-h&&(!tr||q.d>tr.o.d))tr={k:"plant",o:q};});if(tr)return tr;
     const vh=S.U*.27;if(Math.abs(x-volX())<vh*.6&&y<S.G+10&&y>S.G-vh*1.05)return{k:"volcano"};
     return y<S.G*.8?{k:"sky"}:{k:"ground"};
@@ -331,7 +351,7 @@ const DinoPark=(()=>{
       if(h.pet){h.beat+=Math.hypot(dx,dy);if(h.beat>70){h.beat=0;h.n=(h.n||0)+1;hearts(a,1);if(h.n%4===1)voice(a.id,"sleepy");}
         if(Math.abs(x-b.x)>w*.62||y<b.y-b.h*1.25||y>b.y+40){letGo(h);h.k="ground";S.pan=1;}return;}
       if(!S.feed)return;}
-    if(h.far>8&&!S.feed){S.pan=1;S.cam=clamp(S.cam-dx,0,S.WW-S.W);}
+    if(h.far>8&&!S.feed){S.pan=1;S.cam=clamp(S.cam-dx,0,S.TW-S.W);}
   }
   function letGo(h){const a=h.o;if(!h.pet)return;h.pet=0;a.hold=null;a.bed=0;doing(a,"happy",1.6);hop(a);hearts(a,4);voice(a.id,"happy");if(!a.baby&&(h.n||0)>=2){mine(a.id).pets++;save();}S.petted++;choose(a);tutDone("pet");}
   function up(x,y){
@@ -348,6 +368,8 @@ const DinoPark=(()=>{
     ({dino:()=>poke(h.o),hungry:()=>{if(S.feed.held)give(S.feed.held);else{S.feed.pop=0;h.o&&hop(S.feed.a);}},egg:()=>{h.o.wob=.7;sfx("pop");},cloud:()=>rain(h.o),volcano:erupt,sky:sky,
       pond:()=>{sfx("splash");for(let i=0;i<14;i++)S.fx.add({x,y,vx:rnd(-130,130),vy:rnd(-300,-90),g:620,life:.8,size:rnd(4,9),color:"#bfeaff"});ripple(x+S.cam,S.pond.d);if(Math.random()<.6)drop(S.pond,"fish");},
       plant:()=>{const p=h.o;p.wob=1;sfx(p.tree?"whoosh":"pop");if(p.tree){leaves(p,8);if(p.left>0){p.left--;drop(p);after(25,()=>{p.left++;});}}else{p.grow=Math.min(1.45,p.grow+.06);leaves(p,2);}},
+      sea:()=>{sfx("splash");for(let i=0;i<14;i++)S.fx.add({x,y,vx:rnd(-130,130),vy:rnd(-300,-90),g:620,life:.8,size:rnd(4,9),color:"#d8f4ff"});ripple(x+S.cam,clamp((y-S.G)/(S.bot-S.G),0,1));
+        const a=S.sel&&swims(S.sel)&&!S.sel.baby&&free(S.sel)?S.sel:S.as.filter(a=>swims(a)&&!a.baby&&free(a)).sort((p,q)=>Math.abs(p.x-S.cam-x)-Math.abs(q.x-S.cam-x))[0];if(a)go(a,x+S.cam,(y-S.G)/(S.bot-S.G),{run:1,then:()=>ACTS.breach(a)});},
       ground:()=>{puff(x+S.cam,clamp((y-S.G)/(S.bot-S.G),0,1),"rgba(217,195,154,.8)",5);sfx("step");const a=S.sel;if(a&&!a.baby&&free(a))go(a,x+S.cam,(y-S.G)/(S.bot-S.G),{run:1,then:()=>doing(a,"happy",1)});}}[h.k]||(()=>{}))();
   }
   function choose(a){if(S.feed)return;S.sel=a;a.sel=9;card();}
@@ -381,6 +403,8 @@ const DinoPark=(()=>{
   // what each could eat, less what we have no good reason to think it did: no flowering plants (nut, bud) in the Jurassic, tall ones
   // ate no moss, few signs of fish for the two hunters of dry land, and no eggs for anyone (his hatch, and Oviraptor was no thief)
   const NOT={steg:"nut bud",diplo:"nut bud",brachi:"nut bud moss",theri:"moss",trex:"egg",allo:"egg fish",raptor:"egg fish",ovi:"egg bone",gorgo:"egg fish",strut:"egg bone meat"};
+  // the food of the old sea is for those who lived by it
+  Object.assign(NOT,{tylo:"egg bone clam",elasmo:"egg bone meat",arche:"egg bone meat",ptera:"egg bone meat clam"});["trex","allo","raptor","gorgo","ovi","strut","pachy"].forEach(i=>NOT[i]=(NOT[i]||"")+" clam squid");
   const can=(id,f)=>{const d=K.dino(id).diet;return f.kind==="both"||d==="both"||(d==="plants")===(f.kind==="plants");},
     fits=(id,f)=>can(id,f)&&(NOT[id]||"").split(" ").indexOf(f.w)<0;
   // pictures two words would fit (a frond is a leaf, a cut of meat has its bone): never in the same three bags
@@ -401,7 +425,7 @@ const DinoPark=(()=>{
     serve(a,true);
   }
   // it comes to the front, above the tray, beside the pond and not in it
-  function feedSpot(a){const dd=clamp((S.H-S.trayH-26-S.G)/(S.bot-S.G),.25,1),w=hOf(a)*asp(a.id)*.4,px=S.pond.x*S.WW,x0=clamp(a.x,S.cam+S.W*.2,S.cam+S.W*.8);
+  function feedSpot(a){if(swims(a)){const q=dry(a,a.x,0);return[q[0],clamp((S.H-S.trayH-26-S.G)/(S.bot-S.G),.25,1)];}const dd=clamp((S.H-S.trayH-26-S.G)/(S.bot-S.G),.25,1),w=hOf(a)*asp(a.id)*.4,px=S.pond.x*S.WW,x0=clamp(a.x,S.cam+S.W*.2,S.cam+S.W*.8);
     return[clamp(Math.abs(x0-px)<S.U*.42?px+(x0<px?-1:1)*S.U*.42:x0,w+20,S.WW-w-20),dd];}
   function serve(a,first){
     a.bed=0;a.hold=null;const d=deal(a.id);S.feed={a,want:d.want,bags:d.bags,miss:0,t0:0,show:0,pop:0,held:null,done:0};
@@ -409,7 +433,7 @@ const DinoPark=(()=>{
     const spot=feedSpot(a),x=spot[0],dd=spot[1];
     S.look=()=>a.x-S.W*(a.dir>0?.42:.58);S.lookT=null;
     S.as.forEach(b=>{if(b!==a&&b.d>dd-.12&&Math.abs(b.x-x)<S.U){go(b,b.x+(b.x<x?-1:1)*rnd(.3,.6)*S.U,rnd(.08,.28));}});
-    go(a,x,dd,{run:1,t:5,busy:1,then:()=>{const f=S.feed;if(!f||f.a!==a)return;doing(a,"idle",1e9,{busy:1});a.dir=a.x>S.WW-S.W*.5?-1:1;f.show=1;f.t0=S.t;voice(a.id,"happy");sfx("pop");bags();
+    go(a,x,dd,{run:1,t:5,busy:1,then:()=>{const f=S.feed;if(!f||f.a!==a)return;doing(a,"idle",1e9,{busy:1});a.dir=a.x>S.TW-S.W*.5?-1:1;f.show=1;f.t0=S.t;voice(a.id,"happy");sfx("pop");bags();
       const tut=!DinoS().tut.parkFeed;if(tut){K.say(LINES.drag);S.ghost={t:0,at:()=>{const b=S.feed&&S.ui.tray.querySelector(".dnp-bag"),m=S.feed&&headOf(S.feed.a);if(!b||S.feed.drag)return null;const r=b.getBoundingClientRect(),o=S.cv.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+10,m.x,m.y];}};}else if(first)K.say(LINES.feed);}});
   }
   function bags(){
@@ -444,19 +468,20 @@ const DinoPark=(()=>{
   }
   function heartBar(a){const n=mine(a.id).fed,m=headOf(a);S.fx.add({x:m.x,y:m.y-50,vy:-40,vr:0,life:1.7,size:34,shape:"text",text:"\u2665 "+n,color:"#ff8fa3"});}
   // what a feed brings: a trick at 3, 6 and 9, an egg at 6, its baby at 8
+  const live_=a=>!!K.dino(a.id).live;
   function grew(a,f){
     const n=mine(a.id).fed,t=TRICKS.find(t=>t.at===n);let wait=1.7;
-    if(t){wait=3.6;later(.8,()=>{sfx("levelup");trick(a,t.id);S.fx.burst(S.W/2,S.H*.3,22,{shape:"star",size:12,speed:260,colors:["#ffc53d","#fff2b0","#ff8fa3"]});toast_(t.icon+" "+t.name+"!");if(n!==EGG)K.say(LINES.trick);});}
+    if(t){wait=3.6;later(.8,()=>{sfx("levelup");trick(a,t.id);S.fx.burst(S.W/2,S.H*.3,22,{shape:"star",size:12,speed:260,colors:["#ffc53d","#fff2b0","#ff8fa3"]});toast_(t.icon+" "+t.name+"!");if(n!==EGG||live_(a))K.say(LINES.trick);});}
     else K.say(pick(f.miss?[LINES.yum,LINES.yum2]:[LINES.yum,LINES.yum2,LINES.yum3]));
-    if(n===EGG){wait=6.4;later(3.8,()=>{family();const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.5;sfx("egg");K.say(LINES.egg);}});}
-    if(n===HATCH-1){later(1.9,()=>{const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.6;sfx("egg");K.say(LINES.crack);}});wait=5;}
-    if(n===HATCH){const e=S.eggs.find(e=>e.of===a);wait=7;later(1.9,()=>{if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=2;}sfx("egg");});later(3.8,()=>{family(e);sfx("levelup");K.say(LINES.hatch);});}
+    if(n===EGG&&!live_(a)){wait=6.4;later(3.8,()=>{family();const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.5;sfx("egg");K.say(LINES.egg);}});}
+    if(n===HATCH-1&&!live_(a)){later(1.9,()=>{const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.6;sfx("egg");K.say(LINES.crack);}});wait=5;}
+    if(n===HATCH){const e=S.eggs.find(e=>e.of===a);wait=7;later(1.9,()=>{if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=2;}sfx("egg");});later(3.8,()=>{family(e||{sea:1,a});sfx("levelup");K.say(live_(a)?LINES.born:K.dino(a.id).kind==="reptile"?LINES.hatch2:LINES.hatch);});}
     later(wait,()=>{if(S.feed!==f||S.mode!=="feed")return;S.feed=null;doing(a,"happy",.8);const nx=hungriest();serve(nx,false);});
   }
   // the eggs and babies his feeding has earned
   function family(from){
-    S.eggs=[];S.as.filter(a=>!a.baby).forEach((a,i)=>{const n=mine(a.id).fed;if(n>=EGG&&n<HATCH)S.eggs.push({egg:1,of:a,x:[.86,.13,.7,.28,.94,.05,.62,.36,.79,.2,.66,.46][i%12],d:.52+(i%3)*.08,wob:0});
-      if(n>=HATCH&&!S.as.find(b=>b.baby&&b.of===a)){const b=actor(a.id,i,12,true);b.of=a;b.x=a.x-a.dir*hOf(a);b.d=clamp(a.d+.08,0,1);if(from){b.x=from.x*S.WW;b.d=from.d;}const q=dry(b,b.x,b.d);b.x=q[0];b.d=q[1];if(from){b.pop=.05;doing(b,"happy",2.5);const X=b.x-S.cam;S.fx.burst(X,yAt(b.d)-20,24,{size:9,speed:220,colors:["#fff4d8","#ffe08a","#ff8fa3"]});after(1,()=>{hearts(b,6);voice(b.id,"happy");});}S.as.push(b);}});
+    S.eggs=[];S.as.filter(a=>!a.baby).forEach((a,i)=>{const n=mine(a.id).fed;if(n>=EGG&&n<HATCH&&!live_(a))S.eggs.push({egg:1,of:a,x:swims(a)?.965:[.86,.13,.7,.28,.94,.05,.62,.36,.79,.2,.66,.46][i%12],d:.52+(i%3)*.08,wob:0});
+      if(n>=HATCH&&!S.as.find(b=>b.baby&&b.of===a)){const b=actor(a.id,i,12,true);b.of=a;b.x=a.x-a.dir*hOf(a);b.d=clamp(a.d+.08,0,1);if(from&&!from.sea){b.x=from.x*S.WW;b.d=from.d;}else if(from&&from.a!==a)from=0;if(!(from&&swims(b)&&!from.sea)){const q=dry(b,b.x,b.d);b.x=q[0];b.d=q[1];}if(from){b.pop=.05;doing(b,"happy",2.5);const X=b.x-S.cam;S.fx.burst(X,yAt(b.d)-20,24,{size:9,speed:220,colors:["#fff4d8","#ffe08a","#ff8fa3"]});after(1,()=>{hearts(b,6);voice(b.id,"happy");});}S.as.push(b);}});
   }
   function toast_(t){const e=S.ui.cheer;e.textContent=t;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");}
   function endFeed(){S.jobs=S.jobs.filter(j=>!j.feed);family();if(S.feed){doing(S.feed.a,"happy",1.2);S.feed=null;}S.ghost=null;S.look=null;S.fly=null;S.ui.tray.classList.remove("on");S.mode="live";ui();}
@@ -540,17 +565,18 @@ const DinoPark=(()=>{
     const cv=b.querySelector("canvas"),$=s=>b.querySelector(s);
     S={mode:ids.length?"live":"empty",cv,t:0,dt:0,W:0,H:0,U:1,cam:0,vc:0,WW:0,clock:.16,skip:0,as:[],plants:[],items:[],clouds:[],eggs:[],jobs:[],q:[],spr:{},fx:K.parts(saverOn()?90:150),L:{k:1.5},quiet:3,rain:0,bow:0,vt:0,vhot:0,duelT:26,duel:0,ate:[],pets:[],petted:0,fedNow:0,keys:0,feed:null,sel:null,trayH:innerWidth<=560?150:186,
       ui:{card:$(".dnp-card"),foot:$(".dnp-foot"),tray:$(".dnp-tray"),x:$(".dnp-x"),cheer:$(".dnp-cheer")}};
-    plant();save_();mend();
+    S.sea=ids.some(id=>K.dino(id).swim);plant();save_();mend();
     const me=S,L=K.loop(cv,(c,dt,t,W,H)=>{if(S!==me)return;if(S.mode==="empty")drawEmpty(c,dt,t,W,H);else{draw(c,dt,t,W,H);fly(c,dt);}},{onSize:(W,H)=>{if(S===me)layout(W,H);}});S.L=L;
     for(let i=0;i<5;i++)S.clouds.push({x:(i+.4)*S.WW*.65/5+rnd(-40,40),y:S.G*rnd(.16,.4),s:rnd(.075,.11),v:rnd(3,8),rain:0,pop:0});
     if(!ids.length){S.ui.foot.outerHTML=`<div class="dnp-empty"><button class="dnbtn go">\u{1F9B4} Dig up a dinosaur!</button></div>`;$(".dnp-empty button").onclick=()=>{Sound.sfx.pop();Dino.go("map");};K.say(LINES.empty);
       K.ptr(cv,{down(){S.eggW=1;sfx("egg");}});}
     else{
-      ids.forEach((id,i)=>{const a=actor(id,i,ids.length);S.as.push(a);});
+      const land=ids.filter(id=>!K.dino(id).swim),sea=ids.filter(id=>K.dino(id).swim);
+      land.concat(sea).forEach(id=>{const v=K.dino(id).swim?sea:land,i=v.indexOf(id),a=actor(id,i,v.length);if(v===sea){a.x=S.WW+(i+.7)/(sea.length+.4)*(S.TW-S.WW);a.x=dry(a,a.x,a.d)[0];}S.as.push(a);});
       // few dinosaurs live close together, so the first view always has one
-      if(ids.length<4)S.as.forEach((a,i)=>{a.x=S.WW/2+(i-(ids.length-1)/2)*S.U*.62;const q=dry(a,a.x,a.d);a.x=q[0];a.d=q[1];});
+      if(land.length<4)S.as.forEach((a,i)=>{if(swims(a))return;a.x=S.WW/2+(i-(land.length-1)/2)*S.U*.62;const q=dry(a,a.x,a.d);a.x=q[0];a.d=q[1];});
       family();S.items.push({k:"ball",x:S.WW*.5+S.U*.1,d:.86,z:0,vx:0,vd:0,vz:0,r:S.U*.036,rot:0});
-      const f=S.as.find(a=>a.id===args.focus)||S.as.slice().sort((a,b)=>Math.abs(a.x-S.WW/2)-Math.abs(b.x-S.WW/2))[0];S.cam=clamp(f.x-S.W/2,0,S.WW-S.W);
+      const f=S.as.find(a=>a.id===args.focus)||S.as.slice().sort((a,b)=>Math.abs(a.x-S.WW/2)-Math.abs(b.x-S.WW/2))[0];S.cam=clamp(f.x-S.W/2,0,S.TW-S.W);
       if(args.focus===f.id){f.d=.7;doing(f,"happy",2.5);after(.4,()=>{hearts(f,6);voice(f.id,"happy");choose(f);});}
       ui();K.ptr(cv,{down,move,up});S.ui.x.onclick=()=>{Sound.sfx.pop();endFeed();};
       if(!DinoS().tut.park){K.say(LINES.hello);doing(f,"idle",7);S.ghost={t:0,pet:1,at:()=>{if(S.mode!=="live")return null;const q=box(f);return[q.x-q.h*.3,q.y-q.h*.55,q.x+q.h*.3,q.y-q.h*.55];}};}

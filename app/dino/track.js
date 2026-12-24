@@ -12,7 +12,7 @@ const DinoTrack=(()=>{
     all:"You have every footprint! You are a real track detective!",tip:"Real track scientists count the toes, just like you!"};
   /* What is true of each one: y ids it is true of, n ids it is false of; anyone in neither is never used with that clue (it is not
      sure, or not easy to see). yes / no are the two sentences, readable at level 6. */
-  const all=()=>WCV.dinos.list.map(d=>d.id),not=s=>all().filter(i=>s.split(" ").indexOf(i)<0).join(" ");
+  const list=()=>WCV.dinos.list.filter(d=>d.kind!=="reptile"),all=()=>list().map(d=>d.id),not=s=>all().filter(i=>s.split(" ").indexOf(i)<0).join(" ");
   const CLUE={
     legs:{y:"trex allo gorgo pachy raptor ovi theri strut",n:"tri anky steg brachi diplo proto styra",yes:"It ran on two legs.",no:"It went on four legs."},
     neck:{y:"brachi diplo theri",n:"trex tri anky pachy steg allo raptor proto para styra gorgo",yes:"It had a long, long neck.",no:"It did not have a long neck."},
@@ -45,9 +45,9 @@ const DinoTrack=(()=>{
   }
   const got=()=>{const s=DinoS();if(!s.tracks||typeof s.tracks!=="object"||Array.isArray(s.tracks))s.tracks={};return s.tracks;};
   // the suspects: his own dinosaurs when he has six or more, else all of the open sites'
-  function pool(){const b=Dino.built();if(b.length>=6)return b;const a=[];WCV.dinos.sites.forEach((x,i)=>{if(Dino.siteOpen(i))x.dinos.forEach(d=>a.push(d));});return a.concat(b.filter(x=>a.indexOf(x)<0));}
+  function pool(){const ok=all(),b=Dino.built().filter(x=>ok.indexOf(x)>=0);if(b.length>=6)return b;const a=[];WCV.dinos.sites.forEach((x,i)=>{if(Dino.siteOpen(i))x.dinos.forEach(d=>{if(ok.indexOf(d)>=0)a.push(d);});});return a.concat(b.filter(x=>a.indexOf(x)<0));}
   function next(){
-    const p=pool(),T=got(),b=Dino.built(),fresh=Read.shuffle(p.filter(x=>!T[x])),mine=fresh.filter(x=>b.indexOf(x)>=0),order=mine.concat(fresh,Read.shuffle(p.slice()));
+    const p=pool(),T=got(),b=Dino.built().filter(x=>p.indexOf(x)>=0),fresh=Read.shuffle(p.filter(x=>!T[x])),mine=fresh.filter(x=>b.indexOf(x)>=0),order=mine.concat(fresh,Read.shuffle(p.slice()));
     for(const id of order){const c=make(id,p);if(c){recent=c.clues.map(x=>x.k).concat(recent).slice(0,CLUES*2);return c;}}return null;}
 
   /* ---------- footprints, seen from above, toes up, about 100 tall: K the kind, S how big one is on the trail ---------- */
@@ -132,8 +132,8 @@ const DinoTrack=(()=>{
     const bush=()=>{const p=at(PRINTS-1);return{x:p.x+step()*1.15,y:Math.min(L.H*.86,p.y+L.H*.16)};};
     function won(){
       S.phase="won";const id=S.case.id,d=K.dino(id),T=got(),isNew=!T[id];T[id]=(+T[id]||0)+1;K.pay(GEMS);save();try{confetti();}catch(e){}snd("levelup");
-      const have=WCV.dinos.list.filter(x=>T[x.id]).length,full=have===WCV.dinos.list.length&&isNew,el=document.createElement("div");el.className="dncards";
-      el.innerHTML=`<div class="in dntk-won"><h2>Case solved!</h2><p class="pl">It was ${/^[AEIO]/.test(d.short)?"an":"a"} ${esc(d.short)}! \u00B7 ${have} of ${WCV.dinos.list.length} footprints</p><div class="bk">${WCV.dinos.list.map(x=>`<i data-p="${x.id}" class="${T[x.id]?"on":""}${x.id===id&&isNew?" new":""}">${pic(x.id,56,T[x.id]?"":"#c4b69c")}</i>`).join("")}</div>
+      const have=list().filter(x=>T[x.id]).length,full=have===list().length&&isNew,el=document.createElement("div");el.className="dncards";
+      el.innerHTML=`<div class="in dntk-won"><h2>Case solved!</h2><p class="pl">It was ${/^[AEIO]/.test(d.short)?"an":"a"} ${esc(d.short)}! \u00B7 ${have} of ${list().length} footprints</p><div class="bk">${list().map(x=>`<i data-p="${x.id}" class="${T[x.id]?"on":""}${x.id===id&&isNew?" new":""}">${pic(x.id,56,T[x.id]?"":"#c4b69c")}</i>`).join("")}</div>
         <div class="bt"><button class="dnbtn go" data-n>\u{1F50E} Next case</button><button class="dnbtn" data-m>\u{1F5FA} Map</button></div></div>`;
       b.appendChild(el);el.querySelectorAll("[data-p].on").forEach(x=>x.onclick=()=>{Sound.sfx.pop();K.say(K.dino(x.dataset.p).name);});
       el.querySelector("[data-n]").onclick=()=>{Sound.sfx.pop();const c=next();if(c)deal(c);};el.querySelector("[data-m]").onclick=()=>{Sound.sfx.soft();Dino.go("map");};
