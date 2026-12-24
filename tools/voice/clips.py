@@ -13,7 +13,8 @@ UNVOICED=re.compile(r"^(s|f|p(?!s)|t(?!h)|c|k(?!n)|q)")
 # names the model reads wrong, respelled for it alone (the key and the clip's name keep the real spelling)
 SAY={"Pachycephalosaurus":"Pakkysefalosaurus","Therizinosaurus":"Therry-zeenosaurus","Protoceratops":"Protosairatops","Ankylosaurus":"An-kylosaurus",
   "Oviraptor":"Ohvi-raptor","Diplodocus":"Dih-plodocus","Gobi":"Goby",
-  "Parasaurolophus":"Parra-sore-ollofus","Styracosaurus":"Sty-rackosaurus","Struthiomimus":"Strootheeo-meemus","Archelon":"Arkalon","Smilodon":"Smyla-don"}
+  "Parasaurolophus":"Parra-sore-ollofus","Styracosaurus":"Sty-rackosaurus","Struthiomimus":"Strootheeo-meemus","Archelon":"Arkalon","Smilodon":"Smyla-don",
+  "Dimetrodon":"Dye-metroh-don","Eryops":"Airy-ops","Cotylorhynchus":"Kotty-low-rinkus"}
 def spoken(t):
     for k in SAY:t=re.sub(r"\b"+k,SAY[k],t)
     return t

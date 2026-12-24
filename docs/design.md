@@ -874,6 +874,13 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **Two new colours** in the lab, Bark and Snow. **Tracks** leaves these four out too.
 - **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. The fur colours and the calls are not known for sure.
 
+### v10.25 — Mud Pond, before the dinosaurs
+- **A seventh dig site, Mud Pond**, in the red rocks of Oklahoma, USA, as it was about 280 million years ago, long before the first dinosaur: **Dimetrodon** (with its tall sail), **Eryops** (a big amphibian with a mouth like a crocodile's), **Diplocaulus** (its head is shaped like a boomerang) and **Cotylorhynchus** (a round plant eater with a tiny head). The game says they are not dinosaurs. It opens after two animals of the Tar Pits, or at once for someone who has built all twenty-four. New dig word: sail. Eight new Fact or Fib statements.
+- **Giant dragonflies** (griffenflies, wider than a big pizza) fly over the ponds; a wing of one, a river shark's spine and its twisty fossil poop can turn up in the digs.
+- **Babies:** Eryops and Diplocaulus were amphibians, so they leave no eggs on the land: a baby appears at eight feeds, and on the run they find lost babies. The other two lay eggs.
+- **The time machine** in the field guide goes further back, to the Permian. **Tracks** leaves these four out too.
+- **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. The colours and the calls are not known, and neither is what the sail and the boomerang head were for; the game says so. The soft eggs and the eggs of the other two are what scientists think, from their living relatives.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

@@ -11,6 +11,7 @@ const DinoDig=(()=>{
   const LN={
     start:"Let's dig! A dinosaur is hiding in the rock.",
     start2:"Let's dig! Old bones are hiding in the rock.",start3:"Let's dig! Old bones are hiding in the sticky tar.",
+    wing:"A giant dragonfly wing! It was a little longer than a ruler!",spine:"A shark spine! This shark lived in rivers and ponds.",twist:"Twisty fossil poop! It came from a river shark.",
     beetle:"A beetle! It got stuck in the tar, too.",cone:"A pine cone! The tar kept it safe for thousands of years.",mouse:"A tiny mouse jaw! The tar pits are full of little bones, too.",
    done2:"You found every bone! Now let's build it!",
     tooth:"A shark tooth! Sharks swam here long ago.",clam:"A piece of a giant clam! Some clams here were longer than a bed!",ammo:"An ammonite! It was a bit like a squid that lived in a shell.",
@@ -36,8 +37,9 @@ const DinoDig=(()=>{
     gobi:["#E59A5C","#B4652F","#C0713F","#8A4A2C","#9A7360","#C39A82"],
     alberta:["#CBBE9C","#94866A","#9C8F78","#6C6456","#857E74","#B4AC9E"],
     kansas:["#E6D9B4","#B8A574","#BFAE84","#8C7E60","#A0978A","#CEC6B4"],
-    tar:["#A58F69","#6B583F","#66523C","#33281F","#57504A","#837A70"]};
-  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"]};
+    tar:["#A58F69","#6B583F","#66523C","#33281F","#57504A","#837A70"],
+    pond:["#D39470","#A5614A","#A05440","#703829","#8A5546","#BE917C"]};
+  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"]};
   let S=null;
   const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};
@@ -172,6 +174,9 @@ const DinoDig=(()=>{
     else if(k==="beetle"){c.lineWidth=2.4;c.beginPath();[[-8,-1],[0,0],[8,1]].forEach(a=>{c.moveTo(a[0],-8);c.lineTo(a[0]+a[1]*6-1,-19);c.moveTo(a[0],8);c.lineTo(a[0]+a[1]*6-1,19);});c.moveTo(19,-3);c.lineTo(26,-10);c.moveTo(19,3);c.lineTo(26,10);c.stroke();c.fillStyle="#3E2F5E";c.beginPath();c.arc(16,0,7,0,TAU);c.fill();c.stroke();c.fillStyle="#4C7A5A";c.beginPath();c.ellipse(-3,0,17,12,0,0,TAU);c.fill();c.stroke();c.lineWidth=1.8;c.beginPath();c.moveTo(-20,0);c.lineTo(13,0);c.stroke();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.ellipse(-5,-6,8,2.4,-.1,0,TAU);c.fill();}
     else if(k==="cone"){c.fillStyle="#8A5A36";c.beginPath();c.moveTo(0,-20);c.bezierCurveTo(20,-12,18,14,0,19);c.bezierCurveTo(-18,14,-20,-12,0,-20);c.fill();c.stroke();c.lineWidth=1.8;c.beginPath();[-10,-2,6,13].forEach((y,i)=>{const w=[9,13,13,8][i];for(let j=0;j<3;j++){const x=-w+j*w*2/3;c.moveTo(x,y-3);c.quadraticCurveTo(x+w/3,y+5,x+w*2/3,y-3);}});c.stroke();}
     else if(k==="mouse"){c.fillStyle="#C9A777";c.beginPath();c.moveTo(-20,-10);c.quadraticCurveTo(-14,-16,-9,-7);c.quadraticCurveTo(2,-3,20,-12);c.quadraticCurveTo(24,-8,17,0);c.quadraticCurveTo(4,12,-12,8);c.quadraticCurveTo(-20,4,-20,-10);c.closePath();c.fill();c.stroke();c.fillStyle="#F2EEE2";c.lineWidth=1.7;[-3,3,9].forEach(x=>{c.beginPath();c.moveTo(x-3,-4);c.lineTo(x-2,-11);c.lineTo(x+2,-12);c.lineTo(x+3,-6);c.closePath();c.fill();c.stroke();});}
+    else if(k==="wing"){c.save();c.rotate(-.18);c.fillStyle="#D8C2A2";c.beginPath();c.ellipse(0,2,29,17,0,0,TAU);c.fill();c.stroke();c.fillStyle="#F3E6CC";c.lineWidth=2.4;c.beginPath();c.moveTo(-25,4);c.bezierCurveTo(-12,-9,14,-11,25,-3);c.bezierCurveTo(27,4,12,10,-4,9);c.bezierCurveTo(-14,9,-20,7,-25,4);c.fill();c.stroke();c.lineWidth=1.3;c.beginPath();c.moveTo(-24,4);c.quadraticCurveTo(0,-4,24,0);c.moveTo(-20,5);c.quadraticCurveTo(0,2,20,4);[-12,-5,2,9,16].forEach(x=>{c.moveTo(x,-5);c.lineTo(x+2,7);});c.stroke();c.restore();}
+    else if(k==="spine"){c.fillStyle="#EFE3CB";c.beginPath();c.moveTo(-24,12);c.quadraticCurveTo(0,-2,25,-14);c.quadraticCurveTo(8,8,-19,20);c.closePath();c.fill();c.stroke();c.lineWidth=2;c.beginPath();[-10,-2,6,13].forEach((x,i)=>{const y=11-i*5;c.moveTo(x,y);c.lineTo(x+5,y+5);c.lineTo(x+7,y-3);});c.stroke();}
+    else if(k==="twist"){c.fillStyle="#9C6B4C";c.beginPath();c.moveTo(-22,4);c.bezierCurveTo(-20,-14,8,-18,22,-6);c.bezierCurveTo(28,2,8,18,-8,16);c.bezierCurveTo(-18,15,-22,10,-22,4);c.fill();c.stroke();c.lineWidth=2.4;c.beginPath();[-13,-5,3,11].forEach(x=>{c.moveTo(x-1,-9);c.quadraticCurveTo(x+8,2,x-1,13-Math.abs(x)*.12);});c.stroke();c.strokeStyle="rgba(255,235,210,.55)";c.lineWidth=2;c.beginPath();c.moveTo(-15,-5);c.quadraticCurveTo(0,-13,14,-7);c.stroke();}
     else if(k==="wood"){c.fillStyle="#B4653F";rr(c,-21,-12,42,24,8);c.fill();c.stroke();c.fillStyle="#E8B98A";c.beginPath();c.ellipse(14,0,9,12,0,0,TAU);c.fill();c.stroke();c.lineWidth=1.5;c.beginPath();c.ellipse(14,0,5,7,0,0,TAU);c.moveTo(16,0);c.ellipse(14,0,2,3,0,0,TAU);c.moveTo(-16,-4);c.lineTo(0,-4);c.moveTo(-14,4);c.lineTo(-2,4);c.stroke();}
     else{c.fillStyle="#EFE0C2";c.beginPath();c.moveTo(-17,7);c.quadraticCurveTo(-14,-16,2,-18);c.quadraticCurveTo(17,-12,18,8);c.lineTo(9,2);c.lineTo(3,11);c.lineTo(-5,3);c.closePath();c.fill();c.stroke();c.fillStyle="#B89A6C";[[-6,-5],[4,-9],[9,-3],[0,-1]].forEach(d=>{c.beginPath();c.arc(d[0],d[1],2,0,TAU);c.fill();});}
     c.restore();

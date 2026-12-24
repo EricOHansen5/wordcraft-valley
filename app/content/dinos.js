@@ -6,8 +6,9 @@
     {id:"gobi",name:"Red Sands",place:"Gobi Desert, Mongolia",period:"Cretaceous",mya:72,dinos:["raptor","proto","theri","ovi"]},
     {id:"alberta",name:"River Bend",place:"Alberta, Canada",period:"Cretaceous",mya:75,dinos:["para","styra","gorgo","strut"]},
     {id:"kansas",name:"Shell Bay",place:"Kansas, USA",period:"Cretaceous",mya:82,dinos:["tylo","elasmo","arche","ptera"]},
-    {id:"tar",name:"Tar Pits",place:"Los Angeles, USA",period:"Ice Age",mya:.02,ago:"20,000 years ago",dinos:["mam","saber","wolf","sloth"]}],
-  // bones: the word on each bone's tag, in the order he digs them; kind "reptile" or "mammal" = not a dinosaur (mammals have their babies alive); swim = lives in the sea; live = had its babies in the sea, no eggs
+    {id:"tar",name:"Tar Pits",place:"Los Angeles, USA",period:"Ice Age",mya:.02,ago:"20,000 years ago",dinos:["mam","saber","wolf","sloth"]},
+    {id:"pond",name:"Mud Pond",place:"Oklahoma, USA",period:"Permian",mya:280,dinos:["dime","eryo","boom","coty"]}],
+  // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
     {id:"tri",name:"Triceratops",short:"Triceratops",syl:["try","SAIR","uh","tops"],diet:"plants",power:"charge",bones:["leg","rib","hip","horn","skull"]},
@@ -32,7 +33,11 @@
     {id:"mam",name:"Columbian mammoth",short:"Mammoth",syl:["kuh","LUM","bee","un","MAM","uth"],kind:"mammal",diet:"plants",power:"charge",bones:["leg","rib","hip","tusk","skull"]},
     {id:"saber",name:"Smilodon",short:"Smilodon",syl:["SMY","luh","don"],kind:"mammal",diet:"meat",power:"leap",bones:["leg","rib","jaw","fang","skull"]},
     {id:"wolf",name:"Dire wolf",short:"Dire wolf",syl:["DIRE","WOLF"],kind:"mammal",diet:"meat",power:"roar",bones:["leg","rib","tail","jaw","skull"]},
-    {id:"sloth",name:"Harlan's ground sloth",short:"Ground sloth",syl:["HAR","luns","GROUND","SLOTH"],kind:"mammal",diet:"plants",power:"dig",bones:["leg","rib","hip","claw","skull"]}],
+    {id:"sloth",name:"Harlan's ground sloth",short:"Ground sloth",syl:["HAR","luns","GROUND","SLOTH"],kind:"mammal",diet:"plants",power:"dig",bones:["leg","rib","hip","claw","skull"]},
+    {id:"dime",name:"Dimetrodon",short:"Dimetrodon",syl:["dy","MET","roh","don"],kind:"early",diet:"meat",power:"crunch",bones:["leg","rib","fang","sail","skull"]},
+    {id:"eryo",name:"Eryops",short:"Eryops",syl:["AIR","ee","ops"],kind:"early",wet:true,diet:"meat",power:"leap",bones:["leg","rib","hip","jaw","skull"]},
+    {id:"boom",name:"Diplocaulus",short:"Diplocaulus",syl:["dip","loh","KAW","lus"],kind:"early",wet:true,diet:"meat",power:"dash",bones:["leg","rib","tail","horn","skull"]},
+    {id:"coty",name:"Cotylorhynchus",short:"Cotylorhynchus",syl:["COT","uh","low","RINK","us"],kind:"early",diet:"plants",power:"dig",bones:["leg","rib","hip","claw","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -42,7 +47,8 @@
     arm:{p:["ar","m"],t:6,look:["ram","art"]},beak:{p:["b","ea","k"],t:7,look:["bake","back"]},
     crest:{p:["c","r","e","s","t"],t:4,look:["crust","chest"]},
     flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]},
-    tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]}},
+    tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]},
+    sail:{p:["s","ai","l"],t:7,look:["snail","sand"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
   // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri), or how deep the body is for a swimmer; src = where it was checked
   facts:{
@@ -165,7 +171,27 @@
       tell:"This giant sloth was as heavy as a small car, and it could stand up on its back legs!",
       more:["Sloths today are small and live in trees. This one was much too big to climb!","It used its long claws to dig, to grab plants, and to keep safe.","Its back feet turned in when it walked. Its footprints were found in New Mexico!"],
       alive:"Your ground sloth is alive! Look at those long claws!",lengthM:3,heightM:1.7,weightKg:1200,mya:.02,where:"North America",name_means:"named after a scientist, Richard Harlan",food:["bush","leaf","flower"],
-      src:["https://www.nps.gov/whsa/learn/nature/ground-sloth.htm","https://www.santacruzmuseum.org/harlans-ground-sloth-an-ice-age-giant/","https://nhm.org/stories/walking-giant-sloths"]}},
+      src:["https://www.nps.gov/whsa/learn/nature/ground-sloth.htm","https://www.santacruzmuseum.org/harlans-ground-sloth-an-ice-age-giant/","https://nhm.org/stories/walking-giant-sloths"]},
+    dime:{read:"Long, thin spines stuck up on its back.",
+      tell:"Dimetrodon looks like a dinosaur, but it is not one. It is closer to you than to any dinosaur!",
+      more:["It was gone about forty million years before the first dinosaur.","Those spines held up a big sail of skin. Maybe the sail was for showing off!","It had big, sharp teeth in front and smaller teeth behind them."],
+      alive:"Your Dimetrodon is alive! Look at that big sail!",lengthM:3.2,heightM:1.6,weightKg:250,mya:280,where:"North America and Europe",name_means:"two sizes of teeth",food:["meat","fish"],
+      src:["https://en.wikipedia.org/wiki/Dimetrodon","https://www.fieldmuseum.org/page/fossil-non-mammalian-synapsid-collection-field-museum"]},
+    eryo:{read:"It had a big, flat skull and lots of fangs.",
+      tell:"Eryops was an amphibian, like a frog. But it was longer than a bed, with a mouth like a crocodile!",
+      more:["It lived in and around ponds and streams, and it ate big fish.","Its skull was about as long as your arm!","Its babies grew up in the water, a bit like tadpoles."],
+      alive:"Your Eryops is alive! What a big mouth!",lengthM:2.2,heightM:.6,weightKg:160,mya:280,where:"North America",name_means:"long face",food:["fish"],
+      src:["https://en.wikipedia.org/wiki/Eryops"]},
+    boom:{read:"It had a flat skull with two long horns.",
+      tell:"Diplocaulus had a head shaped like a boomerang! Nobody knows for sure what it was for.",
+      more:["It stayed near the bottom of ponds and streams.","Its wide head may have helped it zoom up through the water to catch its food.","Scientists found some that hid in a burrow. A hungry Dimetrodon had dug them up!"],
+      alive:"Your Diplocaulus is alive! Look at that funny head!",lengthM:1,heightM:.35,weightKg:10,mya:280,where:"North America and Africa",name_means:"double stalk",food:["fish"],
+      src:["https://en.wikipedia.org/wiki/Diplocaulus","https://esconi.org/2015/02/an-illustration-of-a-battle-between-dimetrodon-and-xenacanthus-credit-bob-bakker-since-the-1970s-paleontologists-have-a/"]},
+    coty:{read:"It was big and fat, but its skull was small.",
+      tell:"Cotylorhynchus had a body as round as a barrel, and a tiny head!",
+      more:["It was one of the first really big animals that ate plants.","It had to eat lots and lots of tough plants. That is why its belly was so big!","About forty of them were found near one town in Oklahoma."],
+      alive:"Your Cotylorhynchus is alive! Look at that round belly!",lengthM:3.6,heightM:1.4,weightKg:330,mya:279,where:"North America",name_means:"cup snout",food:["fern","stem"],
+      src:["https://en.wikipedia.org/wiki/Cotylorhynchus","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.847560/full"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -230,7 +256,15 @@
     {id:"madeup",say:"Dire wolves are only in made up stories.",ok:false,why:"They were real! Thousands of them were found in the tar pits.",dino:"wolf",src:"https://www.nps.gov/articles/000/dire-wolf.htm"},
     {id:"tarcity",say:"You can see real tar pits in the middle of a big city.",ok:true,why:"Yes! They are in Los Angeles, and scientists still dig up fossils there.",dino:null,src:"https://en.wikipedia.org/wiki/La_Brea_Tar_Pits"},
     {id:"slothtree",say:"Giant ground sloths slept up in the trees.",ok:false,why:"They were as heavy as a car! They lived on the ground.",dino:"sloth",src:"https://www.nps.gov/whsa/learn/nature/ground-sloth.htm"},
-    {id:"brownbones",say:"Bones from the tar pits are dark brown.",ok:true,why:"Yes! The tar soaked into the bones and turned them brown.",dino:null,src:"https://en.wikipedia.org/wiki/La_Brea_Tar_Pits"}],
+    {id:"brownbones",say:"Bones from the tar pits are dark brown.",ok:true,why:"Yes! The tar soaked into the bones and turned them brown.",dino:null,src:"https://en.wikipedia.org/wiki/La_Brea_Tar_Pits"},
+    {id:"dimedino",say:"Dimetrodon was a dinosaur.",ok:false,why:"It lived long before the first dinosaur. It is closer to us than to them!",dino:"dime",src:"https://en.wikipedia.org/wiki/Dimetrodon"},
+    {id:"dimerex",say:"Dimetrodon had fights with T. rex.",ok:false,why:"They never met! T. rex came more than two hundred million years later.",dino:"dime",src:"https://en.wikipedia.org/wiki/Dimetrodon"},
+    {id:"bigfly",say:"Long ago, some flying bugs were wider than a big pizza.",ok:true,why:"Yes! They looked like giant dragonflies. One was found in Oklahoma.",dino:null,src:"https://en.wikipedia.org/wiki/Meganeuropsis"},
+    {id:"rivershark",say:"Some sharks once lived in rivers and ponds.",ok:true,why:"Yes! Dimetrodon hunted them, and they may have hunted Dimetrodon too.",dino:"dime",src:"https://www.uky.edu/KGS/fossils/fossil-of-the-month_2023-08_orthacanthus.php"},
+    {id:"frogkin",say:"Eryops was an amphibian, like a frog.",ok:true,why:"Yes! It lived on land and in the water.",dino:"eryo",src:"https://en.wikipedia.org/wiki/Eryops"},
+    {id:"boomthrow",say:"Diplocaulus could throw its head like a boomerang.",ok:false,why:"Silly! Its head only had that shape. It stayed on its neck!",dino:"boom",src:"https://en.wikipedia.org/wiki/Diplocaulus"},
+    {id:"bighead",say:"Cotylorhynchus had a very big head.",ok:false,why:"Its head was tiny! It was the belly that was big.",dino:"coty",src:"https://en.wikipedia.org/wiki/Cotylorhynchus"},
+    {id:"firstbig",say:"There were big animals before the dinosaurs.",ok:true,why:"Yes! Cotylorhynchus was as long as a small car.",dino:"coty",src:"https://en.wikipedia.org/wiki/Cotylorhynchus"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -241,5 +275,6 @@
     tell_gobi:"The Gobi Desert is a real place in Mongolia. Dinosaur nests with eggs were found in its red cliffs!",
     tell_alberta:"This is a real park in Canada, called Dinosaur Provincial Park. So many dinosaurs were found here!",
     tell_kansas:"Long ago, a warm sea covered Kansas! These white cliffs are full of sea fossils.",
-    tell_tar:"This is a real place in Los Angeles, California. Animals got stuck here in sticky tar during the Ice Age!"}
+    tell_tar:"This is a real place in Los Angeles, California. Animals got stuck here in sticky tar during the Ice Age!",
+    tell_pond:"These red rocks are in Oklahoma. Before the dinosaurs, they were red mud with ponds and streams!"}
 };

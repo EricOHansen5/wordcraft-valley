@@ -17,8 +17,8 @@ ok(/^[\x00-\x7f]*$/.test(src)&&!/<\/script/i.test(src),"plain ASCII, no closing 
 
 // ---------- sites, dinosaurs, bones ----------
 const ids=D.list.map(d=>d.id);
-ok(ids.length===24&&uniq(ids),"24 animals, each id once");
-ok(D.sites.length===6&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"6 sites, every animal at exactly one");
+ok(ids.length===28&&uniq(ids),"28 animals, each id once");
+ok(D.sites.length===7&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"7 sites, every animal at exactly one");
 ok(D.sites.every(s=>str(s.name)&&str(s.place)&&str(s.period)&&s.mya>0),"every site has a name, place, period and age");
 for(const d of D.list){
   ok(str(d.name)&&str(d.short)&&d.syl.length>1&&["meat","plants","both"].includes(d.diet)&&str(d.power),`${d.id}: name, syllables, diet, power`);
@@ -26,8 +26,10 @@ for(const d of D.list){
 }
 ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche,ptera"&&D.list.filter(d=>d.swim).map(d=>d.id).join()==="tylo,elasmo,arche"&&D.list.filter(d=>d.live).map(d=>d.id).join()==="tylo,elasmo","four reptiles that are not dinosaurs: three swim, two have live babies");
 ok(["tylo","elasmo","arche","ptera"].every(id=>!/dinosaur/i.test(D.facts[id].read)),"no page of theirs calls them dinosaurs");
-ok(D.list.filter(d=>d.kind==="mammal").map(d=>d.id).join()==="mam,saber,wolf,sloth"&&D.list.every(d=>d.kind===undefined||["reptile","mammal"].includes(d.kind)),"four mammals of the Ice Age");
+ok(D.list.filter(d=>d.kind==="mammal").map(d=>d.id).join()==="mam,saber,wolf,sloth"&&D.list.every(d=>d.kind===undefined||["reptile","mammal","early"].includes(d.kind)),"four mammals of the Ice Age");
 ok(["mam","saber","wolf","sloth"].every(id=>!/dinosaur/i.test([D.facts[id].read,D.facts[id].tell,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");
+ok(D.list.filter(d=>d.kind==="early").map(d=>d.id).join()==="dime,eryo,boom,coty"&&D.list.filter(d=>d.wet).map(d=>d.id).join()==="eryo,boom","four from before the dinosaurs, two of them amphibians");
+ok(["dime","eryo","boom","coty"].every(id=>!/(your|this|a) dinosaur[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");
 ok(D.sites.every(s=>s.mya>=1||str(s.ago)),"a site younger than a million years says how old it is in words");
 // ---------- words and foods ----------
 const spell=p=>{let end="";const s=p.map(x=>{if(/^[a-z]_e$/.test(x)){end="e";return x[0];}return x;}).join("");return s+end;};
