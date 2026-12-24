@@ -2365,6 +2365,18 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="content/sentences.js"></script>
 <script src="content/fluency.js"></script>
 <script src="content/dungeons.js"></script>
+<script src="content/dinos.js"></script>
+<script src="dino/kit.js"></script>
+<script src="dino/hub.js"></script>
+<script src="dino/art.js"></script>
+<script src="dino/scene.js"></script>
+<script src="dino/sfx.js"></script>
+<script src="dino/dig.js"></script>
+<script src="dino/lab.js"></script>
+<script src="dino/run.js"></script>
+<script src="dino/park.js"></script>
+<script src="dino/book.js"></script>
+<script src="dino/map.js"></script>
 <script>
 "use strict";
 const APP_VERSION="wcv-2026-10-22a"; /* stamped by tools/release.js, matches sw.js VERSION */
@@ -2373,7 +2385,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
    each sets one part of window.WCV. If one did not arrive (a bad deploy, or a first visit that lost the network
    half-way), say so and stop here, rather than leave a blank valley. */
-const DATA_SETS=["openmoji","fluent","words","books","sentences","fluency","dungeons"];
+const DATA_SETS=["openmoji","fluent","words","books","sentences","fluency","dungeons","dinos"];
 {const W=window.WCV||{},gone=DATA_SETS.filter(k=>!W[k]);
   if(gone.length){
     const box=document.createElement("div");box.id="dataMissing";
@@ -4436,6 +4448,8 @@ const def=()=>({v:SAVE_V,wordsRead:0,gems:0,crateCount:0,rows:ROWS_START,biome:0
   // each fighter's experience, the run in progress (resumed at its room's door), counts, the map seen, the cave doors' places
   dungeon:{team:[],maxHearts:3,items:{boomerang:false,hookshot:false,bombs:false},cleared:{},friends:{},xp:{},run:null,
     stats:{battles:0,wins:0,runs:0,restarts:0},seen:false,caves:{},beat:{}},
+  // DINO ISLAND: seen, each dinosaur {bones,built,paint,fed,pets,runs,best,book}, tips seen, Fact or Fib answers (DinoS() fills it)
+  dino:{seen:false,dinos:{},tut:{},fibs:{}},
   // GEM MINE: miner, shop, tunnels, museum, pets. There is no `w` (world width) on purpose:
   // the Mine stamps it on first use, and a mine saved without one is from the narrower world
   // and gets fresh tunnels. The seed is new each time def() runs; a saved mine keeps its own.
@@ -5543,13 +5557,15 @@ const Modes=(()=>{
     ocean:{name:"My Ocean",reading:false},             // MY OCEAN: the sea creatures shop
     dungeon:{name:"Dungeons",reading:false},           // WORD DUNGEONS: the map and the rooms
     battle:{name:"Dungeon battles",reading:true},      // WORD DUNGEONS: a battle, a word door, making a friend
+    dino:{name:"Dino Island",reading:false},           // DINO ISLAND: the map, the dig, the lab, the run, the island
+    dinoread:{name:"Dino reading",reading:true},       // DINO ISLAND: a reading question in it
     other:{name:"Other",reading:false}};
   // overlays, by element id
   const OV={ovCrates:"read",ovRead:"read",ovReward:"reward",ovSign:"sign",ovCraft:"craft",ovQuests:"quests",ovPhoto:"photo",
     ovRecap:"recap",ovScene:"scene",ovBook:"book",ovAlbum:"album",ovGate:"gate",ovParent:"parent",advHud:"adventure",
     ovStory:"book",ovPic:"pic",ovReport:"report",ovDex:"dex",ovWild:"wild",ovNote:"note",ovQuest:"story",ovMaker:"maker",
     ovWrite:"write",ovCare:"care",ovRace:"race",ovEvo:"evo",ovSync:"other",mineMode:"mine",
-    ovDungeons:"dungeon",ovDungeon:"dungeon",ovBattle:"battle",ovHome:"home",ovOcean:"ocean"};
+    ovDungeons:"dungeon",ovDungeon:"dungeon",ovBattle:"battle",ovHome:"home",ovOcean:"ocean",ovDino:"dino",ovDinoAsk:"dinoread"};
   const stack=[];            // {id, el}, innermost last
   const SAME_VISIT=2000,lastClose={};
   let guardFn=null,mo=null;
@@ -5628,7 +5644,7 @@ const Games=(()=>{
   function seen(){if(!state.home||typeof state.home!=="object")state.home={seen:{}};if(!state.home.seen||typeof state.home.seen!=="object")state.home.seen={};return state.home.seen;}
   const isNew=id=>!seen()[id];
   // a mode opened (any way in) marks its game seen: the mode ids that are games, and their game ids
-  const BY_MODE={dungeon:"dungeons",job:"jobs",factory:"factory",mine:"mine",adventure:"adventure",book:"books",quests:"quests",
+  const BY_MODE={dungeon:"dungeons",dino:"dino",job:"jobs",factory:"factory",mine:"mine",adventure:"adventure",book:"books",quests:"quests",
     trick:"trick",lights:"lights",fireworks:"fireworks",party:"party",feast:"feast",mail:"mail",eggs:"eggs"};
   function played(mode){const id=BY_MODE[mode];if(!id||!state||!state.home)return;const s=seen();if(!s[id]){s[id]=today();save();}}
   function open(id){const g=get(id);if(!g)return false;const s=seen();if(!s[id]){s[id]=today();save();}
@@ -5795,6 +5811,7 @@ const Home=(()=>{
   let ready=false,backT=null;
   function stackEmpty(){syncBack();if(!ready||inValley)return;clearTimeout(backT);
     backT=setTimeout(()=>{if(!inValley&&!isOn()&&!Modes.stack().length)show();},350);}
+  Games.add({id:"dino",name:"Dino Island",icon:"🦖",order:15,tryLine:"Let's dig up a dinosaur!",open:()=>Dino.open()});
   Games.add({id:"valley",name:"Valley",icon:"🏡",order:20,tryLine:"Let's visit the valley!",open:()=>valley()});
   // every fixed line Home can say (tools/voice/extract.js adds them to the voice list). "Want to read N more words
   // today?" is spoken from its pieces: the two halves here, the number from its own clip.
