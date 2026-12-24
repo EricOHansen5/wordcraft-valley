@@ -1,5 +1,5 @@
 // DINO RUN: a run as his dinosaur, with real taps and keys (the first tips, a jump, the power, a word gate got wrong and
-// then right), then a bot plays whole runs as all twenty, careful and doing nothing, to show nothing can stop him; the
+// then right), then a bot plays whole runs as all twenty four, careful and doing nothing, to show nothing can stop him; the
 // finish (stars, gems, best score, buttons), portrait, and leaving it.
 "use strict";
 const {launch,check,waitFor}=require("./lib");
@@ -78,6 +78,8 @@ function installBot(){window.__bot=(id,seed,style)=>{
   }
   // the sea: swimmers swim where a tap is a stroke that can be made again and again; a flyer flaps the same way over the shore
   const swim=await st(()=>["tylo","ptera","trex"].map(id=>{Dino.go("run",{id,seed:5});const R=DinoRun,S=R._S();DinoS().tut.run=1;S.teach=null;for(let i=0;i<30;i++)R._skip(1/60);const y=[];for(let n=0;n<3;n++){R._in.press();R._skip(.12);R._in.release();R._skip(.1);y.push(S.y);}return{sea:!!S.sea,up:y[2]>y[0]+20,wet:S.items.some(i=>i.k==="mud"||i.k==="river")};}));
+  // mammals lay no eggs: what they find on the way is a lost baby, and the ground is the tar pits'
+  t.ok(await st(()=>["mam","trex"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.pup+" "+S.look+" "+S.world;}).join())==="true 6 tar,false 0 hell","a mammoth runs by the tar pits and finds babies, not eggs");
   t.ok(swim[0].sea&&swim[0].up&&!swim[0].wet,"Tylosaurus swims: each tap takes it higher, no mud or river in the sea");t.ok(!swim[1].sea&&swim[1].up&&!swim[2].sea,"Pteranodon flaps up over the shore; T. rex runs on land");
   // the finish
   const f0=await st(()=>({gems:state.gems,runs:DinoS().dinos.tri.runs}));await st(()=>__bot("tri",11,"good"));

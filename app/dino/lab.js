@@ -17,16 +17,17 @@ const DinoLab=(()=>{
   // the real name cut into the parts he taps; syl in dinos.js says how each part sounds
   const SPLIT={trex:"Ty ran no saur us rex",tri:"Tri cer a tops",anky:"An ky lo saur us",pachy:"Pach y ceph a lo saur us",steg:"Steg o saur us",brachi:"Brach i o saur us",
     allo:"Al lo saur us",diplo:"Dip lod o cus",raptor:"Ve loc i rap tor",proto:"Pro to cer a tops",theri:"Ther i zin o saur us",ovi:"O vi rap tor",
-    para:"Par a saur ol o phus",styra:"Sty rac o saur us",gorgo:"Gor go saur us",strut:"Struth i o mim us",tylo:"Ty lo saur us",elasmo:"E las mo saur us",arche:"Arch e lon",ptera:"Pter an o don"};
+    para:"Par a saur ol o phus",styra:"Sty rac o saur us",gorgo:"Gor go saur us",strut:"Struth i o mim us",tylo:"Ty lo saur us",elasmo:"E las mo saur us",arche:"Arch e lon",ptera:"Pter an o don",
+    mam:"Co lum bi an mam moth",saber:"Smi lo don",wolf:"Dire wolf",sloth:"Har lan's ground sloth"};
   const says=d=>{const a=d.syl.map(s=>s.toLowerCase());if(d.id==="trex"&&a.length===5)a.push("rex");return a;};
   const chunks=d=>{const s=(SPLIT[d.id]||"").split(" ");return s.length===says(d).length?s:says(d);};
-  const COLS=[["#5FAE4B","#D9E8A8"],["#3E8ED0","#CFE8F7"],["#E2703A","#FBE0B0"],["#8E5BC0","#E5D3F5"],["#D94F5C","#FAD0C8"],["#E8B33D","#FFF0C0"],["#2FA79B","#CDEFE3"],["#7A6A5C","#DDD0BE"]];
+  const COLS=[["#5FAE4B","#D9E8A8"],["#3E8ED0","#CFE8F7"],["#E2703A","#FBE0B0"],["#8E5BC0","#E5D3F5"],["#D94F5C","#FAD0C8"],["#E8B33D","#FFF0C0"],["#2FA79B","#CDEFE3"],["#7A6A5C","#DDD0BE"],["#A5673A","#F0D9B4"],["#E9EDF0","#FFFFFF"]];
   const colour=i=>{const c=typeof DinoArt!=="undefined"&&DinoArt.COLORS&&DinoArt.COLORS[i];return c?[c.main,c.belly,c.name]:COLS[i].concat("color "+(i+1));};
   const BONE="#F4E9CF",GOLD="#FFD76A",CYAN="#8FE3FF";
 
   // ---- the other files, guarded: a missing drawing is a plain shape, a missing sound is one of the valley's ----
   const has=n=>typeof DinoArt!=="undefined"&&typeof DinoArt[n]==="function";
-  const PLACE={crest:[.2,1],skull:[.42,.86],jaw:[.44,.72],horn:[.5,.95],beak:[.5,.75],neck:[.3,.75],arm:[.2,.45],claw:[.26,.3],rib:[.08,.6],hip:[-.12,.6],plate:[-.02,.92],leg:[-.06,.25],tail:[-.4,.6],spike:[-.46,.66],club:[-.48,.5],flipper:[.1,.25],shell:[-.05,.7],wing:[-.1,.6]};
+  const PLACE={crest:[.2,1],skull:[.42,.86],jaw:[.44,.72],horn:[.5,.95],beak:[.5,.75],neck:[.3,.75],arm:[.2,.45],claw:[.26,.3],rib:[.08,.6],hip:[-.12,.6],plate:[-.02,.92],leg:[-.06,.25],tail:[-.4,.6],spike:[-.46,.66],club:[-.48,.5],flipper:[.1,.25],shell:[-.05,.7],wing:[-.1,.6],tusk:[.55,.5],fang:[.5,.7]};
   function aspect(id){const a=has("aspect")?+DinoArt.aspect(id):0;return a>0?a:1.6;}
   function animal(c,id,o){if(has("draw"))return DinoArt.draw(c,id,o);c.save();c.translate(o.x,o.y);c.fillStyle=o.fill||colour(o.paint?o.paint.c:0)[0];c.beginPath();c.ellipse(0,-o.h*.5,o.h*.6,o.h*.34,0,0,TAU);c.ellipse(o.dir*o.h*.6,-o.h*.8,o.h*.2,o.h*.15,0,0,TAU);c.fill();c.fillRect(-o.h*.2,-o.h*.4,o.h*.14,o.h*.4);c.fillRect(o.h*.1,-o.h*.4,o.h*.14,o.h*.4);c.restore();}
   function shape(c,id,o){if(has("silhouette"))DinoArt.silhouette(c,id,o);else animal(c,id,Object.assign({fill:o.color,t:0,pose:"idle"},o));}
@@ -62,7 +63,7 @@ const DinoLab=(()=>{
     root.innerHTML=`<canvas class="dnl-cv"></canvas><div class="dnl-ui"></div>`;
     const cv=root.querySelector("canvas"),ui=root.querySelector(".dnl-ui"),calm=K().calm(),P=K().parts(170),E=K().ease,clamp=K().clamp,lerp=K().lerp,rnd=K().rnd;
     const G={x:0,y:0,h:100},V={x:0,y:0,z:1},VT={x:0,y:0,z:1};
-    const within=(v,n)=>v>=0&&v<n?v|0:0,paint={c:within(me.paint.c,8),p:within(me.paint.p,4)};      // a damaged save still has a colour
+    const within=(v,n)=>v>=0&&v<n?v|0:0,paint={c:within(me.paint.c,COLS.length),p:within(me.paint.p,4)};      // a damaged save still has a colour
     const s=S={id,act:"build",have:[],open:[],bones:[],miss:{},sel:null,drag:null,G,V,W:0,H:0,k:1,t:0,dir:1,paint,charge:0,step:0,dark:0,bench:1,busy:false,dead:false};
     let L=null,timers=[],bg,plat,benchC,ghostC,solidC,darkC,litC,whiteC,beamC,snapC=null,still=false,shake=0,thud=0,flash=0,talk=0,hand=null,keyTag=0;
     const at=(sec,fn)=>timers.push({t:s.t+sec,fn});
@@ -200,7 +201,7 @@ const DinoLab=(()=>{
         <div class="dnl-pats">${[0,1,2,3].map(i=>`<button class="dnl-sp" data-p="${i}" aria-label="${nm(names[i])}"></button>`).join("")}<button class="dnl-sp dnl-die" aria-label="Surprise me">\u{1F3B2}</button></div>
         <button class="dnl-go">Done \u2714</button>`;
       ui.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>dip(+b.dataset.c,paint.p,b));ui.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>dip(paint.c,+b.dataset.p,b));
-      ui.querySelector(".dnl-die").onclick=e=>surprise(e.currentTarget);ui.querySelector(".dnl-go").onclick=done;marks();if(!me.built)K().say(d.kind==="reptile"?LINE.paint2:LINE.paint);
+      ui.querySelector(".dnl-die").onclick=e=>surprise(e.currentTarget);ui.querySelector(".dnl-go").onclick=done;marks();if(!me.built)K().say(d.kind?LINE.paint2:LINE.paint);
     }
     function marks(){ui.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",+b.dataset.c===paint.c));
       ui.querySelectorAll("[data-p]").forEach(b=>{b.innerHTML=splat(colour(paint.c)[0],+b.dataset.p);b.classList.toggle("on",+b.dataset.p===paint.p);});}
@@ -260,7 +261,7 @@ const DinoLab=(()=>{
     function card(){
       prize();
       s.act="card";s.busy=false;s.pose="idle";view();music("lab");sfx("whoosh","chime");const f=(WCV.dinos.facts||{})[id]||{},site=WCV.dinos.sites.find(x=>x.dinos.indexOf(id)>=0)||{};
-      ui.innerHTML=`<div class="dnl-card"><div class="dnl-in" style="--c:${colour(paint.c)[0]}"><small>${esc(site.period||"")} \u2022 ${esc(site.mya||"")} million years ago</small><h2>${esc(d.name)}</h2>
+      ui.innerHTML=`<div class="dnl-card"><div class="dnl-in" style="--c:${colour(paint.c)[0]}"><small>${esc(site.period||"")} \u2022 ${esc(site.ago||(site.mya||"")+" million years ago")}</small><h2>${esc(d.name)}</h2>
         ${f.name_means?`<p>${esc(f.name_means)}</p>`:""}<button class="dnl-run">Run! \u{1F43E}</button><div><button class="dnl-isl">\u{1F3DD}\uFE0F<br>Island</button><button class="dnl-bk">\u{1F4D6}<br>Field guide</button></div></div></div>`;
       const go=(q,a,b)=>ui.querySelector(q).onclick=()=>{sfx("pop","pop");if(!Dino.go(a,b))Dino.go("map");};go(".dnl-run","run",{id});go(".dnl-isl","park",{focus:id});go(".dnl-bk","book",{id});
       if(s.keys)ui.querySelector(".dnl-run").focus();if(f.alive)K().say(f.alive);
@@ -383,7 +384,7 @@ const DinoLab=(()=>{
         if(s.sel&&!ok){home(s.sel);s.key={b:s.sel};s.sel=null;if(!l&&!r)return;}
         if(!s.sel){let i=left.indexOf(s.key.b);if(l||r){i=i<0?0:(i+dv+left.length)%left.length;s.key={b:left[i]};sfx("pop","soft");}else if(ok&&i>=0){s.sel=left[i];sfx("pick","pop");}else if(ok)s.key={b:left[0]};}
         else if(s.open.length){s.key={};drop(s.sel,s.open[0]);}}
-      else if(s.act==="paint"&&!s.busy){if(ok)done();else if(k==="arrowup"||k==="arrowdown"||k==="w"||k==="s"){const p=(paint.p+dv+4)%4;dip(paint.c,p,ui.querySelector(`[data-p="${p}"]`));}else if(l||r){const q=(paint.c+dv+8)%8;dip(q,paint.p,ui.querySelector(`[data-c="${q}"]`));}}
+      else if(s.act==="paint"&&!s.busy){if(ok)done();else if(k==="arrowup"||k==="arrowdown"||k==="w"||k==="s"){const p=(paint.p+dv+4)%4;dip(paint.c,p,ui.querySelector(`[data-p="${p}"]`));}else if(l||r){const q=(paint.c+dv+COLS.length)%COLS.length;dip(q,paint.p,ui.querySelector(`[data-c="${q}"]`));}}
       else if(s.act==="charge"&&ok&&!e.repeat)tapChip(s.n);
     }
     window.addEventListener("keydown",key);

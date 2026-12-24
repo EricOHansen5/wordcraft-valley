@@ -12,7 +12,7 @@ const DinoTrack=(()=>{
     all:"You have every footprint! You are a real track detective!",tip:"Real track scientists count the toes, just like you!"};
   /* What is true of each one: y ids it is true of, n ids it is false of; anyone in neither is never used with that clue (it is not
      sure, or not easy to see). yes / no are the two sentences, readable at level 6. */
-  const list=()=>WCV.dinos.list.filter(d=>d.kind!=="reptile"),all=()=>list().map(d=>d.id),not=s=>all().filter(i=>s.split(" ").indexOf(i)<0).join(" ");
+  const list=()=>WCV.dinos.list.filter(d=>!d.kind),all=()=>list().map(d=>d.id),not=s=>all().filter(i=>s.split(" ").indexOf(i)<0).join(" ");
   const CLUE={
     legs:{y:"trex allo gorgo pachy raptor ovi theri strut",n:"tri anky steg brachi diplo proto styra",yes:"It ran on two legs.",no:"It went on four legs."},
     neck:{y:"brachi diplo theri",n:"trex tri anky pachy steg allo raptor proto para styra gorgo",yes:"It had a long, long neck.",no:"It did not have a long neck."},

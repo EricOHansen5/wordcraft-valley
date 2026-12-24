@@ -17,9 +17,10 @@ const DinoPark=(()=>{
     raptor:{h:.16,v:.2,likes:["dash","dash","play","drink"]},proto:{h:.14,v:.12,likes:["herd","graze","play","dash"]},
     theri:{h:.37,v:.08,likes:["reach","graze","reach","drink"]},ovi:{h:.18,v:.19,likes:["dash","play","nest","drink"]},
     para:{h:.33,v:.11,likes:["graze","roar","herd","drink"]},styra:{h:.2,v:.1,likes:["graze","herd","graze","drink"]},gorgo:{h:.32,v:.14,likes:["stalk","play","roar","drink"]},strut:{h:.26,v:.21,likes:["dash","play","dash","drink"]},
-    tylo:{h:.2,v:.13,likes:["cruise","cruise","breach","play"]},elasmo:{h:.27,v:.1,likes:["cruise","cruise","cruise","breach"]},arche:{h:.2,v:.08,likes:["cruise","cruise","breach"]},ptera:{h:.23,v:.15,likes:["soar","soar","drink","soar","dash"]}};
+    tylo:{h:.2,v:.13,likes:["cruise","cruise","breach","play"]},elasmo:{h:.27,v:.1,likes:["cruise","cruise","cruise","breach"]},arche:{h:.2,v:.08,likes:["cruise","cruise","breach"]},ptera:{h:.23,v:.15,likes:["soar","soar","drink","soar","dash"]},
+    mam:{h:.38,v:.09,likes:["graze","roar","herd","drink"]},saber:{h:.17,v:.18,likes:["stalk","dash","play","nap"]},wolf:{h:.16,v:.19,likes:["herd","dash","roar","play"]},sloth:{h:.25,v:.06,likes:["graze","reach","nap","drink"]}};
   // true sizes if the facts are not there: length and height in metres
-  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8],para:[9,2.7],styra:[5.5,1.7],gorgo:[8.6,2.7],strut:[4,1.4],tylo:[13,2.9],elasmo:[10.3,4.2],arche:[4.6,2.7],ptera:[2.6,1.8]};
+  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8],para:[9,2.7],styra:[5.5,1.7],gorgo:[8.6,2.7],strut:[4,1.4],tylo:[13,2.9],elasmo:[10.3,4.2],arche:[4.6,2.7],ptera:[2.6,1.8],mam:[5.6,4],saber:[2.1,1],wolf:[1.5,.97],sloth:[3,1.7]};
   const FOODS=[{w:"fern",art:"fern",kind:"plants",t:6,look:[]},{w:"leaf",art:"leaf",kind:"plants",t:7,look:[]},{w:"fish",art:"fish",kind:"meat",t:3,look:[]},{w:"meat",art:"meat",kind:"meat",t:7,look:[]}];
   const TRICKS=[{at:3,id:"spin",icon:"\u{1F300}",name:"Spin"},{at:6,id:"dance",icon:"\u{1F3B5}",name:"Stomp"},{at:9,id:"roar",icon:"\u{1F4E3}",name:"Roar"}];
   const EGG=6,HATCH=8;
@@ -28,17 +29,18 @@ const DinoPark=(()=>{
     feed:"Look at the picture in the bubble. Which bag has it?",drag:"Read the bags. Drag the right one to its mouth!",
     yum:"Yum! Just right!",yum2:"Munch, munch! Thank you!",yum3:"You read it! So yummy!",
     nope:"Sniff, sniff. Not that one. Try a different bag!",plants:"I eat plants! My mouth is made for leaves, not meat.",meat:"I eat meat! My sharp teeth are not made for leaves.",
-    trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",hatch2:"Crack! A baby!",born:"Look! A baby! It was born right in the water!",
+    trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",hatch2:"Crack! A baby!",born:"Look! A baby! It was born right in the water!",born2:"Look! A baby! Mammals do not lay eggs. Their babies drink milk!",
     size:"This is about how big they really were! Tap one to hear about it.",bus:"A big school bus is about forty feet long.",kid:"This is about how big you are!",rain:"Rain! The ferns love rain.",
     night:"Shh! Night time. The dinosaurs are sleepy.",friends:"They just wanted to play!"};
-  const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!",para:"Parasaurolophus!",styra:"Styracosaurus!",gorgo:"Gorgosaurus!",strut:"Struthiomimus!",tylo:"Tylosaurus!",elasmo:"Elasmosaurus!",arche:"Archelon!",ptera:"Pteranodon!"};
+  const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!",para:"Parasaurolophus!",styra:"Styracosaurus!",gorgo:"Gorgosaurus!",strut:"Struthiomimus!",tylo:"Tylosaurus!",elasmo:"Elasmosaurus!",arche:"Archelon!",ptera:"Pteranodon!",mam:"Columbian mammoth!",saber:"Smilodon!",wolf:"Dire wolf!",sloth:"Harlan's ground sloth!"};
   const BIG={trex:"T. rex was about as long as a school bus. Its head was longer than you are tall!",tri:"Triceratops could weigh more than an elephant! It had three horns on its face.",
     anky:"Ankylosaurus was low and wide, with bony armor all over its back.",pachy:"The bone on top of its head was thicker than your hand is long!",
     steg:"Stegosaurus was huge, but its brain was only about as big as a plum!",brachi:"Brachiosaurus could look right over the roof of a house!",
     allo:"Allosaurus was about as long as two cars!",diplo:"Diplodocus was about as long as two school buses!",raptor:"Velociraptor was only about as big as a turkey. It had feathers, too!",
     proto:"Protoceratops weighed about as much as a big sheep.",theri:"Therizinosaurus may have had the longest claws of any land animal ever!",ovi:"Oviraptor was about as long as a grown-up is tall.",
     para:"Parasaurolophus was about as long as two cars, and it had a crest on its head!",styra:"Styracosaurus was heavier than a big car!",gorgo:"Gorgosaurus was about as long as two cars. T. rex was even bigger!",strut:"Struthiomimus was about as long as one car, but a lot of that was tail.",
-    tylo:"Tylosaurus was about as long as three cars! It swam in the sea.",elasmo:"Elasmosaurus was about as long as two cars, and most of that was neck!",arche:"Archelon was as long as a car. No turtle has ever been bigger!",ptera:"With its wings open, Pteranodon was wider than a car is long!"};
+    tylo:"Tylosaurus was about as long as three cars! It swam in the sea.",elasmo:"Elasmosaurus was about as long as two cars, and most of that was neck!",arche:"Archelon was as long as a car. No turtle has ever been bigger!",ptera:"With its wings open, Pteranodon was wider than a car is long!",
+    mam:"A Columbian mammoth was taller than two grown-ups, one on top of the other!",saber:"Smilodon weighed as much as two or three grown-ups put together!",wolf:"The dire wolf was about as big as the biggest wolves alive today.",sloth:"This ground sloth was as heavy as a small car!"};
   const voiceLines=()=>[LINES,NAMES,BIG].reduce((a,o)=>a.concat(Object.keys(o).map(k=>o[k])),[]);
 
   // ---------- small helpers ----------
@@ -185,7 +187,7 @@ const DinoPark=(()=>{
   const box=a=>({x:a.x-S.cam,y:yAt(a.d)-alt(a),h:sizeOf(a)});
   function headOf(a,pose){const b=box(a);try{const m=DinoArt.mouth(a.id,{x:b.x,y:b.y,h:b.h,t:S.t+a.t0,pose:pose||poseOf(a),dir:a.dir,paint:paintOf(a)});if(m&&isFinite(m.x)&&isFinite(m.y))return m;}catch(e){}
     return{x:b.x+a.dir*b.h*asp(a.id)*.42,y:b.y-b.h*.72};}
-  const paintId=(id,k)=>{const q=mine(id).paint||{};return{c:(((q.c|0)+(k||0))%8+8)%8,p:((q.p|0)%4+4)%4};},paintOf=a=>paintId(a.id,a.baby?3:0);
+  const paintId=(id,k)=>{const q=mine(id).paint||{};return{c:(((q.c|0)+(k||0))%10+10)%10,p:((q.p|0)%4+4)%4};},paintOf=a=>paintId(a.id,a.baby?3:0);
   const poseOf=a=>a.hold==="pet"?"happy":a.spin>0?"happy":(a.alt||0)>.02?"power":a.st&&a.st.k==="go"?(a.v?(a.st.run?"run":"walk"):"idle"):a.st?a.st.pose:"idle";
 
   // ---------- drawing ----------
@@ -404,7 +406,7 @@ const DinoPark=(()=>{
   // ate no moss, few signs of fish for the two hunters of dry land, and no eggs for anyone (his hatch, and Oviraptor was no thief)
   const NOT={steg:"nut bud",diplo:"nut bud",brachi:"nut bud moss",theri:"moss",trex:"egg",allo:"egg fish",raptor:"egg fish",ovi:"egg bone",gorgo:"egg fish",strut:"egg bone meat"};
   // the food of the old sea is for those who lived by it
-  Object.assign(NOT,{tylo:"egg bone clam",elasmo:"egg bone meat",arche:"egg bone meat",ptera:"egg bone meat clam"});["trex","allo","raptor","gorgo","ovi","strut","pachy"].forEach(i=>NOT[i]=(NOT[i]||"")+" clam squid");
+  Object.assign(NOT,{tylo:"egg bone clam",elasmo:"egg bone meat",arche:"egg bone meat",ptera:"egg bone meat clam",mam:"fern frond nut",saber:"egg fish clam squid",wolf:"egg fish clam squid",sloth:"fern frond nut"});["trex","allo","raptor","gorgo","ovi","strut","pachy"].forEach(i=>NOT[i]=(NOT[i]||"")+" clam squid");
   const can=(id,f)=>{const d=K.dino(id).diet;return f.kind==="both"||d==="both"||(d==="plants")===(f.kind==="plants");},
     fits=(id,f)=>can(id,f)&&(NOT[id]||"").split(" ").indexOf(f.w)<0;
   // pictures two words would fit (a frond is a leaf, a cut of meat has its bone): never in the same three bags
@@ -468,14 +470,14 @@ const DinoPark=(()=>{
   }
   function heartBar(a){const n=mine(a.id).fed,m=headOf(a);S.fx.add({x:m.x,y:m.y-50,vy:-40,vr:0,life:1.7,size:34,shape:"text",text:"\u2665 "+n,color:"#ff8fa3"});}
   // what a feed brings: a trick at 3, 6 and 9, an egg at 6, its baby at 8
-  const live_=a=>!!K.dino(a.id).live;
+  const live_=a=>!!K.dino(a.id).live||K.dino(a.id).kind==="mammal";
   function grew(a,f){
     const n=mine(a.id).fed,t=TRICKS.find(t=>t.at===n);let wait=1.7;
     if(t){wait=3.6;later(.8,()=>{sfx("levelup");trick(a,t.id);S.fx.burst(S.W/2,S.H*.3,22,{shape:"star",size:12,speed:260,colors:["#ffc53d","#fff2b0","#ff8fa3"]});toast_(t.icon+" "+t.name+"!");if(n!==EGG||live_(a))K.say(LINES.trick);});}
     else K.say(pick(f.miss?[LINES.yum,LINES.yum2]:[LINES.yum,LINES.yum2,LINES.yum3]));
     if(n===EGG&&!live_(a)){wait=6.4;later(3.8,()=>{family();const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.5;sfx("egg");K.say(LINES.egg);}});}
     if(n===HATCH-1&&!live_(a)){later(1.9,()=>{const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.6;sfx("egg");K.say(LINES.crack);}});wait=5;}
-    if(n===HATCH){const e=S.eggs.find(e=>e.of===a);wait=7;later(1.9,()=>{if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=2;}sfx("egg");});later(3.8,()=>{family(e||{sea:1,a});sfx("levelup");K.say(live_(a)?LINES.born:K.dino(a.id).kind==="reptile"?LINES.hatch2:LINES.hatch);});}
+    if(n===HATCH){const e=S.eggs.find(e=>e.of===a);wait=7;later(1.9,()=>{if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=2;}sfx("egg");});later(3.8,()=>{family(e||{sea:1,a});sfx("levelup");K.say(K.dino(a.id).kind==="mammal"?LINES.born2:live_(a)?LINES.born:K.dino(a.id).kind==="reptile"?LINES.hatch2:LINES.hatch);});}
     later(wait,()=>{if(S.feed!==f||S.mode!=="feed")return;S.feed=null;doing(a,"happy",.8);const nx=hungriest();serve(nx,false);});
   }
   // the eggs and babies his feeding has earned

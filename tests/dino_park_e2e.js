@@ -126,6 +126,11 @@ const SHOTS=process.env.DINO_SHOTS;
   t.ok(await waitFor(p,()=>DinoS().dinos.tylo.fed===6)&&(await p.waitForTimeout(4500),await E(()=>!DinoPark._S().eggs.length)),"six feeds and no egg: it does not lay any");
   await E(()=>{DinoS().dinos.tylo.fed=7;});await feed("tylo");await p.waitForTimeout(500);await drag(await E(()=>document.querySelector(".dnp-tray").dataset.ans));
   t.ok(await waitFor(p,()=>DinoPark._S().as.some(a=>a.baby&&a.id==="tylo"),{timeout:15000}),"eight feeds: a baby, born in the water");await p.click(".dnp-x");await shot("sea");
+  // ---- the Ice Age: a mammoth lays no eggs either, and its baby stands on land beside it ----
+  await open(["mam","wolf"]);await p.waitForTimeout(400);await E(()=>{DinoS().dinos.mam.fed=5;DinoPark._S().clock=.2;});await feed("mam");await p.waitForTimeout(500);t.ok(await E(()=>DinoPark._S().feed.want.kind)==="plants","a mammoth wants plants");await drag(await E(()=>document.querySelector(".dnp-tray").dataset.ans));
+  t.ok(await waitFor(p,()=>DinoS().dinos.mam.fed===6)&&(await p.waitForTimeout(4500),await E(()=>!DinoPark._S().eggs.length)),"six feeds and no egg: it is a mammal");
+  await E(()=>{DinoS().dinos.mam.fed=7;});await feed("mam");await p.waitForTimeout(500);await drag(await E(()=>document.querySelector(".dnp-tray").dataset.ans));
+  t.ok(await waitFor(p,()=>DinoPark._S().as.some(a=>a.baby&&a.id==="mam"&&a.x<DinoPark._S().WW),{timeout:15000}),"eight feeds: a baby mammoth on the land");await p.click(".dnp-x");
 
   // ---- leaving, old and broken saves, small screens ----
   await E(()=>Dino.go("map"));t.ok(await E(()=>DinoPark._S())===null,"leaving puts it all away");

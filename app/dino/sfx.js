@@ -129,9 +129,18 @@ const DinoSfx=(()=>{
     // huff ... and a slow, low creak
     arche:(G,t,p,d,g)=>{G.noise(t,.4*d,g*.5,{f:[420,900,300],q:1,a:.12*d,r:.22*d});G.throat([[0,96*p],[.5,122*p],[1,84*p]],t+.45*d,.95*d,g,{F:[[260,4,1.4],[560,5,.8]],a:.2*d,r:.45*d,am:[9,.7]});},
     // a big sea bird: two rasping cries
-    ptera:(G,t,p,d,g)=>[[0,.4,1],[.42,.7,1.14]].forEach(n=>{const q=n[2]*p;G.throat([[0,420*q],[.25,640*q],[1,380*q]],t+n[0]*d,n[1]*d,g*.8,{F:[[900,3,1.2],[1900,4,.8],[3100,6,.25]],a:.03*d,r:.2*d,rough:[41,.08]});G.noise(t+n[0]*d,n[1]*d,g*.18,{f:[1500,2300,1200],q:2,a:.04*d,r:.2*d});})};
+    ptera:(G,t,p,d,g)=>[[0,.4,1],[.42,.7,1.14]].forEach(n=>{const q=n[2]*p;G.throat([[0,420*q],[.25,640*q],[1,380*q]],t+n[0]*d,n[1]*d,g*.8,{F:[[900,3,1.2],[1900,4,.8],[3100,6,.25]],a:.03*d,r:.2*d,rough:[41,.08]});G.noise(t+n[0]*d,n[1]*d,g*.18,{f:[1500,2300,1200],q:2,a:.04*d,r:.2*d});}),
+    // a trumpet that climbs and breaks, over a low rumble
+    mam:(G,t,p,d,g)=>{G.throat([[0,72*p],[.5,88*p],[1,64*p]],t,1.5*d,g*.55,{F:[[210,3,1.2],[430,4,.8]],a:.2*d,r:.6*d,am:[13,.5]});
+      G.throat([[0,300*p],[.18,520*p],[.6,590*p],[1,390*p]],t+.12*d,1.15*d,g*.8,{F:[[820,3,1.3],[1650,4,1],[2700,5,.4]],a:.05*d,r:.35*d,rough:[37,.05],vib:[8,.015]});G.noise(t+.12*d,1.1*d,g*.16,{f:[900,1900,1100],q:1.5,a:.05*d,r:.35*d});},
+    // a big cat: a growl that opens into a roar
+    saber:(G,t,p,d,g)=>{G.throat([[0,92*p],[.35,158*p],[.7,140*p],[1,84*p]],t,1.35*d,g,{F:[[420,3,1.3],[860,4,1],[1500,5,.45]],a:.16*d,r:.5*d,rough:[31,.12],am:[27,.45]});G.noise(t+.1*d,1.1*d,g*.3,{f:[500,1100,420],q:1,a:.2*d,r:.5*d,am:[27,.6]});},
+    // a long howl, a little lower than a gray wolf's
+    wolf:(G,t,p,d,g)=>{const f=[[0,250*p],[.16,430*p],[.55,455*p],[.8,400*p],[1,270*p]],L=2*d;[1,2,3].forEach((h,i)=>G.osc(i?"sine":"triangle",f.map(x=>[x[0],x[1]*h]),t,L,g*[.6,.26,.1][i],{a:L*.12,r:L*.4,vib:[5,.012]}));},
+    // two slow, sleepy bellows
+    sloth:(G,t,p,d,g)=>[[0,.6,1],[.72,.95,.88]].forEach(n=>{const q=n[2]*p;G.throat([[0,118*q],[.35,150*q],[1,96*q]],t+n[0]*d,n[1]*d,g*.9,{F:[[330,3,1.4],[700,4,.8],[1300,5,.2]],a:.12*d,r:.35*d,am:[8,.3]});G.noise(t+n[0]*d,n[1]*d,g*.12,{f:[500,800,400],q:1,a:.12*d,r:.3*d});})};
   // [loudness, size]: size 1 is the biggest; it sets how deep the crunching and the breathing are
-  const BODY={trex:[.66,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35],tylo:[.75,.9],elasmo:[.5,.6],arche:[.8,.7],ptera:[.55,.35]};
+  const BODY={trex:[.66,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35],tylo:[.75,.9],elasmo:[.5,.6],arche:[.8,.7],ptera:[.55,.35],mam:[.7,.95],saber:[.8,.45],wolf:[.7,.35],sloth:[.7,.7]};
   function crunch(G,t,n,size,g){for(let i=0;i<n;i++){const s=t+i*(.17+size*.07);G.noise(s,.07+size*.05,g,{f:[rnd(1500,2100)-size*700,500],q:.9});
     G.noise(s+.035,.04,g*.6,{f:rnd(2200,3400)-size*900,q:1.4});G.osc("sine",[250-size*70,140-size*30],s,.09,g*.6);}return n*(.17+size*.07);}
   function voice(id,mood){

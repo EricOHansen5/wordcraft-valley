@@ -20,6 +20,8 @@ const srv=require("./page").serveApp({port:8795},async()=>{
   await p.screenshot({path:"a_enter.png"});
   // walk right with the joystick (touch)
   const box=async s=>{const bb=await (await p.$(s)).boundingBox();return[bb.x+bb.width/2,bb.y+bb.height/2];};
+  // the walk may cross tall grass, where a wild animal comes out by chance and stops it: none until the grass test below
+  await p.evaluate(()=>{window._ws=Wild.start;Wild.start=()=>{};});
   const joy=await box("#advJoy");const c0=await p.evaluate(()=>Adv._P.c),cam0=await p.evaluate(()=>cam);
   await touch("touchStart",[joy]);await touch("touchMove",[[joy[0]+60,joy[1]]]);await p.waitForTimeout(1200);await touch("touchEnd",[]);
   const c1=await p.evaluate(()=>Adv._P.c),cam1=await p.evaluate(()=>cam);
@@ -36,6 +38,7 @@ const srv=require("./page").serveApp({port:8795},async()=>{
   const labA=await p.evaluate(()=>document.getElementById("advAct").textContent);ok(/dog/i.test(labA),"action button near an animal: "+labA);
   await p.screenshot({path:"a_near.png"});
   // walk through tall grass until something appears
+  await p.evaluate(()=>{Wild.start=window._ws;});
   const g=await p.evaluate(()=>Adv._patches()[0]);
   await p.evaluate(g=>{Adv._P.c=g.c-g.w/2;Adv._P.r=g.r;},g);
   let met=false;for(let k=0;k<12&&!met;k++){
