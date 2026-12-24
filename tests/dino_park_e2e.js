@@ -131,6 +131,8 @@ const SHOTS=process.env.DINO_SHOTS;
   t.ok(await waitFor(p,()=>DinoS().dinos.mam.fed===6)&&(await p.waitForTimeout(4500),await E(()=>!DinoPark._S().eggs.length)),"six feeds and no egg: it is a mammal");
   await E(()=>{DinoS().dinos.mam.fed=7;});await feed("mam");await p.waitForTimeout(500);await drag(await E(()=>document.querySelector(".dnp-tray").dataset.ans));
   t.ok(await waitFor(p,()=>DinoPark._S().as.some(a=>a.baby&&a.id==="mam"&&a.x<DinoPark._S().WW),{timeout:15000}),"eight feeds: a baby mammoth on the land");await p.click(".dnp-x");
+  // ---- before the dinosaurs: Eryops leaves no eggs on the land; Dimetrodon does ----
+  await open(["dime","eryo"]);await p.waitForTimeout(400);t.ok(await E(()=>{DinoS().dinos.dime.fed=6;DinoS().dinos.eryo.fed=6;Dino.go("park",{});return new Promise(r=>setTimeout(()=>r(DinoPark._S().eggs.map(e=>e.of.id).join()),600));})==="dime","an egg from Dimetrodon, none on the land from Eryops, an amphibian");
 
   // ---- leaving, old and broken saves, small screens ----
   await E(()=>Dino.go("map"));t.ok(await E(()=>DinoPark._S())===null,"leaving puts it all away");
