@@ -881,6 +881,12 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **The time machine** in the field guide goes further back, to the Permian. **Tracks** leaves these four out too.
 - **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. The colours and the calls are not known, and neither is what the sail and the boomerang head were for; the game says so. The soft eggs and the eggs of the other two are what scientists think, from their living relatives.
 
+### v10.26 — Updates arrive by themselves, and a Refresh button
+- **The iPad could run half of an update.** The home server let the browser keep Dino Island's code for a day, so a new version could be saved with yesterday's Dino Island in it: the version said 24e, but the newest islands were not on the map. Every update now fetches all of its files fresh, which also repairs an iPad that has the mix.
+- **No more opening the game twice.** The game looks for a new version when it is opened and when he comes back to it. When the new one is ready the page refreshes itself, only on Home: never in a game or the valley, and his progress is saved first.
+- **🔄 Refresh** (Grown-up menu → Settings) clears the saved copy of the game and gets the newest one. His progress, recordings and the voice stay. Without the home server it says so and changes nothing.
+- **This also changes `server/`** (Dino Island's files are no longer kept for a day). The home-screen app doesn't need it; a plain `http://` address does. On the NAS: Container Manager → the project → Action → Build.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

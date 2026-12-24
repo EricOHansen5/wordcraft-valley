@@ -18,8 +18,8 @@ const SNAP=path.join(DATA,"snapshots"),BLOB=path.join(DATA,"blobs");
 [SNAP,BLOB].forEach(d=>fs.mkdirSync(d,{recursive:true}));
 const TYPES={".mp3":"audio/mpeg",".html":"text/html; charset=utf-8",".js":"text/javascript",".json":"application/json",".webmanifest":"application/manifest+json",
   ".png":"image/png",".svg":"image/svg+xml",".ico":"image/x-icon",".css":"text/css"};
-// the game's data (app/art/, app/content/) changes with each release, like index.html, so it is revalidated too (as app/_headers says)
-const DATA_DIRS=["art","content"];
+// the game's data and Dino Island's code (app/art/, app/content/, app/dino/) change with each release, like index.html, so they are revalidated too (as app/_headers says)
+const DATA_DIRS=["art","content","dino"];
 // text is sent gzipped when the browser accepts it (the game file shrinks about 4x)
 const send=(res,code,body,type="application/json")=>{let b=typeof body==="string"||Buffer.isBuffer(body)?body:JSON.stringify(body);
   const h={"Content-Type":type,"Cache-Control":"no-store"};if(res.gz&&b.length>1024){b=zlib.gzipSync(b);h["Content-Encoding"]="gzip";}

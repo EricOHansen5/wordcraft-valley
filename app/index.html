@@ -2344,6 +2344,9 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
       <select id="optGoal"><option value="0">Off</option><option value="8">8 words</option>
         <option value="12">12 words</option><option value="20">20 words</option></select></div>
     <div class="row" id="syncRow"></div>
+    <div class="row"><div class="grow"><div class="lbl">Refresh the game</div>
+      <div class="meta" id="updMeta">Clears the saved copy of the game and gets the newest one. His progress, recordings and pictures stay.</div></div>
+      <button class="btn soft" id="updBtn">🔄 Refresh</button></div>
     <p class="hint" style="margin-top:16px">Creature artwork: <b>OpenMoji</b> (openmoji.org) — CC BY-SA 4.0. Everyday objects: <b>Fluent Emoji</b> (Microsoft) — MIT. Everything else is drawn by the game itself.</p>
     <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
       <button class="btn soft" id="exportBtn">Export backup</button>
@@ -2380,7 +2383,7 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="dino/map.js"></script>
 <script>
 "use strict";
-const APP_VERSION="wcv-2026-12-24e"; /* stamped by tools/release.js, matches sw.js VERSION */
+const APP_VERSION="wcv-2026-12-24f"; /* stamped by tools/release.js, matches sw.js VERSION */
 // escapes text a grown-up typed before it goes into innerHTML; never used on what Decode/voice read
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
@@ -4541,7 +4544,7 @@ const def=()=>({v:SAVE_V,wordsRead:0,gems:0,crateCount:0,rows:ROWS_START,biome:0
 const sess={words:0,mastered:0,built:0,start:Date.now()};
 let state=def(), sessionStart=Date.now(), packCreatures=[];
 const saveNow=()=>{
-  try{ DB.set("kv","state",JSON.parse(JSON.stringify(state,(k,v)=>(k&&k[0]==="_")?undefined:v)))
+  try{ return DB.set("kv","state",JSON.parse(JSON.stringify(state,(k,v)=>(k&&k[0]==="_")?undefined:v)))
     .catch(()=>{}); }catch(e){}
 };
 const save=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(saveNow,250);};})();
@@ -20926,6 +20929,64 @@ setInterval(()=>{
 },20000);
 
 /* ================================================================
+   UPDATE — a new release reaches the device by itself
+   sw.js keeps the whole game for offline play, so a page always opens from the copy it has. Update asks the server for
+   a newer one as the game opens and each time it comes back to the screen (at most every 30 s). Once the new copy is
+   complete the page refreshes itself, on Home only: never in a game or the valley, while the buddy talks, or
+   within 1.5 s of a touch. The save is written first.
+   The Grown-up menu's Refresh button fetches every file again, also when the version is the same. Nothing is
+   dropped before the new files are here, so it is safe offline, and it never touches the save, the recordings
+   (IndexedDB) or the voice clips (their own cache).
+   ================================================================ */
+const Update=(()=>{
+  const can=()=>"serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+  let reg=null,ready=false,going=false,manual=false,last=0,touched=0,t=null;
+  async function reload(){
+    if(going)return;going=true;
+    try{await Promise.race([saveNow(),new Promise(r=>setTimeout(r,2000))]);}catch(e){}
+    location.reload();
+  }
+  const idle=()=>document.visibilityState==="visible"&&Home.isOn()&&Modes.top()==="home"&&!Sound.busy()&&Date.now()-touched>1500;
+  function wait(){clearTimeout(t);if(!ready||going||manual)return;if(idle())reload();else t=setTimeout(wait,500);}
+  function check(now){
+    if(!reg||(!now&&Date.now()-last<30000))return Promise.resolve();
+    last=Date.now();return reg.update().catch(()=>{});
+  }
+  function start(){
+    if(!can())return;
+    const sw=navigator.serviceWorker;let had=!!sw.controller;      // the first visit's worker takes over a page that is already the newest
+    sw.addEventListener("controllerchange",()=>{if(!had){had=true;return;}ready=true;wait();});
+    document.addEventListener("pointerdown",()=>{touched=Date.now();},true);
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check();});
+    sw.register("sw.js").then(r=>{reg=r;},()=>{});      // registering checks for a new version too
+  }
+  // ---- the button ----
+  const late=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),ms))]);
+  const settled=w=>new Promise((ok,no)=>{const f=()=>{if(w.state==="activated")ok();else if(w.state==="redundant")no(new Error("install"));};w.addEventListener("statechange",f);f();});
+  async function fresh(){
+    if(reg&&navigator.serviceWorker.controller){
+      await reg.update();                                          // fails when the server can't be reached
+      const w=reg.installing||reg.waiting;
+      if(w)return settled(w);                                      // a new version: it fetches everything itself
+      if(ready)return;                                             // it is here already, waiting for Home
+      const ch=new MessageChannel(),done=new Promise((ok,no)=>{ch.port1.onmessage=e=>e.data?ok():no(new Error("files"));});
+      reg.active.postMessage("refresh",[ch.port2]);return done;
+    }
+    // no offline copy (a plain http:// address): fetch the page's own files past the browser's cache
+    const get=u=>fetch(u,{cache:"reload"}).then(r=>{if(!r.ok)throw new Error(u);return r.blob();});
+    await Promise.all([location.pathname,...[...document.querySelectorAll("script[src]")].map(s=>s.src)].map(get));
+  }
+  async function refresh(){
+    const b=document.getElementById("updBtn"),m=document.getElementById("updMeta");if(b.disabled)return;
+    b.disabled=true;manual=true;m.textContent="Getting the newest game…";
+    try{await late(fresh(),60000);await reload();}
+    catch(e){manual=false;b.disabled=false;m.textContent="Could not get the newest game. Check that this device is on the home Wi-Fi, then try again. Nothing was changed.";wait();}
+  }
+  document.getElementById("updBtn").onclick=refresh;
+  return{start,check,refresh};
+})();
+
+/* ================================================================
    10. BOOT
    ================================================================ */
 let rz;const relayout=()=>{clearTimeout(rz);
@@ -21115,8 +21176,7 @@ function loadSave(saved){
   try{ if(navigator.audioSession)navigator.audioSession.type="playback"; }catch(e){}
   // works offline once installed; only possible over https or on localhost
   {const v=document.getElementById("appVer");if(v)v.textContent="Version "+APP_VERSION.replace(/^wcv-/,"");}
-  if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))
-    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  Update.start();
   document.body.addEventListener("touchstart",()=>Sound.sfx.soft(),{once:true});
   if(DB.mode()==="mem")
     setTimeout(()=>toast("Heads up: this browser will not save progress here"),1200);
