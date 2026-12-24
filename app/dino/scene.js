@@ -265,10 +265,20 @@ const DinoScene=(()=>{
   function scene(kind,id,W,H,g){
     const key=[kind,id,W,H,g,dpr()].join();let s=SC.find(x=>x.key===key);if(s){if(SC[0]!==s){SC.splice(SC.indexOf(s),1);SC.unshift(s);}return s;}
     const def=kind==="site"?SITE:WORLD,S=cl(g/560,.35,1.5);s={key,S,tw:2*Math.round(cl(Math.max(W*1.2,g*1.9),500,1900)/2),o:{gl:[],live:[]},px:0};TW=s.tw;
-    s.L=(def[id]||def.hell)(g,H,S,s.o).filter(l=>!l.front||H-g>70*S).map(l=>{const y0=Math.floor(l.y0),h=Math.ceil(Math.max(4,Math.min(l.y1,H)-y0)),q=l.far?1:Math.min(dpr(),2900/s.tw),cv=mk(s.tw*q+3,h*q),c=cv.getContext("2d");c.setTransform(q,0,0,q,0,-y0*q);c.lineCap=c.lineJoin="round";l.draw(c);s.px+=cv.width*cv.height;return{f:l.f,y:y0,h:cv.height/q,w:cv.width/q,cv};});
-    SC.unshift(s);scPx+=s.px;while(SC.length>1&&(scPx>11e6||SC.length>4)){const d=SC.pop();scPx-=d.px;d.L.forEach(l=>free(l.cv));}
+    s.L=(def[id]||def.hell)(g,H,S,s.o).filter(l=>!l.front||H-g>70*S).map(l=>({f:l.f,l,cv:null,born:0}));
+    // painting them all takes an old iPad over a second. The dig's picture is asked for once, so it is made whole; a moving
+    // world gets its ground first, then a layer or so a frame, far ones first, each fading in.
+    s.H=H;s.todo=s.L.slice();if(kind==="world")s.todo.sort((a,b)=>(b.f===1)-(a.f===1));
+    SC.unshift(s);build(s,kind==="world"?0:1e9);return s;}
+  const clock=()=>performance.now();
+  function build(s,ms){
+    const t0=clock();TW=s.tw;
+    do{const e=s.todo.shift(),l=e.l,y0=Math.floor(l.y0),h=Math.ceil(Math.max(4,Math.min(l.y1,s.H)-y0)),q=l.far?1:Math.min(dpr(),2900/s.tw),cv=mk(s.tw*q+3,h*q),c=cv.getContext("2d");c.setTransform(q,0,0,q,0,-y0*q);c.lineCap=c.lineJoin="round";l.draw(c);
+      const px=cv.width*cv.height;s.px+=px;scPx+=px;e.y=y0;e.h=cv.height/q;e.w=cv.width/q;e.cv=cv;e.l=null;e.born=ms>1e6||l.f===1?-1e9:clock();}while(s.todo.length&&clock()-t0<ms);
+    if(s.todo.length)return;
+    while(SC.length>1&&(scPx>11e6||SC.length>4)){const d=SC.pop();scPx-=d.px;d.L.forEach(l=>l.cv&&free(l.cv));}
     for(const e of Array.from(SP))if(e[0].split("|")[2]==="0"){SP.delete(e[0]);spPx-=e[1].px;free(e[1].cv);}
-    return s;}
+  }
 
   /* ---------- the sky by the hour: [time, top, middle, low, land light, its strength, night 0-1] ---------- */
   const SKY=[[0,"#5E77B8","#E9A9A6","#FFD9A6","#7A4A7E",.26,0],[.12,"#5AAEE0","#BFE3EE","#FFF0C8","#FFC890",.1,0],[.3,"#3C9FE0","#93D6F2","#E6F7EE","#FFFFFF",0,0],[.5,"#4AA0DA","#A9DCEB","#FFF2CF","#FFD890",.07,0],[.6,"#5594C8","#F3D6A6","#FFE2A0","#FFAE55",.16,0],[.69,"#5A5BA6","#F0866C","#FFC66C","#A83E50",.3,0],[.77,"#30316F","#8C5493","#EE8F83","#38286E",.48,.4],[.86,"#0F1645","#22336F","#4A689C","#101A50",.62,1],[1,"#0B1038","#1C2A62","#3D588E","#0D1546",.66,1]];
@@ -288,9 +298,9 @@ const DinoScene=(()=>{
     c.globalAlpha=1;c.fillStyle=s.g;c.fillRect(0,0,W,H);
   }
   function paint(kind,ctx,id,W,H,o){
-    o=o||{};W=Math.round(W);H=Math.round(H);if(W<2||H<2)return;const t=o.t||0,cam=o.cam||0,g=Math.round(o.ground==null?H*.78:o.ground),s=scene(kind,id,W,H,g),S=s.S,time=kind==="site"?(id==="gobi"?.52:.33):o.time==null?.3:cl(o.time,0,1),k=skyAt(time),w=s.tw,live=kind==="world";
+    o=o||{};W=Math.round(W);H=Math.round(H);if(W<2||H<2)return;const t=o.t||0,cam=o.cam||0,g=Math.round(o.ground==null?H*.78:o.ground),s=scene(kind,id,W,H,g),S=s.S,time=kind==="site"?(id==="gobi"?.52:.33):o.time==null?.3:cl(o.time,0,1),k=skyAt(time),w=s.tw,live=kind==="world";if(s.todo.length&&s.shown)build(s,24);s.shown=1;const now=clock();
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.clearRect(0,0,W,H);
-    s.L.forEach((l,i)=>{const x0=-(((cam*l.f)%w)+w)%w;for(let x=x0;x<W;x+=w)if(x+l.w>0)ctx.drawImage(l.cv,x,l.y,l.w,l.h);
+    s.L.forEach((l,i)=>{const x0=-(((cam*l.f)%w)+w)%w;if(!l.cv)return;ctx.globalAlpha=cl((now-l.born)/260,0,1);for(let x=x0;x<W;x+=w)if(x+l.w>0)ctx.drawImage(l.cv,x,l.y,l.w,l.h);ctx.globalAlpha=1;
       if(!live)return;
       if(i===0&&s.o.vol){const v=s.o.vol;for(let x=x0;x<W+w;x+=w){const X=x+v[0];if(X>-w*.3&&X<W+60){if(k.n>.1){ctx.globalAlpha=k.n*.8;ctx.drawImage(puff("#FF7A3C"),X-v[2]*3,v[1]-v[2]*3,v[2]*6,v[2]*6);ctx.globalAlpha=1;}smoke(ctx,X,v[1],v[2],t,6,.85);}}}
       if(i===2){ctx.fillStyle="#FFFFFF";s.o.gl.forEach(q=>{const a=Math.sin(t*1.8+q[3]);if(a<.1)return;for(let x=x0+q[0];x<W+20;x+=w)if(x>-20){ctx.globalAlpha=a*.85;ctx.beginPath();ctx.ellipse(x+Math.sin(t*.5+q[3])*5,q[1],q[2]*a,1.3*S+.3,0,0,TAU);ctx.fill();}});ctx.globalAlpha=1;}
@@ -318,15 +328,13 @@ const DinoScene=(()=>{
     if(layer)for(let i=0;i<(layer===1?16:26);i++){const sd=r()*9999|0,L=60+r()*120;W2(r()*w,r()*h,L*1.6,()=>{const walk=(o,k,lw)=>{const z=rng(sd);let x=0,y=0,a=z()*6;c.strokeStyle=k;c.lineWidth=lw;for(let j=0;j<16;j++){const px=x,py=y;const b=a+(z()-.5)*1.7;a+=(z()-.5)*.35;x+=Math.cos(b)*L/14;y+=Math.sin(b)*L/14;c.lineWidth=lw*(1.15-j/16);c.beginPath();c.moveTo(px+o,py+o);c.lineTo(x+o,y+o);if(j%5===3){const e=b+(j%2?1:-1)*.9;c.moveTo(x+o,y+o);c.lineTo(x+Math.cos(e)*L*.09+o,y+Math.sin(e)*L*.09+o);c.lineTo(x+Math.cos(e+.5)*L*.16+o,y+Math.sin(e+.5)*L*.16+o);}c.stroke();}};walk(1.6,rgba(lit(col,.6),.5),2.4);walk(0,rgba(dim(col,.7),.75),3.2);});}
     const peb=(z,k,a)=>{fe(c,rgba(dim(col,.8),.38),z*.16,z*.24,z*1.08,z*.8,a);fe(c,dim(k,.36),0,0,z,z*.74,a);fe(c,k,-z*.05,-z*.07,z*.9,z*.62,a);fe(c,rgba(lit(k,.6),.6),-z*.24,-z*.25,z*.5,z*.24,a);fe(c,"rgba(255,255,255,.6)",-z*.36,-z*.33,z*.14,z*.08,a);},ST={hell:["#B9AD98","#8E867B","#A9744E","#D9CDB2","#7F8A8C"],morrison:["#D9A878","#94473A","#9A8778","#C9774F","#B8A596"],gobi:["#F2C08C","#B45732","#C7A58A","#E08B52","#9C6350"]}[id];
     for(let i=0;i<[80,95,120][layer];i++){const z=2.5+Math.pow(r(),3)*[13,20,30][layer],k=layer===2?dim(ST[i%5],.22):ST[i%5],a=(r()-.5)*1.2;W2(r()*w,r()*h,z*2,()=>peb(z,k,a));}
-    // little finds: shells and snails, roots and twigs near the top
-    for(let i=0;i<[7,10,7][layer];i++){const z=8+r()*7,a=r()*6,snail=(i+layer)%3===0;W2(r()*w,r()*h,z*2,()=>{c.rotate(a);if(id==="gobi"){[[0,0,1],[z*1.3,z*.5,.6]].forEach(e=>{c.save();c.translate(e[0],e[1]);c.scale(e[2],e[2]);const s=[-z,-z*.2,-z*.4,-z*.8,z*.5,-z*.7,z,0,z*.3,z*.7,-z*.6,z*.5];c.translate(2,3);poly(c,s,rgba(dim(col,.8),.45));c.translate(-2,-3);poly(c,s,"#F3E4C6");line(c,"rgba(255,255,255,.9)",1.8,[-z*.9,-z*.2,-z*.4,-z*.72,z*.4,-z*.62]);for(let j=0;j<5;j++)fe(c,"rgba(160,120,85,.6)",(j-2)*z*.28,((j*7)%3-1)*z*.25,1.5,1.2);c.restore();});return;}const k=layer===2?"#CDBBA0":"#F4E6CB";fe(c,rgba(dim(col,.8),.4),2,3,z*1.05,z*.95);if(snail){fe(c,k,0,0,z,z*.94);c.strokeStyle="#9A7A58";c.lineWidth=1.8;c.beginPath();for(let j=0;j<44;j++){const R=z*.88*(1-j/43);c.lineTo(Math.cos(j*.42)*R,Math.sin(j*.42)*R);}c.stroke();}else{c.fillStyle=k;c.beginPath();c.moveTo(0,z*.9);for(let j=0;j<=6;j++){const b=-Math.PI*.98+j/6*Math.PI*.96;c.quadraticCurveTo(Math.cos(b-.08)*z*1.22,Math.sin(b-.08)*z*1.1,Math.cos(b)*z,Math.sin(b)*z*.9);}c.closePath();c.fill();for(let j=1;j<6;j++){const b=-Math.PI*.98+j/6*Math.PI*.96;line(c,"rgba(150,110,75,.75)",1.4,[0,z*.8,Math.cos(b)*z*.9,Math.sin(b)*z*.8]);}}});}
+    // roots and twigs near the top. No shells, eggshell or crystals here: they looked like things to pick up, and only the dig's own finds are
     if(!layer||(layer<2&&id!=="gobi"))for(let i=0;i<(layer?4:9);i++){const L=50+r()*80,a=r()*6,sd=r()*999|0;W2(r()*w,r()*h,L*1.3,()=>{c.rotate(a);const rt=(o,k,lw)=>{const zz=rng(sd);c.strokeStyle=k;c.lineWidth=lw;c.beginPath();c.moveTo(-L*.6,o);c.bezierCurveTo(-L*.2,-L*.3*zz()+o,L*.1,L*.3*zz()+o,L*.6,o);c.moveTo(-L*.05,o);c.quadraticCurveTo(L*.1,-L*.16+o,L*.28,-L*.2+o);c.stroke();};rt(2.6,rgba(dim(col,.8),.35),5);rt(0,"#7E5A3C",4.4);rt(-1,"#B58A5E",1.5);});}
-    if(layer===2)for(let i=0;i<9;i++){const z=6+r()*8,k=id==="hell"?"#9CC9E8":id==="gobi"?"#F0B3C4":"#C3A4E0";W2(r()*w,r()*h,z*3,()=>{const R=z*1.5;fe(c,rgba(dim(col,.8),.45),3,4,R*1.05,R*.86);fe(c,"#8F8478",0,0,R,R*.8);fe(c,"#C9BEAE",-1,-1,R*.86,R*.67);c.save();c.beginPath();c.ellipse(0,0,R*.7,R*.52,0,0,TAU);c.fillStyle=dim(k,.55);c.fill();c.clip();for(let j=0;j<11;j++){const b=j/11*TAU,X=Math.cos(b)*R*.7,Y=Math.sin(b)*R*.52,m=.36+(j%3)*.14;poly(c,[X-Y*.34,Y+X*.2,X*m*.4,Y*m*.4,X+Y*.34,Y-X*.2],j%2?k:lit(k,.4));poly(c,[X,Y,X*m*.4,Y*m*.4,X+Y*.34,Y-X*.2],dim(k,.3));}c.restore();});}
     d={key,cv,w,h,q};DT.unshift(d);while(DT.length>3)free(DT.pop().cv);return d;}
   function dirt(ctx,W,H,id,layer){const d=dirtTile(id,cl(layer|0,0,2));for(let y=0;y<H;y+=d.h)for(let x=0;x<W;x+=d.w){const w=Math.min(d.w,W-x),h=Math.min(d.h,H-y);ctx.drawImage(d.cv,0,0,w*d.q,h*d.q,x,y,w,h);}}
 
   // leaving the island: every kept layer, stamp, tile and glow goes back (they are painted again when he returns)
-  function clear(){SC.forEach(s=>s.L.forEach(l=>free(l.cv)));SC.length=0;scPx=0;SP.forEach(s=>free(s.cv));SP.clear();spPx=0;DT.forEach(d=>free(d.cv));DT.length=0;CL.forEach(free);CL.length=0;
+  function clear(){SC.forEach(s=>s.L.forEach(l=>l.cv&&free(l.cv)));SC.length=0;scPx=0;SP.forEach(s=>free(s.cv));SP.clear();spPx=0;DT.forEach(d=>free(d.cv));DT.length=0;CL.forEach(free);CL.length=0;
     Object.keys(soft).forEach(k=>{free(soft[k]);delete soft[k];});skyKey="";skyNow=skyCtx=null;}
 
   return{clear,site:(c,id,W,H,o)=>paint("site",c,id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id,W,H,o),prop,tool,dirt,html};

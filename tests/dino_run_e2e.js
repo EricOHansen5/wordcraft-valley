@@ -49,6 +49,26 @@ function installBot(){window.__bot=(id,seed,style)=>{
   // a gate cannot be passed by without answering
   const held=await st(()=>{DinoRun._S();for(let i=0;i<4000&&!(DinoRun._gate()&&DinoRun._gate().ready);i++)DinoRun._skip(.03);const S=DinoRun._S(),a=S.x;DinoRun._in.press();DinoRun._skip(30);return Math.abs(S.x-a);});
   t.ok(held<20,"thirty seconds at a gate and it is still waiting");
+  // a power still cooling down when the power tip comes must not leave him stuck
+  t.ok(await st(()=>{DinoS().tut.run=0;Dino.go("run",{id:"anky",seed:5});const R=DinoRun,S=R._S();let used=false;
+    for(let i=0;i<3000&&S.teach!=="power";i++){if(S.teach==="jump"){R._in.press();R._in.release();}
+      const o=S.items.find(i=>i.k==="pob");if(o&&!used&&o.x-S.x<500)used=R._in.power();R._skip(1/60);}
+    const at=S.teach;R._in.power();R._skip(1);DinoS().tut.run=1;return used&&at==="power"&&!S.teach&&S.v>50;}),"an early power does not leave the power tip stuck");
+  // a miss sounds out the word in the picture; the voice never says it before he has tried
+  const heard=await p.evaluate(async()=>{const R=DinoRun;Dino.go("run",{id:"trex",seed:8});const log=[],o1=Sound.say,o2=DinoKit.sayWord;Sound.say=k=>{log.push(k);return Promise.resolve();};DinoKit.sayWord=w=>{log.push("word:"+w);return Promise.resolve();};
+    for(let i=0;i<4000&&!(R._gate()&&R._gate().ready);i++)R._skip(.03);const g=R._gate(),before=log.slice();document.querySelector(".dnrbub").dispatchEvent(new Event("pointerdown"));const tap=log.length===before.length;
+    const bad=g.opts.findIndex(x=>x!==g.ans);R._in.pick(bad);R._skip(.5);await new Promise(r=>setTimeout(r,80));const x=DinoKit.wordObj(g.ans);Sound.say=o1;DinoKit.sayWord=o2;
+    return{before,tap,log,bad:g.opts[bad],ans:g.ans,p:x&&x.p.map(s=>"sound:"+s)};});
+  t.ok(!heard.before.includes("word:"+heard.ans)&&!heard.before.some(k=>k.startsWith("word:"))&&heard.tap,"the voice does not give the word away");
+  t.ok(heard.p&&JSON.stringify(heard.log)===JSON.stringify(["word:"+heard.bad].concat(heard.p)),"a miss says the word he hit, then sounds out the right one: "+heard.log.join(" "));
+  // the words on the banners: real choices, never two that fit the picture, at every level
+  const two=await st(()=>{const out=[],pairs=[["jet","plane"],["puppy","dog"],["bunny","rabbit"],["pot","teapot"],["corn","popcorn"],["mouse","mice"],["cup","mug"],["lamb","sheep"]];
+    for(const tier of [1,3,6,9,12]){state.settings.tierOverride=tier;for(let n=0;n<40;n++){const q=DinoRun._question(n%5,"tri",3,[]);
+      if(new Set(q.opts).size!==3||!q.pic||q.opts.filter(o=>o===q.ans).length!==1||pairs.some(a=>a.includes(q.ans)&&q.opts.some(o=>o!==q.ans&&a.includes(o))))out.push(tier+":"+q.opts.join("/"));}}
+    for(const a of pairs)if(!DinoRun._near(a[0],a[1])||!DinoRun._near(a[1],a[0]))out.push("near "+a);state.settings.tierOverride=null;return out;});
+  t.ok(!two.length,"three different words and one right answer at every level "+two.slice(0,5).join(", "));
+  // a damaged paint, and leaving at the water before the stars
+  t.ok(await st(()=>{DinoS().dinos.trex.paint={c:"z"};const r=__bot("trex",11,"good"),g=state.gems;Dino.go("map");const a=state.gems;Dino.go("map");return r.done&&a===g+3&&state.gems===a;}),"leaving before the stars still pays the three gems, once");
   // every dinosaur, whole runs
   await st(()=>WCV.dinos.list.forEach(d=>{DinoS().dinos[d.id].built=true;}));
   for(const id of await st(()=>WCV.dinos.list.map(d=>d.id))){

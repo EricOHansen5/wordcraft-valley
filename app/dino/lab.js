@@ -125,6 +125,7 @@ const DinoLab=(()=>{
       if(s.act!=="build")return;
       const W=s.W,top=G.y-G.h,side=(W-G.h*aspect(id))/2,xs=s.wide?[.13,.32,.5,.68,.87]:[.15,.385,.615,.85],c=xs.map(x=>[x*W,Math.max(44,top-58)]);
       if(side>130)[.62,.2].forEach(q=>c.push([side*.46,G.y-G.h*q],[W-side*.46,G.y-G.h*q]));else c.push([W*.13,G.y+34],[W*.87,G.y+34]);
+      if(W<500){const y=Math.max(44,top-124);c.length=0;[y,y+68,G.y+34].forEach(q=>c.push([W*.25,q],[W*.75,q]));}      // a phone: two to a row, or the tags lie on each other
       const ws=d.bones,pos=ws.map(w=>place(id,w,{x:G.x,y:G.y,h:G.h,dir:1})),used=[];let best=1e9,ans=null;
       (function go(i,sum){if(sum>=best)return;if(i===ws.length){best=sum;ans=used.slice();return;}
         for(let j=0;j<c.length;j++){if(used.indexOf(j)>=0)continue;used.push(j);const dx=c[j][0]-pos[i].x,dy=c[j][1]-pos[i].y;go(i+1,sum+Math.sqrt(dx*dx+dy*dy));used.pop();}})(0,0);

@@ -17,7 +17,7 @@ const DinoPark=(()=>{
     raptor:{h:.16,v:.2,likes:["dash","dash","play","drink"]},proto:{h:.14,v:.12,likes:["herd","graze","play","dash"]},
     theri:{h:.37,v:.08,likes:["reach","graze","reach","drink"]},ovi:{h:.18,v:.19,likes:["dash","play","nest","drink"]}};
   // true sizes if the facts are not there: length and height in metres
-  const SIZE={trex:[12.3,4],tri:[8.5,3],anky:[7,1.8],pachy:[4.5,1.8],steg:[8,4],brachi:[22,12],allo:[8.5,3],diplo:[26,5],raptor:[2,.6],proto:[1.8,.7],theri:[10,5],ovi:[1.8,1]};
+  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8]};
   const FOODS=[{w:"fern",art:"fern",kind:"plants",t:6,look:[]},{w:"leaf",art:"leaf",kind:"plants",t:7,look:[]},{w:"fish",art:"fish",kind:"meat",t:3,look:[]},{w:"meat",art:"meat",kind:"meat",t:7,look:[]}];
   const TRICKS=[{at:3,id:"spin",icon:"\u{1F300}",name:"Spin"},{at:6,id:"dance",icon:"\u{1F3B5}",name:"Stomp"},{at:9,id:"roar",icon:"\u{1F4E3}",name:"Roar"}];
   const EGG=6,HATCH=8;
@@ -25,16 +25,16 @@ const DinoPark=(()=>{
     empty:"This is your island! Build a dinosaur, and it will live here.",hello:"Welcome to your island! Pet your dinosaurs.",
     feed:"Look at the picture in the bubble. Which bag has it?",drag:"Read the bags. Drag the right one to its mouth!",
     yum:"Yum! Just right!",yum2:"Munch, munch! Thank you!",yum3:"You read it! So yummy!",
-    nope:"Sniff, sniff. Not that one. Try a different bag!",plants:"I eat plants! My mouth is made for leaves, not meat.",meat:"I eat meat! My sharp teeth can't chew leaves.",
-    trick:"It learned a new trick! Tap the button to see it.",egg:"Look! An egg! Feed it two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",
-    size:"This is how big they really were! Tap one to hear about it.",bus:"A big school bus is about forty feet long.",kid:"This is how big you are!",rain:"Rain! The ferns love rain.",
+    nope:"Sniff, sniff. Not that one. Try a different bag!",plants:"I eat plants! My mouth is made for leaves, not meat.",meat:"I eat meat! My sharp teeth are not made for leaves.",
+    trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",
+    size:"This is about how big they really were! Tap one to hear about it.",bus:"A big school bus is about forty feet long.",kid:"This is about how big you are!",rain:"Rain! The ferns love rain.",
     night:"Shh! Night time. The dinosaurs are sleepy.",friends:"They just wanted to play!"};
   const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!"};
-  const BIG={trex:"T. rex was as long as a school bus. Its head was longer than you are tall!",tri:"Triceratops was as heavy as an elephant, with three horns on its face!",
-    anky:"Ankylosaurus was low and wide, with bony armor all over its back.",pachy:"The bone on top of its head was about nine inches thick!",
-    steg:"Stegosaurus was huge, but its brain was only about as big as a plum!",brachi:"Brachiosaurus could look in a window four floors up!",
-    allo:"Allosaurus was about as long as two cars!",diplo:"Diplodocus was longer than two school buses!",raptor:"Velociraptor was only about as big as a turkey. It had feathers, too!",
-    proto:"Protoceratops was about as big as a sheep.",theri:"Therizinosaurus had the longest claws of any animal we know!",ovi:"Oviraptor was about as long as a grown-up is tall."};
+  const BIG={trex:"T. rex was about as long as a school bus. Its head was longer than you are tall!",tri:"Triceratops could weigh more than an elephant! It had three horns on its face.",
+    anky:"Ankylosaurus was low and wide, with bony armor all over its back.",pachy:"The bone on top of its head was thicker than your hand is long!",
+    steg:"Stegosaurus was huge, but its brain was only about as big as a plum!",brachi:"Brachiosaurus could look right over the roof of a house!",
+    allo:"Allosaurus was about as long as two cars!",diplo:"Diplodocus was about as long as two school buses!",raptor:"Velociraptor was only about as big as a turkey. It had feathers, too!",
+    proto:"Protoceratops weighed about as much as a big sheep.",theri:"Therizinosaurus may have had the longest claws of any land animal ever!",ovi:"Oviraptor was about as long as a grown-up is tall."};
   const voiceLines=()=>[LINES,NAMES,BIG].reduce((a,o)=>a.concat(Object.keys(o).map(k=>o[k])),[]);
 
   // ---------- small helpers ----------
@@ -43,8 +43,10 @@ const DinoPark=(()=>{
   const asp=id=>{try{const a=DinoArt.aspect(id);if(a>0)return a;}catch(e){}return 1.8;};
   const mine=id=>DinoS().dinos[id];
   function save_(){const s=DinoS();let p=s.park;if(!p||typeof p!=="object"||Array.isArray(p))p=s.park={};
-    if(typeof p.day!=="string")p.day="";if(typeof p.gems!=="number")p.gems=0;
+    if(typeof p.day!=="string")p.day="";if(!(p.gems>=0&&p.gems<=GEMS))p.gems=0;
     const d=new Date(),day=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(p.day!==day){p.day=day;p.gems=0;}return p;}
+  // counts from an odd save: whole, never below nothing (the tricks and the egg wait for exact numbers)
+  function mend(){WCV.dinos.list.forEach(d=>{const x=mine(d.id);["fed","pets"].forEach(k=>{x[k]=isFinite(x[k])?Math.max(0,Math.floor(x[k])):0;});});}
   const facts=id=>(WCV.dinos.facts||{})[id]||{},metres=id=>{const f=facts(id),z=SIZE[id];return[+f.lengthM||z[0],+f.heightM||z[1]];};
   const after=(s,f)=>S.jobs.push({t:s,f}),later=(s,f)=>S.jobs.push({t:s,f,feed:1}); // later: part of a feeding, dropped if he taps Done
   // a prop drawn once into a small canvas: plants stand by the dozen, so none is drawn as shapes every frame
@@ -65,11 +67,19 @@ const DinoPark=(()=>{
   // ---------- the lie of the land ----------
   const yAt=d=>lerp(S.G,S.bot,d),zAt=d=>.66+.42*d;
   function layout(W,H){
-    const old=S.WW;S.W=W;S.H=H;S.U=Math.min(H,W*1.05);S.WW=Math.round(Math.max(W*2.5,S.U*2.5));S.G=Math.round(H*(W>H?.47:.5));S.bot=H-(H<560?74:104);S.spr={};S.night_=null;
-    if(old&&old!==S.WW){const k=S.WW/old;S.cam*=k;S.as.forEach(a=>{a.x*=k;if(a.go)a.go.x*=k;});S.items.forEach(i=>i.x*=k);S.clouds.forEach(q=>q.x*=k);}
+    const old=S.WW;S.trayH=innerWidth<=560?150:186;wipe();S.W=W;S.H=H;S.U=Math.min(H,W*1.05);S.WW=Math.round(Math.max(W*2.5,S.U*2.5));S.G=Math.round(H*(W>H?.47:.5));S.bot=H-(H<560?74:104);
+    if(old&&old!==S.WW){const k=S.WW/old;S.cam*=k;S.as.forEach(a=>{a.x*=k;if(a.st&&a.st.k==="go")a.st.x*=k;});S.items.forEach(i=>i.x*=k);S.clouds.forEach(q=>q.x*=k);}
     S.cam=clamp(S.cam,0,S.WW-W);
+    S.as.forEach(a=>{const q=dry(a,a.x,a.d);a.x=q[0];a.d=q[1];});
+    if(S.feed){const a=S.feed.a,q=feedSpot(a);if(a.st&&a.st.k==="go"){a.st.x=q[0];a.st.d=q[1];}else{a.x=q[0];a.d=q[1];}} // the iPad turned: it still stands above the bags
     if(S.mode==="size")sizeLay();
   }
+  function wipe(){Object.keys(S.spr).forEach(k=>K.zero(S.spr[k].c));S.spr={};}
+  /* Nobody stands on the pond. pool(a) is its rim for an animal this wide: [x,d,half width in px,half depth]; wet() is under 1
+     inside it; dry() is the nearest place on the rim. */
+  const pool=a=>{const p=S.pond;return[p.x*S.WW,p.d,p.w*S.U*1.6+hOf(a)*asp(a.id)*.2*zAt(p.d),p.h*.72+.03];};
+  const wet=(a,x,d)=>{const q=pool(a);return Math.hypot((x-q[0])/q[2],(d-q[1])/q[3]);};
+  function dry(a,x,d){const k=wet(a,x,d);if(k>=1)return[x,d];const q=pool(a);return k<.05?[q[0],q[1]+q[3]]:[q[0]+(x-q[0])/k,q[1]+(d-q[1])/k];}
   function plant(){
     const T=(n,x,d,h)=>({n,x,d,h,tree:h>.3,wob:0,grow:1,left:3});
     S.plants=[T("conifer",.035,.02,.62),T("cycad",.1,.14,.32),T("conifer",.2,.0,.7),T("ginkgo",.31,.05,.52),T("conifer",.4,.0,.56),T("cycad",.63,.08,.34),T("ginkgo",.72,.02,.56),T("conifer",.8,.0,.68),T("cycad",.9,.12,.33),T("conifer",.97,.03,.6),
@@ -84,7 +94,7 @@ const DinoPark=(()=>{
     const a={id,baby:!!baby,x:(i+.5)/n*S.WW,d:baby?.6:.2+.62*((i*.618)%1),dir:i%2?1:-1,face:1,t0:i*1.7,st:null,sel:0,shake:0,spin:0,hop:0,m};a.face=a.dir;return a;}
   const hOf=a=>{const h=Math.min(a.m.h*S.U,S.U*.66/asp(a.id));return Math.max(a.baby?h*.4:h,S.U*.07);},sizeOf=a=>hOf(a)*zAt(a.d)*(a.pop==null?1:a.pop)*(a.big||1);
   function doing(a,pose,t,o){a.st=Object.assign({k:"do",pose,t},o||{});}
-  function go(a,x,d,o){const w=hOf(a)*asp(a.id)*.4;a.st=Object.assign({k:"go",x:clamp(x,w,S.WW-w),d:clamp(d,.06,S.mode==="feed"&&a!==S.feed.a?.32:1),t:16},o||{});}
+  function go(a,x,d,o){const w=hOf(a)*asp(a.id)*.4;const q=dry(a,clamp(x,w,S.WW-w),clamp(d,.06,S.mode==="feed"&&a!==S.feed.a?.32:1));a.st=Object.assign({k:"go",x:q[0],d:q[1],t:16},o||{});}
   const seen=a=>{const w=sizeOf(a)*asp(a.id)*.5;return a.x+w>S.cam&&a.x-w<S.cam+S.W;};
   // the wild ones call now and then, never all at once
   function call(a,mood){if(S.quiet>0||!seen(a)||S.mode!=="live")return;S.quiet=7;voice(a.id,mood);}
@@ -122,24 +132,34 @@ const DinoPark=(()=>{
   // T. rex and Triceratops: nose to nose, a roar, a stamp... and then they just play
   function standoff(){
     const a=S.as.find(x=>x.id==="trex"&&!x.baby),b=S.as.find(x=>x.id==="tri"&&!x.baby);if(!a||!b||!free(a)||!free(b)||night())return false;
-    const mid=clamp((a.x+b.x)/2,S.U*.6,S.WW-S.U*.6),s=a.x<b.x?1:-1,ra=hOf(a)*asp("trex")*.5,rb=hOf(b)*asp("tri")*.5;let n=0;S.duel=1;
-    const quit=()=>{S.duel=0;S.duelT=rnd(50,80);},ready=()=>{if(++n<2)return;a.dir=s;b.dir=-s;
+    const mid=clamp((a.x+b.x)/2,S.U*.6,S.WW-S.U*.6),s=a.x<b.x?1:-1,ra=hOf(a)*asp("trex")*.5,rb=hOf(b)*asp("tri")*.5;let n=0;S.duel={a,b};
+    const quit=()=>callOff(),ready=()=>{if(++n<2)return;a.dir=s;b.dir=-s;
       doing(a,"roar",1.8,{busy:1,end:()=>{doing(a,"idle",2.2,{busy:1});doing(b,"power",1.7,{busy:1,tick:()=>puff(b.x,b.d,"#d9c39a",3),end:()=>{
         doing(b,"happy",2.6,{end:quit});doing(a,"happy",2.6);hop(a);hop(b);hearts(a,4);hearts(b,4);call(b,"happy");if(seen(a)&&!S.saidDuel){S.saidDuel=1;K.say(LINES.friends);}}});}});call(a,"roar");doing(b,"idle",2,{busy:1});};
-    go(a,mid-s*(ra+S.U*.03),.6,{busy:1,then:()=>{a.dir=s;doing(a,"idle",9,{busy:1,end:quit});ready();}});go(b,mid+s*(rb+S.U*.03),.6,{busy:1,then:()=>{b.dir=-s;doing(b,"idle",9,{busy:1});ready();}});return true;
+    go(a,mid-s*(ra+S.U*.03),.74,{busy:1,then:()=>{a.dir=s;doing(a,"idle",9,{busy:1,end:quit});ready();}});go(b,mid+s*(rb+S.U*.03),.74,{busy:1,then:()=>{b.dir=-s;doing(b,"idle",9,{busy:1});ready();}});return true;
   }
+  // over, or one of the two (x) is wanted for something else: the other stops waiting for it
+  function callOff(x){const q=S.duel;if(!q||(x&&x!==q.a&&x!==q.b))return;S.duel=0;S.duelT=rnd(50,80);[q.a,q.b].forEach(o=>{if(o!==x&&o.st&&o.st.busy)doing(o,"happy",1.2);});}
   function step(a,dt){
     a.shake=Math.max(0,a.shake-dt);a.spin=Math.max(0,a.spin-dt);a.hop=Math.max(0,a.hop-dt);if(a.pop!=null&&a.pop<1)a.pop=Math.min(1,a.pop+dt*1.4);
     const near_=S.feed&&S.feed.a===a?Math.max(1,Math.min(.36*S.U,.62*S.W/asp(a.id))/(hOf(a)*zAt(a.d))):1;a.big=lerp(a.big||1,near_,Math.min(1,dt*3));if(Math.abs(a.big-1)<.01&&near_===1)a.big=1;
     a.face+=clamp(a.dir-a.face,-dt*9,dt*9);a.v=0;if(a.hold)return;
     const s=a.st;if(!s)return think(a);s.t-=dt;
     if(s.k==="do"){if(s.tick&&(s.n=(s.n||0)+dt)>.6){s.n=0;s.tick();}if(s.t<=0){a.st=null;if(s.end)s.end();if(!a.st)think(a);}return;}
-    if(s.track){const p=s.track();s.x=p[0];s.d=p[1];}
+    if(s.track){const p=s.track(),q=dry(a,p[0],p[1]);s.x=q[0];s.d=q[1];}
     const D=S.bot-S.G,dx=s.x-a.x,dy=(s.d-a.d)*D,r=Math.hypot(dx,dy*1.6),v=a.m.v*S.U*zAt(a.d)*(s.run?2.5:s.slow?.75:1)*(a.baby?1.25:1),m=v*dt;
     if(Math.abs(dx)>6)a.dir=dx>0?1:-1;
     if(r<=Math.max(m,3)||s.t<=0){a.st=null;if(s.then)s.then();if(!a.st)think(a);return;}
-    a.v=v;a.x+=dx/r*m;a.d+=(dy*1.6/r*m)/1.6/D;
+    a.v=v;const nx=a.x+dx/r*m,nd=a.d+dy/r*m/D;if(wet(a,nx,nd)<.999)round(a,s,m,D);else{a.x=nx;a.d=nd;}
     if(s.run&&(a.dust=(a.dust||0)+dt)>.22){a.dust=0;puff(a.x-a.dir*hOf(a)*.4,a.d,S.rain>0?"#bfe6ff":"rgba(217,195,154,.8)",1);}
+  }
+
+  // the pond is in the way: along its rim, the short way to where it is going (or straight out, if it is in it)
+  function round(a,s,m,D){
+    const q=pool(a);if(wet(a,a.x,a.d)<.97){const o=dry(a,a.x,a.d),x=o[0]-a.x,y=(o[1]-a.d)*D,l=Math.hypot(x,y)||1,k=Math.min(1,m/l);a.x+=x*k;a.d+=y*k/D;return;}
+    const th=Math.atan2((a.d-q[1])/q[3],(a.x-q[0])/q[2]),to=Math.atan2((s.d-q[1])/q[3],(s.x-q[0])/q[2]);let df=to-th;if(df>Math.PI)df-=Math.PI*2;if(df<-Math.PI)df+=Math.PI*2;
+    const w=clamp(df,-1,1)<0?-1:1,n=th+w*Math.min(Math.abs(df),m/Math.max(8,Math.hypot(q[2]*Math.sin(th),q[3]*D*Math.cos(th)))),x=q[0]+q[2]*Math.cos(n);
+    if(Math.abs(x-a.x)>.3)a.dir=x>a.x?1:-1;a.x=x;a.d=q[1]+q[3]*Math.sin(n);
   }
 
   // ---------- little effects (world x, depth) ----------
@@ -151,7 +171,7 @@ const DinoPark=(()=>{
   const box=a=>({x:a.x-S.cam,y:yAt(a.d),h:sizeOf(a)});
   function headOf(a,pose){const b=box(a);try{const m=DinoArt.mouth(a.id,{x:b.x,y:b.y,h:b.h,t:S.t+a.t0,pose:pose||poseOf(a),dir:a.dir,paint:paintOf(a)});if(m&&isFinite(m.x)&&isFinite(m.y))return m;}catch(e){}
     return{x:b.x+a.dir*b.h*asp(a.id)*.42,y:b.y-b.h*.72};}
-  const paintOf=a=>a.baby?{c:((mine(a.id).paint.c||0)+3)%8,p:mine(a.id).paint.p||0}:mine(a.id).paint;
+  const paintId=(id,k)=>{const q=mine(id).paint||{};return{c:(((q.c|0)+(k||0))%8+8)%8,p:((q.p|0)%4+4)%4};},paintOf=a=>paintId(a.id,a.baby?3:0);
   const poseOf=a=>a.hold==="pet"?"happy":a.spin>0?"happy":a.st&&a.st.k==="go"?(a.v?(a.st.run?"run":"walk"):"idle"):a.st?a.st.pose:"idle";
 
   // ---------- drawing ----------
@@ -276,7 +296,7 @@ const DinoPark=(()=>{
   const eats=(a,kind)=>{const d=K.dino(a.id).diet;return d==="both"||d===kind||(kind!=="plants"&&d==="meat"&&kind!=="both");};
   function snack(a,i){i.gone=1;a.bed=0;doing(a,"eat",1.6,{end:()=>doing(a,"happy",1)});sfx("munch");voice(a.id,"eat");hearts(a,3);crumbs(a);}
   function crumbs(a){const p=headOf(a,"eat");for(let i=0;i<9;i++)S.fx.add({x:p.x,y:p.y,vx:rnd(-90,90),vy:rnd(-130,-20),g:420,life:.7,size:7,shape:"chip",color:pick(["#7fbf5a","#e0b25c","#c96f4a"])});}
-  function drop(p,kind){const meat=kind==="fish",art=meat?"fish":pick(["berry","leaf"]);if(S.items.filter(i=>i.k==="food").length>=5)return;
+  function drop(p,kind){const meat=kind==="fish",art=meat?"fish":p.n==="ginkgo"?"leaf":"cone";if(S.items.filter(i=>i.k==="food").length>=5)return;
     S.items.push({k:"food",art,meat,x:p.x*S.WW+rnd(-.08,.08)*S.U,d:clamp(p.d+rnd(.12,.3),0,1),z:meat?10:p.h*S.U*.7,vx:rnd(-.1,.1)*S.U*(meat?6:1),vd:0,vz:meat?S.U*.8:0,r:S.U*.036,rot:0,life:40});}
 
   // ---------- his hands ----------
@@ -291,8 +311,10 @@ const DinoPark=(()=>{
     const vh=S.U*.27;if(Math.abs(x-volX())<vh*.6&&y<S.G+10&&y>S.G-vh*1.05)return{k:"volcano"};
     return y<S.G*.8?{k:"sky"}:{k:"ground"};
   }
+  // a sheet of bags or How big? opens under a finger that is still down: what it held is let go
+  function dropHold(){const h=S.hold;S.hold=null;S.pan=0;if(!h||!h.o)return;if(h.k==="item")h.o.drag=0;if(h.o.hold){h.o.hold=null;h.pet=0;}}
   function down(x,y){
-    S.ghostOff&&S.ghostOff();S.pan=0;const h=S.hold=Object.assign(hit(x,y),{x0:x,y0:y,x,y,t0:S.t,far:0,vx:0,vy:0,t:0});S.look=S.feed?S.look:null;S.vc=0;
+    S.pan=0;const h=S.hold=Object.assign(hit(x,y),{x0:x,y0:y,x,y,t0:S.t,far:0,vx:0,vy:0,t:0});S.look=S.feed?S.look:null;S.vc=0;
     if(S.mode==="size")return;
     if(h.k==="item"){const i=h.o;i.drag=1;i.by=null;i.z0=0;sfx("pop");i.vx=i.vz=i.vd=0;}
     if(h.k==="dino"&&S.feed&&S.feed.a===h.o){h.k="hungry";}
@@ -302,7 +324,7 @@ const DinoPark=(()=>{
     if(S.mode==="size"){if(h.far>8){S.z.cx-=dx/S.z.k;S.z.free=1;}return;}
     if(h.k==="item"){const i=h.o;i.x=x+S.cam;const gy=clamp(y+i.r,S.G+8,S.bot);i.d=clamp((gy-S.G)/(S.bot-S.G),.05,1);i.z=Math.max(0,gy-y-i.r);if(i.k==="food"){S.as.forEach(a=>{if(free(a)||a.baby){const m=headOf(a);if(Math.hypot(m.x-x,m.y-y)<S.U*.35&&a.st&&a.st.pose!=="sleep"&&a.st.k==="do")a.dir=m.x<x===(a.dir>0)?a.dir:-a.dir;}});}return;}
     if(h.k==="dino"){const a=h.o,b=box(a),w=Math.max(80,b.h*asp(a.id));
-      if(h.far>26&&!a.hold&&!S.feed){a.hold="pet";h.pet=1;h.beat=0;if(S.pets.indexOf(a.id)<0){S.pets.push(a.id);}a.st=null;}
+      if(h.far>26&&!a.hold&&!S.feed){callOff(a);a.hold="pet";h.pet=1;h.beat=0;if(S.pets.indexOf(a.id)<0){S.pets.push(a.id);}a.st=null;}
       if(h.pet){h.beat+=Math.hypot(dx,dy);if(h.beat>70){h.beat=0;h.n=(h.n||0)+1;hearts(a,1);if(h.n%4===1)voice(a.id,"sleepy");}
         if(Math.abs(x-b.x)>w*.62||y<b.y-b.h*1.25||y>b.y+40){letGo(h);h.k="ground";S.pan=1;}return;}
       if(!S.feed)return;}
@@ -313,7 +335,7 @@ const DinoPark=(()=>{
     const h=S.hold;S.hold=null;if(!h)return;const tap=h.far<14;
     if(S.mode==="size"){if(tap)sizeTap(x,y);return;}
     if(h.k==="item"){const i=h.o;i.drag=0;
-      if(i.k==="food"){const a=S.as.filter(a=>!a.hold).find(a=>{const m=headOf(a),b=box(a);return Math.hypot(m.x-x,m.y-y)<Math.max(70,b.h*.4);});
+      if(i.k==="food"){const a=S.as.filter(a=>!a.hold&&!(S.feed&&S.feed.a===a)).find(a=>{const m=headOf(a),b=box(a);return Math.hypot(m.x-x,m.y-y)<Math.max(70,b.h*.4);});
         if(a){if(eats(a,i.meat?"meat":"plants"))return snack(a,i);a.shake=.9;voice(a.id,"sleepy");K.say(LINES[i.meat?"plants":"meat"]);i.vx=-a.dir*S.U*.2;}
         return;}
       const v=S.U*1.5;i.vx=clamp(h.vx,-v,v)*1.05;i.vz=clamp(-h.vy,0,v)*.8+(tap?S.U*.5:0);i.vd=clamp(h.vy>0?h.vy/S.U*.6:-.12,-.4,.8);if(tap)i.vx=rnd(-.3,.3)*S.U;sfx("whoosh");if(!night()||Math.abs(i.vx)>S.U*.2)chase(i);return;}
@@ -327,7 +349,7 @@ const DinoPark=(()=>{
   }
   function choose(a){if(S.feed)return;S.sel=a;a.sel=9;card();}
   function poke(a){
-    if(S.feed)return hop(a);const slept=a.st&&a.st.pose==="sleep";a.bed=0;a.chasing=0;hop(a);hearts(a,5);voice(a.id,slept?"sleepy":"happy");
+    if(S.feed)return hop(a);callOff(a);const slept=a.st&&a.st.pose==="sleep";a.bed=0;a.chasing=0;hop(a);hearts(a,5);voice(a.id,slept?"sleepy":"happy");
     doing(a,slept?"idle":"happy",1.8);if(S.sel!==a&&!a.baby){const w=NAMES[a.id];after(.5,()=>{if(S.sel===a)K.say(w);});}choose(a);
   }
   function rain(q){q.pop=1;if(q.rain>0)return;q.rain=9;sfx("splash");if(!S.saidRain){S.saidRain=1;K.say(LINES.rain);}S.as.forEach(a=>{if(free(a)&&!night()&&Math.abs(a.x-S.cam-q.sx)<S.U*.7)after(rnd(.4,2),()=>{if(free(a))ACTS.splash(a);});});}
@@ -341,11 +363,11 @@ const DinoPark=(()=>{
     const el=S.ui.card,a=S.sel;if(!a||a.baby||S.mode!=="live"){el.innerHTML="";el.classList.remove("on");return;}
     const n=mine(a.id).fed,lv=Math.min(3,Math.floor(n/3));let h="";for(let i=0;i<3;i++)h+=`<i class="${n>=9||i<n%3?"on":""}">\u2665</i>`;
     el.innerHTML=`<span class="dnp-hearts" aria-label="${n} feeds">${h}</span>`+TRICKS.map((t,i)=>`<button class="dnp-trick${n>=t.at?"":" no"}" data-trick="${t.id}" aria-label="${t.name}">${n>=t.at?t.icon+"<b>"+t.name+"</b>":"\u{1F512}"}</button>`).join("");el.dataset.lv=lv;el.classList.add("on");
-    el.querySelectorAll("[data-trick]").forEach(b=>b.onclick=()=>{a.sel=9;if(b.classList.contains("no")){a.shake=.5;sfx("bonk");feedMode(a);return;}trick(a,b.dataset.trick);});
+    el.querySelectorAll("[data-trick]").forEach(b=>b.onclick=()=>{a.sel=9;if(b.classList.contains("no")){a.shake=.5;sfx("bonk");feedMode(a);return;}if(S.t<(a.trT||0))return;trick(a,b.dataset.trick);});
   }
   function trick(a,k){
-    a.bed=0;a.last=k;if(k==="spin"){doing(a,"happy",1.4,{busy:1});a.spin=1.33;sfx("whoosh");after(1.3,()=>{hearts(a,3);sfx("sparkle");});}
-    if(k==="dance"){doing(a,"happy",2.6,{busy:1});for(let i=0;i<6;i++)after(i*.4,()=>{hop(a);a.dir*=-1;after(.36,()=>{sfx("bigstep");puff(a.x,a.d,"#d9c39a",5);});});}
+    callOff(a);a.trT=S.t+(k==="dance"?2.6:1.5);a.bed=0;a.last=k;if(k==="spin"){doing(a,"happy",1.4,{busy:1});a.spin=1.33;sfx("whoosh");after(1.3,()=>{hearts(a,3);sfx("sparkle");});}
+    if(k==="dance"){doing(a,"happy",2.6,{busy:1});for(let i=0;i<6;i++)after(i*.4,()=>{if(S.feed&&S.feed.a===a&&!S.feed.done)return;hop(a);a.dir*=-1;after(.36,()=>{sfx("bigstep");puff(a.x,a.d,"#d9c39a",5);});});}
     if(k==="roar"){doing(a,"roar",1.8,{busy:1});voice(a.id,"roar");after(.3,()=>{const p=headOf(a);for(let i=0;i<3;i++)after(i*.22,()=>S.fx.add({x:p.x,y:p.y,shape:"ring",size:40+i*22,color:"#fff",life:.7}));S.as.forEach(b=>{if(b!==a&&(free(b)||b.baby)&&seen(b)){b.dir=b.x<a.x?1:-1;hop(b);}});});}
   }
 
@@ -353,29 +375,38 @@ const DinoPark=(()=>{
   // the picture must be the thing itself (a cone, not its whole tree)
   const PIC={cone:1,moss:1,nut:1,stem:1,frond:1,bud:1};
   function foods(){const f=(WCV.dinos.foods||[]).filter(x=>x&&x.w&&x.art).map(x=>PIC[x.w]?Object.assign({},x,{art:x.w}):x);return f.length>=4?f:FOODS;}
-  const fits=(id,f)=>{const d=K.dino(id).diet;return f.kind==="both"||d==="both"||(d==="plants")===(f.kind==="plants");};
+  // what each could eat, less what we have no good reason to think it did: no flowering plants (nut, bud) in the Jurassic, tall ones
+  // ate no moss, few signs of fish for the two hunters of dry land, and no eggs for anyone (his hatch, and Oviraptor was no thief)
+  const NOT={steg:"nut bud",diplo:"nut bud",brachi:"nut bud moss",theri:"moss",trex:"egg",allo:"egg fish",raptor:"egg fish",ovi:"egg bone"};
+  const can=(id,f)=>{const d=K.dino(id).diet;return f.kind==="both"||d==="both"||(d==="plants")===(f.kind==="plants");},
+    fits=(id,f)=>can(id,f)&&(NOT[id]||"").split(" ").indexOf(f.w)<0;
+  // pictures two words would fit (a frond is a leaf, a cut of meat has its bone): never in the same three bags
+  const TWIN=["fern frond","leaf frond","leaf fern","leaf bud","stem bud","leaf stem","meat bone"],twin=(a,b)=>TWIN.indexOf(a+" "+b)>=0||TWIN.indexOf(b+" "+a)>=0;
   // three bags: what it wants, a word that looks like it, and another (now and then food it could never eat)
   function deal(id){
     const all=foods();let tier=3;try{tier=currentTier();}catch(e){}
-    let ok=all.filter(f=>fits(id,f)&&S.ate.indexOf(f.w)<0);if(!ok.length){S.ate=[];ok=all.filter(f=>fits(id,f));}
-    const easy=ok.filter(f=>(f.t||3)<=tier+1);const want=pick(easy.length?easy:ok);S.ate.push(want.w);if(S.ate.length>5)S.ate.shift();
+    // words up to one level above his; with fewer than two, the easiest two. Not the same again while there is another
+    const ok=all.filter(f=>fits(id,f)).sort((a,b)=>(a.t||3)-(b.t||3)),easy=ok.filter((f,i)=>i<2||(f.t||3)<=tier+1);let fresh=easy.filter(f=>S.ate.indexOf(f.w)<0);
+    if(!fresh.length){const last=S.ate[S.ate.length-1];S.ate=[];fresh=easy.filter(f=>f.w!==last);}const want=pick(fresh.length?fresh:easy);S.ate.push(want.w);if(S.ate.length>5)S.ate.shift();
     const like=f=>{let n=0;if(f.w[0]===want.w[0])n+=3;if(f.w[f.w.length-1]===want.w[want.w.length-1])n+=1;if((want.look||[]).indexOf(f.w)>=0)n+=3;for(const ch of f.w)if(want.w.indexOf(ch)>=0)n+=.4;if(f.w.length===want.w.length)n+=.5;return n+Math.random()*1.6;};
-    const rest=all.filter(f=>f.w!==want.w&&f.art!==want.art).sort((a,b)=>like(b)-like(a)),a=rest[0],odd=rest.filter(f=>f!==a&&!fits(id,f)),b=Math.random()<.4&&odd.length?odd[0]:rest.filter(f=>f!==a&&f.art!==a.art)[0]||rest[1];
+    const rest=all.filter(f=>f.w!==want.w&&f.art!==want.art&&!twin(f.w,want.w)).sort((a,b)=>like(b)-like(a)),a=rest[0],odd=rest.filter(f=>f!==a&&!can(id,f)),b=Math.random()<.4&&odd.length?odd[0]:rest.filter(f=>f!==a&&f.art!==a.art)[0]||rest[1];
     return{want,bags:[want,a,b].filter(Boolean).sort(()=>Math.random()-.5)};
   }
   function hungriest(){const v=S.as.filter(a=>!a.baby),x=S.cam+S.W/2;return v.sort((a,b)=>(a.full||0)-(b.full||0)||Math.abs(a.x-x)-Math.abs(b.x-x))[0];}
   function feedMode(a){
-    if(S.mode!=="live")return;a=a&&!a.baby?a:S.sel&&!S.sel.baby?S.sel:hungriest();if(!a)return;S.sel=null;S.mode="feed";S.as.forEach(b=>{b.chasing=0;});ui();
+    if(S.mode!=="live")return;a=a&&!a.baby?a:S.sel&&!S.sel.baby?S.sel:hungriest();if(!a)return;dropHold();callOff(a);tutDone();S.sel=null;S.mode="feed";S.as.forEach(b=>{b.chasing=0;});ui();
     serve(a,true);
   }
+  // it comes to the front, above the tray, beside the pond and not in it
+  function feedSpot(a){const dd=clamp((S.H-S.trayH-26-S.G)/(S.bot-S.G),.25,1),w=hOf(a)*asp(a.id)*.4,px=S.pond.x*S.WW,x0=clamp(a.x,S.cam+S.W*.2,S.cam+S.W*.8);
+    return[clamp(Math.abs(x0-px)<S.U*.42?px+(x0<px?-1:1)*S.U*.42:x0,w+20,S.WW-w-20),dd];}
   function serve(a,first){
-    a.bed=0;a.hold=null;const d=deal(a.id),tray=S.trayH;S.feed={a,want:d.want,bags:d.bags,miss:0,t0:0,show:0,pop:0,held:null,done:0};
+    a.bed=0;a.hold=null;const d=deal(a.id);S.feed={a,want:d.want,bags:d.bags,miss:0,t0:0,show:0,pop:0,held:null,done:0};
     a.full=(a.full||0)+1;
-    // it comes to the front, above the tray, head to the open side
-    const dd=clamp((S.H-tray-26-S.G)/(S.bot-S.G),.25,1),w=hOf(a)*asp(a.id)*.4,px=S.pond.x*S.WW,x0=clamp(a.x,S.cam+S.W*.2,S.cam+S.W*.8),x=clamp(Math.abs(x0-px)<S.U*.42?px+(x0<px?-1:1)*S.U*.42:x0,w+20,S.WW-w-20); // beside the pond, not in it
+    const spot=feedSpot(a),x=spot[0],dd=spot[1];
     S.look=()=>a.x-S.W*(a.dir>0?.42:.58);S.lookT=null;
     S.as.forEach(b=>{if(b!==a&&b.d>dd-.12&&Math.abs(b.x-x)<S.U){go(b,b.x+(b.x<x?-1:1)*rnd(.3,.6)*S.U,rnd(.08,.28));}});
-    go(a,x,dd,{run:1,t:5,busy:1,then:()=>{const f=S.feed;if(!f||f.a!==a)return;doing(a,"idle",1e9,{busy:1});a.dir=a.x>S.WW-S.W*.5?-1:1;f.show=1;f.t0=performance.now();voice(a.id,"happy");sfx("pop");bags();
+    go(a,x,dd,{run:1,t:5,busy:1,then:()=>{const f=S.feed;if(!f||f.a!==a)return;doing(a,"idle",1e9,{busy:1});a.dir=a.x>S.WW-S.W*.5?-1:1;f.show=1;f.t0=S.t;voice(a.id,"happy");sfx("pop");bags();
       const tut=!DinoS().tut.parkFeed;if(tut){K.say(LINES.drag);S.ghost={t:0,at:()=>{const b=S.feed&&S.ui.tray.querySelector(".dnp-bag"),m=S.feed&&headOf(S.feed.a);if(!b||S.feed.drag)return null;const r=b.getBoundingClientRect(),o=S.cv.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+10,m.x,m.y];}};}else if(first)K.say(LINES.feed);}});
   }
   function bags(){
@@ -384,9 +415,9 @@ const DinoPark=(()=>{
       let id=null,x0=0,y0=0,far=0;const set=(x,y)=>{b.style.transform=x||y?`translate(${x}px,${y}px) rotate(${clamp(x*.03,-9,9)}deg) scale(1.06)`:"";};
       b.style.touchAction="none";
       b.addEventListener("pointerdown",e=>{if(id!=null||!S.feed||S.feed.done||b.classList.contains("open"))return;id=e.pointerId;try{b.setPointerCapture(id);}catch(x){}x0=e.clientX;y0=e.clientY;far=0;b.style.animation="none";b.classList.add("drag");S.feed.drag=1;sfx("pop");e.preventDefault();});
-      b.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;far=Math.max(far,Math.hypot(e.clientX-x0,e.clientY-y0));set(e.clientX-x0,e.clientY-y0);const o=S.cv.getBoundingClientRect(),m=headOf(S.feed.a);S.feed.near=Math.hypot(e.clientX-o.left-m.x,e.clientY-o.top-m.y)<S.U*.2;});
+      b.addEventListener("pointermove",e=>{if(e.pointerId!==id||!S||!S.feed)return;far=Math.max(far,Math.hypot(e.clientX-x0,e.clientY-y0));set(e.clientX-x0,e.clientY-y0);const o=S.cv.getBoundingClientRect(),m=headOf(S.feed.a);S.feed.near=Math.hypot(e.clientX-o.left-m.x,e.clientY-o.top-m.y)<S.U*.2;});
       const end=e=>{if(e.pointerId!==id)return;id=null;b.classList.remove("drag");if(!S||!S.feed)return;S.feed.drag=0;const o=S.cv.getBoundingClientRect(),x=e.clientX-o.left,y=e.clientY-o.top,q=box(S.feed.a),m=headOf(S.feed.a);
-        if(far<12){hold(b);set(0,0);return;}
+        if(far<12){set(0,0);if(e.type==="pointerup"&&!S.feed.done)hold(b);return;}
         const on=Math.hypot(x-m.x,y-m.y)<Math.max(100,q.h*.4)||(Math.abs(x-q.x)<q.h*asp(S.feed.a.id)*.5&&y<q.y&&y>q.y-q.h);
         if(on&&e.type==="pointerup")give(b);else set(0,0);};
       b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
@@ -398,9 +429,9 @@ const DinoPark=(()=>{
   function give(b){
     const f=S.feed;if(!f||f.done||b.classList.contains("open"))return;const w=b.dataset.w,food=f.bags.find(x=>x.w===w),a=f.a,ok=w===f.want.w,m=headOf(a);f.held=null;f.near=0;S.ghost=null;
     if(!ok){f.miss++;K.rec(f.want.w,false,f.miss,{confused:food.w});open_(b,food);sfx("spray");a.shake=1.1;voice(a.id,"sleepy");K.sayWord(food.w);
-      const odd=!fits(a.id,food);later(1.1,()=>{if(S.feed===f)K.say(odd?LINES[food.kind==="plants"?"meat":"plants"]:LINES.nope);});
+      const odd=!can(a.id,food);later(1.1,()=>{if(S.feed===f)K.say(odd?LINES[food.kind==="plants"?"meat":"plants"]:LINES.nope);});
       if(f.miss>=2){const g=S.ui.tray.querySelector(`[data-w="${f.want.w}"]`);if(g)g.classList.add("hint");}return;}
-    f.done=1;const first=f.miss===0,s=mine(a.id),p=save_();K.rec(w,true,f.miss,{ms:performance.now()-f.t0});
+    f.done=1;const first=f.miss===0,s=mine(a.id),p=save_();K.rec(w,true,f.miss,{ms:(S.t-f.t0)*1000});
     const gem=first&&p.gems<GEMS?1:0;p.gems+=gem;s.fed++;DinoS().tut.parkFeed=1;K.readOne(first,gem);S.fedNow++;
     open_(b,food);b.classList.add("right");K.sayWord(w);sfx("pop");
     // the food flies out of the bag and into its mouth
@@ -413,7 +444,7 @@ const DinoPark=(()=>{
   function grew(a,f){
     const n=mine(a.id).fed,t=TRICKS.find(t=>t.at===n);let wait=1.7;
     if(t){wait=3.6;later(.8,()=>{sfx("levelup");trick(a,t.id);S.fx.burst(S.W/2,S.H*.3,22,{shape:"star",size:12,speed:260,colors:["#ffc53d","#fff2b0","#ff8fa3"]});toast_(t.icon+" "+t.name+"!");if(n!==EGG)K.say(LINES.trick);});}
-    else K.say(pick([LINES.yum,LINES.yum2,LINES.yum3]));
+    else K.say(pick(f.miss?[LINES.yum,LINES.yum2]:[LINES.yum,LINES.yum2,LINES.yum3]));
     if(n===EGG){wait=6.4;later(3.8,()=>{family();const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.5;sfx("egg");K.say(LINES.egg);}});}
     if(n===HATCH-1){later(1.9,()=>{const e=S.eggs.find(e=>e.of===a);if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=1.6;sfx("egg");K.say(LINES.crack);}});wait=5;}
     if(n===HATCH){const e=S.eggs.find(e=>e.of===a);wait=7;later(1.9,()=>{if(e){S.look=()=>e.x*S.WW-S.W/2;e.wob=2;}sfx("egg");});later(3.8,()=>{family(e);sfx("levelup");K.say(LINES.hatch);});}
@@ -421,15 +452,15 @@ const DinoPark=(()=>{
   }
   // the eggs and babies his feeding has earned
   function family(from){
-    S.eggs=[];S.as.filter(a=>!a.baby).forEach((a,i)=>{const n=mine(a.id).fed;if(n>=EGG&&n<HATCH)S.eggs.push({egg:1,of:a,x:[.86,.13,.7,.28,.94,.05,.58,.36,.79,.2,.66,.46][i%12],d:.52+(i%3)*.08,wob:0});
-      if(n>=HATCH&&!S.as.find(b=>b.baby&&b.of===a)){const b=actor(a.id,i,12,true);b.of=a;b.x=a.x-a.dir*hOf(a);b.d=clamp(a.d+.08,0,1);if(from){b.x=from.x*S.WW;b.d=from.d;b.pop=.05;doing(b,"happy",2.5);const X=b.x-S.cam;S.fx.burst(X,yAt(b.d)-20,24,{size:9,speed:220,colors:["#fff4d8","#ffe08a","#ff8fa3"]});after(1,()=>{hearts(b,6);voice(b.id,"happy");});}S.as.push(b);}});
+    S.eggs=[];S.as.filter(a=>!a.baby).forEach((a,i)=>{const n=mine(a.id).fed;if(n>=EGG&&n<HATCH)S.eggs.push({egg:1,of:a,x:[.86,.13,.7,.28,.94,.05,.62,.36,.79,.2,.66,.46][i%12],d:.52+(i%3)*.08,wob:0});
+      if(n>=HATCH&&!S.as.find(b=>b.baby&&b.of===a)){const b=actor(a.id,i,12,true);b.of=a;b.x=a.x-a.dir*hOf(a);b.d=clamp(a.d+.08,0,1);if(from){b.x=from.x*S.WW;b.d=from.d;}const q=dry(b,b.x,b.d);b.x=q[0];b.d=q[1];if(from){b.pop=.05;doing(b,"happy",2.5);const X=b.x-S.cam;S.fx.burst(X,yAt(b.d)-20,24,{size:9,speed:220,colors:["#fff4d8","#ffe08a","#ff8fa3"]});after(1,()=>{hearts(b,6);voice(b.id,"happy");});}S.as.push(b);}});
   }
   function toast_(t){const e=S.ui.cheer;e.textContent=t;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");}
   function endFeed(){S.jobs=S.jobs.filter(j=>!j.feed);family();if(S.feed){doing(S.feed.a,"happy",1.2);S.feed=null;}S.ghost=null;S.look=null;S.fly=null;S.ui.tray.classList.remove("on");S.mode="live";ui();}
 
   // ---------- How big? everything in metres, on one line ----------
   function sizeMode(){
-    S.sel=null;S.mode="size";S.hold=null;const ids=S.as.filter(a=>!a.baby).map(a=>a.id).sort((a,b)=>metres(a)[0]-metres(b)[0]);
+    dropHold();S.sel=null;S.mode="size";const ids=S.as.filter(a=>!a.baby).map(a=>a.id).sort((a,b)=>metres(a)[0]-metres(b)[0]);
     let x=1.6;const row=[];let bus=false;const addBus=()=>{row.push({bus:1,x:x+6.1,w:12.2,h:3.1});x+=13.6;bus=true;};
     ids.forEach(id=>{const m=metres(id);if(!bus&&m[0]>7)addBus();row.push({id,x:x+m[0]/2,w:m[0],h:m[1],dir:1});x+=m[0]+Math.max(.7,m[0]*.08);});if(!bus)addBus();
     S.z={row,len:x,k:0,cx:0,t:0,kid:{x:.5,to:.5,hop:0},free:0,pick:null};sizeLay();ui();K.say(LINES.size);sfx("whoosh");
@@ -445,7 +476,7 @@ const DinoPark=(()=>{
     const X=m=>(m-z.cx)*z.k+W/2;
     // a mark every ten feet
     c.strokeStyle="rgba(255,240,210,.45)";c.lineWidth=3;c.beginPath();for(let m=0;m<z.len;m+=3.048){const x=X(m);if(x>-5&&x<W+5){c.moveTo(x,z.y+8);c.lineTo(x,z.y+18);}}c.stroke();
-    repaint(z.row.filter(r=>!r.bus&&X(r.x)+r.w*z.k*.7>0&&X(r.x)-r.w*z.k*.7<W).map(r=>[r,r.id,sizeH(r),z.pick===r&&z.wave>0?"happy":"idle",mine(r.id).paint,"happy",1]));
+    repaint(z.row.filter(r=>!r.bus&&X(r.x)+r.w*z.k*.7>0&&X(r.x)-r.w*z.k*.7<W).map(r=>[r,r.id,sizeH(r),z.pick===r&&z.wave>0?"happy":"idle",paintId(r.id),"happy",1]));
     z.row.forEach(r=>{const x=X(r.x),w=r.w*z.k;if(x+w*.7<0||x-w*.7>W)return;if(r.bus)return busAt(c,x,z.y,w,r.h*z.k);
       const h=sizeH(r),on=z.pick===r;c.fillStyle="rgba(20,30,20,.18)";c.beginPath();c.ellipse(x,z.y,w*.42,Math.max(2,h*.05),0,0,6.3);c.fill();
       if(r.buf){c.save();c.translate(x,z.y);stamp(c,r.buf,h);c.restore();}
@@ -464,9 +495,9 @@ const DinoPark=(()=>{
     [22,100].forEach(q=>{c.fillStyle="#2b2b2b";c.beginPath();c.ellipse(q,-5,6.4,5.4,0,0,6.3);c.fill();c.fillStyle="#cfcfcf";c.beginPath();c.ellipse(q,-5,2.8,2.4,0,0,6.3);c.fill();});c.restore();}
   function sizeTap(x,y){const z=S.z,m=(x-S.W/2)/z.k+z.cx;if(z.t<5){z.t=5;}
     if(Math.abs(m-z.kid.x)*z.k<Math.max(34,.5*z.k)&&y>z.y-1.15*z.k-40&&y<z.y+30){z.kid.hop+=.01;sfx("jump");K.say(LINES.kid);return;}
-    let r=null,bd=1e9;z.row.forEach(q=>{const over=Math.max(0,Math.abs(m-q.x)*z.k-Math.max(30,q.w*z.k/2));if(over<18&&over<bd){bd=over;r=q;}});if(!r||y<z.y-Math.max(90,r.h*z.k*1.3))return;
-    z.pick=r;z.wave=1.8;z.kid.to=r.x-r.w/2-.6;z.all=false;z.go=r.x-.6;z.free=1;ui();if(r.bus){sfx("land");K.say(LINES.bus);}else{voice(r.id,"happy");const id=r.id;after(.5,()=>{if(S.z&&S.z.pick===r)K.say(BIG[id]);});}}
-  function endSize(){S.mode="live";S.z=null;ui();}
+    let r=null,bd=1e9;z.row.forEach(q=>{const over=Math.max(0,Math.abs(m-q.x)*z.k-Math.max(30,q.w*z.k/2));if(over<18&&over<bd){bd=over;r=q;}});if(!r||y<z.y-Math.max(90,r.h*z.k*1.3))return;bigPick(r);}
+  function bigPick(r){const z=S.z;if(z.t<5)z.t=5;z.pick=r;z.wave=1.8;z.kid.to=r.x-r.w/2-.6;z.all=false;z.go=r.x-.6;z.free=1;ui();if(r.bus){sfx("land");K.say(LINES.bus);}else{voice(r.id,"happy");const id=r.id;after(.5,()=>{if(S.z&&S.z.pick===r)K.say(BIG[id]);});}}
+  function endSize(){S.z.row.forEach(r=>{if(r.buf)K.zero(r.buf.cv);});S.mode="live";S.z=null;ui();}
 
   // ---------- the buttons ----------
   function ui(){
@@ -506,7 +537,7 @@ const DinoPark=(()=>{
     const cv=b.querySelector("canvas"),$=s=>b.querySelector(s);
     S={mode:ids.length?"live":"empty",cv,t:0,dt:0,W:0,H:0,U:1,cam:0,vc:0,WW:0,clock:.16,skip:0,as:[],plants:[],items:[],clouds:[],eggs:[],jobs:[],q:[],spr:{},fx:K.parts(saverOn()?90:150),L:{k:1.5},quiet:3,rain:0,bow:0,vt:0,vhot:0,duelT:26,duel:0,ate:[],pets:[],petted:0,fedNow:0,keys:0,feed:null,sel:null,trayH:innerWidth<=560?150:186,
       ui:{card:$(".dnp-card"),foot:$(".dnp-foot"),tray:$(".dnp-tray"),x:$(".dnp-x"),cheer:$(".dnp-cheer")}};
-    plant();save_();
+    plant();save_();mend();
     const me=S,L=K.loop(cv,(c,dt,t,W,H)=>{if(S!==me)return;if(S.mode==="empty")drawEmpty(c,dt,t,W,H);else{draw(c,dt,t,W,H);fly(c,dt);}},{onSize:(W,H)=>{if(S===me)layout(W,H);}});S.L=L;
     for(let i=0;i<5;i++)S.clouds.push({x:(i+.4)*S.WW*.65/5+rnd(-40,40),y:S.G*rnd(.16,.4),s:rnd(.075,.11),v:rnd(3,8),rain:0,pop:0});
     if(!ids.length){S.ui.foot.outerHTML=`<div class="dnp-empty"><button class="dnbtn go">\u{1F9B4} Dig up a dinosaur!</button></div>`;$(".dnp-empty button").onclick=()=>{Sound.sfx.pop();Dino.go("map");};K.say(LINES.empty);
@@ -514,20 +545,25 @@ const DinoPark=(()=>{
     else{
       ids.forEach((id,i)=>{const a=actor(id,i,ids.length);S.as.push(a);});
       // few dinosaurs live close together, so the first view always has one
-      if(ids.length<4)S.as.forEach((a,i)=>{a.x=S.WW/2+(i-(ids.length-1)/2)*S.U*.62;});
+      if(ids.length<4)S.as.forEach((a,i)=>{a.x=S.WW/2+(i-(ids.length-1)/2)*S.U*.62;const q=dry(a,a.x,a.d);a.x=q[0];a.d=q[1];});
       family();S.items.push({k:"ball",x:S.WW*.5+S.U*.1,d:.86,z:0,vx:0,vd:0,vz:0,r:S.U*.036,rot:0});
       const f=S.as.find(a=>a.id===args.focus)||S.as.slice().sort((a,b)=>Math.abs(a.x-S.WW/2)-Math.abs(b.x-S.WW/2))[0];S.cam=clamp(f.x-S.W/2,0,S.WW-S.W);
       if(args.focus===f.id){f.d=.7;doing(f,"happy",2.5);after(.4,()=>{hearts(f,6);voice(f.id,"happy");choose(f);});}
       ui();K.ptr(cv,{down,move,up});S.ui.x.onclick=()=>{Sound.sfx.pop();endFeed();};
       if(!DinoS().tut.park){K.say(LINES.hello);doing(f,"idle",7);S.ghost={t:0,pet:1,at:()=>{if(S.mode!=="live")return null;const q=box(f);return[q.x-q.h*.3,q.y-q.h*.55,q.x+q.h*.3,q.y-q.h*.55];}};}
     }
-    const key=e=>{if(!S||Modes.top()!=="dino")return;const dn=e.type==="keydown",k=e.key.toLowerCase(),lr=/^(arrowleft|a)$/.test(k)?-1:/^(arrowright|d)$/.test(k)?1:0;
-      if(lr){S.keys=dn?lr:0;if(dn&&!S.feed)S.look=null;e.preventDefault();}
+    const key=e=>{if(!S)return;const dn=e.type==="keydown",k=(e.key||"").toLowerCase(),lr=/^(arrowleft|a)$/.test(k)?-1:/^(arrowright|d)$/.test(k)?1:0;
+      if(!dn&&lr===S.keys)S.keys=0; // let go counts even when something opened over the island
+      if(Modes.top()!=="dino"||e.ctrlKey||e.metaKey||e.altKey)return;
+      if(lr){if(dn)S.keys=lr;if(dn&&!S.feed)S.look=null;e.preventDefault();}
       else if(dn&&k===" "&&S.mode==="live"&&!(e.target&&e.target.tagName==="BUTTON")){e.preventDefault();const x=S.cam+S.W/2,a=S.as.slice().sort((p,q)=>Math.abs(p.x-x)-Math.abs(q.x-x))[0];if(a)poke(a);}
+      else if(dn&&k===" "&&S.mode==="size"&&!(e.target&&e.target.tagName==="BUTTON")){e.preventDefault();if(!e.repeat){const w=S.z.row;bigPick(w[(w.indexOf(S.z.pick)+1)%w.length]);}} // space: the next one along
       else if(dn&&S.mode==="feed"&&/^[123]$/.test(k)){const q=S.ui.tray.querySelectorAll(".dnp-bag")[+k-1];if(q&&S.feed&&S.feed.show)give(q);}};
+    const off=()=>{if(S)S.keys=0;};window.addEventListener("blur",off);
     document.addEventListener("keydown",key);document.addEventListener("keyup",key);
     try{DinoSfx.music("park");}catch(e){}
-    return()=>{document.removeEventListener("keydown",key);document.removeEventListener("keyup",key);L.stop();try{DinoSfx.stop();}catch(e){}if(S===me)S=null;};
+    return()=>{document.removeEventListener("keydown",key);document.removeEventListener("keyup",key);window.removeEventListener("blur",off);L.stop();try{DinoSfx.stop();}catch(e){}
+      /* the pictures' memory goes back at once */if(S===me){wipe();S.as.concat(S.z?S.z.row:[]).forEach(a=>{if(a.buf)K.zero(a.buf.cv);});S=null;}};
   }
   function fly(c,dt){const f=S&&S.fly;if(!f||!S.feed)return;f.t+=dt/.45;const m=headOf(S.feed.a,"eat"),k=Math.min(1,f.t);put(c,f.art,lerp(f.x,m.x,k),lerp(f.y,m.y+20,k)-Math.sin(k*Math.PI)*S.U*.12,S.U*.1*(1-.35*k),0);if(k>=1)S.fly=null;}
   // nothing built yet: one egg in its nest, waiting
@@ -535,5 +571,5 @@ const DinoPark=(()=>{
     const h=S.U*.3,y=lerp(S.G,H,.52);S.eggW=Math.max(0,(S.eggW||0)-dt);put(c,"nest",W/2,y,h*.62,0);c.save();c.translate(W/2,y-h*.14);c.rotate(Math.sin(t*(S.eggW>0?26:7))*(S.eggW>0?.14:.05*Math.max(0,Math.sin(t*1.3))));put(c,"egg",0,0,h,0);c.restore();S.fx.draw(c,dt);}
   const title="Your Island";
   Dino.screens.park={title,mount};
-  return{css,voiceLines,title,_S:()=>S,_feed:id=>feedMode(S.as.find(a=>a.id===id)),_live:live,_standoff:standoff,_ACTS:ACTS};
+  return{css,voiceLines,title,_S:()=>S,_feed:id=>feedMode(S.as.find(a=>a.id===id)),_live:live,_standoff:standoff,_ACTS:ACTS,_deal:deal,_wet:a=>wet(a,a.x,a.d)};
 })();

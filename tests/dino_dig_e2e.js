@@ -32,8 +32,8 @@ const {launch,check,waitFor}=require("./lib");
   await p.click('.dnd-tool[data-tool="brush"]');const g0=(await look()).t.share;let mid=0,tink=false;
   for(let i=0;i<120;i++){s=await look();if(s.phase!=="dig")break;if(s.t.share>.3)mid=Math.max(mid,s.t.share);
     if(!tink&&s.t.share>.35){tink=true;const at=await p.evaluate(()=>{const S=DinoDig._S(),b=S.target,k=b.cells.find(k=>S.rockAt[k]<0&&S.clay[k]<.2&&![[0,0]].some(()=>S.rocks.some(r=>r.hp>0&&Math.hypot(r.x-(k%S.gw+.5)*10,r.y-(Math.floor(k/S.gw)+.5)*10)<r.r+20)));return k==null?null:{x:(k%S.gw+.5)*10,y:(Math.floor(k/S.gw)+.5)*10};});
-      if(at){const a=s.t.share;await p.click('.dnd-tool[data-tool="pick"]');await p.mouse.click(s.ox+at.x,s.oy+at.y);const r=await p.evaluate(()=>({n:DinoDig._S().tink,sh:DinoDig._S().target.share}));
-        t.ok(r.n>=1&&r.sh>=a,"the pick on a bone only goes tink, and nothing is lost ("+[r.n,a,r.sh]+")");t.ok(await waitFor(p,()=>DinoDig._S().tool==="brush"),"and the brush comes back by itself");}}
+      if(at){const a=s.t.share;await p.click('.dnd-tool[data-tool="pick"]');await p.mouse.move(s.ox+at.x,s.oy+at.y);await p.mouse.down();await p.waitForTimeout(700);await p.mouse.up();const r=await p.evaluate(()=>({n:DinoDig._S().tink,sh:DinoDig._S().target.share}));
+        t.ok(r.n===1&&r.sh>=a,"the pick on a bone goes tink, once however slow the tap, and nothing is lost ("+[r.n,a,r.sh]+")");t.ok(await waitFor(p,()=>DinoDig._S().tool==="brush"),"and the brush comes back by itself");}}
     const c=s.cell||s.t;await p.mouse.move(s.ox+c.x-45,s.oy+c.y-8);await p.mouse.down();for(let k=0;k<4;k++)await p.mouse.move(s.ox+c.x+(k%2?-45:45),s.oy+c.y+k*6,{steps:8});await p.mouse.up();}
   t.ok(g0<.5&&mid>.3,"brushing uncovers it bit by bit");
   t.ok(await waitFor(p,()=>DinoDig._S().phase!=="dig"),"uncovered, the bone pops up");
@@ -46,6 +46,15 @@ const {launch,check,waitFor}=require("./lib");
   // turning the iPad
   await p.setViewportSize({width:768,height:1024});await p.waitForTimeout(500);
   t.ok(await p.evaluate(()=>{const S=DinoDig._S(),l=S.L;return !l.land&&l.p.x>=0&&l.p.x+l.p.w<=l.W&&l.p.y+l.p.h<=l.ty&&S.bones.every(b=>b.x>0&&b.y>0&&b.x<l.p.w&&b.y<l.p.h);}),"it fits when the iPad is turned");
+  // half brushed, then turned: his brushing is kept
+  const kept=await p.evaluate(()=>{const S=DinoDig._S(),b=S.bones.find(b=>!b.found);b.cells.forEach((k,i)=>{const r=S.rockAt[k];if(r>=0){S.rocks[r].hp=0;S.rockAt.forEach((v,j)=>{if(v===r)S.rockAt[j]=-1;});}if(i<b.cells.length*.5)S.sand[k]=S.clay[k]=0;});S.check=true;return b.w;});
+  await waitFor(p,w=>DinoDig._S().bones.find(b=>b.w===w).share>=.45,{arg:kept});await p.setViewportSize({width:1024,height:768});await p.waitForTimeout(400);
+  const ks=await p.evaluate(w=>DinoDig._S().bones.find(b=>b.w===w).share,kept);t.ok(ks>=.4&&ks<.85,"turning it keeps what he has brushed: "+ks.toFixed(2));
+  // turned while the tag's question is up, with an arrow key held down: the bone still counts, once
+  await p.keyboard.down("ArrowLeft");await p.evaluate(w=>DinoDig._reveal(w),kept);await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wwopt"),{timeout:8000});
+  await p.keyboard.up("ArrowLeft");await p.setViewportSize({width:768,height:1024});await p.waitForTimeout(400);const g2=await p.evaluate(()=>[state.gems,state.wordsRead]);await right();await settled();
+  t.ok(await p.evaluate(([w,g])=>{const S=DinoDig._S(),b=S.bones.find(b=>b.w===w);return b.found&&b.inTray&&DinoS().dinos.trex.bones.join().split(w).length===2&&state.gems===g[0]+1&&state.wordsRead===g[1]+1;},[kept,g2]),"turned during the question: the bone is in the tray, paid and counted once");
+  t.ok(await p.evaluate(()=>!DinoDig._S().keys.l),"a key let go under the question is let go");
   // a surprise
   const gem=await p.evaluate(()=>{const S=DinoDig._S(),o=S.items.find(o=>o.kind==="gem");S.bones.forEach(()=>0);o.cells.forEach(k=>{const r=S.rockAt[k];if(r>=0){S.rocks[r].hp=0;S.rockAt.forEach((v,i)=>{if(v===r)S.rockAt[i]=-1;});}S.sand[k]=S.clay[k]=0;});S.check=true;return{x:o.x,y:o.y,g:state.gems};});
   await waitFor(p,()=>DinoDig._S().items.find(o=>o.kind==="gem").ready);s=await look();await p.mouse.click(s.ox+gem.x,s.oy+gem.y);
@@ -56,15 +65,21 @@ const {launch,check,waitFor}=require("./lib");
   await p.evaluate(()=>{const S=DinoDig._S();DinoDig._reveal(S.bones.find(b=>!b.found).w);});
   await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wwopt"),{timeout:8000});
   await p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq");[...h.querySelectorAll("[data-w]")].find(b=>b.dataset.w!==h.dataset.ans).click();});
-  t.ok(await p.evaluate(()=>!!document.querySelector("#ovDinoAsk")&&DinoS().dinos.trex.bones.length===1),"a wrong word: he tries again");
-  await right();await settled();
-  for(let i=0;i<3;i++){await p.evaluate(()=>{const S=DinoDig._S();DinoDig._reveal(S.bones.find(b=>!b.found).w);});await right();await settled();}
+  t.ok(await p.evaluate(()=>!!document.querySelector("#ovDinoAsk")&&DinoS().dinos.trex.bones.length===2),"a wrong word: he tries again");
+  t.ok(await p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),b=[...h.querySelectorAll(".dnd-snds button")];return b.length===WCV.dinos.words[h.dataset.ans].p.length&&b.every(x=>!/[a-z]/i.test(x.textContent));}),"and gets a button for each sound, with no letters on it");
+  const g3=await p.evaluate(()=>state.gems);await right();await settled();t.ok(await p.evaluate(()=>state.gems)===g3,"found after a miss: no gem, but the bone is his");
+  // two bones clean at once: the second comes up by itself
+  await p.evaluate(()=>{const S=DinoDig._S(),l=S.bones.filter(b=>!b.found);l.forEach(b=>DinoDig._reveal(b.w));});
+  await right();await settled();t.ok(await waitFor(p,()=>DinoDig._S().phase!=="dig"),"two uncovered at once: the second does not wait");await right();await settled();
+
   t.ok(await p.evaluate(()=>DinoS().dinos.trex.bones.length===5&&DinoDig._S().phase==="done"),"all five bones are found");
   t.ok(!!await p.$(".dnd-go"),"a big button leads to the Lab");
   await p.click(".dnd-go",{force:true});t.ok(await p.evaluate(()=>!Dino.screens.lab||Dino.cur()==="lab"),"and it opens the Lab");
   // every dinosaur's pit can be finished: each bone has squares to uncover and lies inside the pit
   const bad=await p.evaluate(()=>WCV.dinos.list.filter(d=>{Dino.go("dig",{id:d.id});const S=DinoDig._S();return !S||S.bones.some(b=>!b.found&&(b.cells.length<12||b.x<0||b.x>S.L.p.w||b.y<0||b.y>S.L.p.h));}).map(d=>d.id));
   t.ok(!bad.length,"all twelve pits are sound "+bad);
+  const wrong=await p.evaluate(()=>Object.keys(WCV.dinos.words).filter(w=>{const l=[w].concat(WCV.dinos.words[w].look);return l.length!==3||new Set(l).size!==3;}));
+  t.ok(!wrong.length,"every tag has one right word and two others "+wrong);
   t.ok(!L.errs.length,"no page errors: "+L.errs.join(" | "));
   await L.close();t.done();
 })().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

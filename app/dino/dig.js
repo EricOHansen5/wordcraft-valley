@@ -9,7 +9,7 @@ const DinoDig=(()=>{
   const G=10,K=()=>DinoKit,INK="#2E2620",TAU=6.2832;
   // everything said here, whole lines (each gets a recorded clip)
   const LN={
-    start:"Let's dig! Something big is hiding in the rock.",
+    start:"Let's dig! A dinosaur is hiding in the rock.",
     radar:"Tap the radar. It can find bones.",
     pick:"Hard rock! Tap it with the pick.",
     brush:"Now brush the sand away with your finger.",
@@ -113,14 +113,14 @@ const DinoDig=(()=>{
       const it={kind,x:best.x,y:best.y,share:0,cells:[]};disc(it.x,it.y,20,k=>it.cells.push(k));S.items.push(it);});
     // rocks: mostly over the bones
     const pr=K().clamp(Math.min(p.w,p.h)/5.6,58,86),rc=Math.floor(p.w/pr),rw=Math.floor(p.h/pr);S.rocks=[];
-    const add=(x,y)=>{const r={x:K().clamp(x,pr*.5,p.w-pr*.5),y:K().clamp(y,pr*.5,p.h-pr*.5),r:pr*(.44+R()*.17),hp:3,wob:0,i:S.rocks.length};r.spr=rockSprite(r,q,P,R);S.rocks.push(r);disc(r.x,r.y,r.r*.86,k=>{S.rockAt[k]=r.i;});};
+    const add=(x,y)=>{const r={x:K().clamp(x,pr*.5,p.w-pr*.5),y:K().clamp(y,pr*.5,p.h-pr*.5),r:pr*(.44+R()*.17),hp:R()<.5?3:2,wob:0,i:S.rocks.length};r.spr=rockSprite(r,q,P,R);S.rocks.push(r);disc(r.x,r.y,r.r*.86,k=>{S.rockAt[k]=r.i;});};
     for(let j=0;j<rw;j++)for(let i=0;i<rc;i++){const x=(i+.5+(j%2?.18:-.18))*p.w/rc,y=(j+.5)*p.h/rw;let near=1e9,left=false;S.bones.forEach(b=>{const d=Math.hypot(b.x-x,b.y-y);if(d<near){near=d;left=!b.found;}});
       if(R()>(near<size*.42?(left?.94:.12):.36))continue;
       add(x+(R()-.5)*pr*.5,y+(R()-.5)*pr*.36);}
     // always some work for the pick: at least three rocks over each bone
     S.bones.forEach(b=>{if(b.found)return;for(let g=0;g<12;g++){const on={};b.cells.forEach(k=>{if(S.rockAt[k]>=0)on[S.rockAt[k]]=1;});if(Object.keys(on).length>=3)break;const fr=b.cells.filter(k=>S.rockAt[k]<0);if(!fr.length)break;const k=fr[Math.floor(R()*fr.length)];add((k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G);}});
     // turning the iPad builds a new pit: what he had cleared stays cleared
-    if(old)S.bones.forEach(b=>{const o=old.find(x=>x.w===b.w);if(!o||b.found)return;b.known=o.known;if(o.share>.3||o.free)clearOver(b,o.share>.3);});
+    if(old)S.bones.forEach(b=>{const o=old.find(x=>x.w===b.w);if(!o||b.found)return;b.known=o.known;if(o.share>.05||o.free)clearOver(b,Math.min(o.share,.8));});
     paintUnder();compose(0,0,p.w,p.h);tray();S.banner=null;
     S.bones.forEach(share);S.items.forEach(share);retarget();
   }
@@ -185,7 +185,7 @@ const DinoDig=(()=>{
   function brushTo(x0,y0,x1,y1){
     const p=S.L.p,r=S.br*(S.sup>0?1.45:1),d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/(r*.35)));let off=0,rock=null;
     for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;if(x<0||y<0||x>=p.w||y>=p.h)continue;
-      const k=S.rockAt[Math.floor(y/G)*S.gw+Math.floor(x/G)];if(k>=0){rock=S.rocks[k];continue;}off+=dab(x,y,r,.5,S.sup>0?.17:.075);}
+      const k=S.rockAt[Math.floor(y/G)*S.gw+Math.floor(x/G)];if(k>=0){rock=S.rocks[k];continue;}off+=dab(x,y,r,.5,S.sup>0?.2:.11);}
     const now=S.t;if(d>1&&now-S.brT>.15){S.brT=now;sfx("brush");}
     if(off>.4){
       const m=Math.min(3,1+Math.floor(off/6));for(let i=0;i<m;i++)S.fx.add({x:p.x+x1+K().rnd(-r,r)*.7,y:p.y+y1+K().rnd(-r,r)*.7,vx:(x1-x0)*4+K().rnd(-50,50),vy:(y1-y0)*3-K().rnd(20,90),g:260,life:.5,size:K().rnd(3,9),color:Math.random()<.6?S.P[0]:S.P[2]});
@@ -195,7 +195,7 @@ const DinoDig=(()=>{
     if(rock&&d>1)rock.wob=.2;
   }
   function strike(x,y){
-    const p=S.L.p;S.swing=1;S.hitAt=S.t;const k=Math.floor(y/G)*S.gw+Math.floor(x/G);let r=S.rockAt[k]>=0?S.rocks[S.rockAt[k]]:null;
+    const p=S.L.p;S.swing=1;const k=Math.floor(y/G)*S.gw+Math.floor(x/G);let r=S.rockAt[k]>=0?S.rocks[S.rockAt[k]]:null;
     if(!r){let bd=1e9;S.rocks.forEach(o=>{if(o.hp<=0)return;const d=Math.hypot(o.x-x,o.y-y)-o.r;if(d<16&&d<bd){bd=d;r=o;}});}  // a near miss counts
     if(r){hitRock(r,1);S.waste=0;S.moved=true;return;}
     // on a bone: tink. Real diggers never hit a bone with a pick. Nothing is lost.
@@ -213,7 +213,10 @@ const DinoDig=(()=>{
     dab(r.x,r.y,r.r*.95,1,0);dab(r.x,r.y,r.r*.8,1,0);dirty(r.x,r.y,r.m);
     S.rocks.forEach(o=>{if(o.hp>1&&Math.hypot(o.x-r.x,o.y-r.y)<r.r+o.r+14){o.hp--;o.wob=.22;dirty(o.x,o.y,o.m);}});  // the rock next to it cracks too
   }
-  function clearOver(b,sandToo){b.free=true;b.cells.forEach(k=>{const r=S.rockAt[k];if(r>=0){const o=S.rocks[r];o.hp=0;dirty(o.x,o.y,o.m);for(let i=0;i<S.rockAt.length;i++)if(S.rockAt[i]===r)S.rockAt[i]=-1;}});if(sandToo)for(let i=0;i<b.cells.length;i+=3){const k=b.cells[i];dab((k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G,22,.9,0);}}
+  function clearOver(b,part){b.free=true;b.cells.forEach(k=>{const r=S.rockAt[k];if(r>=0){const o=S.rocks[r];o.hp=0;dirty(o.x,o.y,o.m);for(let i=0;i<S.rockAt.length;i++)if(S.rockAt[i]===r)S.rockAt[i]=-1;}});
+    // and as much of the bone brushed clean as before, from its middle out
+    if(part>.05){const at=k=>[(k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G],far=k=>{const a=at(k);return Math.hypot(a[0]-b.x,a[1]-b.y);},l=b.cells.slice().sort((x,y)=>far(x)-far(y));
+      for(let i=0;i<l.length&&share(b)<part;i++)if(!open(l[i])){const a=at(l[i]);dab(a[0],a[1],20,1,0);dab(a[0],a[1],20,1,1);}}}
   function collect(o){
     const p=S.L.p;o.got=true;S.save.finds.push(o.kind);sfx("sparkle");S.fx.burst(p.x+o.x,p.y+o.y,14,{speed:200,size:9,shape:"star",life:.8,colors:["#FFE066","#fff","#8FF0FF"]});
     S.fly.push({kind:o.kind,x:p.x+o.x,y:p.y+o.y,t:0});if(o.kind==="gem")K().pay(1);else save();K().say(LN[o.kind]);progress();
@@ -222,17 +225,30 @@ const DinoDig=(()=>{
   function tell(k){if(S.told[k])return;S.told[k]=1;K().say(LN[k]);}
 
   // --- a bone comes up ---
-  function pop(b){S.phase="pop";S.cur=b;S.pt=0;b.up=true;S.down=false;b.big=sprite(S.id,b.w,340,S.q,.15);
+  function pop(b){S.phase="pop";S.cur=b;S.pt=0;b.up=true;S.down=false;S.keys={};b.big=sprite(S.id,b.w,340,S.q,.15);
     b.cells.forEach((k,i)=>{if(i%4===0)dab((k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G,20,1,1);});
     paintUnder();const p=S.L.p;S.fx.burst(p.x+b.x,p.y+b.y,22,{speed:260,size:9,life:.8,colors:[S.P[0],S.P[2],"#fff"]});sfx("bonefound");K().say(LN.found);progress();}
   function askTag(){
     const b=S.cur,me=S;S.phase="ask";let art="";try{if(typeof DinoArt!=="undefined"&&DinoArt.svgBone)art=DinoArt.svgBone(S.id,b.w);}catch(e){}
     if(!art){art=`<img alt="" style="width:100%;height:100%" src="${b.big.toDataURL()}">`;}
-    K().ask({kind:"tag",word:b.w,art}).then(r=>{if(S!==me||S.dead)return;
-      if(!r||!r.ok){b.up=false;b.found=false;S.phase="dig";paintUnder();compose(0,0,S.L.p.w,S.L.p.h);b.hold=2;return;}
+    const asked=K().ask({kind:"tag",word:b.w,art});helpSounds(b.w);
+    asked.then(r=>{if(S!==me||S.dead)return;const b=S.cur;if(!b)return;  // S.cur, not the old bone: turning the iPad during the question builds the pit again
+      if(!r||!r.ok){b.up=false;b.found=false;S.cur=null;S.phase="dig";paintUnder();compose(0,0,S.L.p.w,S.L.p.h);b.hold=2;return;}
       if(S.save.bones.indexOf(b.w)<0)S.save.bones.push(b.w);save();b.found=true;S.phase="jacket";S.pt=0;sfx("plaster");});
   }
-  function land(){const b=S.cur,s=slot(S.dino.bones.indexOf(b.w));S.cur=null;b.inTray=true;b.bounce=1;tray();sfx("snap");
+  // help with the tag's word that never says it: a button for each sound, no letters on them. After a wrong tap they play in
+  // order, and he puts them together and finds the word. For a word above his level they are there from the start, silent.
+  function helpSounds(w){
+    const h=document.querySelector("#ovDinoAsk .dnq"),W=K().D().words[w];if(!h||!W)return;let row=null,run=0;
+    const one=i=>{const b=row.children[i];b.classList.add("on");const off=()=>b.classList.remove("on");let q=null;try{q=Sound.say("sound:"+W.p[i],W.p[i]);}catch(e){}return Promise.resolve(q).then(off,off);};
+    const show=()=>{if(row)return;row=document.createElement("div");row.className="dnd-snds";row.innerHTML=W.p.map((x,i)=>`<button aria-label="Sound ${i+1}">\u25CF</button>`).join("");
+      [...row.children].forEach((b,i)=>b.onclick=()=>{run++;one(i);});h.insertBefore(row,h.querySelector(".wopts"));};
+    const all=()=>{const me=++run,t0=Date.now(),on=()=>me===run&&h.isConnected,go=i=>{if(on()&&i<W.p.length)one(i).then(()=>setTimeout(()=>go(i+1),180));};
+      const wait=()=>{if(!on())return;let busy=false;try{busy=Sound.busy();}catch(e){}if(busy&&Date.now()-t0<3000)setTimeout(wait,150);else go(0);};setTimeout(wait,900);};  // after the word he tapped has been said
+    if(W.t>currentTier())show();
+    h.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;if(b.dataset.w===w){run++;return;}show();all();});
+  }
+  function land(){const b=S.cur,s=slot(S.dino.bones.indexOf(b.w));S.cur=null;S.check=true;b.inTray=true;b.bounce=1;tray();sfx("snap");
     S.fx.burst(s.x,s.y,16,{speed:190,size:9,shape:"chip",life:.6,colors:["#fff","#EFE9DC","#DDD3C0"]});S.fx.burst(s.x,s.y,8,{speed:150,size:8,shape:"star",life:.7,color:"#FFE066"});
     retarget(b.x,b.y);if(!S.st0.tut.dig&&S.save.bones.length){S.st0.tut.dig=true;save();}
     if(!left().length)finish(true);else{S.phase="dig";setTool(need(),true);S.idle=0;}}
@@ -260,12 +276,13 @@ const DinoDig=(()=>{
       // a brush cannot move rock: the pick glows, and after a second or so of it (or three taps) it is in his hand
       if(S.down&&S.tool==="brush"&&onRock(S.mx,S.my))S.rub+=dt;
       if(S.rub>.4)S.waste=1;if(S.rub>1.25&&S.tool==="brush"){setTool("pick",true);tell("pick");}
-      if(S.down&&S.tool==="pick"&&S.t-S.hitAt>.27)strike(S.mx,S.my);
+      // held down it goes on hitting, but only rock, and not before half a second: a slow tap is one tap (a held pick once hit the bone again and again)
+      if(S.down&&S.tool==="pick"&&S.t>=S.again&&onRock(S.mx,S.my)){S.again=S.t+.3;strike(S.mx,S.my);}
       // the radar's ring: a bone lights up as it passes
       for(let i=S.rings.length-1;i>=0;i--){const g=S.rings[i];g.r+=dt*(g.max*1.15);
         left().forEach(b=>{if(b.glintBy!==g&&Math.hypot(b.x-g.x,b.y-g.y)<g.r&&Math.hypot(b.x-g.x,b.y-g.y)<g.max){b.glintBy=g;b.glint=1;g.hit++;if(!b.known){b.known=true;b.flag=0;}sfx("pingnear");}});
         if(g.r>=g.max){S.rings.splice(i,1);if(g.hit){retarget(g.x,g.y);S.pinged=true;if(S.tool==="radar"){setTool(need(),true);if(!S.st0.tut.dig)tell(need());}progress();}else{tell("empty");const n=nearestLeft(g.x,g.y);if(n.b)S.arrow={x:g.x,y:g.y,a:Math.atan2(n.b.y-g.y,n.b.x-g.x),t:1.6};}}}
-      left().forEach(b=>{b.glint=Math.max(0,b.glint-dt*.7);if(b.known)b.flag=Math.min(1,(b.flag||0)+dt*3);if(b.hold)b.hold=Math.max(0,b.hold-dt);if(b.shiver)b.shiver=Math.max(0,b.shiver-dt);});
+      left().forEach(b=>{b.glint=Math.max(0,b.glint-dt*.7);if(b.known)b.flag=Math.min(1,(b.flag||0)+dt*3);if(b.hold&&!(b.hold=Math.max(0,b.hold-dt)))S.check=true;if(b.shiver)b.shiver=Math.max(0,b.shiver-dt);});
       if(S.swapT>0&&(S.swapT-=dt)<=0)setTool("brush",true);
       if(S.check){S.check=false;
         left().forEach(b=>{const o=b.share;share(b);if(b.share>o+.004)progress();if(b.share>.06&&!b.known){b.known=true;b.flag=1;b.glint=1;sfx("sparkle");}if(b.share>.06&&b.share>o)S.target=b;});
@@ -360,14 +377,16 @@ const DinoDig=(()=>{
   function down(x,y){const p=S.L.p;x-=p.x;y-=p.y;if(S.phase!=="dig")return;if(x<-14||y<-14||x>p.w+14||y>p.h+14)return;x=K().clamp(x,1,p.w-2);y=K().clamp(y,1,p.h-2);
     S.mx=x;S.my=y;
     const o=S.items.find(o=>o.ready&&!o.got&&Math.hypot(o.x-x,o.y-y)<46);if(o){collect(o);return;}
-    S.down=true;if(S.tool==="radar")ping(x,y);else if(S.tool==="pick")strike(x,y);else{const k=onRock(x,y);if(k){k.wob=.2;S.rub+=.42;}brushTo(x,y,x+.01,y);}}
-  function move(x,y){if(!S.down||S.phase!=="dig")return;const p=S.L.p;x=K().clamp(x-p.x,1,p.w-2);y=K().clamp(y-p.y,1,p.h-2);const a=S.mx,b=S.my;S.mx=x;S.my=y;if(S.tool==="brush")brushTo(a,b,x,y);}
+    S.down=true;if(S.tool==="radar")ping(x,y);else if(S.tool==="pick"){S.again=S.t+.5;strike(x,y);}else{const k=onRock(x,y);if(k){k.wob=.2;S.rub+=.42;}brushTo(x,y,x+.01,y);}}
+  function move(x,y){if(S.phase!=="dig")return;const p=S.L.p;
+    if(!S.down){if(S.tool==="brush"&&x>p.x&&y>p.y&&x<p.x+p.w&&y<p.y+p.h)down(x,y);return;}  // a stroke that began on the frame counts from where it comes in
+    x=K().clamp(x-p.x,1,p.w-2);y=K().clamp(y-p.y,1,p.h-2);const a=S.mx,b=S.my;S.mx=x;S.my=y;if(S.tool==="brush")brushTo(a,b,x,y);}
   function up(){if(S.down)S.upT=S.t;S.down=false;}
   // keyboard: arrows or WASD move the tool, space uses it, 1 2 3 choose it
-  function onKey(e){if(!S||S.dead||Modes.top()!=="dino")return;const k=e.key.length===1?e.key.toLowerCase():e.key,on=e.type==="keydown";
+  function onKey(e){if(!S||S.dead)return;const on=e.type==="keydown";if(on&&(Modes.top()!=="dino"||e.ctrlKey||e.metaKey||e.altKey))return;const k=e.key.length===1?e.key.toLowerCase():e.key;  // letting go always counts, also under a question
     const d={ArrowLeft:"l",a:"l",ArrowRight:"r",d:"r",ArrowUp:"u",w:"u",ArrowDown:"d",s:"d"}[k];
     if(d){S.keys[d]=on;S.key=true;e.preventDefault();}
-    else if(k===" "){if(e.target&&e.target.closest&&e.target.closest("button"))return;e.preventDefault();S.key=true;if(on&&!e.repeat)down(S.mx+S.L.p.x,S.my+S.L.p.y);else if(!on)up();}
+    else if(k===" "){if(e.target&&e.target.closest&&e.target.closest("button"))return;e.preventDefault();S.key=true;if(on&&!e.repeat&&S.phase==="done"){if(S.doneT>.6)S.body.querySelector(".dnd-go").click();}else if(on&&!e.repeat)down(S.mx+S.L.p.x,S.my+S.L.p.y);else if(!on)up();}
     else if(on&&"123".indexOf(k)>=0&&k)choose(["radar","pick","brush"][+k-1]);}
   function keys(dt){const q=S.keys,x=(q.r?1:0)-(q.l?1:0),y=(q.d?1:0)-(q.u?1:0);if(!x&&!y)return;const p=S.L.p,a=S.mx,b=S.my;S.mx=K().clamp(a+x*dt*380,1,p.w-2);S.my=K().clamp(b+y*dt*380,1,p.h-2);if(S.down&&S.tool==="brush")brushTo(a,b,S.mx,S.my);}
   function choose(n){if(!S||S.phase!=="dig")return;sfx("pop");setTool(n,false);S.upT=S.t;if(n==="radar"){const p=S.L.p,b=nearestLeft(S.mx,S.my).b;if(b){const d=Math.hypot(b.x-p.w/2,b.y-p.h/2)||1,k=Math.max(0,1-110/d);ping(K().lerp(p.w/2,b.x,k),K().lerp(p.h/2,b.y,k));}}}
@@ -378,15 +397,15 @@ const DinoDig=(()=>{
       <svg class="dnd-hand" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 6c5 0 7 3 7 7v17l17 4c6 1 9 5 8 11l-3 13c-1 6-5 9-11 9H29c-5 0-8-2-11-6L6 45c-3-5 2-9 6-6l4 4V13c0-4 2-7 6-7z" fill="#fff" stroke="#2E2620" stroke-width="4" stroke-linejoin="round"/></svg>`;
     const cv=body.querySelector(".dnd-c");
     const me=S={body,id,st0,save:sv,dino:K().dino(id),site:siteOf(id),t:0,phase:"dig",tool:"",tools:[...body.querySelectorAll(".dnd-tool")],hand:body.querySelector(".dnd-hand"),handOn:false,glow:"",
-      fx:K().parts(150),rings:[],fly:[],dirt:{on:false},keys:{},told:{},sti:0,shake:0,swing:0,hitAt:-9,brT:-9,upT:-9,combo:0,sup:0,supShow:0,waste:0,rub:0,swapT:0,idle:0,hint:0,mx:0,my:0,pt:0,doneT:0,target:null,cur:null};
+      fx:K().parts(150),rings:[],fly:[],dirt:{on:false},keys:{},told:{},sti:0,shake:0,swing:0,again:0,brT:-9,upT:-9,combo:0,sup:0,supShow:0,waste:0,rub:0,swapT:0,idle:0,hint:0,mx:0,my:0,pt:0,doneT:0,target:null,cur:null};
     S.tools.forEach(b=>{const x=b.querySelector("canvas").getContext("2d");tool(x,b.dataset.tool,72,72,136,0);b.onclick=()=>choose(b.dataset.tool);});
     const r=cv.getBoundingClientRect();build(Math.round(r.width),Math.round(r.height));S.mx=S.L.p.w/2;S.my=S.L.p.h/2;place();
     function place(){const L=S.L;body.classList.toggle("dnd-port",!L.land);body.classList.toggle("dnd-small",L.small);body.style.setProperty("--dndtop",(L.land?L.top:L.H-L.tray-L.bar)+"px");body.style.setProperty("--dndbar",L.bar+"px");}
-    S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;place();}});
+    S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;S.down=false;S.mx=K().clamp(S.mx,1,S.L.p.w-2);S.my=K().clamp(S.my,1,S.L.p.h-2);place();}});
     K().ptr(cv,{down,move,up});window.addEventListener("keydown",onKey);window.addEventListener("keyup",onKey);
     try{if(typeof DinoSfx!=="undefined"&&DinoSfx.music)DinoSfx.music("dig");}catch(e){}
     if(!left().length)finish(false);else{setTool(need());K().say(LN.start);}
-    return()=>{me.dead=true;me.loop.stop();window.removeEventListener("keydown",onKey);window.removeEventListener("keyup",onKey);try{if(typeof DinoSfx!=="undefined"&&DinoSfx.stop)DinoSfx.stop();}catch(e){}if(S===me)S=null;};
+    return()=>{me.dead=true;me.loop.stop();window.removeEventListener("keydown",onKey);window.removeEventListener("keyup",onKey);try{if(typeof DinoSfx!=="undefined"&&DinoSfx.stop)DinoSfx.stop();}catch(e){}try{VoicePack.stop();}catch(e){}if(S===me)S=null;};
   }
   Dino.screens.dig={title:a=>{const d=K().dino(a.id);return"Dig: "+(d?d.short:"");},mount};
 
@@ -401,6 +420,7 @@ const DinoDig=(()=>{
 .dnd-tool:active{transform:translateY(5px);box-shadow:0 2px 0 #B98A4E}
 .dnd-tool.on{background:#FFD54A;box-shadow:0 7px 0 #C98A12}.dnd-tool.pop{animation:dndpop .35s}
 .dnd-tool.glow::after{content:"";position:absolute;left:-12px;top:-12px;right:-12px;bottom:-12px;border-radius:32px;border:7px solid #8FF7D0;animation:dndglow .8s infinite alternate}
+.dnd-snds{display:flex;justify-content:center;gap:12px;margin:2px 0 14px}.dnd-snds button{width:60px;height:60px;padding:0;border:4px solid #2E2620;border-radius:50%;background:#FFF3D6;color:#C98A12;font-size:24px;line-height:1;touch-action:manipulation}.dnd-snds button.on{background:#FFD54A;transform:scale(1.15)}
 @keyframes dndpop{40%{transform:scale(1.16) rotate(-4deg)}}
 @keyframes dndglow{from{opacity:.35;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
 .dnd-hand{position:absolute;left:-14px;top:-4px;width:64px;height:72px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
@@ -409,5 +429,5 @@ const DinoDig=(()=>{
 @media (prefers-reduced-motion:reduce){.dnd-go,.dnd-tool.pop,.dnd-tool.glow::after{animation:none}}`;
   return{css,voiceLines:()=>Object.keys(LN).map(k=>LN[k]),_S:()=>S,
     // for tests: dig one bone free (it then pops up by itself)
-    _reveal(w){const b=S&&S.bones.find(o=>o.w===w&&!o.found);if(!b||S.phase!=="dig")return false;clearOver(b,false);b.cells.forEach(k=>{S.sand[k]=0;S.clay[k]=0;});for(let i=0;i<b.cells.length;i+=3){const k=b.cells[i];dab((k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G,22,1,1);}b.known=true;S.check=true;S.loop.kick();return true;}};
+    _reveal(w){const b=S&&S.bones.find(o=>o.w===w&&!o.found);if(!b||S.phase!=="dig")return false;clearOver(b,0);b.cells.forEach(k=>{S.sand[k]=0;S.clay[k]=0;});for(let i=0;i<b.cells.length;i+=3){const k=b.cells[i];dab((k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G,22,1,1);}b.known=true;S.check=true;S.loop.kick();return true;}};
 })();

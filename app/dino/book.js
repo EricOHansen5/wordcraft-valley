@@ -152,7 +152,7 @@ const DinoBook=(()=>{
     function who(id){
       snd("ping","soft");const open=Dino.siteOpen(WCV.dinos.sites.indexOf(siteOf(id))),el=document.createElement("div");el.className="dnbkwho";
       el.innerHTML=`<div class="in"><canvas></canvas><div class="dnbkrow">${open?`<button class="dnbtn go" data-dig>\u26CF Dig!</button>`:""}<button class="dnbtn" data-x aria-label="Close">\u2715</button></div></div>`;
-      root.appendChild(el);face(el.querySelector("canvas"),id,false);K.say(V.locked);
+      root.appendChild(el);face(el.querySelector("canvas"),id,false);K.say(open?V.locked:(WCV.dinos.lines||{}).site_locked||V.locked);
       el.onclick=e=>{if(e.target===el||e.target.closest("[data-x]")){Sound.sfx.soft();el.remove();}else if(e.target.closest("[data-dig]"))Dino.go("dig",{id});};
     }
     // ---------- one dinosaur's page ----------
@@ -206,11 +206,11 @@ const DinoBook=(()=>{
       const h=el.querySelector("[data-hear]");if(h)h.onclick=()=>tell(facts(S.id).tell);
       const r=el.querySelector("[data-read]");if(r){const ms=Math.max(1200,q(".btext").textContent.split(" ").length*300),i=r.querySelector("i");
         later(()=>{i.style.transition=`width ${ms}ms linear`;i.style.width="100%";},30);later(()=>{if(r.isConnected)r.disabled=false;},ms);r.onclick=didRead;}
-      if(fresh&&!done)later(()=>{if(S.mode==="live")tip("read");},1500);
+      if(fresh&&!done){const id=S.id;later(()=>{if(S.view==="page"&&S.id===id&&S.mode==="live"&&!rec(id).book)tip("read");},1500);};
     }
     function didRead(){
       const id=S.id,x=rec(id);if(x.book)return;x.book=true;K.readOne(true,2);snd("levelup","fanfare");row();sparkle();act("happy",1.8);
-      const t=facts(id).tell;(t?tell(t):Promise.resolve()).then(()=>{if(!dead&&S.id===id&&!S.said)K.say(V.open);});S.said=false;
+      const m=S.mode,t=facts(id).tell;(t?tell(t):Promise.resolve()).then(()=>{if(!dead&&S.id===id&&!S.said&&S.mode===m)K.say(V.open);});S.said=false;
     }
     let talkN=0;
     function tell(t){if(!t)return Promise.resolve();const n=++talkN;S.talk=true;return Promise.resolve(K.say(t)).then(()=>{if(n===talkN)S.talk=false;});}
@@ -418,7 +418,7 @@ const DinoBook=(()=>{
       if(!S.cards.length){finish();return;}paint();Object.assign(card,{x:0,y:-1.3,r:-.2,s:1,vx:0,vy:0,hold:false,stamp:0});go("in");snd("whoosh","pop");btns.forEach(b=>b.disabled=false);mid.innerHTML=I.ear;mid.classList.remove("nx");
       host={pose:"idle",left:0};later(hear,350);
     }
-    function hear(){const f=cur();if(!f||S.phase==="end")return;const n=++say;S.talk=true;Promise.resolve(K.say(f.say)).then(()=>{if(n===say)S.talk=false;});}
+    function hear(){const f=cur();if(!f||(S.phase!=="in"&&S.phase!=="wait"))return;const n=++say;S.talk=true;Promise.resolve(K.say(f.say)).then(()=>{if(n===say)S.talk=false;});}
     // a throw: over it goes, into the volcano or in at the museum's door
     function pick(a,v){
       if(S.phase!=="wait"&&S.phase!=="in")return;const f=cur(),ok=(a==="fact")===f.ok;S.talk=false;say++;try{VoicePack.stop();}catch(e){}
@@ -441,9 +441,9 @@ const DinoBook=(()=>{
     function next(){if(S.phase!=="why")return;say++;S.talk=false;S.round++;if(S.round>=S.cards.length)finish();else round();}
     function finish(){
       go("end");btns.forEach(b=>b.style.display="none");mid.style.display="none";const n=S.right,md=n>=5?["#ffc53d","#ffe9a8","#e09a10"]:n>=3?["#c9d3de","#f1f6fb","#8d9bab"]:["#e09a5a","#ffd0a0","#a8642c"];
-      if(S.cards.length)K.pay(3);host={pose:"happy",left:99};snd("levelup","fanfare");K.say(V.end);
+      const won=K.clamp(n-2,1,3);if(S.cards.length)K.pay(won);/* guessing gets one or two right by luck: that is one gem */host={pose:"happy",left:99};snd("levelup","fanfare");K.say(V.end);
       const e=document.createElement("div");e.className="dnfbend";e.innerHTML=`<div class="in"><svg viewBox="0 0 190 200" aria-hidden="true"><path d="M52 4h32l24 78H76zM138 4h-32L82 82h32z" fill="#e2572b" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="95" cy="128" r="62" fill="${md[0]}" stroke="${INK}" stroke-width="6"/><circle cx="95" cy="128" r="46" fill="${md[1]}" stroke="${md[2]}" stroke-width="5"/><g transform="translate(63 95) scale(1.35)" stroke="${INK}" stroke-width="3" stroke-linejoin="round">${foot(md[2])}</g></svg>
-        <p><span class="big">${S.fresh}</span> new fact${S.fresh===1?"":"s"}! &nbsp; +3 \u{1F48E}</p><div class="dnbkrow"><button class="dnbtn go" data-again>Play again</button><button class="dnbtn" data-book>\u{1F4D6} Guide</button></div></div>`;
+        <p><span class="big">${S.fresh}</span> new fact${S.fresh===1?"":"s"}! &nbsp; +${won} \u{1F48E}</p><div class="dnbkrow"><button class="dnbtn go" data-again>Play again</button><button class="dnbtn" data-book>\u{1F4D6} Guide</button></div></div>`;
       box0.appendChild(e);e.querySelector("[data-again]").onclick=()=>Dino.go("fib",{});e.querySelector("[data-book]").onclick=()=>Dino.go("book",{});
       later(()=>{for(let i=0;i<60;i++)fx.add({x:K.rnd(0,L.W),y:-10,vx:K.rnd(-40,40),vy:K.rnd(60,260),g:100,life:2.4,size:K.rnd(7,13),shape:"star",color:K.pick(["#ffc53d","#ff9a7a","#8fd694","#8fd0f0"])});},200);
     }
@@ -505,7 +505,7 @@ const DinoBook=(()=>{
       up(x,y){if(S.phase==="why"){if(S.mv<14&&S.pt>.6)next();return;}if(!card.hold)return;card.hold=false;const v=performance.now()-track[track.length-1][1]>120?0:card.vx;
         if(S.mv<14){hear();return;}if(Math.abs(v)>520&&v*card.x>0)pick(v<0?"fib":"fact",v);else if(Math.abs(card.x)>.17)pick(card.x<0?"fib":"fact",v);else Sound.sfx.soft();}});
     btns.forEach(b=>b.onclick=()=>pick(b.dataset.a,0));mid.onclick=()=>{if(S.phase==="why")next();else hear();};
-    const key=e=>{if(Modes.top()!=="dino")return;if(e.key==="ArrowLeft"||e.key==="a"){e.preventDefault();pick("fib",0);}else if(e.key==="ArrowRight"||e.key==="d"){e.preventDefault();pick("fact",0);}else if(e.key===" "&&!(e.target&&e.target.closest&&e.target.closest("button"))){e.preventDefault();mid.onclick();}};
+    const key=e=>{if(Modes.top()!=="dino"||e.repeat)return;if(e.key==="ArrowLeft"||e.key==="a"){e.preventDefault();pick("fib",0);}else if(e.key==="ArrowRight"||e.key==="d"){e.preventDefault();pick("fact",0);}else if(e.key===" "&&!(e.target&&e.target.closest&&e.target.closest("button"))){e.preventDefault();mid.onclick();}};
     window.addEventListener("keydown",key);music("run");const iv=setInterval(()=>L.kick(),600);S.card=card;S.host=()=>host;S.pos=()=>P(L.W,L.H);S.next=next;
     if(!DinoS().tut.fibhi){DinoS().tut.fibhi=1;save();const c0=S.cards;S.phase="hi";btns.forEach(b=>b.disabled=true);Promise.race([Promise.resolve(K.say(V.fib)),new Promise(r=>setTimeout(r,6500))]).then(()=>{if(!dead&&S.phase==="hi"&&c0===S.cards)round();});}else round();
     return()=>{dead=true;say++;T.forEach(clearTimeout);clearInterval(iv);L.stop();window.removeEventListener("keydown",key);hush();try{VoicePack.stop();}catch(e){}G=null;};

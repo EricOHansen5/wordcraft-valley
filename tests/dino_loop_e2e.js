@@ -1,0 +1,52 @@
+// Dino Island from end to end, as he plays it, with a finger: Home's tile, the map, five bones, the lab, awake, the island,
+// the field guide, back to Home, and the save after a reload. Each screen has a suite of its own; this one is the way
+// from one to the next. Touch taps on purpose: a finger's tap ends in a click that a mouse in Playwright does not repeat.
+"use strict";
+const {launch,check,waitFor,reload}=require("./lib");
+(async()=>{const t=check("dino loop");
+  const {page:p,errs,close,E}=await launch({seed:{gems:50,wordsRead:200,settings:{goal:0,tierOverride:3}},home:true,viewport:{width:1024,height:768},settle:300});
+  const cur=(s,ms)=>waitFor(p,s=>Dino.cur()===s,{arg:s,timeout:ms||5000}),tap=(q,o)=>p.locator(q).tap(Object.assign({timeout:8000},o));
+  const site=async i=>{const b=await p.locator("#ovDino canvas.dnfill").boundingBox(),a=[[.2,.62],[.51,.36],[.81,.6]][i];await p.touchscreen.tap(b.x+a[0]*b.width,b.y+a[1]*b.height);await p.waitForTimeout(450);};
+  // digs what is left: the pit is opened through the dig's own test hook, the tag is read and tapped
+  const dig=async id=>{for(let i=0;i<5;i++){
+      await waitFor(p,()=>DinoDig._S()&&DinoDig._S().phase==="dig");await E(()=>{const S=DinoDig._S();DinoDig._reveal(S.bones.find(b=>!b.found).w);});
+      if(!await waitFor(p,"#ovDinoAsk .wwopt",{timeout:8000}))return false;
+      const a=await E(()=>document.querySelector("#ovDinoAsk .dnq").dataset.ans);await tap(`#ovDinoAsk [data-w="${a}"]`);
+      await waitFor(p,()=>!document.querySelector("#ovDinoAsk")&&/^(dig|done)$/.test(DinoDig._S().phase),{timeout:9000});}
+    return E(id=>DinoS().dinos[id].bones.length===5,id);};
+  const lab=async()=>{for(let k=0;k<5;k++){
+      await waitFor(p,k=>{const s=DinoLab._S();return s&&s.have.length===k&&s.open.length>0&&!s.bones.some(b=>b.fly)&&s.t>.3;},{arg:k,timeout:9000});
+      const q=await E(()=>{const S=DinoLab._S(),b=S.bones.find(b=>b.w===S.open[0]),r=document.querySelector(".dnl-cv").getBoundingClientRect();return{w:b.w,x:r.left+b.x,y:r.top+b.y};});
+      await p.touchscreen.tap(q.x,q.y);await waitFor(p,()=>!!DinoLab._S().sel);await tap(`.dnl-tag[data-word="${q.w}"]`,{force:true});}
+    if(!await waitFor(p,".dnl-go",{timeout:12000}))return false;await tap('[data-c="4"]',{force:true});await p.waitForTimeout(700);await tap(".dnl-go",{force:true});
+    await waitFor(p,".dnl-chip",{timeout:9000});await p.waitForTimeout(900);const n=await p.locator(".dnl-chip").count();for(let i=0;i<n;i++)await tap(`.dnl-chip[data-i="${i}"]`,{force:true});
+    return waitFor(p,".dnl-card",{timeout:25000});};
+
+  await tap('.htile[data-game="dino"]');t.ok(await cur("map"),"Home's tile opens the map");await p.waitForTimeout(400);
+  await site(0);t.ok(await waitFor(p,".dncards")&&await E(()=>Dino.cur()==="map"),"a finger's tap on the site opens its digs, and they stay open");
+  await tap('.dncard[data-d="trex"]');t.ok(await cur("dig"),"T. rex: to the dig");
+  t.ok(await dig("trex"),"five bones, five tags read");
+  await waitFor(p,".dnd-go");await tap(".dnd-go",{force:true});t.ok(await cur("lab"),"Build it! goes to the lab");
+  t.ok(await lab()&&await E(()=>DinoS().dinos.trex.built),"built, painted, named: it wakes, and its card comes");
+  t.ok(await E(()=>state.gems)===65,"gems: 5 tags, 5 bones, 5 for waking it ("+await E(()=>state.gems)+")");
+  t.ok(await E(()=>document.querySelector("#dnGems").textContent.indexOf(String(state.gems))>=0),"the bar shows the same number");
+  await p.waitForTimeout(900);await tap(".dnl-run",{force:true});t.ok(await cur("run")&&await waitFor(p,()=>DinoRun._S()&&DinoRun._S().x>60),"Run! runs");
+  await tap("#dnBack");t.ok(await cur("map")&&!!await p.$('[data-go="park"]'),"back on the map there is an Island now");
+  await tap('[data-go="park"]');t.ok(await cur("park")&&await waitFor(p,()=>DinoPark._S()&&DinoPark._S().as.some(a=>a.id==="trex")),"it lives on the island");
+  await tap("#dnBack");await cur("map");await tap('[data-go="book"]');t.ok(await waitFor(p,'.dnbkcard[data-d="trex"]'),"the field guide has it");
+  await tap("#dnBack");await cur("map");await tap('[data-go="fib"]');t.ok(await cur("fib"),"Fact or Fib opens");await tap("#dnBack");await cur("map");
+  // the second one opens the next site
+  await E(()=>{const x=DinoS().dinos.tri;x.bones=DinoKit.dino("tri").bones.slice();Dino.go("map");});await p.waitForTimeout(400);
+  t.ok(await E(()=>!Dino.siteOpen(1)&&DinoMap.next()==="tri"),"one built: the second site waits, Triceratops is next");
+  await site(0);await tap('.dncard[data-d="tri"]');t.ok(await cur("lab"),"all its bones found: its card goes to the lab");
+  t.ok(await lab(),"the second dinosaur is alive");await tap("#dnBack");await cur("map");await p.waitForTimeout(400);
+  await site(1);t.ok(await E(()=>Dino.siteOpen(1)&&!!document.querySelector('.dncard[data-d="steg"]')),"two built: Rock Ridge is open");await tap(".dncards [data-x]");
+  await tap("#dnBack");t.ok(await waitFor(p,()=>Modes.top()==="home"),"back to Home");
+  const keep=()=>E(()=>JSON.stringify([state.gems,state.wordsRead,DinoS().dinos.trex,DinoS().dinos.tri])),a=await keep();await p.waitForTimeout(1200);
+  await reload(p,{home:true,settle:300});t.ok(await keep()===a,"a reload keeps it all");
+  // all twelve
+  await E(()=>WCV.dinos.list.forEach(d=>{const x=DinoS().dinos[d.id];x.built=true;x.bones=d.bones.slice();}));await tap('.htile[data-game="dino"]');await cur("map");await p.waitForTimeout(500);
+  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(2)&&Dino.built().length===12&&DinoS().tut.all===1),"all twelve built: the map says so, once");
+  for(const g of["park","run","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all twelve: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
+  t.ok(!errs.length,"no page errors: "+errs.slice(0,3).join(" | "));await close();t.done();
+})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

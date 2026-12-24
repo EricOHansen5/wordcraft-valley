@@ -3,7 +3,7 @@
 const {launch,check,waitFor}=require("./lib");
 (async()=>{const t=check("dino field guide"),{page:p,errs,close}=await launch({seed:{gems:50,settings:{goal:0}},home:true,settle:2500,viewport:{width:1024,height:768}});
   const S=f=>p.evaluate(f),PG=".dnbkpage:not(.dnbkleaf) ",near=(a,b,n)=>Math.abs(a-b)<=n;
-  await S(()=>{["trex","tri","diplo"].forEach(k=>{DinoS().dinos[k].built=true;});Dino.open();Dino.go("book");});
+  await S(()=>{["trex","tri","diplo"].forEach(k=>{DinoS().dinos[k].built=true;});const say=Sound.speak;Sound.speak=function(x){window._said=x;return say.apply(this,arguments);};Dino.open();Dino.go("book");});
   // ---- the grid ----
   t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===12),"the grid shows all twelve");
   t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===9&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
@@ -11,7 +11,7 @@ const {launch,check,waitFor}=require("./lib");
   await p.click('.dnbkcard[data-d="anky"]');
   t.ok(await waitFor(p,".dnbkwho [data-dig]"),"a dark card offers its dig");await p.click(".dnbkwho [data-x]");
   await p.click('.dnbkcard[data-d="raptor"]');
-  t.ok(await S(()=>!document.querySelector(".dnbkwho [data-dig]")),"a dinosaur of a closed site offers no dig");await p.click(".dnbkwho [data-x]");
+  t.ok(await S(()=>!document.querySelector(".dnbkwho [data-dig]")),"a dinosaur of a closed site offers no dig");t.ok(await S(()=>window._said===WCV.dinos.lines.site_locked),"and it says how the site opens");await p.click(".dnbkwho [data-x]");
   await p.click('.dnbkcard[data-d="trex"]');
   t.ok(await waitFor(p,()=>{const s=DinoBook._S();return s.view==="page"&&s.id==="trex"&&s.inT>1.4;}),"his own card opens its page, and it walks in");
   t.ok(await S(()=>[...document.querySelectorAll(".dnbkpage button")].every(b=>{const r=b.getBoundingClientRect();return r.width>=55&&r.height>=55&&r.right<=innerWidth&&r.bottom<=innerHeight;})),"every button is 56 px and on the screen");
@@ -50,6 +50,8 @@ const {launch,check,waitFor}=require("./lib");
   t.ok(await waitFor(p,()=>DinoBook._S().id==="tri"),"a swipe turns to the next one he has");await waitFor(p,()=>!document.querySelector(".dnbkleaf"));
   await p.keyboard.press("ArrowRight");t.ok(await waitFor(p,()=>DinoBook._S().id==="diplo"),"an arrow key too");await waitFor(p,()=>!document.querySelector(".dnbkleaf"));
   await p.click(PG+"[data-grid]");t.ok(await S(()=>DinoBook._S().view==="grid"&&/\u2B50/.test(document.querySelector('.dnbkcard[data-d="trex"]').textContent)),"back to the grid, with a star on the page he read");
+  await S(()=>{delete DinoS().tut.book_read;Dino.go("book",{id:"tri"});});await p.click(PG+"[data-grid]");await p.waitForTimeout(1700);
+  t.ok(await S(()=>!DinoS().tut.book_read),"back at the grid it does not ask him to read a page that is gone");
   // ---- Fact or Fib? ----
   await S(()=>{DinoS().tut.fibhi=1;Dino.go("fib");});
   t.ok(await S(()=>{const c=DinoBook._S().cards;return c.length===6&&new Set(c.map(x=>x.id)).size===6&&c.filter(x=>x.ok).length>=2&&c.filter(x=>!x.ok).length>=2;}),"six different cards, both kinds");
@@ -60,7 +62,7 @@ const {launch,check,waitFor}=require("./lib");
   for(let i=0;i<6;i++){
     await waitFor(p,i=>DinoBook._S().round===i&&DinoBook._S().phase==="wait",{arg:i,timeout:9000});const ok=await S(()=>DinoBook._S().cards[DinoBook._S().round].ok),want=i===1?!ok:ok;
     if(i<3){await p.mouse.move(f.x,f.y);await p.mouse.down();await p.mouse.move(f.x+(want?1:-1)*f.w*.22,f.y-20,{steps:4});await p.mouse.up();}
-    else if(i<5)await p.click(".dnfbbtn."+(want?"fact":"fib"));else await p.keyboard.press(want?"ArrowRight":"ArrowLeft");
+    else if(i<5)await p.click(".dnfbbtn."+(want?"fact":"fib"));else{await p.evaluate(()=>window.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft",repeat:true})));t.ok(await S(()=>DinoBook._S().phase==="wait"),"a key held down from the last card answers nothing");await p.keyboard.press(want?"ArrowRight":"ArrowLeft");}
     t.ok(await waitFor(p,()=>DinoBook._S().phase==="why",{timeout:6000})&&await p.evaluate(i=>DinoBook._S().log[i].ok===(i!==1),i),`card ${i+1}: ${i===1?"a wrong throw comes back out and goes on":"right"} (${i<3?"thrown":i<5?"button":"arrow key"})`);
     await p.waitForTimeout(200);await p.evaluate(()=>{const s=DinoBook._S();if(s.phase==="why")s.next();});}
   t.ok(await waitFor(p,".dnfbend svg")&&await S(()=>DinoBook._S().right===5&&/6\s*new facts/.test(document.querySelector(".dnfbend").textContent)),"the medal, and six new facts");

@@ -24,12 +24,16 @@ const DinoSfx=(()=>{
     b={in:l,noise:n};buses.set(c,b);return b;}
 
   /* ---- a group: oscillators and noise with envelopes, unplugged together ---- */
-  let groups=0;
+  // Safari can collect a playing source and then never say it ended, so every group is held here with the time it is over,
+  // and a group past its time is unplugged by the next one made (else the 24 allowed fill up and the island goes silent)
+  let groups=0;const plugged=new Set();
+  const sweep=()=>plugged.forEach(p=>{if(p.c.currentTime>p.over+.5||p.c.state==="closed")p.off();});
   function group(c,dest,gain){
-    const out=c.createGain(),nodes=[out];let left=0,sealed=false;out.gain.value=gain;out.connect(dest);groups++;
+    const out=c.createGain(),nodes=[out];let left=0,sealed=false;sweep();out.gain.value=gain;out.connect(dest);groups++;
+    const me={c,over:c.currentTime,src:[],off(){if(!plugged.delete(me))return;me.src.forEach(s=>{s.onended=null;});nodes.forEach(n=>{try{n.disconnect();}catch(e){}});nodes.length=0;groups--;}};plugged.add(me);
     const add=n=>{nodes.push(n);return n;};
-    const free=()=>{if(sealed&&left<=0&&nodes.length){nodes.forEach(n=>{try{n.disconnect();}catch(e){}});nodes.length=0;groups--;}};
-    const run=(s,t,d,off)=>{left++;s.onended=()=>{s.onended=null;left--;free();};if(off==null)s.start(t);else s.start(t,off);s.stop(t+d+.03);};
+    const free=()=>{if(sealed&&left<=0)me.off();};
+    const run=(s,t,d,off)=>{left++;me.src.push(s);me.over=Math.max(me.over,t+d);s.onended=()=>{s.onended=null;left--;free();};if(off==null)s.start(t);else s.start(t,off);s.stop(t+d+.03);};
     // attack a, then either a struck fall (no r) or held and let go over the last r seconds
     const env=(p,t,d,g,a,r)=>{a=Math.min(a||.004,d*.6);p.setValueAtTime(0,t);p.linearRampToValueAtTime(g,t+a);
       if(r){p.setValueAtTime(g,Math.max(t+a,t+d-r));p.linearRampToValueAtTime(0,t+d);}
@@ -61,7 +65,7 @@ const DinoSfx=(()=>{
   }
   // build(G,t) makes one sound now; at most 24 at once, so a storm of taps stays light
   function shoot(gain,build){
-    const c=live();if(!c||groups>=24)return;let G=null;
+    const c=live();if(!c)return;if(groups>=24){sweep();if(groups>=24)return;}let G=null;
     try{G=group(c,bus(c).in,gain*(talking()?.45:1));build(G,c.currentTime+.012);}catch(e){}
     if(G)G.end();}
 

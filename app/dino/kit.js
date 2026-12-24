@@ -38,11 +38,16 @@ const DinoKit=(()=>{
     // a cancelled touch (a system swipe, a call) can come without a place: it ends where it last was
     const up=e=>{if(e.pointerId!==on)return;on=null;const p=e.type==="pointercancel"?[px,py]:at(e);h.up&&h.up(p[0],p[1],e);};
     el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+    // no click after a finger's tap: it would land on whatever the tap just opened over the canvas, and shut it at once
+    el.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();},{passive:false});
   }
   // off-screen canvases: cv(w,h) makes one (sizes in real pixels) and freeCv() gives them all back when the screen is left.
   // An iPad counts a canvas's memory until it is collected, which can be minutes later; at width 0 it is free at once.
   let cvs=[];const cv=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));cvs.push(c);return c;};
   const zero=c=>{c.width=c.height=0;},freeCv=()=>{cvs.forEach(zero);cvs=[];};
+  // still(el): no page zoom from two busy hands (Safari pinches even with user-scalable=no) and no long-press menu on a picture
+  function still(el){["gesturestart","gesturechange"].forEach(k=>el.addEventListener(k,e=>e.preventDefault(),{passive:false}));
+    el.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});el.addEventListener("contextmenu",e=>e.preventDefault());}
   // particles: P=parts(200); P.add({x,y,vx,vy,g,life,size,color,shape:"dot"|"chip"|"star"|"heart"|"ring"|"text",text}); P.draw(ctx,dt)
   function parts(cap){
     const a=[];cap=cap||160;
@@ -74,20 +79,22 @@ const DinoKit=(()=>{
     o=o||{};return new Promise(res=>{
       const b=document.querySelector("#ovDino .dnbody");if(!b){res({ok:false});return;}
       const el=document.createElement("div");el.className="dnask overlay";el.id="ovDinoAsk";el.innerHTML=`<div class="sheet dnsheet">${o.title?`<h2>${esc(o.title)}</h2>`:""}<div class="dnq"></div></div>`;
-      document.body.appendChild(el);el.classList.add("on");Modes.open("dinoread",el);
+      document.body.appendChild(el);still(el);el.classList.add("on");Modes.open("dinoread",el);
       const host=el.querySelector(".dnq");
-      const done=Read.once(first=>{asking=null;Modes.shut(el);el.remove();readOne(!!first,o.gems==null?1:o.gems);res({ok:true,first:!!first});});
-      asking=()=>{asking=null;Modes.shut(el);el.remove();res({ok:false});};
+      let over=false;const done=Read.once(first=>{if(over)return;asking=null;Modes.shut(el);el.remove();readOne(!!first,o.gems==null?1:o.gems);res({ok:true,first:!!first});});
+      asking=()=>{over=true;asking=null;Modes.shut(el);el.remove();res({ok:false});};
       let k=o.kind||"any";if(k==="any")k=["pic","wordPick","build"].concat(currentTier()>=2?["sentence"]:[])[Math.floor(Math.random()*(currentTier()>=2?4:3))];
       if(k==="tag")tag(host,done,o.word,o.art);else Read[k](host,done);
     });
   }
+  const TAG="Which word goes on this bone?";
   let asking=null;const cancelAsk=()=>{if(asking)asking();};
   // the bone's picture, and its word among two look-alikes. A wrong tap says that word and he tries again.
   function tag(host,done,w,art){
     const W=D().words[w],opts=Read.shuffle([w].concat(W.look));let miss=0,fin=false;const t0=performance.now();
-    host.innerHTML=`<p class="wp">Which word goes on this bone?</p><div class="wbig dnart">${art||""}</div>
+    host.innerHTML=`<p class="wp">${TAG}</p><div class="wbig dnart">${art||""}</div>
       <div class="wopts">${opts.map(x=>`<button class="wwopt" data-w="${x}">${x}</button>`).join("")}</div>`;host.dataset.ans=w;
+    const T=DinoS().tut;if(!(T.tag>=3)){T.tag=(+T.tag||0)+1;save();say(TAG);}  // asked aloud the first few times: he can't read the question yet
     host.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{if(fin)return;const ok=b.dataset.w===w;
       if(ok){fin=true;rec(w,true,miss,{ms:performance.now()-t0});b.classList.add("right");Sound.sfx.win();sayWord(w);setTimeout(()=>done(!miss),900);}
       else{miss++;rec(w,false,miss,{confused:b.dataset.w});b.classList.add("wrong");Sound.sfx.nope();sayWord(b.dataset.w);setTimeout(()=>b.classList.remove("wrong"),500);
@@ -95,5 +102,5 @@ const DinoKit=(()=>{
   }
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{D,dino,loop,ptr,cv,freeCv,zero,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{TAG,D,dino,loop,ptr,cv,freeCv,zero,still,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();

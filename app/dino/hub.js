@@ -23,9 +23,7 @@ const Dino=(()=>{
     if(!ov){ov=document.createElement("div");ov.className="overlay";ov.id="ovDino";
       ov.innerHTML=`<div class="dnbar"><button class="hpill dnback" id="dnBack" aria-label="Back">\u2B05</button><b class="dntitle"></b><span class="hpill" id="dnGems"></span></div><div class="dnbody"></div>`;
       document.body.appendChild(ov);ov.querySelector("#dnBack").onclick=back;
-      // no page zoom from two busy hands (Safari pinches even with user-scalable=no) and no long-press menu on a picture
-      ["gesturestart","gesturechange"].forEach(k=>ov.addEventListener(k,e=>e.preventDefault(),{passive:false}));
-      ov.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});ov.addEventListener("contextmenu",e=>e.preventDefault());}
+      DinoKit.still(ov);}
     DinoMap.styles();ov.classList.add("on");Modes.open("dino",ov);go("map");
   }
   function bar(){if(ov)ov.querySelector("#dnGems").textContent="\u{1F48E} "+(+state.gems||0);}

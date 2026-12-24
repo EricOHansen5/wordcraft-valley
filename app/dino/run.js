@@ -483,7 +483,7 @@ const DinoRun=(()=>{
     return()=>{prize();L.stop();off.forEach(f=>f());timers.forEach(clearTimeout);S=null;api=null;sprites={};try{DinoSfx.stop();}catch(e){}};
   }
   Dino.screens.run={title:a=>{const d=K.dino(a.id)||K.dino(fallbackId());return d?d.short:"Run";},mount};
-  return{css,voiceLines:()=>Object.keys(LINES).map(k=>LINES[k]),_S:()=>S,_in:{press,release,power,pick},_skip(sec){for(let i=0;i<sec/STEP&&S&&!S.over;i++)sim(STEP);},
+  return{css,voiceLines:()=>Object.keys(LINES).map(k=>LINES[k]),_S:()=>S,_near:near,_question:(gi,id,n,used)=>question(gi,id,n,used,Math.random),_in:{press,release,power,pick},_skip(sec){for(let i=0;i<sec/STEP&&S&&!S.over;i++)sim(STEP);},
     _gate(){const g=S&&S.g;return g?{ans:g.ans,opts:g.opts.slice(),i:g.opts.indexOf(g.ans),ready:g.ready&&!S.hop,miss:g.miss}:null;},
     _tap(i){const cv=document.querySelector(".dnrun canvas"),r=cv.getBoundingClientRect(),g=S.g,q=Math.min(r.height/600,r.width/(r.width>r.height?820:720))*(S.m.zoom||1),gy=Math.round(r.height*(r.width>r.height?.8:.72));return{x:r.left+(g.x-S.cam)*q,y:r.top+gy+S.cy*q-g.alts[i]*q};}};
 })();

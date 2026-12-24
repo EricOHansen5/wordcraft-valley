@@ -35,6 +35,7 @@ const {launch,check,waitFor}=require("./lib");
   t.ok(await waitFor(p,()=>!!document.querySelector(".dnl-go"),{timeout:9000}),"skin sweeps over and the paints come out");
   await p.click('[data-c="4"]');await p.click('[data-p="2"]');t.ok(await S(()=>{const q=DinoS().dinos.trex.paint;return q.c===4&&q.p===2;}),"his paint is saved");
   await p.click(".dnl-die");t.ok(await S(()=>{const q=DinoS().dinos.trex.paint;return !(q.c===4&&q.p===2);}),"the die picks something else");
+  await p.waitForTimeout(650);   // the die has stopped rolling
   const small=await S(()=>[...document.querySelectorAll(".dnl-ui button")].filter(b=>{const r=b.getBoundingClientRect();return r.width<56||r.height<56||r.left<0||r.right>innerWidth||r.bottom>innerHeight;}).length);t.ok(small===0,"every paint button is big and on screen");
   await p.waitForTimeout(700);await p.click(".dnl-go");await waitFor(p,()=>document.querySelectorAll(".dnl-chip").length>0);
   t.ok(await S(()=>[...document.querySelectorAll(".dnl-chip")].map(b=>b.textContent).join("").toLowerCase()==="tyrannosaurusrex"),"the parts spell its real name");
@@ -50,10 +51,28 @@ const {launch,check,waitFor}=require("./lib");
   // every name is cut into parts that spell it, on a tall screen too
   await p.setViewportSize({width:768,height:1024});
   const bad=await p.evaluate(async()=>{const out=[];for(const d of WCV.dinos.list){const s=DinoS().dinos[d.id];s.built=false;s.bones=d.bones.slice();s.lab=d.bones.slice(0,2);Dino.go("lab",{id:d.id});await new Promise(r=>setTimeout(r,1500));
-    const off=[...document.querySelectorAll(".dnl-tag")].filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.top<50;}).length;if(DinoLab._S().open.length!==3||off)out.push(d.id+" tags "+DinoLab._S().open.length+" off "+off);
+    const rs=[...document.querySelectorAll(".dnl-tag")].map(b=>b.getBoundingClientRect()),lap=rs.some((a,i)=>rs.some((b,j)=>j>i&&a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2)),off=[...document.querySelectorAll(".dnl-tag")].filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.top<50;}).length;if(DinoLab._S().open.length!==3||off||lap)out.push(d.id+" tags "+DinoLab._S().open.length+" off "+off);
     if(DinoLab.chunks(d).join("").toLowerCase()!==d.name.replace(/ /g,"").toLowerCase())out.push(d.id+" parts");}return out;});
   t.ok(!bad.length,"all twelve: three tags on screen, parts spell the name "+bad.join(", "));
   t.ok(await S(()=>typeof DinoLab.css==="string"&&DinoLab.voiceLines.length>12),"css and voice lines are exported");
+  // tags never lie on each other, on a wide screen and a phone (the tall one is above)
+  for(const [w,h,ids] of [[1024,768,["trex","diplo"]],[390,844,["trex","steg","brachi","raptor","ovi"]]]){await p.setViewportSize({width:w,height:h});
+    const lap=await p.evaluate(async ids=>{const out=[];for(const id of ids){Dino.go("lab",{id});await new Promise(r=>setTimeout(r,1500));const r=[...document.querySelectorAll(".dnl-tag")].map(b=>b.getBoundingClientRect());
+      if(r.some((a,i)=>r.some((b,j)=>j>i&&a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2)))out.push(id);}return out;},ids);t.ok(!lap.length,`${w}x${h}: tags apart ${lap.join(", ")}`);}
+  await p.setViewportSize({width:1024,height:768});
+  // a damaged save: a colour that is not there, a bone listed twice
+  await S(()=>{const s=DinoS().dinos.tri;s.built=false;s.bones=DinoKit.dino("tri").bones.slice();s.paint={c:99,p:"x"};s.lab=["leg","leg","rib","rib","hip","nope"];Dino.go("lab",{id:"tri"});});
+  t.ok(await waitFor(p,()=>{const s=DinoLab._S();return s.have.length===3&&s.open.length===2;}),"a damaged save still builds");
+  // the last two bones placed one right after the other: one finish, not two
+  await ready();g0=await S(()=>{window.__whole=0;const o=DinoKit.say;DinoKit.say=(t,r)=>{if(/All the bones fit/.test(t))window.__whole++;return o(t,r);};return state.gems;});
+  await S(()=>{const s=DinoLab._S();window.__two=s.open.slice();});
+  for(const x of await S(()=>window.__two)){a=await bone(x);await drag(a.x,a.y,a.px,a.py);}
+  await settle(5);await waitFor(p,()=>!!document.querySelector(".dnl-go"),{timeout:9000});t.ok(await S(()=>window.__whole===1),"two quick last bones finish it once");
+  t.ok(await S(()=>{const q=DinoLab._S().paint;return q.c<8&&q.p===0;}),"and it has a real colour");
+  // leaving while it wakes up: it is built, so its gems are his
+  await p.waitForTimeout(300);await p.click(".dnl-go");await waitFor(p,()=>document.querySelectorAll(".dnl-chip").length>0);await p.waitForTimeout(900);g0=await S(()=>state.gems);
+  for(let i=0,n=await S(()=>document.querySelectorAll(".dnl-chip").length);i<n;i++)await p.click(`.dnl-chip[data-i="${i}"]`);
+  await S(()=>Dino.go("map"));t.ok(await S(g=>DinoS().dinos.tri.built&&state.gems===g+5,g0),"leaving before the card still pays the five gems, once");
   await S(()=>Dino.close());t.ok(await S(()=>DinoLab._S()===null),"closing cleans up");
   t.ok(!errs.length,"no page errors: "+errs.join(" | "));
   await close();t.done();

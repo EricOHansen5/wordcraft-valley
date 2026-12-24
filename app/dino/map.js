@@ -8,7 +8,7 @@ const DinoMap=(()=>{
   const K=DinoKit,S=()=>DinoS().dinos;
   const css=`
 #ovDino{z-index:45;padding:0;background:#1d3b36;flex-direction:column;align-items:stretch;justify-content:flex-start;backdrop-filter:none;-webkit-backdrop-filter:none;user-select:none;-webkit-user-select:none}
-#ovDinoAsk{z-index:50}.dnsheet{max-width:760px;text-align:center}.dnart svg,.dnart img{max-width:220px;max-height:150px;width:auto;height:auto}
+#ovDinoAsk{z-index:50}.dnsheet{max-width:760px;text-align:center}.dnsheet .wp{font-size:22px;font-weight:800}.dnart svg,.dnart img{max-width:220px;max-height:150px;width:auto;height:auto}
 .dnbar{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));color:#fff;flex:none;z-index:3}
 .dnbar .dntitle{flex:1;text-align:center;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .dnbar .hpill{color:#2e2620}.dnback{min-width:56px;min-height:52px;font-size:24px}
@@ -62,7 +62,7 @@ const DinoMap=(()=>{
       for(let i=0;i<2;i++){const a=P[i],z=P[i+1];for(let j=0;j<6;j++){const q=.3+j*.08,x=K.lerp(a[0],z[0],q),y=K.lerp(a[1],z[1],q)+Math.sin(q*3.14)*-R*.35,an=Math.atan2(z[1]-a[1],z[0]-a[0]);
         c.save();c.translate(x,y);c.rotate(an+1.57);c.translate(j%2?8:-8,0);c.fillStyle="rgba(255,250,240,.8)";for(const t of[-.5,0,.5]){c.save();c.rotate(t);c.beginPath();c.ellipse(0,-7,3.2,8,0,0,6.3);c.fill();c.restore();}c.beginPath();c.arc(0,2,5,0,6.3);c.fill();c.restore();}}
       const pr=(n,x,y,h)=>{try{DinoScene.prop(c,n,{x,y,h,t:0});}catch(e){}};
-      const [A,B,C]=P;pr("fern",A[0]-R*.95,A[1]+R*.32,R*.3);pr("boulder",A[0]+R*.95,A[1]+R*.3,R*.28);pr("jeep",A[0]+R*.62,A[1]-R*.12,R*.36);pr("tent",A[0]-R*.72,A[1]-R*.1,R*.4);
+      const [A,B,C]=P;pr("fern",A[0]-R*1.08,A[1]+R*.16,R*.24);pr("jeep",A[0]+R*.72,A[1]-R*.2,R*.32);pr("tent",A[0]-R*.8,A[1]-R*.2,R*.34);
       pr("conifer",B[0]-R*.95,B[1]+R*.1,R*.75);pr("conifer",B[0]-R*.68,B[1]-R*.12,R*.6);pr("cycad",B[0]+R*.92,B[1]+R*.2,R*.4);pr("tent",B[0]+R*.62,B[1]-R*.15,R*.38);
       pr("boulder",C[0]-R*.9,C[1]+R*.22,R*.34);pr("nest",C[0]+R*.85,C[1]+R*.3,R*.28);pr("tent",C[0]+R*.6,C[1]-R*.12,R*.38);
     }
@@ -70,7 +70,7 @@ const DinoMap=(()=>{
     const L=K.loop(cv,(c,dt,t,W,H)=>{
       c.drawImage(back,0,0,W,H);const P=pos(W,H),R=Math.min(W,H*1.35)*.172,nx=next();
       WCV.dinos.sites.forEach((s,i)=>{const [x,y]=P[i],o=Dino.siteOpen(i),done=s.dinos.filter(id=>S()[id].built);
-        s.dinos.forEach((id,j)=>{const px=x+(j-1.5)*R*.55,py=y+R*(j%2?.42:.2),hh=R*.42,asp=(()=>{try{return DinoArt.aspect(id);}catch(e){return 2;}})(),h=Math.min(hh,R*.72/asp);
+        s.dinos.forEach((id,j)=>{const px=x+[-.66,-.24,.26,.7][j]*R,py=y+R*(j%2?.5:.16),hh=R*.42,asp=(()=>{try{return DinoArt.aspect(id);}catch(e){return 2;}})(),h=Math.min(hh,R*.72/asp);
           try{if(S()[id].built)DinoArt.draw(c,id,{x:px,y:py,h,t:t+j,pose:"idle",dir:j<2?1:-1,paint:S()[id].paint});
             else if(o)DinoArt.silhouette(c,id,{x:px,y:py,h:h*.9,dir:j<2?1:-1,color:"rgba(59,48,36,.28)"});}catch(e){}});
         const by=y-R*.62+(o&&nx&&s.dinos.includes(nx)?Math.sin(t*4)*5:0),sk=shake&&shake.i===i?Math.sin(t*50)*6*Math.max(0,shake.t-=dt*2.5):0;
@@ -102,6 +102,8 @@ const DinoMap=(()=>{
     const T=DinoS().tut;if(!T.map){T.map=1;save();line("map_hello");}
     // a site that has just opened says so, once
     WCV.dinos.sites.forEach((s,i)=>{if(i&&Dino.siteOpen(i)&&!T["site_"+s.id]){T["site_"+s.id]=1;save();line("new_site");try{confetti();}catch(e){}}});
+    // and the day the last one is built
+    if(has===WCV.dinos.list.length&&!T.all){T.all=1;save();line("all_done");try{confetti();}catch(e){}}
     try{DinoSfx.music("map");}catch(e){}
     st={site,next,close:()=>{if(cards){cards.remove();cards=null;return true;}return false;}};
     return()=>{L.stop();st=null;back=null;try{DinoSfx.stop();}catch(e){}};
@@ -110,7 +112,7 @@ const DinoMap=(()=>{
   Dino.screens.map={title:"Dino Island",mount};
   // every fixed line Dino Island speaks (tools/voice/extract.js): the data's, then each screen's own
   function voiceLines(){
-    const out=[],D=WCV.dinos,add=x=>{if(typeof x==="string"&&x.trim()&&out.indexOf(x)<0)out.push(x);};
+    const out=[K.TAG],D=WCV.dinos,add=x=>{if(typeof x==="string"&&x.trim()&&out.indexOf(x)<0)out.push(x);};
     Object.keys(D.lines).forEach(k=>add(D.lines[k]));Object.keys(D.facts).forEach(k=>{const f=D.facts[k];add(f.read);add(f.tell);(f.more||[]).forEach(add);add(f.alive);});
     D.fibs.forEach(f=>{add(f.say);add(f.why);});D.list.forEach(d=>add(d.name));Object.keys(D.words).forEach(w=>{add(w);D.words[w].look.forEach(add);});
     D.foods.forEach(f=>{add(f.w);(f.look||[]).forEach(add);});
