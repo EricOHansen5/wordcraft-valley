@@ -1,5 +1,5 @@
 // DINO RUN: a run as his dinosaur, with real taps and keys (the first tips, a jump, the power, a word gate got wrong and
-// then right), then a bot plays whole runs as all twelve, careful and doing nothing, to show nothing can stop him; the
+// then right), then a bot plays whole runs as all sixteen, careful and doing nothing, to show nothing can stop him; the
 // finish (stars, gems, best score, buttons), portrait, and leaving it.
 "use strict";
 const {launch,check,waitFor}=require("./lib");

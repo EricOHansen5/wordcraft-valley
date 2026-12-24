@@ -77,7 +77,7 @@ const {launch,check,waitFor}=require("./lib");
   await p.click(".dnd-go",{force:true});t.ok(await p.evaluate(()=>!Dino.screens.lab||Dino.cur()==="lab"),"and it opens the Lab");
   // every dinosaur's pit can be finished: each bone has squares to uncover and lies inside the pit
   const bad=await p.evaluate(()=>WCV.dinos.list.filter(d=>{Dino.go("dig",{id:d.id});const S=DinoDig._S();return !S||S.bones.some(b=>!b.found&&(b.cells.length<12||b.x<0||b.x>S.L.p.w||b.y<0||b.y>S.L.p.h));}).map(d=>d.id));
-  t.ok(!bad.length,"all twelve pits are sound "+bad);
+  t.ok(!bad.length,"all sixteen pits are sound "+bad);
   const wrong=await p.evaluate(()=>Object.keys(WCV.dinos.words).filter(w=>{const l=[w].concat(WCV.dinos.words[w].look);return l.length!==3||new Set(l).size!==3;}));
   t.ok(!wrong.length,"every tag has one right word and two others "+wrong);
   t.ok(!L.errs.length,"no page errors: "+L.errs.join(" | "));

@@ -6,7 +6,7 @@ const {launch,check,waitFor,reload}=require("./lib");
 (async()=>{const t=check("dino loop");
   const {page:p,errs,close,E}=await launch({seed:{gems:50,wordsRead:200,settings:{goal:0,tierOverride:3}},home:true,viewport:{width:1024,height:768},settle:300});
   const cur=(s,ms)=>waitFor(p,s=>Dino.cur()===s,{arg:s,timeout:ms||5000}),tap=(q,o)=>p.locator(q).tap(Object.assign({timeout:8000},o));
-  const site=async i=>{const b=await p.locator("#ovDino canvas.dnfill").boundingBox(),a=[[.2,.62],[.51,.36],[.81,.6]][i];await p.touchscreen.tap(b.x+a[0]*b.width,b.y+a[1]*b.height);await p.waitForTimeout(450);};
+  const site=async i=>{const b=await p.locator("#ovDino canvas.dnfill").boundingBox(),a=[[.18,.62],[.395,.32],[.605,.62],[.82,.32]][i];await p.touchscreen.tap(b.x+a[0]*b.width,b.y+a[1]*b.height);await p.waitForTimeout(450);};
   // digs what is left: the pit is opened through the dig's own test hook, the tag is read and tapped
   const dig=async id=>{for(let i=0;i<5;i++){
       await waitFor(p,()=>DinoDig._S()&&DinoDig._S().phase==="dig");await E(()=>{const S=DinoDig._S();DinoDig._reveal(S.bones.find(b=>!b.found).w);});
@@ -44,9 +44,13 @@ const {launch,check,waitFor,reload}=require("./lib");
   await tap("#dnBack");t.ok(await waitFor(p,()=>Modes.top()==="home"),"back to Home");
   const keep=()=>E(()=>JSON.stringify([state.gems,state.wordsRead,DinoS().dinos.trex,DinoS().dinos.tri])),a=await keep();await p.waitForTimeout(1200);
   await reload(p,{home:true,settle:300});t.ok(await keep()===a,"a reload keeps it all");
-  // all twelve
+  // all sixteen
   await E(()=>WCV.dinos.list.forEach(d=>{const x=DinoS().dinos[d.id];x.built=true;x.bones=d.bones.slice();}));await tap('.htile[data-game="dino"]');await cur("map");await p.waitForTimeout(500);
-  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(2)&&Dino.built().length===12&&DinoS().tut.all===1),"all twelve built: the map says so, once");
-  for(const g of["park","run","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all twelve: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
+  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(3)&&Dino.built().length===16&&DinoS().tut.all===16),"all sixteen built: the map says so, once");
+  for(const g of["park","run","track","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all sixteen: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
+  // someone who had all twelve before the fourth site came: River Bend is open, and the big cheer comes again at sixteen
+  await E(()=>{const S=DinoS();["para","styra","gorgo","strut"].forEach(id=>{delete S.dinos[id];});delete S.tracks;S.tut.all=1;Dino.go("map");});await p.waitForTimeout(400);
+  t.ok(await E(()=>Dino.siteOpen(3)&&DinoMap.next()==="para"&&DinoS().dinos.para.bones.length===0),"an older save with all twelve: River Bend is open, Parasaurolophus is next");
+  await site(3);t.ok(await waitFor(p,'.dncard.next[data-d="para"]'),"and its digs open");await tap('.dncard[data-d="para"]');t.ok(await cur("dig"),"to the new dig");
   t.ok(!errs.length,"no page errors: "+errs.slice(0,3).join(" | "));await close();t.done();
 })().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

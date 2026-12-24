@@ -36,7 +36,10 @@
 | `dino/park.js` | screen `park` | `DinoPark` |
 | `dino/book.js` | screens `book`, `fib` | `DinoBook` |
 | `dino/map.js`, `kit.js`, `hub.js` | map screen, CSS, glue (lead) | `DinoMap` |
+| `dino/track.js` | screen `track`, Track Detective (v10.22) | `DinoTrack` |
 Tests: each screen has `tests/dino_<screen>_e2e.js` written with `tests/lib.js`.
+
+Since v10.22 there are 16 dinosaurs and 4 sites. To add a dinosaur or a site, give it an entry in every table keyed by id (`tests/dino_data.js` and the screen suites catch a missing one): `content/dinos.js`; `S`, `POWER` in art.js; `CALL`, `BODY` in sfx.js; `MOVE` in run.js; `SPLIT` in lab.js; `ME`, `SIZE`, `NAMES`, `BIG` in park.js; `LEN`, `TALL` in book.js; `CLUE`, `KIND`, `SIZE` in track.js. A site also needs `WORLD`, `SITE` and the ground tables in scene.js, `PAL`, `FINDS` in dig.js, the colours in run.js, `SPOT`, `SKY` in book.js, and `AT`, `LAND` in map.js.
 
 ## Interfaces (fixed; the stubs in other files fill in as their owners work, so guard: if a function isn't there yet draw a plain placeholder)
 **DinoArt**

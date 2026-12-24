@@ -109,9 +109,20 @@ const DinoSfx=(()=>{
       G.osc("sine",[336*f,444*f,316*f],t+n[0]*d,n[1]*d,g*.2,{a:.07*d,r:.22*d,vib:[7,.02]});}),
     // cluck, cluck, cluck, coo
     ovi:(G,t,p,d,g)=>{[0,.15,.3].forEach((s,i)=>{G.osc("triangle",[(620+i*50)*p,(940+i*40)*p,520*p],t+s*d,.085*d,g*.6,{a:.006,r:.05*d});G.noise(t+s*d,.03,g*.3,{f:1900*p,q:2});});
-      G.osc("triangle",[[0,560*p],[.3,820*p],[1,600*p]],t+.5*d,.62*d,g*.5,{a:.05*d,r:.3*d,vib:[21,.05]});}};
+      G.osc("triangle",[[0,560*p],[.3,820*p],[1,600*p]],t+.5*d,.62*d,g*.5,{a:.05*d,r:.3*d,vib:[21,.05]});},
+    // a slide trumpet: air through a long hollow crest. One low note, then one that climbs and hangs
+    para:(G,t,p,d,g)=>[[0,[[0,104*p],[.2,116*p],[1,108*p]],.75],[.72,[[0,112*p],[.35,164*p],[.75,174*p],[1,138*p]],1.35]].forEach((n,i)=>{
+      G.throat(n[1],t+n[0]*d,n[2]*d,g*(.8+i*.15),{F:[[250,3,1.1],[520,4,1.1],[930,5,.6],[1500,6,.2]],a:.09*d,r:.35*d,vib:[5,.012]});[2,3].forEach((h,j)=>G.osc("triangle",n[1].map(x=>[x[0],x[1]*h]),t+n[0]*d,n[2]*d,g*[.26,.12][j],{a:.1*d,r:.4*d,vib:[5,.012]}));}),
+    // a rough snort and a bellow
+    styra:(G,t,p,d,g)=>{G.noise(t,.22*d,g*.4,{f:[900,420],q:1,a:.03,r:.12*d});const F=[[380,3,1.3],[840,4,.9],[1500,5,.3]];
+      G.throat([[0,140*p],[.3,196*p],[1,126*p]],t+.2*d,.95*d,g,{F,a:.08*d,r:.4*d,rough:[27,.07],am:[25,.3]});},
+    // T. rex's cousin: the same boom, a step higher and quicker
+    gorgo:(G,t,p,d,g)=>{boom(G,t,84*p,1.25*d,g,[[230,3,1],[420,3,1.8],[720,4,1.4],[1150,5,.7]],{rough:[25,.1],am:[22,.4]});G.noise(t+.08*d,1*d,g*.32,{f:[340,760,300],q:1.1,a:.35*d,r:.5*d,am:[22,.7]});},
+    // an ostrich's boom, boom, then two quick peeps
+    strut:(G,t,p,d,g)=>{[0,.3].forEach((s,i)=>G.throat([[0,150*p],[.4,(182+i*20)*p],[1,140*p]],t+s*d,.27*d,g*.8,{F:[[300,3,1.3],[620,4,.7]],a:.05*d,r:.14*d}));
+      [0,.13].forEach((s,i)=>G.osc("triangle",[(900+i*160)*p,(1350+i*180)*p],t+(.68+s)*d,.1*d,g*.5,{a:.01,r:.06*d}));}};
   // [loudness, size]: size 1 is the biggest; it sets how deep the crunching and the breathing are
-  const BODY={trex:[.66,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25]};
+  const BODY={trex:[.66,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35]};
   function crunch(G,t,n,size,g){for(let i=0;i<n;i++){const s=t+i*(.17+size*.07);G.noise(s,.07+size*.05,g,{f:[rnd(1500,2100)-size*700,500],q:.9});
     G.noise(s+.035,.04,g*.6,{f:rnd(2200,3400)-size*900,q:1.4});G.osc("sine",[250-size*70,140-size*30],s,.09,g*.6);}return n*(.17+size*.07);}
   function voice(id,mood){

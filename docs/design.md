@@ -853,6 +853,13 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **Facts** were checked against museum and science pages (each dinosaur's sources are in `app/content/dinos.js`). Some hip heights and the colours are estimates: nobody knows most dinosaurs' colours, and the game says so.
 - Badges earned while he plays wait for the map, so they never cover a question. Save: `state.dino`.
 
+### v10.22 — River Bend and Track Detective
+- **A fourth dig site, River Bend** (a real place: Dinosaur Provincial Park in Alberta, Canada), with four new dinosaurs: **Parasaurolophus** (its power is a toot from its crest), **Styracosaurus**, **Gorgosaurus** and **Struthiomimus**. It opens after two dinosaurs of Red Sands, or at once for someone who has built all twelve. They work on every screen: dig, lab, run, island, field guide. Six new Fact or Fib statements.
+- **🔎 Tracks on the map: Track Detective**, from two built dinosaurs on. He slides a magnifying glass along a trail and finds the footprints. Three times the trail stops at a clue to read ("It had no horns."), and he taps the one of four suspects that does not fit. The last one left jumps out of the ferns, and its footprint goes in his collection of sixteen.
+- **Reading:** every clue rules out exactly one suspect, and clues with fewer hard words for his level come first. The clue is not read out unless he taps 🔊. A wrong tap takes nothing away; the second one shows which. A clue right the first time without 🔊 pays 1 💎, a solved case 2 💎.
+- **What is true and what is made up:** the kinds of feet (three toes, two for Velociraptor, four for Therizinosaurus, round for the long necks) are real. Real scientists can seldom name the exact dinosaur from a footprint; a Fact or Fib statement says so. The four calls and the colours are guesses, as before.
+- Save: `state.dino.tracks` (id: cases solved).
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
