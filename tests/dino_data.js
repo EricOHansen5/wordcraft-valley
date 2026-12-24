@@ -12,18 +12,20 @@ if(!D)done();
 
 const str=s=>typeof s==="string"&&s.trim()===s&&s.length>0,url=s=>/^https:\/\/\S+$/.test(s),count=s=>s.split(/\s+/).length;
 const uniq=a=>new Set(a).size===a.length;
-const PROPS="fern cycad conifer ginkgo horsetail log rock boulder egg eggcrack nest meat fish leaf berry flower bush puddle mud volcano bone crate tent jeep flag sign cone nut moss bud stem frond".split(" ");
+const PROPS="fern cycad conifer ginkgo horsetail log rock boulder egg eggcrack nest meat fish leaf berry flower bush puddle mud volcano bone crate tent jeep flag sign cone nut moss bud stem frond weed sponge clam squid bubble".split(" ");
 ok(/^[\x00-\x7f]*$/.test(src)&&!/<\/script/i.test(src),"plain ASCII, no closing script tag");
 
 // ---------- sites, dinosaurs, bones ----------
 const ids=D.list.map(d=>d.id);
-ok(ids.length===16&&uniq(ids),"16 dinosaurs, each id once");
-ok(D.sites.length===4&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"4 sites, every dinosaur at exactly one");
+ok(ids.length===20&&uniq(ids),"20 animals, each id once");
+ok(D.sites.length===5&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"5 sites, every animal at exactly one");
 ok(D.sites.every(s=>str(s.name)&&str(s.place)&&str(s.period)&&s.mya>0),"every site has a name, place, period and age");
 for(const d of D.list){
   ok(str(d.name)&&str(d.short)&&d.syl.length>2&&["meat","plants","both"].includes(d.diet)&&str(d.power),`${d.id}: name, syllables, diet, power`);
   ok(d.bones.length===5&&uniq(d.bones)&&d.bones.every(b=>D.words[b]),`${d.id}: five different bones, each a known word`);
 }
+ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche,ptera"&&D.list.filter(d=>d.swim).map(d=>d.id).join()==="tylo,elasmo,arche"&&D.list.filter(d=>d.live).map(d=>d.id).join()==="tylo,elasmo","four reptiles that are not dinosaurs: three swim, two have live babies");
+ok(["tylo","elasmo","arche","ptera"].every(id=>!/dinosaur/i.test(D.facts[id].read)),"no page of theirs calls them dinosaurs");
 // ---------- words and foods ----------
 const spell=p=>{let end="";const s=p.map(x=>{if(/^[a-z]_e$/.test(x)){end="e";return x[0];}return x;}).join("");return s+end;};
 const wordOk=(w,o)=>{ok(spell(o.p)===w&&o.t>0,`${w}: its sound tiles spell it`);

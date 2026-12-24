@@ -10,21 +10,27 @@
 const DinoRun=(()=>{
   const K=DinoKit,STEP=1/120,FONT='ui-rounded,"SF Pro Rounded",system-ui,sans-serif';
   const LINES={go:"Run, run, run!",jump:"Tap to jump!",power:"Now tap the big button! Use your power!",gate:"Look at the picture. Read the words. Jump at the right one!",
-    baby:"A baby hatched! Now it runs with you!",yuck:"Yuck! That is not my food!",home:"You made it to the water. Good running!",best:"That is your best run yet!"};
+    baby:"A baby hatched! Now it runs with you!",yuck:"Yuck! That is not my food!",home:"You made it to the water. Good running!",best:"That is your best run yet!",
+    seaGo:"Swim, swim, swim!",seaJump:"Tap to swim up!",seaBaby:"You found a lost baby! Now it swims with you!",seaHome:"You are home! Good swimming!"};
   // how each one moves: h height, v0..v1 speed, k quick (above 1) or heavy (below 1); heavy ones shake the ground a little
   const MOVE={trex:{h:150,v0:290,v1:370,k:.96,heavy:1},allo:{h:142,v0:300,v1:385,k:1},theri:{h:158,v0:285,v1:360,k:.97},tri:{h:122,v0:285,v1:365,k:.97,heavy:1},
     anky:{h:104,v0:275,v1:350,k:.97,heavy:1},steg:{h:128,v0:275,v1:350,k:.96,heavy:1},brachi:{h:205,v0:255,v1:320,k:.9,heavy:2,zoom:.86},diplo:{h:168,v0:260,v1:325,k:.9,heavy:2,zoom:.86},
     pachy:{h:108,v0:305,v1:390,k:1.03},proto:{h:88,v0:300,v1:380,k:1.03},raptor:{h:94,v0:325,v1:425,k:1.08},ovi:{h:100,v0:325,v1:425,k:1.08},
-    para:{h:146,v0:290,v1:370,k:.98},styra:{h:112,v0:285,v1:365,k:.98,heavy:1},gorgo:{h:144,v0:305,v1:390,k:1},strut:{h:126,v0:335,v1:435,k:1.08}};
+    para:{h:146,v0:290,v1:370,k:.98},styra:{h:112,v0:285,v1:365,k:.98,heavy:1},gorgo:{h:144,v0:305,v1:390,k:1},strut:{h:126,v0:335,v1:435,k:1.08},
+    // the swimmers: air = how many strokes up before they sink to the bottom again. Pteranodon flaps
+    tylo:{h:84,v0:290,v1:375,k:.8,air:5},elasmo:{h:112,v0:270,v1:345,k:.78,air:5},arche:{h:124,v0:260,v1:335,k:.78,air:5},ptera:{h:132,v0:295,v1:385,k:.94,air:4}};
   // powers: ob what it clears, reach how far ahead, push extra speed while it lasts, dur seconds
   const POWER={roar:{ob:"rival",reach:430,dur:.8},toot:{ob:"rival",reach:430,dur:.8},spike:{ob:"rival",reach:300,dur:.7},whip:{ob:"rival",reach:360,dur:.7},charge:{ob:"boulder",reach:110,push:1.5,dur:.9},
     club:{ob:"boulder",reach:190,dur:.7},bonk:{ob:"boulder",reach:105,push:1.45,dur:.8},reach:{ob:"vines",reach:330,dur:.9},slash:{ob:"vines",reach:190,dur:.7},
-    leap:{ob:"wide",reach:60,dur:1.25},dig:{ob:"boulder",reach:130,push:1.2,dur:1},dash:{ob:"reeds",reach:110,push:1.7,dur:.9}};
+    leap:{ob:"wide",reach:60,dur:1.25},dig:{ob:"boulder",reach:130,push:1.2,dur:1},dash:{ob:"reeds",reach:110,push:1.7,dur:.9},
+    ram:{ob:"boulder",reach:110,push:1.5,dur:.9},crunch:{ob:"boulder",reach:200,dur:.7},glide:{ob:"wide",reach:60,dur:1.6}};
   const ICON={roar:'<path d="M12 44c0-16 10-26 24-26l10 8-12 6 12 8-12 12z"/><path d="M54 22q8 12 0 26M62 14q14 20 0 42" fill="none"/>',toot:'<path d="M4 30h22L56 12v44L26 40H4z"/><path d="M62 24q8 10 0 20" fill="none"/>',charge:'<path d="M8 50q4-22 28-22l8-20 4 22 16-10-8 20 2 12z"/>',
     club:'<path d="M8 58L36 32" fill="none"/><circle cx="46" cy="24" r="16"/><path d="M34 12l-6-6M60 38l6 6" fill="none"/>',bonk:'<path d="M14 54V36a22 22 0 0 1 44 0v18z"/><path d="M36 8V2M16 14l-5-5M56 14l5-5" fill="none"/>',
     spike:'<path d="M8 58q20-4 34-20l20-32-6 38q-14 16-48 14z"/><path d="M38 40L20 14l24 14z"/>',reach:'<path d="M20 62V28q0-18 18-18h18l6 8-10 6H38q-4 0-4 6v32z"/><path d="M46 2v-4" fill="none"/>',
     whip:'<path d="M8 56q30 6 30-18T62 10" fill="none"/><path d="M54 4l12 4-8 10z"/>',leap:'<path d="M6 50Q30-4 64 34" fill="none"/><path d="M52 34h14V20z"/>',dig:'<path d="M10 10h12v22q14-4 14 8 0 20-20 20T2 44z" transform="translate(14 0)"/><path d="M6 64h58" fill="none"/>',
-    slash:'<path d="M12 58Q14 26 30 6 26 36 12 58zM30 60Q32 28 48 8 44 38 30 60zM48 62Q50 30 66 10 62 40 48 62z"/>',dash:'<path d="M30 12l30 24-30 24V46H18V26h12z"/><path d="M4 28h8M4 36h8M4 44h8" fill="none"/>'};
+    slash:'<path d="M12 58Q14 26 30 6 26 36 12 58zM30 60Q32 28 48 8 44 38 30 60zM48 62Q50 30 66 10 62 40 48 62z"/>',dash:'<path d="M30 12l30 24-30 24V46H18V26h12z"/><path d="M4 28h8M4 36h8M4 44h8" fill="none"/>',
+    ram:'<path d="M4 34Q14 14 38 16q20 2 28 16-8 14-28 16Q14 50 4 34z"/><path d="M4 34L-4 22M4 34l-8 12M50 26v2" fill="none"/>',crunch:'<path d="M8 30Q14 4 36 4t28 26q-14-6-28 0-14-6-28 0z"/><path d="M8 40q14 6 28 0 14 6 28 0-6 20-28 20T8 40z"/>',
+    glide:'<path d="M36 40L4 14q22-6 32 12Q46 8 68 14z"/><path d="M36 40v16M22 52l-8 8M50 52l8 8" fill="none"/>'};
   const css=`
 .dnrun{position:absolute;inset:0;overflow:hidden;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .dnrun canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -85,7 +91,8 @@ const DinoRun=(()=>{
     good=good.map(x=>["conifer","ginkgo","cycad","horsetail","bush"].indexOf(x)>=0?"leaf":x).filter((x,i,a)=>["egg","nest","log","rock"].indexOf(x)<0&&a.indexOf(x)===i);if(!good.length)good=["berry"];
     const site=Math.max(0,WCV.dinos.sites.findIndex(s=>s.dinos.indexOf(id)>=0)),bad=d.diet==="meat"?["leaf",site===1?"fern":"berry"]:d.diet==="plants"?["meat","fish"]:["flower"];
     const len=82*(m.v0+m.v1)/2,first=!DinoS().tut.run;
-    return{id,d,m,asp,w:asp*m.h,sv,good,bad:bad.filter(x=>good.indexOf(x)<0),pw:POWER[d.power]||POWER.roar,rnd:mul(seed),seed,site,
+    const sea=!!d.swim,look=site===4&&!sea?5:site;if(sea)bad.splice(0,2,"weed","sponge");      // look: whose ground and dust; the shore of the old sea is 5
+    return{sea,look,world:look===5?"shore":WCV.dinos.sites[site].id,id,d,m,asp,w:asp*m.h,sv,good,bad:bad.filter(x=>good.indexOf(x)<0),pw:POWER[d.power]||POWER.roar,rnd:mul(seed),seed,site,
       mode:"run",t:0,x:0,y:0,px:0,py:0,vy:0,v:m.v0*.4,on:true,jumps:0,coy:0,buf:0,hold:false,spring:false,swim:false,mud:false,slow:0,inv:0,boost:0,wob:0,sq:0,sqv:0,yuck:0,eat:0,stop:0,
       pt:0,pcd:0,pn:0,anim:0,step:0,len,end:len,items:[],next:520,chunk:0,since:0,bag:[],gx:[.11,.29,.48,.67,.86].map(k=>k*len),gi:0,used:[],gates:[],g:null,hop:null,
       diff:sv.runs?.35:.1,bumps:0,row:0,clean:0,food:0,foodAll:0,combo:0,babies:[],eggs:0,first:0,words:0,smash:0,cam:-200,cy:0,shake:0,dim:0,
@@ -98,6 +105,8 @@ const DinoRun=(()=>{
   const arc=(x,w,n,a0,h)=>{for(let i=0;i<n;i++){const q=(i+.5)/n;food(x+w*q,a0+Math.max(0,S.m.h-105)*.8+h*Math.sin(q*Math.PI));}};
   const V=()=>K.lerp(S.m.v0,S.m.v1,K.clamp(S.next/S.len,0,1)),air=()=>.95*V();
   const CH={
+    // a wavy trail up and down through the water
+    wave(x){for(let i=0;i<13;i++)food(x+60+i*66,150-105*Math.cos(i*.62));if(S.diff>.3)food(x+60+5*66,30,1);return 920;},
     line(x){const n=5+Math.floor(S.rnd()*3);for(let i=0;i<n;i++)food(x+i*62,34);return n*62;},
     log(x,o){add("log",x+170,Object.assign({w:84,h:46},o));arc(x+170-air()*.42,air()*.84,5,70,105);return 340;},
     rock(x){add("rock",x+170,{w:70,h:54});arc(x+170-air()*.42,air()*.84,5,70,105);return 340;},
@@ -131,12 +140,12 @@ const DinoRun=(()=>{
       else if(c===3)L=CH.power(x,S.tutP);
       else if(S.since>=4){L=CH.power(x);S.since=0;}
       else{
-        if(!S.bag.length){const small=S.m.h<112;S.bag=["log","rock","mud","river","spring","ledge","ledgeEgg","high","yuck","tree",small?"vine":"nest"].concat(S.diff>.3?["two"]:["line"]);
+        if(!S.bag.length){const small=S.m.h<112;S.bag=S.sea?["log","rock","spring","ledge","ledgeEgg","high","yuck","wave","nest","log","rock","wave"].concat(S.diff>.3?["two"]:["line"]):["log","rock","mud","river","spring","ledge","ledgeEgg","high","yuck","tree",small?"vine":"nest"].concat(S.diff>.3?["two"]:["line"]);
           for(let i=S.bag.length-1;i>0;i--){const j=Math.floor(S.rnd()*(i+1)),q=S.bag[i];S.bag[i]=S.bag[j];S.bag[j]=q;}}
         const k=S.bag.pop();L=k==="ledgeEgg"?CH.ledge(x,1):CH[k](x);S.since++;}
       S.next=x+L+V()*K.lerp(1.15,.5,S.diff);
     }
-    if(S.next>=S.end-500&&!S.fin&&S.gi>=S.gx.length){S.fin=true;S.end=Math.max(S.end,S.next+200);add("river",S.end+360,{w:235,pond:1});}
+    if(S.next>=S.end-500&&!S.fin&&S.gi>=S.gx.length){S.fin=true;S.end=Math.max(S.end,S.next+200);if(!S.sea)add("river",S.end+360,{w:235,pond:1});}
     else if(S.next>=S.end-500&&S.gi<S.gx.length)S.end=S.next+1600;
   }
 
@@ -148,7 +157,7 @@ const DinoRun=(()=>{
     if(S.teach==="power"){S.teach=null;S.v=S.tv;S.tutP=false;DinoS().tut.run=1;try{save();}catch(e){}api&&api.hint();}
     const p=S.d.power,P=S.pw;S.pt=P.dur;S.pcd=P.dur+.45;S.pn++;S.sqv+=2.5;
     if(p==="roar"||p==="toot"){try{DinoSfx.voice(S.id,"roar");}catch(e){}shake(7);for(let i=0;i<3;i++)fx({x:S.x+S.w*.5,y:-(S.y+S.m.h*.75),vx:420+i*130,shape:"ring",size:34+i*14,color:"#fff6d0",life:.55});}
-    else if(p==="leap"){S.vy=Math.max(S.vy,640*S.m.k);S.on=false;S.swim=false;S.jumps=1;snd("whoosh");puff(S.x,S.y,8);}
+    else if(P.ob==="wide"){S.vy=Math.max(S.vy,640*S.m.k);S.on=false;S.swim=false;S.jumps=1;snd("whoosh");puff(S.x,S.y,8);}
     else snd("whoosh");
     // food up in the trees falls to him
     S.items.forEach(it=>{if(it.hang&&it.x>S.x-120&&it.x<S.x+560){it.hang=false;it.fly=.001;it.fx=it.x;it.fa=it.a;}if(it.k==="tree"&&Math.abs(it.x-S.x-200)<420){it.shk=1;for(let i=0;i<9;i++)fx({x:it.x+K.rnd(-70,70),y:-K.rnd(250,380),vx:K.rnd(-40,40),vy:40,g:160,life:1.3,size:9,color:K.pick(["#6fae4a","#8cc65a","#4f8f3c"]),shape:"chip"});}});
@@ -161,11 +170,11 @@ const DinoRun=(()=>{
 
   // ---------- the sim ----------
   const fx=p=>{if(api)api.fx.add(p);},shake=n=>{if(!K.calm())S.shake=Math.max(S.shake,n);};
-  const puff=(x,y,n)=>{for(let i=0;i<n;i++)fx({x:x+K.rnd(-34,30),y:-y-4,vx:K.rnd(-130,-10),vy:K.rnd(-70,-10),g:90,life:.5,size:K.rnd(7,14),color:["rgba(236,220,186,.8)","rgba(236,220,186,.8)","rgba(240,196,150,.8)","rgba(214,206,186,.8)"][S.site]||"#eee"});};
+  const puff=(x,y,n)=>{if(S.sea){for(let i=0;i<n;i++)fx({x:x+K.rnd(-40,30),y:-y-K.rnd(4,30),vx:K.rnd(-90,-10),vy:K.rnd(-130,-50),g:-40,vr:0,life:K.rnd(.5,1),size:K.rnd(4,9),color:"rgba(226,247,255,.85)"});return;}for(let i=0;i<n;i++)fx({x:x+K.rnd(-34,30),y:-y-4,vx:K.rnd(-130,-10),vy:K.rnd(-70,-10),g:90,life:.5,size:K.rnd(7,14),color:["rgba(236,220,186,.8)","rgba(236,220,186,.8)","rgba(240,196,150,.8)","rgba(214,206,186,.8)","#eee","rgba(240,226,190,.8)"][S.look]||"#eee"});};
   const word=(t,c,x,y)=>fx({x:x==null?S.x+30:x,y:y==null?-(S.y+S.m.h+36):y,vy:-60,shape:"text",text:t,size:34,color:c||"#fff",life:1});
   const river=x=>{for(const it of S.items)if(it.k==="river"&&x>it.x+10&&x<it.x+it.w-14)return it;return null;};
   const sayOnce=(k,t)=>{if(S.said[k])return;S.said[k]=1;K.say(t);};
-  function jump(v,second){S.vy=v*S.m.k;S.on=false;S.swim=false;S.coy=0;S.buf=0;S.spring=!!S.help;S.help=0;S.jumps=second?2:1;S.sqv+=second?3:4.2;snd("jump");puff(S.x,S.y,second?4:7);if(second)fx({x:S.x,y:-S.y,shape:"ring",size:30,color:"#fff",life:.35});}
+  function jump(v,second){S.vy=v*S.m.k;S.on=false;S.swim=false;S.coy=0;S.buf=0;S.spring=!!S.help;S.help=0;S.jumps=second?S.jumps+1:1;S.sqv+=second?3:4.2;snd(S.sea?"whoosh":"jump");puff(S.x,S.y,second?4:7);if(second)fx({x:S.x,y:-S.y,shape:"ring",size:30,color:"#fff",life:.35});}
   function bump(it){
     S.wob=.75;S.slow=.75;S.inv=1.5;S.combo=0;S.bumps++;S.row++;S.clean=0;if(S.on){S.vy=250;S.on=false;S.jumps=1;}
     if(S.row>=2)S.diff=Math.max(-.35,S.diff-.22);word("Oops!","#ffe58a");snd("bonk");
@@ -189,8 +198,8 @@ const DinoRun=(()=>{
   }
   // his mouth, in drawing units (y down)
   function mouth(){try{const m=DinoArt.mouth(S.id,{x:S.x,y:-S.y,h:S.m.h,t:S.anim,dir:1,pose:"run"});if(m&&isFinite(m.x)&&isFinite(m.y))return m;}catch(e){}return{x:S.x+S.w*.4,y:-(S.y+S.m.h*.75)};}
-  function hatch(it){it.on=false;it.done=true;S.eggs++;S.babies.push({x:it.x,y:it.a,t:0,hop:0,c:S.babies.length});snd("egg");fx({x:it.x,y:-it.a-60,vy:-50,shape:"heart",size:16,color:"#ff7aa0",life:1.1});
-    for(let i=0;i<9;i++)fx({x:it.x,y:-it.a-24,vx:K.rnd(-190,240),vy:K.rnd(-280,-60),g:800,life:.7,size:11,color:"#f6ecd4",shape:"chip"});word("+1","#ffb7cd",it.x,-it.a-90);sayOnce("baby",LINES.baby);}
+  function hatch(it){it.on=false;it.done=true;S.eggs++;S.babies.push({x:it.x,y:it.a,t:0,hop:0,c:S.babies.length});snd(S.sea?"pop":"egg");fx({x:it.x,y:-it.a-60,vy:-50,shape:"heart",size:16,color:"#ff7aa0",life:1.1});
+    for(let i=0;i<9;i++)fx({x:it.x,y:-it.a-24,vx:K.rnd(-190,240),vy:K.rnd(-280,-60),g:800,life:.7,size:S.sea?8:11,color:S.sea?"#e2f7ff":"#f6ecd4",shape:S.sea?"dot":"chip"});word("+1","#ffb7cd",it.x,-it.a-90);sayOnce("baby",S.sea?LINES.seaBaby:LINES.baby);}
   function enterGate(g){S.mode="gate";S.g=g;S.hold=false;api&&api.gate(g);if(!DinoS().tut.runGate){DinoS().tut.runGate=1;K.say(LINES.gate);}else snd("ping");}
 
   function sim(dt){
@@ -208,10 +217,10 @@ const DinoRun=(()=>{
     if(s.vine){swing(dt);trail();babies(dt);return;}
     s.x+=s.v*dt;
     // jumping
-    if(s.buf>0){if(s.on||s.coy>0||s.swim)jump(s.swim?700:760);else if(s.jumps<2&&s.mode!=="gate")jump(660,1);}
-    const glide=s.d.power==="leap"&&s.pt>0,g=(glide?620:s.vy>0?(s.hold||s.spring?1500:2900):2400)*k*k;
+    if(s.buf>0){if(s.on||s.coy>0||s.swim)jump(s.swim?700:760);else if(s.jumps<(s.m.air||2)&&s.y<(s.sea?250:380)&&s.mode!=="gate")jump(660,1);}
+    const glide=s.pw.ob==="wide"&&s.pt>0,g=(glide?620:s.vy>0?(s.hold||s.spring?1500:2900):2400)*k*k;
     if(s.swim){const q=-26+Math.sin(s.t*6)*3;s.vy+=((q-s.y)*90-s.vy*9)*dt;s.y+=s.vy*dt;if(Math.random()<dt*14)fx({x:s.x-20+K.rnd(-30,50),y:8,vx:K.rnd(-120,40),vy:-120,g:420,life:.5,size:7,color:"#d8f4ff"});}
-    else if(!s.on){s.vy-=g*dt;if(glide&&s.vy<-90)s.vy=-90;s.y+=s.vy*dt;}
+    else if(!s.on){s.vy-=g*dt;if(glide&&s.vy<-90)s.vy=-90;if(s.sea&&s.vy<-330)s.vy=-330;s.y+=s.vy*dt;}
     // what holds him up
     const r=river(s.x);let sup=null;
     if(s.vy<=0||s.on)for(const it of s.items)if(it.k==="plat"&&s.x>it.x-16&&s.x<it.x+it.w+16&&s.y<=it.a+.5&&s.py>=it.a-9){sup=it;break;}
@@ -224,7 +233,8 @@ const DinoRun=(()=>{
     s.mud=false;
     contact(dt);trail();babies(dt);
     // steps
-    if(s.on&&s.v>60){s.step+=s.v*dt;const L=s.m.h*(s.m.heavy===2?1.25:.95);if(s.step>L){s.step-=L;snd(s.m.heavy?"bigstep":"step");if(s.m.heavy)shake(s.m.heavy===2?3.2:1.5);puff(s.x-s.w*.15,s.y,s.m.heavy||s.boost?3:1);}}
+    if(s.sea){if(Math.random()<dt*(s.on?5:11))fx({x:s.x+s.w*.4,y:-s.y-s.m.h*.6,vx:K.rnd(-40,20),vy:K.rnd(-120,-60),g:-30,vr:0,life:1,size:K.rnd(3,7),color:"rgba(226,247,255,.8)"});}
+    else if(s.on&&s.v>60){s.step+=s.v*dt;const L=s.m.h*(s.m.heavy===2?1.25:.95);if(s.step>L){s.step-=L;snd(s.m.heavy?"bigstep":"step");if(s.m.heavy)shake(s.m.heavy===2?3.2:1.5);puff(s.x-s.w*.15,s.y,s.m.heavy||s.boost?3:1);}}
     if(s.boost>0&&Math.random()<dt*34)fx({x:s.x-s.w*.4,y:-s.y-K.rnd(10,s.m.h),vx:-60,life:.5,size:9,color:K.pick(["#ffd84d","#fff","#ff9b52","#8be3ff"]),shape:"star"});
     if(s.mode==="run"&&s.fin&&s.x>=s.end){api&&api.end();s.mode="finish";s.boost=0;}
   }
@@ -249,7 +259,7 @@ const DinoRun=(()=>{
       if(it.k==="gate"){if(s.mode==="run"&&it.torn<0&&s.x>it.x-900&&s.x<it.x)enterGate(it);continue;}
       if(it.k==="egg"){if(it.x>lo-30&&it.x<Math.max(hi,m.x)+16&&s.y<it.a+70&&s.y+s.m.h>it.a)hatch(it);continue;}
       if(it.k==="mud"){if(s.on&&s.y<4&&s.x>it.x&&s.x<it.x+it.w){s.mud=true;if(Math.random()<dt*22)fx({x:s.x+K.rnd(-30,40),y:-4,vx:K.rnd(-160,60),vy:K.rnd(-220,-80),g:800,life:.5,size:K.rnd(6,12),color:"#6b4a2f"});}continue;}
-      if(it.k==="spring"){if(s.vy<=0&&s.y<it.h&&hi>it.x-20&&lo<it.x+it.w*.5+10&&!s.swim){s.vy=980*s.m.k;s.on=false;s.jumps=1;s.spring=true;s.sqv+=6;it.sq=1;snd("jump");try{Sound.sfx.boing();}catch(e){}word("Boing!","#d6ff9a");}continue;}
+      if(it.k==="spring"){if(s.vy<=0&&s.y<it.h&&hi>it.x-20&&lo<it.x+it.w*.5+10&&!s.swim){s.vy=980*s.m.k;s.on=false;s.jumps=1;s.spring=true;s.sqv+=6;it.sq=1;snd("jump");try{Sound.sfx.boing();}catch(e){}word(s.sea?"Whoosh!":"Boing!","#d6ff9a");}continue;}
       if(it.k==="vine"){const tx=it.x-215;if(!it.used&&Math.abs(s.x+20-tx)<34&&s.y>24&&!s.on&&s.mode==="run"){it.used=true;s.vine={it,t:0,fx:s.x,fy:s.y};snd("whoosh");word("Whee!","#fff");}continue;}
       if(it.k==="river"){if(it.wide&&it.teach&&s.tutP&&s.on&&it.x-s.x<70)teach("power");continue;}
       if(it.teach&&it.k==="log"&&s.tutJ&&it.x-s.x<125+hw){teach("jump");continue;}
@@ -268,7 +278,7 @@ const DinoRun=(()=>{
     }
   }
   function teach(w){if(S.teach||S.mode!=="run")return;S.teach=w;S.tv=Math.max(S.v,S.m.v0);S.hold=false;if(w==="jump"){S.tutJ=true;}else S.pt=S.pcd=0;      // the clock stops here, so a power still cooling down would never be ready
-    api&&api.hint(w);K.say(w==="jump"?LINES.jump:LINES.power);}
+    api&&api.hint(w);K.say(w==="jump"?(S.sea?LINES.seaJump:LINES.jump):LINES.power);}
   // a vine over a river: he holds on, swings across and is thrown on
   function swing(dt){const s=S,v=s.vine,it=v.it;v.t+=dt/1.05;const q=Math.min(1,v.t),th=K.lerp(-.8,.85,K.ease.inout(q)),L=it.h,tx=it.x+L*Math.sin(th),ta=it.a-L*Math.cos(th)-s.m.h*.62,b=Math.min(1,v.t*5);
     it.th=th;s.x=Math.max(s.x,K.lerp(v.fx,tx,b));s.y=K.lerp(v.fy,ta,b);s.on=false;s.swim=false;s.tilt=-th*.5;if(q>=1||(s.buf>0&&q>.6)){s.vine=null;it.let=s.t;s.vy=520;s.buf=0;s.jumps=1;s.spring=true;s.inv=.6;}}
@@ -290,14 +300,14 @@ const DinoRun=(()=>{
   function mount(b,args){
     const id=args.id&&K.dino(args.id)?args.id:fallbackId(),dn=DinoS();
     S=fresh(id,args.seed||(Math.random()*1e9|0));
-    const siteId=WCV.dinos.sites[S.site].id,ok=(v,n)=>v>=0&&v<n?v|0:0,paint={c:ok(S.sv.paint.c,8),p:ok(S.sv.paint.p,4)},P=S.d.power,me0=S;let talk=0,owed=0;
+    const siteId=S.world,sea=S.sea,ok=(v,n)=>v>=0&&v<n?v|0:0,paint={c:ok(S.sv.paint.c,8),p:ok(S.sv.paint.p,4)},P=S.d.power,me0=S;let talk=0,owed=0;
     b.innerHTML=`<div class="dnrun" data-ans=""><canvas></canvas><div class="dnrhud"><span class="dnrpill" data-f></span><span class="dnrpill" data-b></span><span class="dnrway"><i></i></span></div>
       <button class="dnrpow" aria-label="${P}"><svg viewBox="0 0 70 66">${ICON[P]||ICON.roar}</svg><span>${P}</span></button></div>`;
     const root=b.querySelector(".dnrun"),cv=root.querySelector("canvas"),pow=root.querySelector(".dnrpow"),way=root.querySelector(".dnrway"),bar=way.querySelector("i"),F=root.querySelector("[data-f]"),B=root.querySelector("[data-b]");
     const parts=K.parts(150),off=[],timers=[];let bub=null,tap=null,card=null,z=1,W=1,H=1,gy=1,sprites={},tile=null,acc=0,hf=-1,hb=-1,hw=0,L=null,dpr=1;
     const later=(f,ms)=>timers.push(setTimeout(f,ms)),on=(el,ev,f,o)=>{el.addEventListener(ev,f,o);off.push(()=>el.removeEventListener(ev,f,o));};
     const htm=(n,fb)=>{try{const h=DinoScene.html(n,64);if(h)return h;}catch(e){}return fb;};
-    F.innerHTML=htm(S.good[0],"\u{1F33F}")+"<b>0</b>";B.innerHTML=htm("egg","\u{1F95A}")+"<b>0</b>";
+    F.innerHTML=htm(S.good[0],"\u{1F33F}")+"<b>0</b>";const EGGS=()=>sea?htm("bubble","\u{1FAE7}"):htm("egg","\u{1F95A}");B.innerHTML=EGGS()+"<b>0</b>";
     S.gx.forEach(x=>{const f=document.createElement("b");f.style.left=x/S.len*100+"%";way.appendChild(f);});
 
     api={fx:parts,
@@ -325,7 +335,7 @@ const DinoRun=(()=>{
     let made=0,odd=false,whole=false;const soft=(n,h)=>{const have=sprites["p:"+n+":"+h];if(have)return have;if(made)return null;made=1;return prop(n,h);};
     const rr=(c,x,y,w,h,r)=>{r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
     // the ground he runs on: one long tile per site, grass or sand on top, layers and old bones in it
-    const G=[["#7cb84a","#5a9438","#8a6844","#6b4e33","#54402c"],["#9dbb52","#78983e","#a87449","#88583a","#6b4630"],["#e8b872","#d29a56","#c4753f","#a45a32","#7e4428"],["#69b26a","#468a52","#7d7460","#5f5848","#4a4438"]][S.site];
+    const G=[["#7cb84a","#5a9438","#8a6844","#6b4e33","#54402c"],["#9dbb52","#78983e","#a87449","#88583a","#6b4630"],["#e8b872","#d29a56","#c4753f","#a45a32","#7e4428"],["#69b26a","#468a52","#7d7460","#5f5848","#4a4438"],["#e6d8ac","#cdbb8a","#a99a74","#867a5e","#645b47"],["#efdca6","#d9c084","#d8cba4","#b7a77e","#8d7f60"]][S.look];
     function ground(c,x0,x1){
       const d=(H-gy)/z+60;if(!tile){tile=spr("ground",800,d+20,0,20,q=>{const r=mul(41);
         const g=q.createLinearGradient(0,0,0,d);g.addColorStop(0,G[2]);g.addColorStop(.45,G[3]);g.addColorStop(1,G[4]);q.fillStyle=g;q.fillRect(-4,0,812,d);
@@ -333,7 +343,7 @@ const DinoRun=(()=>{
         q.strokeStyle="rgba(255,246,222,.4)";q.lineWidth=4;q.beginPath();for(let a=0;a<15;a+=.3)q.lineTo(210+Math.cos(a)*a*1.5,88+Math.sin(a)*a*1.5);q.stroke();
         q.lineWidth=7;q.lineCap="round";q.beginPath();q.moveTo(540,96);q.lineTo(590,82);q.stroke();[[538,91],[536,101],[592,77],[595,87]].forEach(p=>{q.beginPath();q.arc(p[0],p[1],6,0,6.3);q.fillStyle="rgba(255,246,222,.42)";q.fill();});
         q.fillStyle=G[1];q.beginPath();q.moveTo(-4,0);q.lineTo(806,0);q.lineTo(806,15);for(let x=800;x>=0;x-=20)q.lineTo(x,15+((x/20)%2?7:0)+(x%800?r()*5:0));q.lineTo(-4,15);q.closePath();q.fill();q.fillStyle=G[0];q.fillRect(-4,-3,812,13);
-        q.strokeStyle=G[0];q.lineWidth=4;for(let x=8;x<796;x+=15+r()*22){const h=6+r()*9;q.beginPath();q.moveTo(x,0);q.lineTo(x-4,-h);q.moveTo(x+4,0);q.lineTo(x+7,-h*.8);q.stroke();}});}
+        if(S.look<4){q.strokeStyle=G[0];q.lineWidth=4;for(let x=8;x<796;x+=15+r()*22){const h=6+r()*9;q.beginPath();q.moveTo(x,0);q.lineTo(x-4,-h);q.moveTo(x+4,0);q.lineTo(x+7,-h*.8);q.stroke();}}});}
       const k=tile.width/800;let x=x0;while(x<x1){const o=((x%800)+800)%800,w=Math.min(800-o,x1-x);if(w<.02)break;c.drawImage(tile,o*k,0,Math.max(1,w*k),tile.height,x,-20,w+.6,tile.h);x+=w;}
     }
     function water(c,it,t){
@@ -341,7 +351,7 @@ const DinoRun=(()=>{
       c.fillStyle="#7fd0ee";c.beginPath();c.moveTo(x,26);for(let q=0;q<=w;q+=20)c.lineTo(x+q,14+Math.sin(q*.045+t*2.6)*3.5);c.lineTo(x+w,26);c.closePath();c.fill();
       c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=3;c.beginPath();for(let q=30;q<w-40;q+=130){const m=(q+t*24)%w;c.moveTo(x+m,40+(q%3)*13);c.lineTo(x+Math.min(w,m+34),40+(q%3)*13);}c.stroke();
     }
-    const deco=S.site===1?["fern","horsetail","cycad","bush","fern"]:["fern","horsetail","flower","bush","flower"];      // no flowers yet in the Jurassic
+    const deco=sea?["weed","sponge","weed","weed","sponge"]:S.look===5?["fern","cycad","fern","rock","bush"]:S.site===1?["fern","horsetail","cycad","bush","fern"]:["fern","horsetail","flower","bush","flower"];      // no flowers yet in the Jurassic
     function plants(c,x0,x1){for(let i=Math.floor(x0/190);i<=x1/190;i++){const r=mul(i*7919+S.seed%997),q=r();if(q>.45)continue;const n=deco[Math.floor(r()*deco.length)],x=i*190+r()*150;if(river(x-40)||river(x+40)||river(x))continue;const h=n==="flower"?34:46+Math.floor(r()*3)*14;const s=soft(n,h);if(s)put(c,s,x,3);}}
     function board(c,g,t){
       const q=g.x,top=-(g.alts[g.alts.length-1]+78);c.fillStyle="#6d4526";c.strokeStyle="#2e2620";c.lineWidth=4;[-122,122].forEach(d=>{rr(c,q+d-9,top,18,-top+8,8);c.fill();c.stroke();});
@@ -356,9 +366,10 @@ const DinoRun=(()=>{
     }
     function pob(c,it,t){
       const gone=it.gone;if(gone){it.gone+=.016;if(it.ob==="boulder"||it.gone>.6)return;c.globalAlpha=1-it.gone/.6;}
-      if(it.ob==="boulder"){const s=prop("boulder",it.h);c.save();if(it.hit){it.hit.t+=.016;c.translate(it.x+it.hit.t*420,-it.h*.4-Math.abs(Math.sin(it.hit.t*5))*60);c.rotate(it.hit.t*8);c.translate(0,it.h*.4);if(it.hit.t<1.6)put(c,s,0,0);}else put(c,s,it.x,6);c.restore();}
+      if(it.ob==="boulder"){const s=prop(P==="crunch"?"clam":"boulder",it.h);c.save();if(it.hit){it.hit.t+=.016;c.translate(it.x+it.hit.t*420,-it.h*.4-Math.abs(Math.sin(it.hit.t*5))*60);c.rotate(it.hit.t*8);c.translate(0,it.h*.4);if(it.hit.t<1.6)put(c,s,0,0);}else put(c,s,it.x,6);c.restore();}
       else if(it.ob==="rival"){if(it.run)it.run+=.016;const r=it.run||0,x=it.x+r*r*500+r*(it.hitv||0)+r*460;if(r>2.4)return;const rid=P==="roar"?S.id:S.site===3?"gorgo":"allo";
         const o={x,y:0,h:rid!==S.id?138:S.m.h*.95,t:t+3,pose:r?"run":"walk",dir:r?1:-1,paint:{c:(paint.c+3)%8,p:(paint.p+1)%4},mood:r?"scared":"grumpy",speed:r?1.6:.4};if(art())DinoArt.draw(c,rid,o);else ph(c,o,"#b56b4a");}
+      else if(sea){for(let i=0;i<4;i++)put(c,prop("weed",300),it.x+(i-1.5)*30+Math.sin(t*1.6+i)*6,8+i%2*5);}
       else{const n=it.ob==="vines"?5:7;for(let i=0;i<n;i++){const x=it.x+(i-(n-1)/2)*(it.ob==="vines"?20:18),w=Math.sin(t*1.8+i)*5;
           if(it.ob==="vines"){c.strokeStyle="#2f6b32";c.lineWidth=9;c.lineCap="round";c.beginPath();c.moveTo(x,-900);c.lineTo(x,-280);c.quadraticCurveTo(x+w*2,-150,x+w,-14-(i%2)*20);c.stroke();c.fillStyle=i%2?"#5fae4a":"#7cc85a";for(let y=30;y<900;y+=44){const s=(y/44|0)%2?1:-1;c.beginPath();c.ellipse(x+w*Math.max(0,1-y/470)+s*13,-y,15,8,s*.5,0,6.3);c.fill();}}
           else put(c,prop("horsetail",120+(i%3)*22),x+w*.5,4+i%2*4);}}
@@ -367,14 +378,19 @@ const DinoRun=(()=>{
     function ph(c,o,col){c.save();c.translate(o.x,o.y);c.scale(o.dir||1,1);const h=o.h;c.globalAlpha=o.alpha==null?1:o.alpha;c.fillStyle=col;c.strokeStyle="#2e2620";c.lineWidth=4;const s=Math.sin(o.t*12)*h*.14;[-.2,.16].forEach((d,i)=>{c.beginPath();c.moveTo(d*h*2,-h*.4);c.lineTo(d*h*2+(i?s:-s),0);c.lineWidth=h*.14;c.strokeStyle=col;c.stroke();});c.lineWidth=4;c.strokeStyle="#2e2620";
       c.beginPath();c.ellipse(0,-h*.52,h*.62,h*.27,0,0,6.3);c.fill();c.stroke();c.beginPath();c.ellipse(h*.66,-h*.78,h*.26,h*.18,0,0,6.3);c.fill();c.stroke();c.fillStyle="#fff";c.beginPath();c.arc(h*.7,-h*.82,h*.055,0,6.3);c.fill();c.restore();}
     function hitFly(c,it,s,y0){it.hit.t+=.016;const q=it.hit.t;if(q>1.3)return;c.save();c.translate(it.x+it.hit.vx*q*.9,-y0-it.hit.vy*q+620*q*q);c.rotate(q*9);c.translate(0,y0);put(c,s,0,0);c.restore();}
+    const ROCK=(k,h)=>sea?prop(k==="log"?"clam":"sponge",h+(k==="log"?4:14)):prop(k,h+(k==="log"?6:10));
+    // a lost baby in its bubble
+    const lost=(c,it,t)=>{const y=-it.a-40-Math.sin(t*2.4+it.x)*6,f=baby(Math.floor((t*1.6+it.seed)%1*8),1+S.babies.length%3),k=Math.min(.95,62/(40*S.asp));c.save();c.translate(it.x,y);put(c,glow(1),0,0);c.fillStyle="rgba(200,240,255,.45)";c.beginPath();c.arc(0,0,38,0,6.3);c.fill();c.save();c.translate(0,22*k);c.scale(k,k);put(c,f,0,0);c.restore();c.strokeStyle="rgba(255,255,255,.95)";c.lineWidth=3.5;c.beginPath();c.arc(0,0,38,0,6.3);c.stroke();c.fillStyle="rgba(255,255,255,.9)";c.beginPath();c.ellipse(-15,-18,9,5,-.7,0,6.3);c.fill();c.restore();};
     function item(c,it,t){
       if(it.k==="food"||it.k==="yuck"){if(it.done){if(it.hit)hitFly(c,it,prop(it.n,46),it.a+20);return;}
         const bob=it.fly?0:Math.sin(t*3+it.x*.02)*5,k=it.fly>.7?1.7-it.fly:1,s=prop(it.n,46);if(it.hang){c.strokeStyle="#4f7d36";c.lineWidth=3;c.beginPath();c.moveTo(it.x,-it.a-70);c.lineTo(it.x,-it.a-38);c.stroke();}
         if(it.k==="food"){put(c,glow(),it.x,-it.a-20+bob);}if(k<1)c.drawImage(s,it.x-s.ox*k,-it.a-20+bob+20-s.oy*k,s.w*k,s.h*k);else put(c,s,it.x,-it.a+bob);return;}
-      if(it.k==="log"||it.k==="rock"){const s=prop(it.k,it.h+(it.k==="log"?6:10));if(it.hit)hitFly(c,it,s,it.h/2);else if(it.on)put(c,s,it.x,5);return;}
+      if(it.k==="log"||it.k==="rock"){const s=ROCK(it.k,it.h);if(it.hit)hitFly(c,it,s,it.h/2);else if(it.on)put(c,s,it.x,5);return;}
+      if(it.k==="egg"&&sea){if(it.on)lost(c,it,t);return;}
       if(it.k==="egg"){if(it.nest)put(c,prop("nest",38),it.x,4);if(it.on){const w=Math.sin(t*5+it.x)>.7?Math.sin(t*44)*.09:0;c.save();c.translate(it.x,-it.a-(it.nest?12:0));c.rotate(w);put(c,glow(1),0,-26);put(c,prop("egg",50),0,0);c.restore();}else if(!it.nest)put(c,prop("eggcrack",30),it.x,-it.a);return;}
       if(it.k==="mud"){c.fillStyle="#5a3d26";c.beginPath();c.ellipse(it.x+it.w/2,4,it.w/2+8,13,0,0,6.3);c.fill();c.fillStyle="#7a5636";c.beginPath();c.ellipse(it.x+it.w/2,2,it.w/2-6,8,0,0,6.3);c.fill();c.fillStyle="rgba(255,240,210,.35)";for(let i=0;i<4;i++){const b=(t*.7+i*.27)%1;c.beginPath();c.arc(it.x+30+i*(it.w-60)/3,1,7*b,3.14,6.29);c.fill();}return;}
-      if(it.k==="spring"){if(it.sq>0)it.sq=Math.max(0,it.sq-.03);const q=it.sq>0?1-Math.sin(it.sq*9)*.4*it.sq:1+Math.sin(t*5)*.05;c.save();c.translate(it.x+16,6);c.scale(2-q,q);put(c,prop("cycad",92),0,0);c.restore();
+      if(it.k==="spring"){if(it.sq>0)it.sq=Math.max(0,it.sq-.03);const q=it.sq>0?1-Math.sin(it.sq*9)*.4*it.sq:1+Math.sin(t*5)*.05;c.save();c.translate(it.x+16,6);c.scale(2-q,q);put(c,sea?prop("rock",56):prop("cycad",92),0,0);c.restore();
+        if(sea){c.fillStyle="rgba(226,247,255,.8)";for(let i=0;i<9;i++){const w=(t*.55+i*.111)%1;c.globalAlpha=1-w;c.beginPath();c.arc(it.x+16+Math.sin(w*9+i)*16,-46-w*230,4+i%3*4,0,6.3);c.fill();}c.globalAlpha=1;}
         c.strokeStyle="#fff";c.lineWidth=7;c.lineCap="round";c.lineJoin="round";for(let i=0;i<2;i++){const y=-112-i*22-((t*40)%22);c.globalAlpha=.85-i*.35;c.beginPath();c.moveTo(it.x,y+11);c.lineTo(it.x+16,y-3);c.lineTo(it.x+32,y+11);c.stroke();}c.globalAlpha=1;return;}
       if(it.k==="plat"){const d=it.dip>0?Math.sin(it.dip*7)*it.dip*7:0;c.save();c.translate(it.x-10,-it.a+d);put(c,ledge(it.w+20,it.log),0,0);c.restore();return;}
       if(it.k==="vine"){let th=-.8+Math.sin(t*1.6)*.05;if(S.vine&&S.vine.it===it)th=it.th;else if(it.let)th=.85*Math.cos((S.t-it.let)*2.6)*Math.exp(-(S.t-it.let)*.5);const x=it.x+it.h*Math.sin(th),y=-it.a+it.h*Math.cos(th);
@@ -424,19 +440,19 @@ const DinoRun=(()=>{
       me(c,x,y,t);parts.draw(c,dt);
       c.restore();
       // near ferns going past make it fast
-      if(s.dim<.5&&s.mode!=="finish"&&!K.calm()){c.globalAlpha=.9;for(let i=Math.floor(s.cam*1.45/900);i<=(s.cam*1.45+W/z)/900+1;i++){const r=mul(i*331+7);if(r()>.6)continue;const px=(i*900+r()*500-s.cam*1.45)*z,q=soft("fern",190);if(!q)break;if(px>W-190&&H>W*.5)continue;c.drawImage(q,px-q.ox*z,H+58*z-q.oy*z,q.w*z,q.h*z);}c.globalAlpha=1;}
+      if(s.dim<.5&&s.mode!=="finish"&&!K.calm()){c.globalAlpha=.9;for(let i=Math.floor(s.cam*1.45/900);i<=(s.cam*1.45+W/z)/900+1;i++){const r=mul(i*331+7);if(r()>.6)continue;const px=(i*900+r()*500-s.cam*1.45)*z,q=soft(sea?"weed":"fern",190);if(!q)break;if(px>W-190&&H>W*.5)continue;c.drawImage(q,px-q.ox*z,H+58*z-q.oy*z,q.w*z,q.h*z);}c.globalAlpha=1;}
       if(s.boost>.1&&!K.calm()){c.strokeStyle="rgba(255,255,255,.55)";c.lineCap="round";c.lineWidth=5;c.beginPath();for(let i=0;i<11;i++){const q=(i*137.5+t*(1500+i*90))%(W+400),yy=70+(i*97)%(gy-90);c.moveTo(W+200-q,yy);c.lineTo(W+200-q+90+i*8,yy);}c.stroke();}
       if(bub){if(s.hop)bub.style.opacity=.15;else{bub.style.opacity=1;place();}}
     }
     // his herd waits at the water: others he has built from this place, or more of his own kind
     let herdIds=null;
-    function herd(c,t,x1){if(S.end+500>x1)return;if(!herdIds){herdIds=WCV.dinos.sites[S.site].dinos.filter(i=>i!==id&&DinoS().dinos[i].built).slice(0,2);while(herdIds.length<2)herdIds.push(id);}
+    function herd(c,t,x1){if(S.end+500>x1)return;if(!herdIds){herdIds=WCV.dinos.sites[S.site].dinos.filter(i=>i!==id&&DinoS().dinos[i].built&&!!K.dino(i).swim===sea).slice(0,2);while(herdIds.length<2)herdIds.push(id);}
       herdIds.forEach((h,i)=>{const o={x:S.end+[700,850][i],y:0,h:(MOVE[h]||S.m).h*.74,t:t+i*1.7,pose:S.arr&&S.ft-S.arr>1.6?"happy":i?"idle":"eat",dir:-1,paint:h===id?{c:(paint.c+2+i)%8,p:paint.p}:DinoS().dinos[h].paint,speed:1};if(art())DinoArt.draw(c,h,o);else ph(c,o,"#9b8bd0");});}
 
     // ---------- each frame ----------
     // the pictures the run will need, one every little while from the start, so none is made in the middle of a jump
-    {const jobs=S.good.concat(S.bad).map(n=>()=>prop(n,46)).concat([()=>prop("log",52),()=>prop("rock",64),()=>prop("egg",50),()=>prop("eggcrack",30),()=>prop("nest",38),()=>prop("cycad",92),()=>prop("ginkgo",430),()=>prop("fern",190),
-      ()=>prop(S.pw.ob==="reeds"?"horsetail":"boulder",S.pw.ob==="reeds"?120:130),()=>ledge(450),()=>ledge(290),()=>ledge(420),()=>ledge(160,1)],S.m.h<112?[()=>prop("ginkgo",560)]:[]);
+    {const jobs=S.good.concat(S.bad).map(n=>()=>prop(n,46)).concat([()=>ROCK("log",46),()=>ROCK("rock",54)],sea?[()=>prop("rock",56),()=>prop("weed",190),()=>S.pw.ob==="vines"?prop("weed",300):prop(P==="crunch"?"clam":"boulder",130)]:[()=>prop("egg",50),()=>prop("eggcrack",30),()=>prop("nest",38),()=>prop("cycad",92),()=>prop("ginkgo",430),()=>prop("fern",190),
+      ()=>prop(S.pw.ob==="reeds"?"horsetail":"boulder",S.pw.ob==="reeds"?120:130)],[()=>ledge(450),()=>ledge(290),()=>ledge(420),()=>ledge(160,1)],S.m.h<112&&!sea?[()=>prop("ginkgo",560)]:[]);
       for(let c=1;c<4;c++)for(let i=0;i<8;i++)jobs.push(()=>baby(i,c));jobs.forEach((f,i)=>later(()=>{if(S)f();},350+i*70));}
     function hud(){
       if(S.food!==hf){hf=S.food;F.querySelector("b").textContent=hf;pop(F);}if(S.eggs!==hb){hb=S.eggs;B.querySelector("b").textContent=hb;pop(B);}
@@ -476,16 +492,16 @@ const DinoRun=(()=>{
       later(()=>{if(!S||S.over)return;S.over=true;pow.classList.add("off");root.querySelector(".dnrhud").style.display="none";
         card=document.createElement("div");card.className="dnrend";const pill=(h,v,o)=>`<span class="dnrpill${o?" on":""}">${h}<b>${v}</b></span>`;
         card.innerHTML=`<div class="dnrst">${[0,1,2].map(i=>`<span class="${i<n?"on":""}" style="animation-delay:${.25+i*.35}s">\u2B50</span>`).join("")}</div>
-          <div class="dnrrow">${pill(htm(S.good[0],"\u{1F33F}"),S.food,st[0])}${pill(htm("egg","\u{1F95A}"),S.eggs,st[1])}${pill("\u{1F4D6}",S.first,st[2])}</div>
+          <div class="dnrrow">${pill(htm(S.good[0],"\u{1F33F}"),S.food,st[0])}${pill(EGGS(),S.eggs,st[1])}${pill("\u{1F4D6}",S.first,st[2])}</div>
           <div>${(()=>{const dig=!!DinoMap.next();return `<button class="dnbtn${dig?"":" go"}" data-a="again">\u{1F501} Again</button><button class="dnbtn${dig?" go":""}" data-a="map">${dig?"\u26CF Dig":"\u{1F5FA} Map"}</button>`;})()}<button class="dnbtn" data-a="park">\u{1F334} Island</button></div>`;
         root.appendChild(card);for(let i=0;i<n;i++)later(()=>{snd("ping");try{Sound.sfx.chime();}catch(e){}},300+i*350);prize();if(keys)card.querySelector("[data-a]").focus();
         card.querySelectorAll("[data-a]").forEach(q=>q.onclick=()=>{try{Sound.sfx.pop();}catch(e){}const a=q.dataset.a;if(a==="again")Dino.go("run",{id});else if(!Dino.go(a,{id}))Dino.go("map");});
         const f=(WCV.dinos.facts[id]||{}).more||[],line=f.length?f[(x.runs-1)%f.length]:null;
-        Promise.resolve(K.say(best?LINES.best:LINES.home)).then(()=>{if(S&&S.over&&line&&card&&card.isConnected)K.say(line);},()=>{});
+        Promise.resolve(K.say(best?LINES.best:sea?LINES.seaHome:LINES.home)).then(()=>{if(S&&S.over&&line&&card&&card.isConnected)K.say(line);},()=>{});
       },2300);
     }
     try{DinoSfx.music("run");}catch(e){}
-    if(!S.tutJ)K.say(LINES.go);
+    if(!S.tutJ)K.say(sea?LINES.seaGo:LINES.go);
     return()=>{prize();L.stop();off.forEach(f=>f());timers.forEach(clearTimeout);S=null;api=null;wipe();try{DinoSfx.stop();}catch(e){}};
   }
   Dino.screens.run={title:a=>{const d=K.dino(a.id)||K.dino(fallbackId());return d?d.short:"Run";},mount};

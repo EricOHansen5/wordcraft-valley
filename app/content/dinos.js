@@ -4,8 +4,9 @@
     {id:"hell",name:"Bone Creek",place:"Montana, USA",period:"Cretaceous",mya:66,dinos:["trex","tri","anky","pachy"]},
     {id:"morrison",name:"Rock Ridge",place:"Colorado, USA",period:"Jurassic",mya:150,dinos:["steg","brachi","allo","diplo"]},
     {id:"gobi",name:"Red Sands",place:"Gobi Desert, Mongolia",period:"Cretaceous",mya:72,dinos:["raptor","proto","theri","ovi"]},
-    {id:"alberta",name:"River Bend",place:"Alberta, Canada",period:"Cretaceous",mya:75,dinos:["para","styra","gorgo","strut"]}],
-  // bones: the word on each bone's tag, in the order he digs them
+    {id:"alberta",name:"River Bend",place:"Alberta, Canada",period:"Cretaceous",mya:75,dinos:["para","styra","gorgo","strut"]},
+    {id:"kansas",name:"Shell Bay",place:"Kansas, USA",period:"Cretaceous",mya:82,dinos:["tylo","elasmo","arche","ptera"]}],
+  // bones: the word on each bone's tag, in the order he digs them; kind "reptile" = not a dinosaur; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
     {id:"tri",name:"Triceratops",short:"Triceratops",syl:["try","SAIR","uh","tops"],diet:"plants",power:"charge",bones:["leg","rib","hip","horn","skull"]},
@@ -22,7 +23,11 @@
     {id:"para",name:"Parasaurolophus",short:"Parasaurolophus",syl:["PARE","uh","sore","OL","oh","fuss"],diet:"plants",power:"toot",bones:["leg","rib","tail","skull","crest"]},
     {id:"styra",name:"Styracosaurus",short:"Styracosaurus",syl:["sty","RACK","oh","SORE","us"],diet:"plants",power:"charge",bones:["leg","rib","horn","spike","skull"]},
     {id:"gorgo",name:"Gorgosaurus",short:"Gorgosaurus",syl:["GORE","go","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","foot","jaw","skull"]},
-    {id:"strut",name:"Struthiomimus",short:"Struthiomimus",syl:["STROOTH","ee","oh","MEEM","us"],diet:"both",power:"dash",bones:["leg","rib","neck","claw","skull"]}],
+    {id:"strut",name:"Struthiomimus",short:"Struthiomimus",syl:["STROOTH","ee","oh","MEEM","us"],diet:"both",power:"dash",bones:["leg","rib","neck","claw","skull"]},
+    {id:"tylo",name:"Tylosaurus",short:"Tylosaurus",syl:["TIE","low","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"ram",bones:["rib","jaw","tail","flipper","skull"]},
+    {id:"elasmo",name:"Elasmosaurus",short:"Elasmosaurus",syl:["eh","LAZZ","moe","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"reach",bones:["rib","hip","neck","flipper","skull"]},
+    {id:"arche",name:"Archelon",short:"Archelon",syl:["ARK","uh","lon"],kind:"reptile",swim:true,diet:"meat",power:"crunch",bones:["rib","shell","beak","flipper","skull"]},
+    {id:"ptera",name:"Pteranodon",short:"Pteranodon",syl:["tair","AN","oh","don"],kind:"reptile",diet:"meat",power:"glide",bones:["leg","rib","wing","skull","crest"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -30,9 +35,10 @@
     horn:{p:["h","or","n"],t:6,look:["corn","hand"]},plate:{p:["p","l","a_e","t"],t:5,look:["plant","skate"]},club:{p:["c","l","u","b"],t:4,look:["clap","cub"]},
     spike:{p:["s","p","i_e","k"],t:5,look:["spin","smoke"]},foot:{p:["f","oo","t"],t:7,look:["food","fort"]},neck:{p:["n","e","ck"],t:3,look:["nest","net"]},claw:{p:["c","l","aw"],t:8,look:["clap","crow"]},
     arm:{p:["ar","m"],t:6,look:["ram","art"]},beak:{p:["b","ea","k"],t:7,look:["bake","back"]},
-    crest:{p:["c","r","e","s","t"],t:4,look:["crust","chest"]}},
+    crest:{p:["c","r","e","s","t"],t:4,look:["crust","chest"]},
+    flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
-  // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri); src = where it was checked
+  // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri), or how deep the body is for a swimmer; src = where it was checked
   facts:{
     trex:{read:"It can crush hard bones in one bite!",
       tell:"Tyrannosaurus rex had about sixty teeth, and the biggest were as long as a banana!",
@@ -113,7 +119,27 @@
       tell:"Struthiomimus means ostrich mimic. It looked a lot like an ostrich with a long tail!",
       more:["It had a beak, and no teeth at all.","It may have run as fast as a horse!","Nobody knows just what it ate. Maybe plants, and maybe small animals too."],
       alive:"Your Struthiomimus is alive! Ready, set, zoom!",lengthM:4,heightM:1.4,weightKg:150,mya:75,where:"Canada",name_means:"ostrich mimic",food:["berry","leaf","fish"],
-      src:["https://www.nhm.ac.uk/discover/dino-directory/struthiomimus.html","https://en.wikipedia.org/wiki/Struthiomimus"]}},
+      src:["https://www.nhm.ac.uk/discover/dino-directory/struthiomimus.html","https://en.wikipedia.org/wiki/Struthiomimus"]},
+    tylo:{read:"It swam fast and had a big, strong bite!",
+      tell:"Tylosaurus was not a dinosaur. It was a giant sea reptile called a mosasaur, a cousin of lizards and snakes!",
+      more:["One Tylosaurus skeleton in a Kansas museum is about as long as three cars!","Some fossils still had a last meal inside: fish, birds, sharks, and even other sea reptiles!","Mosasaurs did not lay eggs on a beach. Their babies were born right in the sea!"],
+      alive:"Your Tylosaurus is alive! Watch that big tail swish!",lengthM:13,heightM:2.9,weightKg:8000,mya:82,where:"the USA and Canada",name_means:"knob lizard",food:["fish","squid"],
+      src:["https://en.wikipedia.org/wiki/Tylosaurus","https://biodiversity.ku.edu/exhibits/fossils","https://insider.si.edu/2015/05/fossil-proves-prehistoric-reptile-gave-birth-in-open-ocean/"]},
+    elasmo:{read:"It had a long, long neck and swam to catch fish.",
+      tell:"Elasmosaurus had a neck longer than a giraffe is tall, with more than seventy bones in it!",
+      more:["It was not a dinosaur. It was a sea reptile called a plesiosaur.","The first scientist to study it put its head on the wrong end, on the tip of its tail!","A plesiosaur fossil from Kansas had a baby inside. Plesiosaurs did not lay eggs!"],
+      alive:"Your Elasmosaurus is alive! Look how long that neck is!",lengthM:10.3,heightM:4.2,weightKg:5000,mya:80,where:"Kansas, in the USA",name_means:"thin plate reptile",food:["fish","squid"],
+      src:["https://en.wikipedia.org/wiki/Elasmosaurus","https://www.nhm.ac.uk/discover/what-is-a-plesiosaur.html","https://www.calacademy.org/explore-science/plesiosaur-pregnancy"]},
+    arche:{read:"It had a big shell and was as long as a car!",
+      tell:"Archelon was the biggest turtle ever! It was as long as a car, and even heavier!",
+      more:["Its shell was not solid. It was a frame of bones with tough skin on top.","It had a hooked beak. Maybe it crunched clams on the bottom of the sea.","Sea turtles today crawl up a beach to lay their eggs. Archelon probably did that too!"],
+      alive:"Your Archelon is alive! Flap, flap go its giant flippers!",lengthM:4.6,heightM:2.7,weightKg:3000,mya:77,where:"South Dakota, in the USA",name_means:"ruling turtle",food:["clam","squid"],
+      src:["https://www.nhm.ac.uk/discover/giant-prehistoric-turtles.html","https://en.wikipedia.org/wiki/Archelon"]},
+    ptera:{read:"It had big wings and a long crest on its skull.",
+      tell:"When Pteranodon opened its wings, they were as wide as three beds in a row, end to end!",
+      more:["Pteranodon was not a dinosaur. It was a flying reptile called a pterosaur.","Its name means wings and no teeth. It had a long beak, a bit like a pelican's.","On the ground, pterosaurs folded up their wings and walked on all fours. Their footprints show us that!"],
+      alive:"Your Pteranodon is alive! Open those wings and fly!",lengthM:2.6,heightM:1.8,weightKg:50,mya:85,where:"the USA",name_means:"wing without teeth",food:["fish"],
+      src:["https://en.wikipedia.org/wiki/Pteranodon","https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html","https://www.britannica.com/animal/Pteranodon"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -127,11 +153,13 @@
     {w:"fish",art:"fish",kind:"meat",p:["f","i","sh"],t:3,look:["dish","fist"]},
     {w:"meat",art:"meat",kind:"meat",p:["m","ea","t"],t:7,look:["mat","seat"]},
     {w:"egg",art:"egg",kind:"meat",p:["e","gg"],t:2,look:["leg","beg"]},
-    {w:"bone",art:"bone",kind:"meat",p:["b","o_e","n"],t:5,look:["cone","born"]}],
+    {w:"bone",art:"bone",kind:"meat",p:["b","o_e","n"],t:5,look:["cone","born"]},
+    {w:"clam",art:"clam",kind:"meat",p:["c","l","a","m"],t:4,look:["clap","slam"]},
+    {w:"squid",art:"squid",kind:"meat",p:["s","qu","i","d"],t:4,look:["quit","skid"]}],
   fibs:[
     {id:"birds",say:"Birds are living dinosaurs.",ok:true,why:"It's true! Birds come from small dinosaurs with feathers. A robin is a tiny dinosaur!",dino:null,src:"https://ucmp.berkeley.edu/diapsids/avians.html"},
     {id:"people",say:"People and T. rex lived at the same time.",ok:false,why:"T. rex was gone sixty six million years ago, long before the first people.",dino:"trex",src:"https://pubs.usgs.gov/gip/dinosaurs/people.html"},
-    {id:"ptera",say:"Pteranodon was a flying dinosaur.",ok:false,why:"It could fly, but it was not a dinosaur. It was a flying reptile called a pterosaur.",dino:null,src:"https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur"},
+    {id:"ptera",say:"Pteranodon was a flying dinosaur.",ok:false,why:"It could fly, but it was not a dinosaur. It was a flying reptile called a pterosaur.",dino:"ptera",src:"https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur"},
     {id:"turkey",say:"Velociraptor was about as big as a turkey.",ok:true,why:"Yes! The ones in the movies are much too big.",dino:"raptor",src:"https://en.wikipedia.org/wiki/Velociraptor"},
     {id:"feathers",say:"Some dinosaurs had feathers.",ok:true,why:"Yes! Velociraptor had feathers on its arms.",dino:"raptor",src:"https://www.amnh.org/explore/news-blogs/velociraptor-feather-evidence"},
     {id:"thief",say:"Oviraptor was stealing the eggs it was found with.",ok:false,why:"They were its own eggs! It was looking after its nest.",dino:"ovi",src:"https://embryo.asu.edu/pages/oviraptor-philoceratops-dinosaurs"},
@@ -162,14 +190,21 @@
     {id:"gorgorex",say:"Gorgosaurus and T. rex hunted together.",ok:false,why:"They never met! Gorgosaurus lived millions of years before T. rex.",dino:"gorgo",src:"https://www.nhm.ac.uk/discover/dino-directory/gorgosaurus.html"},
     {id:"ostrich",say:"Struthiomimus looked a lot like an ostrich.",ok:true,why:"Yes! It had long legs, a long neck and a beak. Its name even means ostrich mimic.",dino:"strut",src:"https://www.nhm.ac.uk/discover/dino-directory/struthiomimus.html"},
     {id:"tracks",say:"Fossil footprints can show us how a dinosaur moved.",ok:true,why:"Yes! They show if it went on two legs or four, and if it took long steps or short ones.",dino:null,src:"https://www.nhm.ac.uk/discover/dinosaur-footprints.html"},
-    {id:"exact",say:"One footprint always tells us just which dinosaur made it.",ok:false,why:"Lots of dinosaurs had feet that look the same. Track scientists look for more clues!",dino:null,src:"https://www.nhm.ac.uk/discover/dinosaur-footprints.html"}],
+    {id:"exact",say:"One footprint always tells us just which dinosaur made it.",ok:false,why:"Lots of dinosaurs had feet that look the same. Track scientists look for more clues!",dino:null,src:"https://www.nhm.ac.uk/discover/dinosaur-footprints.html"},
+    {id:"swimdino",say:"Tylosaurus was a swimming dinosaur.",ok:false,why:"It was a sea reptile called a mosasaur. Its cousins today are lizards and snakes!",dino:"tylo",src:"https://en.wikipedia.org/wiki/Tylosaurus"},
+    {id:"kansas",say:"Kansas was once under the sea.",ok:true,why:"Yes! A warm sea covered it when dinosaurs were alive. Now we find sea fossils on dry land there!",dino:null,src:"https://en.wikipedia.org/wiki/Western_Interior_Seaway"},
+    {id:"wronghead",say:"A scientist once put the head of Elasmosaurus on its tail.",ok:true,why:"It's true! The neck was so long that he thought it was the tail.",dino:"elasmo",src:"https://www.nhm.ac.uk/discover/what-is-a-plesiosaur.html"},
+    {id:"turtlecar",say:"There was once a turtle as long as a car.",ok:true,why:"Yes! It was called Archelon, and it swam in the sea with giant flippers.",dino:"arche",src:"https://www.nhm.ac.uk/discover/giant-prehistoric-turtles.html"},
+    {id:"pteeth",say:"Pteranodon had a mouth full of sharp teeth.",ok:false,why:"It had no teeth at all! It had a long, thin beak.",dino:"ptera",src:"https://en.wikipedia.org/wiki/Pteranodon"},
+    {id:"seaeggs",say:"Mosasaurs crawled up the beach to lay eggs.",ok:false,why:"They did not lay eggs on land. Their babies were born right in the sea!",dino:"tylo",src:"https://insider.si.edu/2015/05/fossil-proves-prehistoric-reptile-gave-birth-in-open-ocean/"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
     new_site:"A new dig site is open!",
-    all_done:"You built all sixteen dinosaurs! You are a real dinosaur expert!",
+    all_done:"You built every animal on Dino Island! You are a real fossil expert!",
     tell_hell:"The skeleton that gave T. rex its name was dug up right here in Montana!",
     tell_morrison:"These Colorado rocks are one hundred and fifty million years old. The first Stegosaurus came from here!",
     tell_gobi:"The Gobi Desert is a real place in Mongolia. Dinosaur nests with eggs were found in its red cliffs!",
-    tell_alberta:"This is a real park in Canada, called Dinosaur Provincial Park. So many dinosaurs were found here!"}
+    tell_alberta:"This is a real park in Canada, called Dinosaur Provincial Park. So many dinosaurs were found here!",
+    tell_kansas:"Long ago, a warm sea covered Kansas! These white cliffs are full of sea fossils."}
 };

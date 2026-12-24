@@ -44,13 +44,16 @@ const {launch,check,waitFor,reload}=require("./lib");
   await tap("#dnBack");t.ok(await waitFor(p,()=>Modes.top()==="home"),"back to Home");
   const keep=()=>E(()=>JSON.stringify([state.gems,state.wordsRead,DinoS().dinos.trex,DinoS().dinos.tri])),a=await keep();await p.waitForTimeout(1200);
   await reload(p,{home:true,settle:300});t.ok(await keep()===a,"a reload keeps it all");
-  // all sixteen
+  // all twenty
   await E(()=>WCV.dinos.list.forEach(d=>{const x=DinoS().dinos[d.id];x.built=true;x.bones=d.bones.slice();}));await tap('.htile[data-game="dino"]');await cur("map");await p.waitForTimeout(500);
-  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(3)&&Dino.built().length===16&&DinoS().tut.all===16),"all sixteen built: the map says so, once");
-  for(const g of["park","run","track","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all sixteen: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
-  // someone who had all twelve before the fourth site came: River Bend is open, and the big cheer comes again at sixteen
-  await E(()=>{const S=DinoS();["para","styra","gorgo","strut"].forEach(id=>{delete S.dinos[id];});delete S.tracks;S.tut.all=1;Dino.go("map");});await p.waitForTimeout(400);
+  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(4)&&Dino.built().length===20&&DinoS().tut.all===20),"all twenty built: the map says so, once");
+  for(const g of["park","run","track","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all twenty: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
+  // someone who had all twelve before the fourth site came: River Bend is open, and the big cheer comes again when all are built
+  await E(()=>{const S=DinoS();["para","styra","gorgo","strut","tylo","elasmo","arche","ptera"].forEach(id=>{delete S.dinos[id];});delete S.tracks;S.tut.all=1;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(3)&&DinoMap.next()==="para"&&DinoS().dinos.para.bones.length===0),"an older save with all twelve: River Bend is open, Parasaurolophus is next");
   await site(3);t.ok(await waitFor(p,'.dncard.next[data-d="para"]'),"and its digs open");await tap('.dncard[data-d="para"]');t.ok(await cur("dig"),"to the new dig");
+  // and someone who had all sixteen before the sea came
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["tylo","elasmo","arche","ptera"].forEach(id=>{delete S.dinos[id];});S.tut.all=16;Dino.go("map");});await p.waitForTimeout(400);
+  t.ok(await E(()=>Dino.siteOpen(4)&&DinoMap.next()==="tylo"),"an older save with all sixteen: Shell Bay is open, Tylosaurus is next");
   t.ok(!errs.length,"no page errors: "+errs.slice(0,3).join(" | "));await close();t.done();
 })().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});
