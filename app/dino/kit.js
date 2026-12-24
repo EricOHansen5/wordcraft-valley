@@ -15,15 +15,16 @@ const DinoKit=(()=>{
   // loop(canvas, fn(ctx,dt,t,W,H), {onSize(W,H), paused()}) -> {stop, kick, size, W, H, ctx}. W, H, and drawing are in CSS pixels;
   // dt is seconds (0.05 at most). It sizes the canvas to its CSS box. Stop it in your screen's unmount.
   function loop(canvas,fn,o){
-    o=o||{};arm();const L={W:0,H:0,ctx:canvas.getContext("2d"),t:0};let raf=0,last=0,dead=false;
+    o=o||{};arm();const L={W:0,H:0,ctx:canvas.getContext("2d"),t:0};let raf=0,last=0,dead=false,shown=false;
+    const draw=dt=>{L.t+=dt;L.ctx.setTransform(L.k,0,0,L.k,0,0);shown=true;
+      try{fn(L.ctx,dt,L.t,L.W,L.H);}catch(e){console.error("dino loop:",e&&e.stack||e);L.stop();}};
     L.size=()=>{if(dead)return;const r=canvas.getBoundingClientRect(),k=Math.min(saverOn()?1.5:2,window.devicePixelRatio||1);
       const W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));if(W===L.W&&H===L.H&&k===L.k)return;
-      L.W=W;L.H=H;L.k=k;canvas.width=Math.round(W*k);canvas.height=Math.round(H*k);if(o.onSize)o.onSize(W,H);};
+      L.W=W;L.H=H;L.k=k;canvas.width=Math.round(W*k);canvas.height=Math.round(H*k);if(o.onSize)o.onSize(W,H);
+      if(shown&&!dead&&awake())draw(.001);};      // a new size empties the canvas: fill it now, not a blank frame later
     const frame=now=>{raf=0;if(dead)return;if(!canvas.isConnected){L.stop();return;}
       if(!awake()){return;}
-      const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;L.t+=dt;
-      L.ctx.setTransform(L.k,0,0,L.k,0,0);
-      try{fn(L.ctx,dt,L.t,L.W,L.H);}catch(e){console.error("dino loop:",e&&e.stack||e);L.stop();return;}
+      const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;draw(dt);
       if(!dead)raf=requestAnimationFrame(frame);};
     L.kick=()=>{if(!dead&&!raf&&awake()){last=0;raf=requestAnimationFrame(frame);}};
     L.stop=()=>{dead=true;if(raf)cancelAnimationFrame(raf);raf=0;loops.delete(L);};
@@ -45,6 +46,18 @@ const DinoKit=(()=>{
   // An iPad counts a canvas's memory until it is collected, which can be minutes later; at width 0 it is free at once.
   let cvs=[];const cv=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));cvs.push(c);return c;};
   const zero=c=>{c.width=c.height=0;},freeCv=()=>{cvs.forEach(zero);cvs=[];};
+  /* slow(ctx): a pen that remembers what it is told to draw. A big picture is "drawn" with it in one go, then done in slices:
+     run(ms) really draws for about that long and is true when all is on the canvas, so no frame waits for a whole picture. */
+  function slow(ctx){
+    const q=[],al=[1];let i=0;const pen={real:ctx,add(f){q.push(f);},run(ms){const t0=performance.now();while(i<q.length){for(let n=0;n<12&&i<q.length;n++)q[i++]();if(performance.now()-t0>=ms)break;}return i>=q.length;}};
+    "beginPath closePath moveTo lineTo bezierCurveTo quadraticCurveTo arc arcTo ellipse rect fill stroke clip fillRect strokeRect clearRect translate rotate scale transform setTransform setLineDash drawImage fillText strokeText".split(" ")
+      .forEach(k=>{pen[k]=(...a)=>{q.push(()=>ctx[k](...a));};});
+    pen.save=()=>{al.push(al[al.length-1]);q.push(()=>ctx.save());};pen.restore=()=>{if(al.length>1)al.pop();q.push(()=>ctx.restore());};
+    ["createLinearGradient","createRadialGradient"].forEach(k=>{pen[k]=(...a)=>ctx[k](...a);});
+    "fillStyle strokeStyle lineWidth lineCap lineJoin globalCompositeOperation font textAlign textBaseline".split(" ").forEach(k=>Object.defineProperty(pen,k,{set(v){q.push(()=>{ctx[k]=v;});}}));
+    Object.defineProperty(pen,"globalAlpha",{get:()=>al[al.length-1],set(v){al[al.length-1]=v;q.push(()=>{ctx.globalAlpha=v;});}});
+    return pen;
+  }
   // still(el): no page zoom from two busy hands (Safari pinches even with user-scalable=no) and no long-press menu on a picture
   function still(el){["gesturestart","gesturechange"].forEach(k=>el.addEventListener(k,e=>e.preventDefault(),{passive:false}));
     el.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});el.addEventListener("contextmenu",e=>e.preventDefault());}
@@ -102,5 +115,5 @@ const DinoKit=(()=>{
   }
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{TAG,D,dino,loop,ptr,cv,freeCv,zero,still,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{TAG,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();

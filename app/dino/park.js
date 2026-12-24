@@ -50,19 +50,20 @@ const DinoPark=(()=>{
   const facts=id=>(WCV.dinos.facts||{})[id]||{},metres=id=>{const f=facts(id),z=SIZE[id];return[+f.lengthM||z[0],+f.heightM||z[1]];};
   const after=(s,f)=>S.jobs.push({t:s,f}),later=(s,f)=>S.jobs.push({t:s,f,feed:1}); // later: part of a feeding, dropped if he taps Done
   // a prop drawn once into a small canvas: plants stand by the dozen, so none is drawn as shapes every frame
-  function sprite(name,h){
-    h=Math.max(12,Math.round(h/12)*12);const k=name+h;if(S.spr[k])return S.spr[k];
-    const c=document.createElement("canvas"),q=S.L.k||1.5,w=h*2.2,H=h*1.25;c.width=Math.ceil(w*q);c.height=Math.ceil(H*q);const x=c.getContext("2d");x.scale(q,q);
+  // soft: there is no hurry, so at most one is made a frame and until its turn comes the answer is null
+  function sprite(name,h,soft){
+    h=Math.max(12,Math.round(h/12)*12);const k=name+h;if(S.spr[k])return S.spr[k];if(soft){if(S.made)return null;S.made=1;}
+    const q=S.L.k||1.5,w=h*2.2,H=h*1.25,c=K.cv(w*q,H*q),x=c.getContext("2d");x.scale(q,q);
     try{DinoScene.prop(x,name,{x:w/2,y:h*1.12,h,t:0});}catch(e){x.fillStyle="#4f8a4a";x.beginPath();x.arc(w/2,h*.7,h*.35,0,6.3);x.fill();}
     return S.spr[k]=trim(c,q,w/2,h*1.12);
   }
   // cut away the empty edges: an old iPad pays for every pixel stamped, clear ones too
   function trim(c,q,ox,foot){
     const W=c.width,H=c.height;let x0=W,x1=0,y0=H,y1=0;try{const d=c.getContext("2d").getImageData(0,0,W,H).data;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>4){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}catch(e){}
-    if(x1<=x0){x0=y0=0;x1=W;y1=H;}x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);const w=Math.min(W-x0,x1-x0+5),h=Math.min(H-y0,y1-y0+5),t=document.createElement("canvas");t.width=w;t.height=h;t.getContext("2d").drawImage(c,-x0,-y0);c.width=c.height=0;
-    return{c:t,w:w/q,h:h/q,ox:ox-x0/q,foot:foot-y0/q};}
+    if(x1<=x0){x0=y0=0;x1=W;y1=H;}x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);const w=Math.min(W-x0,x1-x0+5),h=Math.min(H-y0,y1-y0+5),t=K.cv(w,h);t.getContext("2d").drawImage(c,-x0,-y0);K.zero(c);
+    return{c:t,at:S.t,w:w/q,h:h/q,ox:ox-x0/q,foot:foot-y0/q};}
   // a sprite with its foot on (x,y); lean bends it from the foot
-  function put(c,name,x,y,h,lean,grow){const s=sprite(name,h),g=grow||1;c.save();c.translate(x,y);if(lean)c.transform(1,0,lean,1,0,0);c.scale(g,g);c.drawImage(s.c,-s.ox,-s.foot,s.w,s.h);c.restore();}
+  function put(c,name,x,y,h,lean,grow,soft){const s=sprite(name,h,soft);if(!s)return;const g=grow||1,al=soft?clamp((S.t-s.at)*5,0,1):1;c.save();if(al<1)c.globalAlpha*=al;c.translate(x,y);if(lean)c.transform(1,0,lean,1,0,0);c.scale(g,g);c.drawImage(s.c,-s.ox,-s.foot,s.w,s.h);c.restore();}
 
   // ---------- the lie of the land ----------
   const yAt=d=>lerp(S.G,S.bot,d),zAt=d=>.66+.42*d;
@@ -74,7 +75,7 @@ const DinoPark=(()=>{
     if(S.feed){const a=S.feed.a,q=feedSpot(a);if(a.st&&a.st.k==="go"){a.st.x=q[0];a.st.d=q[1];}else{a.x=q[0];a.d=q[1];}} // the iPad turned: it still stands above the bags
     if(S.mode==="size")sizeLay();
   }
-  function wipe(){Object.keys(S.spr).forEach(k=>K.zero(S.spr[k].c));S.spr={};}
+  function wipe(){Object.keys(S.spr).forEach(k=>K.zero(S.spr[k].c));S.spr={};S.vol=null;}
   /* Nobody stands on the pond. pool(a) is its rim for an animal this wide: [x,d,half width in px,half depth]; wet() is under 1
      inside it; dry() is the nearest place on the rim. */
   const pool=a=>{const p=S.pond;return[p.x*S.WW,p.d,p.w*S.U*1.6+hOf(a)*asp(a.id)*.2*zAt(p.d),p.h*.72+.03];};
@@ -179,7 +180,7 @@ const DinoPark=(()=>{
      couple of dinosaurs a frame (the one longest waiting first; more when the iPad keeps up), and stamped every frame. */
   function skin(o,id,h,pose,paint,mood,run){
     const A=asp(id),hb=Math.min(h,900/A),k=Math.min(1.5,S.L.k||1.5),pw=hb*(A*.5+.4),up=hb*1.75,w=pw*2,H=up+hb*.22,W=Math.ceil(w*k),Q=Math.ceil(H*k);let b=o.buf;
-    if(!b||Math.abs(b.hb/hb-1)>.12||b.w<W*.99){b=o.buf={cv:b?b.cv:document.createElement("canvas"),hb,w:W};b.cv.width=W;b.cv.height=Q;}
+    if(!b||Math.abs(b.hb/hb-1)>.12||b.w<W*.99){b=o.buf={cv:b?b.cv:K.cv(1,1),hb,w:W};b.cv.width=W;b.cv.height=Q;}
     const c=b.cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,b.cv.width,b.cv.height);c.setTransform(k,0,0,k,0,0);
     b.pw=pw;b.up=up;b.W=b.cv.width/k;b.H=b.cv.height/k;b.at=S.t;b.pose=pose;
     try{DinoArt.draw(c,id,{x:pw,y:up,h:b.hb,t:S.t+(o.t0||0),pose,dir:1,paint,mood,speed:run});}
@@ -191,13 +192,13 @@ const DinoPark=(()=>{
   function repaint(v){
     S.avg=lerp(S.avg||.016,S.dt,.05);let n=S.avg<.0185?3:S.avg<.027?2:1;
     v.forEach(x=>{const b=x[0].buf;x.old=!b?99:S.t-b.at+(b.pose!==x[3]?2:0)+(Math.abs(b.hb/Math.min(x[2],900/asp(x[1]))-1)>.3?1:0);});v.sort((a,b)=>b.old-a.old);
-    for(const x of v){if(x.old<90&&(n<=0||x.old<.045))break;skin.apply(null,x);n--;}
+    for(const x of v){if(n<=0||x.old<.045)break;skin.apply(null,x);n--;}
   }
   function drawActor(c,a){
-    const b=box(a),w=b.h*asp(a.id);if(b.x+w*.75<0||b.x-w*.75>S.W)return;
+    if(!a.buf)return;const b=box(a),w=b.h*asp(a.id);if(b.x+w*.75<0||b.x-w*.75>S.W)return;
     c.fillStyle="rgba(20,30,20,.2)";c.beginPath();c.ellipse(b.x,b.y,w*.4,b.h*.07+3,0,0,6.3);c.fill();
     const up=a.hop>0?Math.sin((.5-a.hop)/.5*Math.PI)*b.h*.22:0,sh=a.shake>0?Math.sin(a.shake*34)*b.h*.05:0,f=a.spin>0?Math.cos(a.spin*9.42):a.face,k=Math.max(.12,Math.abs(f)),dir=f<0?-1:1;
-    if(!a.buf)return;c.save();c.translate(b.x+sh,b.y-up);c.scale(k*dir,1);stamp(c,a.buf,b.h);c.restore();
+    c.save();c.translate(b.x+sh,b.y-up);c.scale(k*dir,1);stamp(c,a.buf,b.h);c.restore();
     if(a.buf.pose==="sleep"&&(a.z=(a.z||0)+S.dt)>1.6){a.z=0;const p=headOf(a);S.fx.add({x:p.x,y:p.y-12,vx:14,vy:-26,life:2,size:20,shape:"text",text:"z",color:"#dfe9ff"});}
   }
   function drawPond(c){
@@ -210,7 +211,7 @@ const DinoPark=(()=>{
   function drawCloud(c,q){const x=q.x-S.cam*.35,s=q.s*S.U*(1+.12*Math.sin(q.pop*12)*q.pop);q.sx=x;if(x<-s*2||x>S.W+s*2)return;
     c.fillStyle=q.rain>0?"#8b98ab":dark()>.5?"rgba(120,135,175,.75)":"rgba(255,255,255,.93)";c.beginPath();c.arc(x-s*.55,q.y,s*.36,0,6.3);c.arc(x,q.y-s*.2,s*.5,0,6.3);c.arc(x+s*.55,q.y,s*.38,0,6.3);c.rect(x-s*.55,q.y,s*1.1,s*.36);c.fill();
     if(q.rain>0){c.strokeStyle="rgba(205,235,255,.95)";c.lineWidth=3;c.beginPath();const n=saverOn()?34:56;for(let i=0;i<n;i++){const u=((i*.618)%1),v=(S.t*1.5+i*.37)%1,X=x+(u-.5)*s*4.4,Y=lerp(q.y+s*.4,S.bot,v);c.moveTo(X,Y);c.lineTo(X-5,Y+26);}c.stroke();}}
-  function drawVolcano(c){const x=volX(),y=S.G+6,h=S.U*.27;put(c,"volcano",x,y,h,0);
+  function drawVolcano(c){const x=volX(),y=S.G+6,h=S.U*.27;put(c,"volcano",x,y,h,0,1,1);if(!S.vol){S.vol=S.spr[Object.keys(S.spr).find(k=>/^volcano/.test(k))];if(!S.vol)return;}
     if((S.vt-=S.dt)<0){S.vt=S.vhot>0?.09:rnd(.7,1.3);S.fx.add({x:x+rnd(-8,8),y:y-h*.98,vx:rnd(6,26),vy:rnd(-55,-25)*(S.vhot>0?2.2:1),life:S.vhot>0?1.8:2.6,size:S.vhot>0?rnd(14,26):rnd(8,14),color:S.vhot>0&&Math.random()<.35?"#ff9a3d":"rgba(236,232,226,.75)"});}
     S.vhot=Math.max(0,S.vhot-S.dt);}
   const volX=()=>S.WW*.36-S.cam*.45;
@@ -228,7 +229,7 @@ const DinoPark=(()=>{
     const n=dark(),g=c.createLinearGradient(0,0,0,S.G);g.addColorStop(0,n>.5?"#1c2550":"#7fd0ee");g.addColorStop(1,n>.5?"#4a4f86":"#fdf0c8");c.fillStyle=g;c.fillRect(0,0,W,S.G);c.fillStyle="#86b35a";c.fillRect(0,S.G,W,H-S.G);
   }
   function draw(c,dt,t,W,H){
-    S.t=t;S.dt=dt;
+    S.t=t;S.dt=dt;S.made=0;
     for(let i=S.jobs.length-1;i>=0;i--){const j=S.jobs[i];if((j.t-=dt)<=0){S.jobs.splice(i,1);j.f();if(!S)return;}}
     if(S.mode==="size"){drawSize(c,dt,W,H);S.fx.draw(c,dt);return;}
     live(dt);
@@ -239,7 +240,7 @@ const DinoPark=(()=>{
     repaint(S.as.filter(a=>{const x=a.x-S.cam,w=sizeOf(a)*asp(a.id)*.8;return x+w>0&&x-w<W;}).map(a=>[a,a.id,sizeOf(a),poseOf(a),paintOf(a),a.hold==="pet"||night()?"sleepy":"happy",a.st&&a.st.run?1.5:1]));
     const q=S.q;q.length=0;S.plants.forEach(p=>q.push(p));S.as.forEach(a=>q.push(a));S.items.forEach(i=>q.push(i));S.eggs.forEach(e=>q.push(e));q.sort((a,b)=>a.d-b.d);
     for(const o of q){
-      if(o.n){if(S.feed&&!o.tree&&o.d>S.feed.a.d-.12)continue;const x=o.x*S.WW-S.cam;if(x<-S.U*.5||x>W+S.U*.5)continue;put(c,o.n,x,yAt(o.d),o.h*S.U*zAt(o.d)*(o.tree?1.1:1),/log|rock|nest/.test(o.n)?0:Math.sin(t*1.3+o.x*40)*.02+Math.sin(t*22)*.07*o.wob,o.tree?1:o.grow);}
+      if(o.n){if(S.feed&&!o.tree&&o.d>S.feed.a.d-.12)continue;const x=o.x*S.WW-S.cam;if(x<-S.U*.5||x>W+S.U*.5)continue;put(c,o.n,x,yAt(o.d),o.h*S.U*zAt(o.d)*(o.tree?1.1:1),/log|rock|nest/.test(o.n)?0:Math.sin(t*1.3+o.x*40)*.02+Math.sin(t*22)*.07*o.wob,o.tree?1:o.grow,1);}
       else if(o.egg)drawEgg(c,o);else if(o.k)drawItem(c,o);else drawActor(c,o);}
     const n=dark();if(n>0){c.fillStyle=`rgba(18,24,84,${(.3*n).toFixed(3)})`;c.fillRect(0,0,W,H);}
     const p=S.clock%1,su=clamp(1-Math.abs(p-.5)/.1,0,1);if(su>0){c.fillStyle=`rgba(255,122,48,${(.1*su).toFixed(3)})`;c.fillRect(0,0,W,H);}
@@ -425,7 +426,7 @@ const DinoPark=(()=>{
   }
   // a tapped bag is held up: the next tap on the dinosaur gives it
   function hold(b){const was=S.feed.held;S.ui.tray.querySelectorAll(".held").forEach(x=>x.classList.remove("held"));S.feed.held=was===b?null:b;if(S.feed.held)b.classList.add("held");}
-  function open_(b,f){const p=b.querySelector(".pic"),h=64;const s=sprite(f.art,h*1.3),c=document.createElement("canvas");c.width=s.c.width;c.height=s.c.height;c.getContext("2d").drawImage(s.c,0,0);p.innerHTML="";p.appendChild(c);b.classList.add("open");b.style.transform="";b.classList.remove("held");}
+  function open_(b,f){const p=b.querySelector(".pic"),h=64;const s=sprite(f.art,h*1.3),c=K.cv(s.c.width,s.c.height);c.getContext("2d").drawImage(s.c,0,0);p.innerHTML="";p.appendChild(c);b.classList.add("open");b.style.transform="";b.classList.remove("held");}
   function give(b){
     const f=S.feed;if(!f||f.done||b.classList.contains("open"))return;const w=b.dataset.w,food=f.bags.find(x=>x.w===w),a=f.a,ok=w===f.want.w,m=headOf(a);f.held=null;f.near=0;S.ghost=null;
     if(!ok){f.miss++;K.rec(f.want.w,false,f.miss,{confused:food.w});open_(b,food);sfx("spray");a.shake=1.1;voice(a.id,"sleepy");K.sayWord(food.w);
@@ -463,7 +464,7 @@ const DinoPark=(()=>{
     dropHold();S.sel=null;S.mode="size";const ids=S.as.filter(a=>!a.baby).map(a=>a.id).sort((a,b)=>metres(a)[0]-metres(b)[0]);
     let x=1.6;const row=[];let bus=false;const addBus=()=>{row.push({bus:1,x:x+6.1,w:12.2,h:3.1});x+=13.6;bus=true;};
     ids.forEach(id=>{const m=metres(id);if(!bus&&m[0]>7)addBus();row.push({id,x:x+m[0]/2,w:m[0],h:m[1],dir:1});x+=m[0]+Math.max(.7,m[0]*.08);});if(!bus)addBus();
-    S.z={row,len:x,k:0,cx:0,t:0,kid:{x:.5,to:.5,hop:0},free:0,pick:null};sizeLay();ui();K.say(LINES.size);sfx("whoosh");
+    S.z={all:row.filter(r=>!r.bus).length<3,row,len:x,k:0,cx:0,t:0,kid:{x:.5,to:.5,hop:0},free:0,pick:null};sizeLay();ui();K.say(LINES.size);sfx("whoosh");
   }
   function sizeLay(){const z=S.z,W=S.W,H=S.H;z.y=H*.74;const tall=Math.max.apply(null,z.row.map(r=>r.h*1.1));z.k0=H*.34/1.15;z.kAll=Math.min((W-30)/(z.len+1),z.y*.86/tall);z.k1=clamp(Math.max(z.kAll,W/(W>H?33:23)),6,Math.min(z.y*.86/tall,150));if(!z.k){z.k=z.k0;z.cx=.9;}}
   function sizeH(r){return Math.min(r.w*S.z.k/asp(r.id),r.h*S.z.k*1.15);}
@@ -567,7 +568,7 @@ const DinoPark=(()=>{
   }
   function fly(c,dt){const f=S&&S.fly;if(!f||!S.feed)return;f.t+=dt/.45;const m=headOf(S.feed.a,"eat"),k=Math.min(1,f.t);put(c,f.art,lerp(f.x,m.x,k),lerp(f.y,m.y+20,k)-Math.sin(k*Math.PI)*S.U*.12,S.U*.1*(1-.35*k),0);if(k>=1)S.fly=null;}
   // nothing built yet: one egg in its nest, waiting
-  function drawEmpty(c,dt,t,W,H){S.t=t;S.dt=dt;S.cam=S.WW*.35;S.clock=.12;bg(c,W,H,.12);S.plants.forEach(o=>{const x=o.x*S.WW-S.cam;if(o.tree&&x>-300&&x<W+300)put(c,o.n,x,yAt(o.d),o.h*S.U*zAt(o.d),Math.sin(t+o.x*30)*.015);});
+  function drawEmpty(c,dt,t,W,H){S.t=t;S.dt=dt;S.made=0;S.cam=S.WW*.35;S.clock=.12;bg(c,W,H,.12);S.plants.forEach(o=>{const x=o.x*S.WW-S.cam;if(o.tree&&x>-300&&x<W+300)put(c,o.n,x,yAt(o.d),o.h*S.U*zAt(o.d),Math.sin(t+o.x*30)*.015,1,1);});
     const h=S.U*.3,y=lerp(S.G,H,.52);S.eggW=Math.max(0,(S.eggW||0)-dt);put(c,"nest",W/2,y,h*.62,0);c.save();c.translate(W/2,y-h*.14);c.rotate(Math.sin(t*(S.eggW>0?26:7))*(S.eggW>0?.14:.05*Math.max(0,Math.sin(t*1.3))));put(c,"egg",0,0,h,0);c.restore();S.fx.draw(c,dt);}
   const title="Your Island";
   Dino.screens.park={title,mount};

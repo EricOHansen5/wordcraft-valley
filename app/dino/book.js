@@ -167,7 +167,7 @@ const DinoBook=(()=>{
       el.innerHTML=`<div class="dnbkrail"><button data-grid aria-label="All dinosaurs">${I.grid}</button>${TABS.map(m=>`<button data-m="${m}" aria-label="${NAMES[m]}">${I[m]}</button>`).join("")}</div>
         <div class="dnbkstage"><canvas></canvas>${have.length>1?`<button class="dnbkflip l" aria-label="Page back">\u25C0</button><button class="dnbkflip r" aria-label="Next page">\u25B6</button>`:""}
           <div class="dnbkfood">${pics}${d.diet==="both"?"plants, eggs":d.diet}</div><div class="dnbkover"></div></div>
-        <div class="dnbkpan"><div class="dnbkname"><h2>${esc(d.name)}</h2><div class="dnbksyl">${d.syl.map((s,i)=>`<button data-s="${i}">${esc(DinoLab.chunks(d)[i]||s)}</button>`).join("")}</div></div>
+        <div class="dnbkpan"><div class="dnbkname"><h2>${esc(d.name)}</h2><div class="dnbksyl">${DinoLab.chunks(d).map((s,i)=>`<button data-s="${i}">${esc(s)}</button>`).join("")}</div></div>
           <div class="dnbkread"><div class="btext${read.length>40?" sm":""}">${read.split(" ").map(w=>`<span class="bw">${esc(w)}</span>`).join(" ")}</div><div class="dnbkrow" data-row></div></div></div>`;
       root.insertBefore(el,root.firstChild);try{Books.wireWords(el.querySelector(".btext"));}catch(e){}
       el.querySelector("[data-grid]").onclick=()=>{Sound.sfx.soft();grid();};
@@ -192,7 +192,7 @@ const DinoBook=(()=>{
     // ---------- the name in parts ----------
     function sylPaint(){qa("[data-s]").forEach(b=>{const i=+b.dataset.s;b.className=i<S.syl?"did":i===S.syl?"nx":"";});}
     function syl(i){
-      const d=K.dino(S.id),n=d.syl.length;if(S.syl>=n)S.syl=0;K.say(d.syl[i].toLowerCase(),.85);
+      const d=K.dino(S.id),sy=DinoLab.says(d),n=sy.length;if(S.syl>=n)S.syl=0;K.say(sy[i],.85);
       if(i!==S.syl){Sound.sfx.soft();sylPaint();return;}
       S.syl++;snd("pop","pop");sylPaint();
       if(S.syl===n){const id=S.id;later(()=>{if(S.id!==id)return;K.say(d.name);act("happy",1.6);sparkle();snd("sparkle","win");},700);}

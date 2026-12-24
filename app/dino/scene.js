@@ -133,12 +133,16 @@ const DinoScene=(()=>{
     let b=64;while(b<h&&b<640)b*=2;const key=name+"|"+b+"|"+(ink?1:0)+"|"+(v||0)+(isTool?"t":"");let s=SP.get(key);if(s){SP.delete(key);SP.set(key,s);return s;}
     const def=isTool?[150,T[name]]:P[name],k=b/100,w=def[0]+16,top=isTool?80:120,hh=isTool?160:140,cv=mk(w*k,hh*k),raw=ink?mk(w*k,hh*k):cv,c=raw.getContext("2d");
     c.setTransform(k,0,0,k,w*k/2,top*k);c.lineCap=c.lineJoin="round";def[1](c,rng(name.length*97+name.charCodeAt(0)*31+(v||0)*1013));
-    if(ink){const o=cv.getContext("2d"),m=mk(cv.width,cv.height),q=m.getContext("2d");q.drawImage(raw,0,0);q.globalCompositeOperation="source-in";const fine=FINE[name];q.fillStyle=fine?"#21412A":INK;q.fillRect(0,0,m.width,m.height);const R=Math.max(.9,(isTool?2.5:fine?1:2)*(isTool?1:b>256?.42:b>128?.85:1)*k);for(let i=0;i<14;i++){const a=i/14*TAU;o.drawImage(m,Math.cos(a)*R,Math.sin(a)*R);}o.drawImage(raw,0,0);free(m);free(raw);}
+    if(ink){const o=cv.getContext("2d"),z=b>=256?.5:1,m=mk(cv.width*z,cv.height*z),q=m.getContext("2d");q.drawImage(raw,0,0,m.width,m.height);q.globalCompositeOperation="source-in";const fine=FINE[name];q.fillStyle=fine?"#21412A":INK;q.fillRect(0,0,m.width,m.height);const R=Math.max(.9,(isTool?2.5:fine?1:2)*(isTool?1:b>256?.42:b>128?.85:1)*k);
+      // a big one's line is grown on a half-size shadow, in two steps of four (an old iPad was a third of a second at one tree)
+      if(z<1){const w2=mk(m.width,m.height),y=w2.getContext("2d"),d=R*z*.54;for(let i=0;i<4;i++){const a=i/4*TAU;y.drawImage(m,Math.cos(a)*d,Math.sin(a)*d);}q.globalCompositeOperation="source-over";for(let i=0;i<4;i++){const a=(i+.5)/4*TAU;q.drawImage(w2,Math.cos(a)*d,Math.sin(a)*d);}o.drawImage(m,0,0,cv.width,cv.height);free(w2);}
+      else for(let i=0;i<14;i++){const a=i/14*TAU;o.drawImage(m,Math.cos(a)*R,Math.sin(a)*R);}
+      o.drawImage(raw,0,0);free(m);free(raw);}
     s={cv,ox:w/2,oy:top,w:cv.width/k,hh:cv.height/k,px:cv.width*cv.height};SP.set(key,s);spPx+=s.px;
     if(spPx>SPMAX)for(const e of Array.from(SP)){if(spPx<=SPMAX*.8||e[1]===s)break;SP.delete(e[0]);spPx-=e[1].px;free(e[1].cv);}
     return s;}
   // put a plant or prop into a picture; sway leans its top
-  function stamp(c,name,x,y,h,o){o=o||{};const s=spr(name,h*(o.q||1),o.ink,o.v),z=h/100;c.save();c.translate(x,y);if(o.rot)c.rotate(o.rot);if(o.sway)c.transform(1,0,o.sway,1,0,0);c.scale((o.flip?-1:1)*z,z);c.drawImage(s.cv,-s.ox,-s.oy,s.w,s.hh);c.restore();}
+  function stamp(c,name,x,y,h,o){if(c.add){c.add(()=>stamp(c.real,name,x,y,h,o));return;}o=o||{};const s=spr(name,h*(o.q||1),o.ink,o.v),z=h/100;c.save();c.translate(x,y);if(o.rot)c.rotate(o.rot);if(o.sway)c.transform(1,0,o.sway,1,0,0);c.scale((o.flip?-1:1)*z,z);c.drawImage(s.cv,-s.ox,-s.oy,s.w,s.hh);c.restore();}
   const SWAY={fern:.05,cycad:.02,horsetail:.05,palm:.03,treefern:.025,flower:.07,bush:.015,sage:.02,conifer:.01,ginkgo:.01,broad:.008,arau:.008};
   function prop(ctx,name,o){
     name=ALIAS[name]||name;if(!P[name])return T[name]?tool(ctx,name,{x:o.x,y:o.y-o.h/2,size:o.h}):undefined;const h=o.h||60,t=o.t||0;ctx.save();if(o.alpha!=null)ctx.globalAlpha*=o.alpha;
@@ -266,17 +270,18 @@ const DinoScene=(()=>{
     const key=[kind,id,W,H,g,dpr()].join();let s=SC.find(x=>x.key===key);if(s){if(SC[0]!==s){SC.splice(SC.indexOf(s),1);SC.unshift(s);}return s;}
     const def=kind==="site"?SITE:WORLD,S=cl(g/560,.35,1.5);s={key,S,tw:2*Math.round(cl(Math.max(W*1.2,g*1.9),500,1900)/2),o:{gl:[],live:[]},px:0};TW=s.tw;
     s.L=(def[id]||def.hell)(g,H,S,s.o).filter(l=>!l.front||H-g>70*S).map(l=>({f:l.f,l,cv:null,born:0}));
-    // painting them all takes an old iPad over a second. The dig's picture is asked for once, so it is made whole; a moving
-    // world gets its ground first, then a layer or so a frame, far ones first, each fading in.
-    s.H=H;s.todo=s.L.slice();if(kind==="world")s.todo.sort((a,b)=>(b.f===1)-(a.f===1));
-    SC.unshift(s);build(s,kind==="world"?0:1e9);return s;}
-  const clock=()=>performance.now();
+    // painting them all takes an old iPad over a second, so it is done in slices, one a frame: the ground first, then the far
+    // ones forward, each fading in when it is whole. site() and world() are true once everything stands.
+    s.H=H;s.todo=s.L.slice().sort((a,b)=>(b.f===1)-(a.f===1));
+    SC.unshift(s);return s;}
+  const GR={hell:"#96704A",morrison:"#B07A50",gobi:"#D98F55"},clock=()=>performance.now(),SLICE=22,drop=l=>{if(l.cv)free(l.cv);if(l.wait)free(l.wait);l.pen=null;};
   function build(s,ms){
     const t0=clock();TW=s.tw;
-    do{const e=s.todo.shift(),l=e.l,y0=Math.floor(l.y0),h=Math.ceil(Math.max(4,Math.min(l.y1,s.H)-y0)),q=l.far?1:Math.min(dpr(),2900/s.tw),cv=mk(s.tw*q+3,h*q),c=cv.getContext("2d");c.setTransform(q,0,0,q,0,-y0*q);c.lineCap=c.lineJoin="round";l.draw(c);
-      const px=cv.width*cv.height;s.px+=px;scPx+=px;e.y=y0;e.h=cv.height/q;e.w=cv.width/q;e.cv=cv;e.l=null;e.born=ms>1e6||l.f===1?-1e9:clock();}while(s.todo.length&&clock()-t0<ms);
+    do{const e=s.todo[0];if(e.pen){if(!e.pen.run(ms-(clock()-t0)))return;s.todo.shift();e.cv=e.wait;e.wait=e.pen=e.l=null;e.born=clock();continue;}
+      const l=e.l,y0=Math.floor(l.y0),h=Math.ceil(Math.max(4,Math.min(l.y1,s.H)-y0)),q=l.far?1:Math.min(dpr(),2900/s.tw),cv=mk(s.tw*q+3,h*q),c=cv.getContext("2d");c.setTransform(q,0,0,q,0,-y0*q);c.lineCap=c.lineJoin="round";e.pen=DinoKit.slow(c);l.draw(e.pen);
+      const px=cv.width*cv.height;s.px+=px;scPx+=px;e.y=y0;e.h=cv.height/q;e.w=cv.width/q;e.wait=cv;}while(s.todo.length&&clock()-t0<ms);
     if(s.todo.length)return;
-    while(SC.length>1&&(scPx>11e6||SC.length>4)){const d=SC.pop();scPx-=d.px;d.L.forEach(l=>l.cv&&free(l.cv));}
+    while(SC.length>1&&(scPx>11e6||SC.length>4)){const d=SC.pop();scPx-=d.px;d.L.forEach(drop);}
     for(const e of Array.from(SP))if(e[0].split("|")[2]==="0"){SP.delete(e[0]);spPx-=e[1].px;free(e[1].cv);}
   }
 
@@ -298,7 +303,7 @@ const DinoScene=(()=>{
     c.globalAlpha=1;c.fillStyle=s.g;c.fillRect(0,0,W,H);
   }
   function paint(kind,ctx,id,W,H,o){
-    o=o||{};W=Math.round(W);H=Math.round(H);if(W<2||H<2)return;const t=o.t||0,cam=o.cam||0,g=Math.round(o.ground==null?H*.78:o.ground),s=scene(kind,id,W,H,g),S=s.S,time=kind==="site"?(id==="gobi"?.52:.33):o.time==null?.3:cl(o.time,0,1),k=skyAt(time),w=s.tw,live=kind==="world";if(s.todo.length&&s.shown)build(s,24);s.shown=1;const now=clock();
+    o=o||{};W=Math.round(W);H=Math.round(H);if(W<2||H<2)return;const t=o.t||0,cam=o.cam||0,g=Math.round(o.ground==null?H*.78:o.ground),s=scene(kind,id,W,H,g),S=s.S,time=kind==="site"?(id==="gobi"?.52:.33):o.time==null?.3:cl(o.time,0,1),k=skyAt(time),w=s.tw,live=kind==="world";if(s.todo.length)build(s,SLICE);const now=clock();
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.clearRect(0,0,W,H);
     s.L.forEach((l,i)=>{const x0=-(((cam*l.f)%w)+w)%w;if(!l.cv)return;ctx.globalAlpha=cl((now-l.born)/260,0,1);for(let x=x0;x<W;x+=w)if(x+l.w>0)ctx.drawImage(l.cv,x,l.y,l.w,l.h);ctx.globalAlpha=1;
       if(!live)return;
@@ -306,15 +311,19 @@ const DinoScene=(()=>{
       if(i===2){ctx.fillStyle="#FFFFFF";s.o.gl.forEach(q=>{const a=Math.sin(t*1.8+q[3]);if(a<.1)return;for(let x=x0+q[0];x<W+20;x+=w)if(x>-20){ctx.globalAlpha=a*.85;ctx.beginPath();ctx.ellipse(x+Math.sin(t*.5+q[3])*5,q[1],q[2]*a,1.3*S+.3,0,0,TAU);ctx.fill();}});ctx.globalAlpha=1;}
       if(l.f===1)s.o.live.forEach((q,j)=>{for(let x=x0+q[0]*w;x<W+120;x+=w)if(x>-120)stamp(ctx,q[1],x,g-13*S,q[2]*S,{ink:1,q:dpr(),v:j%3,sway:Math.sin(t*1.3+j*1.9)*.055+Math.sin(t*3.1+j)*.012});});});
     if(k.a>.005){ctx.globalCompositeOperation="source-atop";ctx.fillStyle=rgba(k.l,k.a);ctx.fillRect(0,0,W,H);}
-    ctx.globalCompositeOperation="destination-over";sky(ctx,W,g,H,t,time,cam,id);ctx.globalCompositeOperation="source-over";
+    ctx.globalCompositeOperation="destination-over";
+    // until the ground is painted: its plain colour, so nobody stands on the sky
+    if(s.L.some(l=>l.f===1&&now-l.born<260)){ctx.fillStyle=GR[id]||GR.hell;ctx.fillRect(0,g-4,W,H-g+4);}
+    sky(ctx,W,g,H,t,time,cam,id);ctx.globalCompositeOperation="source-over";
     if(k.n>.3&&live){const f=puff("#F4FF9A");for(let i=0;i<18;i++){const x=(((i*W*.137+Math.sin(t*.31+i*2)*46-cam*(.6+i%3*.2))%(W+40))+W+40)%(W+40)-20,y=g*(.66+.36*((i*.618)%1))+Math.sin(t*.7+i)*14,a=(k.n-.3)/.7*Math.sin(t*1.5+i*1.7);if(a>.03){ctx.globalAlpha=a;const r=(i%3+5)*1.5*S+3;ctx.drawImage(f,x-r,y-r,r*2,r*2);ctx.fillStyle="#FFFFE0";ctx.fillRect(x-1.3,y-1.3,2.6,2.6);}}}
     ctx.restore();
+    return!s.todo.length&&s.L.every(l=>now-l.born>260);
   }
 
   /* ---------- dirt to dig in: a repeating tile for each site and depth ---------- */
   const DC={hell:["#CDB88F","#A79478","#74675C"],morrison:["#CE9868","#AC6248","#6C4540"],gobi:["#EDB06F","#D57C46","#96503A"]},DT=[];
-  function dirtTile(id,layer){
-    if(!DC[id])id="hell";const q=dpr(),key=id+layer+q;let d=DT.find(x=>x.key===key);if(d)return d;const w=1024,h=768,cv=mk(w*q,h*q),c=cv.getContext("2d"),r=rng(id.length*71+id.charCodeAt(0)+layer*501),col=DC[id][layer];c.scale(q,q);c.lineCap=c.lineJoin="round";c.fillStyle=col;c.fillRect(0,0,w,h);
+  function dirtTile(id,layer,ms){
+    if(!DC[id])id="hell";const q=dpr(),key=id+layer+q;let d=DT.find(x=>x.key===key);if(d){if(d.pen&&d.pen.run(ms))d.pen=null;return d;}const w=1024,h=768,cv=mk(w*q,h*q),c=DinoKit.slow(cv.getContext("2d")),r=rng(id.length*71+id.charCodeAt(0)+layer*501),col=DC[id][layer];c.scale(q,q);c.lineCap=c.lineJoin="round";c.fillStyle=col;c.fillRect(0,0,w,h);
     const W2=(x,y,p,fn)=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const X=x+i*w,Y=y+j*h;if(X+p<0||X-p>w||Y+p<0||Y-p>h)continue;c.save();c.translate(X,Y);fn();c.restore();}};
     // a bed runs the full width and ends where it began, so only its wrap up and down needs drawing
     const bed=(y,fn)=>[-h,0,h].forEach(j=>{if(y+j<-200||y+j>h+60)return;c.save();c.translate(0,y+j);fn();c.restore();}),wave=(f,k,lw)=>{c.strokeStyle=k;c.lineWidth=lw;c.beginPath();for(let x=-16;x<=w+16;x+=16)c.lineTo(x,f(x));c.stroke();};
@@ -330,12 +339,14 @@ const DinoScene=(()=>{
     for(let i=0;i<[80,95,120][layer];i++){const z=2.5+Math.pow(r(),3)*[13,20,30][layer],k=layer===2?dim(ST[i%5],.22):ST[i%5],a=(r()-.5)*1.2;W2(r()*w,r()*h,z*2,()=>peb(z,k,a));}
     // roots and twigs near the top. No shells, eggshell or crystals here: they looked like things to pick up, and only the dig's own finds are
     if(!layer||(layer<2&&id!=="gobi"))for(let i=0;i<(layer?4:9);i++){const L=50+r()*80,a=r()*6,sd=r()*999|0;W2(r()*w,r()*h,L*1.3,()=>{c.rotate(a);const rt=(o,k,lw)=>{const zz=rng(sd);c.strokeStyle=k;c.lineWidth=lw;c.beginPath();c.moveTo(-L*.6,o);c.bezierCurveTo(-L*.2,-L*.3*zz()+o,L*.1,L*.3*zz()+o,L*.6,o);c.moveTo(-L*.05,o);c.quadraticCurveTo(L*.1,-L*.16+o,L*.28,-L*.2+o);c.stroke();};rt(2.6,rgba(dim(col,.8),.35),5);rt(0,"#7E5A3C",4.4);rt(-1,"#B58A5E",1.5);});}
-    d={key,cv,w,h,q};DT.unshift(d);while(DT.length>3)free(DT.pop().cv);return d;}
-  function dirt(ctx,W,H,id,layer){const d=dirtTile(id,cl(layer|0,0,2));for(let y=0;y<H;y+=d.h)for(let x=0;x<W;x+=d.w){const w=Math.min(d.w,W-x),h=Math.min(d.h,H-y);ctx.drawImage(d.cv,0,0,w*d.q,h*d.q,x,y,w,h);}}
+    d={key,cv,w,h,q,pen:c};DT.unshift(d);while(DT.length>3)free(DT.pop().cv);return dirtTile(id,layer,ms);}
+  // dirtReady(site,layer,ms) works on a tile for about ms and is true when dirt() can use it at once
+  const dirtReady=(id,layer,ms)=>!dirtTile(id,cl(layer|0,0,2),ms).pen;
+  function dirt(ctx,W,H,id,layer){const d=dirtTile(id,cl(layer|0,0,2),1e9);for(let y=0;y<H;y+=d.h)for(let x=0;x<W;x+=d.w){const w=Math.min(d.w,W-x),h=Math.min(d.h,H-y);ctx.drawImage(d.cv,0,0,w*d.q,h*d.q,x,y,w,h);}}
 
   // leaving the island: every kept layer, stamp, tile and glow goes back (they are painted again when he returns)
-  function clear(){SC.forEach(s=>s.L.forEach(l=>l.cv&&free(l.cv)));SC.length=0;scPx=0;SP.forEach(s=>free(s.cv));SP.clear();spPx=0;DT.forEach(d=>free(d.cv));DT.length=0;CL.forEach(free);CL.length=0;
+  function clear(){SC.forEach(s=>s.L.forEach(drop));SC.length=0;scPx=0;SP.forEach(s=>free(s.cv));SP.clear();spPx=0;DT.forEach(d=>free(d.cv));DT.length=0;CL.forEach(free);CL.length=0;
     Object.keys(soft).forEach(k=>{free(soft[k]);delete soft[k];});skyKey="";skyNow=skyCtx=null;}
 
-  return{clear,site:(c,id,W,H,o)=>paint("site",c,id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id,W,H,o),prop,tool,dirt,html};
+  return{clear,site:(c,id,W,H,o)=>paint("site",c,id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id,W,H,o),prop,tool,dirt,dirtReady,html};
 })();

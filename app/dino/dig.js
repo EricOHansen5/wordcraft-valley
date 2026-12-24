@@ -32,7 +32,7 @@ const DinoDig=(()=>{
     gobi:["#E59A5C","#B4652F","#C0713F","#8A4A2C","#9A7360","#C39A82"]};
   const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"]};
   let S=null;
-  const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c;};
+  const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};
   const siteOf=id=>K().D().sites.find(s=>s.dinos.indexOf(id)>=0)||K().D().sites[0];
   const rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
@@ -62,14 +62,17 @@ const DinoDig=(()=>{
     const p=land?{x:bar+14,y:top,w:W-bar-28,h:H-top-tray-12}:{x:12,y:top,w:W-24,h:H-top-tray-bar-14};
     return{W,H,land,small,top,tray,bar,p,ty:H-tray};
   }
-  function texture(site,w,h,q,layer,seed){
-    const c=mk(w*q,h*q),x=c.getContext("2d"),P=PAL[site]||PAL.hell,R=rng(seed);x.scale(q,q);
+  // the pit starts as plain colour, ready for his hands at once; texture() lays the real sand and stone over it in the first
+  // frames ("source-atop": only where the colour still is, so what he has dug stays dug)
+  function flat(w,h,q,col){const c=mk(w*q,h*q),x=c.getContext("2d");x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c;}
+  function texture(c,site,w,h,q,layer,seed){
+    const x=c.getContext("2d"),P=PAL[site]||PAL.hell,R=rng(seed);x.globalCompositeOperation="source-atop";x.globalAlpha=1;x.setTransform(q,0,0,q,0,0);
     let own=true;try{if(typeof DinoScene!=="undefined"&&DinoScene.dirt){DinoScene.dirt(x,w,h,site,layer===1?2:layer);own=false;}}catch(e){own=true;}
     if(layer===1){x.globalAlpha=own?1:.72;x.fillStyle=P[2];x.fillRect(0,0,w,h);x.globalAlpha=1;own=true;}  // clay: its own colour, so he sees which layer he is in
     else if(own){x.fillStyle=layer?P[3]:P[0];x.fillRect(0,0,w,h);}
     if(own){for(let i=0;i<w*h/900;i++){x.globalAlpha=.05+R()*.09;x.fillStyle=R()<.5?"#fff":"#3A2413";x.beginPath();x.ellipse(R()*w,R()*h,4+R()*26,2+R()*8,0,0,TAU);x.fill();}
       for(let i=0;i<w*h/260;i++){x.globalAlpha=.12+R()*.22;x.fillStyle=R()<.45?"#fff":"#3A2413";const s=1+R()*2.4;x.fillRect(R()*w,R()*h,s,s);}x.globalAlpha=1;}
-    return c;
+    x.globalCompositeOperation="source-over";
   }
   // a rubbing-out stamp: gritty, so the edge of the hole looks like sand and not like a spray can
   function stamp(r,seed){const c=mk(r*2,r*2),x=c.getContext("2d"),R=rng(seed);const g=x.createRadialGradient(r,r,r*.2,r,r,r*.86);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.7,"rgba(0,0,0,.75)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,r*2,r*2);
@@ -89,10 +92,13 @@ const DinoDig=(()=>{
     r.m=m;return c;
   }
   function build(W,H,old){
+    ["cSand","cClay","deep","cWall","under","comp","trayC","banner"].forEach(k=>{if(S[k])K().zero(S[k]);S[k]=null;});(S.st||[]).concat(...[S.bones,S.rocks].map(l=>(l||[]).map(b=>b.spr)),(S.bones||[]).map(b=>b.glow),(S.bones||[]).map(b=>b.tray)).forEach(c=>{if(c)K().zero(c);});
     const L=S.L=layout(W,H),p=L.p,q=S.q=Math.min(1.5,S.loop?S.loop.k||1:window.devicePixelRatio||1),P=S.P=PAL[S.site.id]||PAL.hell;
     let seed=7;for(let i=0;i<S.id.length;i++)seed=seed*31+S.id.charCodeAt(i);const R=rng(seed);
     S.gw=Math.ceil(p.w/G);S.gh=Math.ceil(p.h/G);const n=S.gw*S.gh;S.sand=new Float32Array(n).fill(1);S.clay=new Float32Array(n).fill(1);S.rockAt=new Int16Array(n).fill(-1);
-    S.cSand=texture(S.site.id,p.w,p.h,q,0,seed+1);S.cClay=texture(S.site.id,p.w,p.h,q,1,seed+2);S.deep=texture(S.site.id,p.w,p.h,q,2,seed+3);
+    S.cSand=flat(p.w,p.h,q,P[0]);S.cClay=flat(p.w,p.h,q,P[2]);S.deep=flat(p.w,p.h,q,P[3]);
+    const lay=(n,l,cv)=>()=>{try{if(DinoScene.dirtReady&&!DinoScene.dirtReady(S.site.id,n===1?2:n,22))return false;}catch(e){}texture(cv,S.site.id,p.w,p.h,q,n,seed+l);if(n===2)paintUnder();compose(0,0,p.w,p.h);return true;};
+    S.jobs=[lay(0,1,S.cSand),lay(1,2,S.cClay),lay(2,3,S.deep)];
     S.cWall=mk(p.w*q,p.h*q);const wx=S.cWall.getContext("2d");wx.fillStyle=P[1];wx.fillRect(0,0,S.cWall.width,S.cWall.height);
     S.under=mk(p.w*q,p.h*q);S.comp=mk(p.w*q,p.h*q);
     S.br=K().clamp(Math.min(p.w,p.h)*.078,28,38);S.st=[stamp(48,3),stamp(48,5),stamp(48,9)];
@@ -172,7 +178,7 @@ const DinoDig=(()=>{
 
   // --- the tools ---
   function setTool(n,auto){if(S.tool===n&&!auto)return;S.tool=n;S.waste=0;S.swapT=0;S.rub=0;S.body.querySelectorAll(".dnd-tool").forEach(b=>{b.classList.toggle("on",b.dataset.tool===n);if(b.dataset.tool===n){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}});if(auto)sfx("pop");}
-  function ping(x,y){if(S.rings.length>2)return;const p=S.L.p;S.rings.push({x,y,r:10,max:Math.max(p.w,p.h)*.31,hit:0,near:nearestLeft(x,y).d});sfx("ping");S.idle=Math.min(S.idle,6);}
+  function ping(x,y){if(S.rings.length>2)return;S.pingX=x;S.pingY=y;const p=S.L.p;S.rings.push({x,y,r:10,max:Math.max(p.w,p.h)*.31,hit:0,near:nearestLeft(x,y).d});sfx("ping");S.idle=Math.min(S.idle,6);}
   function erase(cv,x,y,r,a){const c=cv.getContext("2d"),q=S.q;c.globalCompositeOperation="destination-out";c.globalAlpha=a;const s=S.st[S.sti=(S.sti+1)%3];c.setTransform(q,0,0,q,x*q,y*q);c.rotate(Math.random()*TAU);c.drawImage(s,-r,-r,r*2,r*2);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over";}
   // one dab of the brush: loose sand goes at once, the packed clay under it takes a few passes. Returns how much came off.
   function dab(x,y,r,aS,aC){
@@ -269,6 +275,7 @@ const DinoDig=(()=>{
 
   // --- one frame ---
   function update(dt){
+    if(S.jobs.length&&S.jobs[0]())S.jobs.shift();
     S.t+=dt;const p=S.L.p;S.shake=Math.max(0,S.shake-dt*28);S.swing=Math.max(0,S.swing-dt*5);S.sup=Math.max(0,S.sup-dt);S.supShow=Math.max(0,S.supShow-dt);if(!S.down)S.combo=Math.max(0,S.combo-dt*.25);
     S.rocks.forEach(r=>{if(r.wob>0)r.wob=Math.max(0,r.wob-dt);});
     if(S.phase==="dig"){
@@ -312,11 +319,11 @@ const DinoDig=(()=>{
   }
   function banner(c,t){
     const L=S.L,h=L.top+4;
-    if(!S.banner||S.t-S.banT>.1){// ten times a second is plenty for clouds
-      S.banT=S.t;const q=S.q;if(!S.banner)S.banner=mk(L.W*q,h*q);const x=S.banner.getContext("2d");x.setTransform(q,0,0,q,0,0);let ok=false;
-      try{if(typeof DinoScene!=="undefined"&&DinoScene.site){DinoScene.site(x,S.site.id,L.W,h,{t,cam:0,ground:h-16});ok=true;}}catch(e){}
+    if(!S.banner||!S.banOk||S.t-S.banT>.1){// ten times a second is plenty for clouds (each frame while the land is still coming)
+      S.banT=S.t;const q=S.q;if(!S.banner){S.banner=mk(L.W*q,h*q);S.banN=0;}S.banN++;const x=S.banner.getContext("2d");x.setTransform(q,0,0,q,0,0);let ok=false;
+      try{if(typeof DinoScene!=="undefined"&&DinoScene.site){S.banOk=DinoScene.site(x,S.site.id,L.W,h,{t,cam:0,ground:h-16})!==false;ok=true;}}catch(e){}
       if(!ok){x.fillStyle="#BFE3F2";x.fillRect(0,0,L.W,h);x.fillStyle=S.P[2];for(let i=0;i<7;i++){const w=L.W/6,a=i*w-w*.3;x.beginPath();x.moveTo(a,h);x.lineTo(a+w*.3,h*.35+(i%3)*12);x.lineTo(a+w*.75,h*.4+(i%2)*14);x.lineTo(a+w*1.1,h);x.fill();}x.fillStyle=S.P[0];x.fillRect(0,h-18,L.W,18);}
-      try{if(DinoScene.prop){const s=h*.44;DinoScene.prop(x,"tent",{x:L.W*.13,y:h-8,h:s*1.15,t});DinoScene.prop(x,"jeep",{x:L.W*.84,y:h-6,h:s,t});DinoScene.prop(x,"crate",{x:L.W*.71,y:h-6,h:s*.5,t});}}catch(e){}
+      try{if(DinoScene.prop){const s=h*.44;if(S.banN>2)DinoScene.prop(x,"tent",{x:L.W*.13,y:h-8,h:s*1.15,t});if(S.banN>3)DinoScene.prop(x,"jeep",{x:L.W*.84,y:h-6,h:s,t});if(S.banN>4)DinoScene.prop(x,"crate",{x:L.W*.71,y:h-6,h:s*.5,t});}}catch(e){}
     }
     c.drawImage(S.banner,0,0,L.W,h);
   }
@@ -380,7 +387,8 @@ const DinoDig=(()=>{
     S.down=true;if(S.tool==="radar")ping(x,y);else if(S.tool==="pick"){S.again=S.t+.5;strike(x,y);}else{const k=onRock(x,y);if(k){k.wob=.2;S.rub+=.42;}brushTo(x,y,x+.01,y);}}
   function move(x,y){if(S.phase!=="dig")return;const p=S.L.p;
     if(!S.down){if(S.tool==="brush"&&x>p.x&&y>p.y&&x<p.x+p.w&&y<p.y+p.h)down(x,y);return;}  // a stroke that began on the frame counts from where it comes in
-    x=K().clamp(x-p.x,1,p.w-2);y=K().clamp(y-p.y,1,p.h-2);const a=S.mx,b=S.my;S.mx=x;S.my=y;if(S.tool==="brush")brushTo(a,b,x,y);}
+    x=K().clamp(x-p.x,1,p.w-2);y=K().clamp(y-p.y,1,p.h-2);const a=S.mx,b=S.my;S.mx=x;S.my=y;if(S.tool==="brush")brushTo(a,b,x,y);
+    else if(S.tool==="radar"&&!S.rings.length&&Math.hypot(x-S.pingX,y-S.pingY)>90)ping(x,y);}   // swept along, the radar pings again as it goes
   function up(){if(S.down)S.upT=S.t;S.down=false;}
   // keyboard: arrows or WASD move the tool, space uses it, 1 2 3 choose it
   function onKey(e){if(!S||S.dead)return;const on=e.type==="keydown";if(on&&(Modes.top()!=="dino"||e.ctrlKey||e.metaKey||e.altKey))return;const k=e.key.length===1?e.key.toLowerCase():e.key;  // letting go always counts, also under a question
@@ -398,8 +406,9 @@ const DinoDig=(()=>{
     const cv=body.querySelector(".dnd-c");
     const me=S={body,id,st0,save:sv,dino:K().dino(id),site:siteOf(id),t:0,phase:"dig",tool:"",tools:[...body.querySelectorAll(".dnd-tool")],hand:body.querySelector(".dnd-hand"),handOn:false,glow:"",
       fx:K().parts(150),rings:[],fly:[],dirt:{on:false},keys:{},told:{},sti:0,shake:0,swing:0,again:0,brT:-9,upT:-9,combo:0,sup:0,supShow:0,waste:0,rub:0,swapT:0,idle:0,hint:0,mx:0,my:0,pt:0,doneT:0,target:null,cur:null};
-    S.tools.forEach(b=>{const x=b.querySelector("canvas").getContext("2d");tool(x,b.dataset.tool,72,72,136,0);b.onclick=()=>choose(b.dataset.tool);});
+    S.tools.forEach(b=>{b.onclick=()=>choose(b.dataset.tool);});
     const r=cv.getBoundingClientRect();build(Math.round(r.width),Math.round(r.height));S.mx=S.L.p.w/2;S.my=S.L.p.h/2;place();
+    S.tools.slice().reverse().forEach(b=>S.jobs.unshift(()=>{tool(b.querySelector("canvas").getContext("2d"),b.dataset.tool,72,72,136,0);return true;}));
     function place(){const L=S.L;body.classList.toggle("dnd-port",!L.land);body.classList.toggle("dnd-small",L.small);body.style.setProperty("--dndtop",(L.land?L.top:L.H-L.tray-L.bar)+"px");body.style.setProperty("--dndbar",L.bar+"px");}
     S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;S.down=false;S.mx=K().clamp(S.mx,1,S.L.p.w-2);S.my=K().clamp(S.my,1,S.L.p.h-2);place();}});
     K().ptr(cv,{down,move,up});window.addEventListener("keydown",onKey);window.addEventListener("keyup",onKey);

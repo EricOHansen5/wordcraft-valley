@@ -37,7 +37,8 @@ const DinoMap=(()=>{
   const doing=d=>{const s=S()[d.id];return s.built?"run":s.bones.length>=d.bones.length?"lab":"dig";};
   // the next thing to do: a dinosaur he has begun, else the first not built in an open site
   function next(){const open=[];WCV.dinos.sites.forEach((x,i)=>{if(Dino.siteOpen(i))x.dinos.forEach(id=>{if(!S()[id].built)open.push(id);});});
-    return open.find(id=>S()[id].bones.length)||open[0]||null;}
+    const fresh=WCV.dinos.sites.find((x,i)=>i&&Dino.siteOpen(i)&&!x.dinos.some(id=>S()[id].built));  // a site that has just opened comes first
+    return open.find(id=>S()[id].bones.length)||(fresh?fresh.dinos[0]:open[0])||null;}
   // where the three sites sit, as shares of the picture (landscape, portrait)
   const AT={land:[[.2,.62],[.51,.36],[.81,.6]],port:[[.3,.74],[.68,.48],[.32,.24]]};
   const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"]];

@@ -45,9 +45,7 @@ ok(D.fibs.length>=24&&uniq(D.fibs.map(f=>f.id))&&uniq(D.fibs.map(f=>f.say)),`${D
 ok(yes>=D.fibs.length*.4&&yes<=D.fibs.length*.6,`about half are true (${yes})`);
 const badFib=D.fibs.filter(f=>!(str(f.say)&&str(f.why)&&typeof f.ok==="boolean"&&(f.dino===null||ids.includes(f.dino))&&url(f.src)));
 ok(!badFib.length,"every fib is complete"+(badFib.length?": "+badFib.map(f=>f.id):""));
-const KEYS=("map_hello dig_start dig_scan dig_brush dig_gentle dig_found dig_done lab_start lab_snap lab_paint lab_alive run_start run_food_plants "+
-  "run_food_meat run_power run_oops run_done park_hello park_feed_plants park_feed_meat park_not_food book_hello fib_start fib_right fib_wrong "+
-  "site_locked new_site all_done").split(" ").concat(D.sites.map(s=>"tell_"+s.id)),noLine=KEYS.filter(k=>!str(D.lines[k]));
+const KEYS="map_hello site_locked new_site all_done".split(" ").concat(D.sites.map(s=>"tell_"+s.id)),noLine=KEYS.filter(k=>!str(D.lines[k]));
 ok(!noLine.length,"every shared line is there"+(noLine.length?": "+noLine:""));
 
 // each spoken line gets a recorded clip: 20 words at most, numbers written as words, no site name he shouldn't hear

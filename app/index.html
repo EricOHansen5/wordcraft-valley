@@ -18920,8 +18920,8 @@ function applySeason(){
   if(state.seasonSeen!==z.id){
     state.seasonSeen=z.id;
     if(!state.blueprints.includes(z.plan.id))state.blueprints.push(z.plan.id);
-    setTimeout(()=>{buddySay(z.greet);Sound.speakQuiet(z.greet,.95);toast("Free plan: "+z.plan.name+" — it's in your plans 📐");
-      document.getElementById("planBadge").classList.add("on");},2200);
+    setTimeout(()=>Home.whenValley("season",()=>{buddySay(z.greet);Sound.speakQuiet(z.greet,.95);toast("Free plan: "+z.plan.name+" — it's in your plans 📐");
+      document.getElementById("planBadge").classList.add("on");}),2200);   // not over a game he opened from Home
     save();
   }
 }
@@ -21051,7 +21051,7 @@ function bootFixups(){
   if(!state.blueprints.includes("factory")){
     state.blueprints.push("factory");save();
     const later=state.seasonSeen!==season().id;
-    setTimeout(()=>{toast("Free plan: Factory — it's in your plans 📐");const b=document.getElementById("planBadge");if(b)b.classList.add("on");},later?5200:1600);
+    setTimeout(()=>Home.whenValley("factoryplan",()=>{toast("Free plan: Factory — it's in your plans 📐");const b=document.getElementById("planBadge");if(b)b.classList.add("on");}),later?5200:1600);
   }
 }
 

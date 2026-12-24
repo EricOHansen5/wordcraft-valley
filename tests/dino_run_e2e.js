@@ -33,8 +33,9 @@ function installBot(){window.__bot=(id,seed,style)=>{
   t.ok(await st(()=>document.querySelector(".dnrpow span").textContent)==="roar","the button has the power's word");
   t.ok(await waitFor(p,()=>{const g=DinoRun._gate();return g&&g.ready;},{timeout:25000}),"a word gate");
   const g=await st(()=>Object.assign(DinoRun._gate(),{ans2:document.querySelector(".dnrun").dataset.ans,pic:!!document.querySelector(".dnrbub svg,.dnrbub img"),gems:state.gems,wr:state.wordsRead}));
-  t.ok(g.ans===g.ans2&&g.opts.includes(g.ans)&&new Set(g.opts).size===g.opts.length&&g.pic,"a picture and words that differ: "+g.opts.join(" / "));
+  t.ok(g.opts.length===3&&g.ans===g.ans2&&g.opts.includes(g.ans)&&new Set(g.opts).size===g.opts.length&&g.pic,"a picture and three words that differ, at the very first gate: "+g.opts.join(" / "));
   const gx=await st(()=>DinoRun._S().x);await p.waitForTimeout(1500);t.ok(Math.abs(await st(()=>DinoRun._S().x)-gx)<20,"it waits as long as he needs");
+  if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/gate_wide.png"});
   const bad=g.opts.findIndex(o=>o!==g.ans);let q=await p.evaluate(i=>DinoRun._tap(i),bad);await p.touchscreen.tap(q.x,q.y);
   t.ok(await waitFor(p,()=>{const g=DinoRun._gate();return g&&g.miss===1&&g.ready;}),"a wrong banner bounces him back and he can go again");
   q=await p.evaluate(i=>DinoRun._tap(i),g.i);await p.touchscreen.tap(q.x,q.y);
@@ -85,6 +86,7 @@ function installBot(){window.__bot=(id,seed,style)=>{
   await p.setViewportSize({width:768,height:1024});
   await st(()=>{for(let i=0;i<4000&&!(DinoRun._gate()&&DinoRun._gate().ready);i++)DinoRun._skip(.03);});await p.waitForTimeout(900);
   t.ok(await st(()=>DinoRun._S().g.opts.every((_,i)=>{const q=DinoRun._tap(i);return q.x>100&&q.x<innerWidth-100&&q.y>120&&q.y<innerHeight-40;})),"portrait: every banner is on the screen");
+  if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/gate_tall.png"});
   await p.click("#dnBack");t.ok(await st(()=>DinoRun._S()===null&&Dino.cur()==="map"),"back goes to the map and the run is gone");
   t.ok(await st(()=>DinoRun.voiceLines().every(x=>typeof x==="string"&&x)&&DinoRun.css.length>100),"exports its lines and styles");
   t.ok(!errs.length,"no page errors: "+errs.join(" | "));

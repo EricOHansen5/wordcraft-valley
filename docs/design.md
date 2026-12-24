@@ -849,7 +849,7 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **Run:** a side-scrolling run as his own dinosaur, with its own power, babies to collect, and five word gates that wait for him to read.
 - **Island:** his dinosaurs live there; he reads what each wants to eat, pets them and watches them.
 - **Field guide and Fact or Fib:** the size next to him or a bus, an X-ray, when it lived, and statements to judge true or not.
-- **Reading:** his own level sets the words. The word is printed and not spoken first; a wrong try takes nothing away, gives the sounds and pays no gem. Words count toward the daily goal like any other.
+- **Reading:** his own level sets the words. The word is printed and not spoken first; a wrong try takes nothing away, gives the sounds and pays no gem. The lab shows one tag at a time and nothing points to the bone until he picks the right one, so he has to read it. Words count toward the daily goal like any other.
 - **Facts** were checked against museum and science pages (each dinosaur's sources are in `app/content/dinos.js`). Some hip heights and the colours are estimates: nobody knows most dinosaurs' colours, and the game says so.
 - Badges earned while he plays wait for the map, so they never cover a question. Save: `state.dino`.
 

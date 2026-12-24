@@ -20,8 +20,8 @@ const {launch,check,waitFor}=require("./lib");
   t.ok(await S(()=>(DinoBook._S().act||{}).pose==="roar"),"a tap on it: roar");
   // ---- the name in parts: a wrong part changes nothing, the right order finishes it ----
   await p.click(PG+'[data-s="2"]');t.ok(await S(()=>DinoBook._S().syl===0),"a part out of order just says itself");
-  for(let i=0;i<5;i++)await p.click(PG+`[data-s="${i}"]`,{force:true});
-  t.ok(await S(()=>document.querySelectorAll(".dnbksyl .did").length===5),"the parts tapped in order light up");
+  for(let i=0;i<6;i++)await p.click(PG+`[data-s="${i}"]`,{force:true});
+  t.ok(await S(()=>document.querySelectorAll(".dnbksyl .did").length===6),"the parts tapped in order light up");
   // ---- X-ray ----
   await p.click(PG+'[data-m="xray"]');await p.mouse.move(cx-200,cy);await p.mouse.down();const a0=await S(()=>DinoBook._S().scan);await p.mouse.move(cx+100,cy,{steps:8});await p.mouse.up();
   t.ok(near(await S(()=>DinoBook._S().scan)-a0,300,40),"the X-ray window follows his finger");

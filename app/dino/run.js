@@ -115,8 +115,9 @@ const DinoRun=(()=>{
       if(o==="wide"){add("river",x+200,{w:470,wide:1,teach});arc(x+230,430,6,170,70);return 780;}
       add("pob",x+330,{ob:o,w:o==="reeds"?120:96,h:o==="vines"?300:130,teach});for(let i=0;i<3;i++)food(x+i*62,34);return 480;}
   };
-  function gate(){const x=S.next+640,n=S.gi===0||S.diff<.1?2:3,q=question(S.gi,S.id,n,S.used,S.rnd);
-    const g=add("gate",x,Object.assign(q,{gi:S.gi,w:240,h:108,alts:q.opts.length<3?[78,214]:[68,190,312],dead:[],wig:[0,0,0],torn:-1,miss:0,ready:false}));S.gates.push(g);S.gi++;
+  // three words every time: two is a coin toss, and a miss still leaves a choice
+  function gate(){const x=S.next+640,q=question(S.gi,S.id,3,S.used,S.rnd);
+    const g=add("gate",x,Object.assign(q,{gi:S.gi,w:240,h:108,alts:[68,190,312],dead:[],wig:[0,0,0],torn:-1,miss:0,ready:false}));S.gates.push(g);S.gi++;
     for(let i=0;i<8;i++)food(x+170+i*70,34+Math.max(0,150-i*36));S.next=x+820;S.since=9;
     if(S.items.filter(i=>i.k==="egg"&&i.on).length+S.eggs<S.gi+1)S.next+=CH.nest(S.next);}   // always enough eggs for the star
   function make(){
@@ -312,12 +313,15 @@ const DinoRun=(()=>{
     const at=()=>S.mode==="finish"?(W/z)*.3:K.clamp((W/z)*.32,S.w*.42+30,(W/z)*.38),sx=x=>(x-S.cam)*z;
 
     // ---------- drawing ----------
-    function size(w,h){W=w;H=h;z=Math.min(h/600,w/(w>h?820:720))*(S.m.zoom||1);gy=Math.round(h*(w>h?.8:.72));dpr=Math.min(2,window.devicePixelRatio||1);sprites={};tile=null;place();if(S&&S.teach)api.hint(S.teach);}
+    const wipe=()=>{Object.keys(sprites).forEach(k=>K.zero(sprites[k]));sprites={};tile=null;};
+    function size(w,h){W=w;H=h;z=Math.min(h/600,w/(w>h?820:720))*(S.m.zoom||1);gy=Math.round(h*(w>h?.8:.72));dpr=Math.min(saverOn()?1.5:2,window.devicePixelRatio||1);/* as sharp as the canvas, no more */wipe();place();if(S&&S.teach)api.hint(S.teach);}
     // a picture made once at this size: w x h units, the drawing's (0,0) at (ox,oy) from its top left
-    function spr(key,w,h,ox,oy,draw){let s=sprites[key];if(!s){const k=z*dpr;s=sprites[key]=document.createElement("canvas");s.width=Math.max(1,Math.ceil(w*k));s.height=Math.max(1,Math.ceil(h*k));const c=s.getContext("2d");c.scale(k,k);c.translate(ox,oy);try{draw(c);}catch(e){}s.w=w;s.h=h;s.ox=ox;s.oy=oy;}return s;}
+    function spr(key,w,h,ox,oy,draw){let s=sprites[key];if(!s){const k=z*dpr;s=sprites[key]=K.cv(w*k,h*k);const c=s.getContext("2d");c.scale(k,k);c.translate(ox,oy);try{draw(c);}catch(e){}s.w=w;s.h=h;s.ox=ox;s.oy=oy;}return s;}
     const put=(c,s,x,y)=>c.drawImage(s,x-s.ox,y-s.oy,s.w,s.h);
     const PH={log:"#8a5a35",rock:"#8d8578",boulder:"#8d8578",meat:"#d9674e",fish:"#6aa9d8",egg:"#f6ecd4",berry:"#b7407a"};
     const prop=(n,h)=>spr("p:"+n+":"+h,h*2.8,h*1.7,h*1.4,h*1.4,c=>{if(scn())DinoScene.prop(c,n,{x:0,y:0,h,t:0});else{c.fillStyle=PH[n]||"#5c9b43";c.strokeStyle="#2e2620";c.lineWidth=3;c.beginPath();c.ellipse(0,-h/2,h*.5,h/2,0,0,6.3);c.fill();c.stroke();}});
+    // plants by the way can wait their turn: one new picture a frame, null until then
+    let made=0;const soft=(n,h)=>{const have=sprites["p:"+n+":"+h];if(have)return have;if(made)return null;made=1;return prop(n,h);};
     const rr=(c,x,y,w,h,r)=>{r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
     // the ground he runs on: one long tile per site, grass or sand on top, layers and old bones in it
     const G=[["#7cb84a","#5a9438","#8a6844","#6b4e33","#54402c"],["#9dbb52","#78983e","#a87449","#88583a","#6b4630"],["#e8b872","#d29a56","#c4753f","#a45a32","#7e4428"]][S.site];
@@ -337,7 +341,7 @@ const DinoRun=(()=>{
       c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=3;c.beginPath();for(let q=30;q<w-40;q+=130){const m=(q+t*24)%w;c.moveTo(x+m,40+(q%3)*13);c.lineTo(x+Math.min(w,m+34),40+(q%3)*13);}c.stroke();
     }
     const deco=S.site===1?["fern","horsetail","cycad","bush","fern"]:["fern","horsetail","flower","bush","flower"];      // no flowers yet in the Jurassic
-    function plants(c,x0,x1){for(let i=Math.floor(x0/190);i<=x1/190;i++){const r=mul(i*7919+S.seed%997),q=r();if(q>.45)continue;const n=deco[Math.floor(r()*deco.length)],x=i*190+r()*150;if(river(x-40)||river(x+40)||river(x))continue;const h=n==="flower"?34:46+Math.floor(r()*3)*14;put(c,prop(n,h),x,3);}}
+    function plants(c,x0,x1){for(let i=Math.floor(x0/190);i<=x1/190;i++){const r=mul(i*7919+S.seed%997),q=r();if(q>.45)continue;const n=deco[Math.floor(r()*deco.length)],x=i*190+r()*150;if(river(x-40)||river(x+40)||river(x))continue;const h=n==="flower"?34:46+Math.floor(r()*3)*14;const s=soft(n,h);if(s)put(c,s,x,3);}}
     function board(c,g,t){
       const q=g.x,top=-(g.alts[g.alts.length-1]+78);c.fillStyle="#6d4526";c.strokeStyle="#2e2620";c.lineWidth=4;[-122,122].forEach(d=>{rr(c,q+d-9,top,18,-top+8,8);c.fill();c.stroke();});
       g.opts.forEach((w,i)=>{const y=-g.alts[i],wig=g.wig[i]>0?Math.sin(g.wig[i]*26)*10*g.wig[i]:0;if(g.wig[i]>0)g.wig[i]=Math.max(0,g.wig[i]-.016);
@@ -395,7 +399,7 @@ const DinoRun=(()=>{
       if(s.pt>0){const q=1-s.pt/s.pw.dur;c.strokeStyle="#fff";c.lineCap="round";
         if(P==="slash"||P==="club"||P==="whip"||P==="spike"){for(let i=0;i<3;i++){c.globalAlpha=Math.max(0,1-q*1.5);c.lineWidth=(P==="slash"?11:8)-i*2;c.beginPath();c.arc(x+s.w*.2,-y-s.m.h*.5,s.m.h*(.65+i*.17+q*.5),-1.3+q,.7+q);c.stroke();}c.globalAlpha=1;}}
     }
-    function draw(c,dt,t){
+    function draw(c,dt,t){made=0;
       const s=S,al=K.clamp(acc/STEP,0,1),x=K.lerp(s.px,s.x,al),y=K.lerp(s.py,s.y,al);
       // the camera leads a little when he is fast and looks up when he is high
       const lead=s.boost>0?46:s.pt>0&&s.pw.push?30:0,tc=x-at()+(s.mode==="gate"?20:lead);s.cam=s.t<.05?tc:s.cam+(tc-s.cam)*Math.min(1,dt*(s.mode==="run"?14:7));if(Math.abs(tc-s.cam)>160)s.cam=tc-160*Math.sign(tc-s.cam);
@@ -418,7 +422,7 @@ const DinoRun=(()=>{
       me(c,x,y,t);parts.draw(c,dt);
       c.restore();
       // near ferns going past make it fast
-      if(s.dim<.5&&s.mode!=="finish"&&!K.calm()){c.globalAlpha=.9;for(let i=Math.floor(s.cam*1.45/900);i<=(s.cam*1.45+W/z)/900+1;i++){const r=mul(i*331+7);if(r()>.6)continue;const px=(i*900+r()*500-s.cam*1.45)*z,q=prop("fern",190);if(px>W-190&&H>W*.5)continue;c.drawImage(q,px-q.ox*z,H+58*z-q.oy*z,q.w*z,q.h*z);}c.globalAlpha=1;}
+      if(s.dim<.5&&s.mode!=="finish"&&!K.calm()){c.globalAlpha=.9;for(let i=Math.floor(s.cam*1.45/900);i<=(s.cam*1.45+W/z)/900+1;i++){const r=mul(i*331+7);if(r()>.6)continue;const px=(i*900+r()*500-s.cam*1.45)*z,q=soft("fern",190);if(!q)break;if(px>W-190&&H>W*.5)continue;c.drawImage(q,px-q.ox*z,H+58*z-q.oy*z,q.w*z,q.h*z);}c.globalAlpha=1;}
       if(s.boost>.1&&!K.calm()){c.strokeStyle="rgba(255,255,255,.55)";c.lineCap="round";c.lineWidth=5;c.beginPath();for(let i=0;i<11;i++){const q=(i*137.5+t*(1500+i*90))%(W+400),yy=70+(i*97)%(gy-90);c.moveTo(W+200-q,yy);c.lineTo(W+200-q+90+i*8,yy);}c.stroke();}
       if(bub){if(s.hop)bub.style.opacity=.15;else{bub.style.opacity=1;place();}}
     }
@@ -471,7 +475,7 @@ const DinoRun=(()=>{
         card=document.createElement("div");card.className="dnrend";const pill=(h,v,o)=>`<span class="dnrpill${o?" on":""}">${h}<b>${v}</b></span>`;
         card.innerHTML=`<div class="dnrst">${[0,1,2].map(i=>`<span class="${i<n?"on":""}" style="animation-delay:${.25+i*.35}s">\u2B50</span>`).join("")}</div>
           <div class="dnrrow">${pill(htm(S.good[0],"\u{1F33F}"),S.food,st[0])}${pill(htm("egg","\u{1F95A}"),S.eggs,st[1])}${pill("\u{1F4D6}",S.first,st[2])}</div>
-          <div><button class="dnbtn go" data-a="again">\u{1F501} Again</button><button class="dnbtn" data-a="map">\u{1F5FA} Map</button><button class="dnbtn" data-a="park">\u{1F334} Island</button></div>`;
+          <div>${(()=>{const dig=!!DinoMap.next();return `<button class="dnbtn${dig?"":" go"}" data-a="again">\u{1F501} Again</button><button class="dnbtn${dig?" go":""}" data-a="map">${dig?"\u26CF Dig":"\u{1F5FA} Map"}</button>`;})()}<button class="dnbtn" data-a="park">\u{1F334} Island</button></div>`;
         root.appendChild(card);for(let i=0;i<n;i++)later(()=>{snd("ping");try{Sound.sfx.chime();}catch(e){}},300+i*350);prize();if(keys)card.querySelector("[data-a]").focus();
         card.querySelectorAll("[data-a]").forEach(q=>q.onclick=()=>{try{Sound.sfx.pop();}catch(e){}const a=q.dataset.a;if(a==="again")Dino.go("run",{id});else if(!Dino.go(a,{id}))Dino.go("map");});
         const f=(WCV.dinos.facts[id]||{}).more||[],line=f.length?f[(x.runs-1)%f.length]:null;
@@ -480,7 +484,7 @@ const DinoRun=(()=>{
     }
     try{DinoSfx.music("run");}catch(e){}
     if(!S.tutJ)K.say(LINES.go);
-    return()=>{prize();L.stop();off.forEach(f=>f());timers.forEach(clearTimeout);S=null;api=null;sprites={};try{DinoSfx.stop();}catch(e){}};
+    return()=>{prize();L.stop();off.forEach(f=>f());timers.forEach(clearTimeout);S=null;api=null;wipe();try{DinoSfx.stop();}catch(e){}};
   }
   Dino.screens.run={title:a=>{const d=K.dino(a.id)||K.dino(fallbackId());return d?d.short:"Run";},mount};
   return{css,voiceLines:()=>Object.keys(LINES).map(k=>LINES[k]),_S:()=>S,_near:near,_question:(gi,id,n,used)=>question(gi,id,n,used,Math.random),_in:{press,release,power,pick},_skip(sec){for(let i=0;i<sec/STEP&&S&&!S.over;i++)sim(STEP);},
