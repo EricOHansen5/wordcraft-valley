@@ -137,8 +137,12 @@ const {launch,check,waitFor,seed}=require("./lib");
   await E(()=>Dungeon._freeze(false));await wait(2500);
   const moved=await E(()=>document.querySelector('#ovDungeon .dmon[data-kind="cap"]').dataset.c+","+document.querySelector('#ovDungeon .dmon[data-kind="cap"]').dataset.r);
   // frozen while the rest comes (a monster bumping Ash would start a battle, which rightly holds the rest off), then let go
-  await E(()=>{Dungeon._freeze(true);Dungeon._go("f1",1,7,"n");Rest._idleMs=200;});await wait(400);await E(()=>{Rest.check();Dungeon._freeze(false);});
-  ok(await E(()=>document.body.classList.contains("rest")),"the game rests in the dungeon after the idle time");
+  await E(()=>Dungeon._freeze(true));
+  // ...one may have bumped him in those 2.5 s already: leave that battle. A line still being said holds the rest off too, so look until it comes.
+  await E(()=>{const b=document.getElementById("bBack");if(b&&document.querySelector("#ovBattle.on"))b.click();});await closed();
+  await E(()=>{Dungeon._go("f1",1,7,"n");Rest._idleMs=200;});
+  const rested=await waitFor(p,()=>{Rest.check();return document.body.classList.contains("rest");},{timeout:15000});await E(()=>Dungeon._freeze(false));
+  ok(rested,"the game rests in the dungeon after the idle time "+J(await E(()=>({open:Modes.stack(),speaking:Sound.busy()}))));
   const at0=await E(()=>[...document.querySelectorAll("#ovDungeon .dmon")].map(m=>m.dataset.c+","+m.dataset.r).join(";"));await wait(3200);
   const at1=await E(()=>[...document.querySelectorAll("#ovDungeon .dmon")].map(m=>m.dataset.c+","+m.dataset.r).join(";"));
   ok(at0===at1,"resting: the monsters do not step ("+at0+")");
