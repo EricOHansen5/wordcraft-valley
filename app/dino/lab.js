@@ -59,7 +59,7 @@ const DinoLab=(()=>{
     root.innerHTML=`<canvas class="dnl-cv"></canvas><div class="dnl-ui"></div>`;
     const cv=root.querySelector("canvas"),ui=root.querySelector(".dnl-ui"),calm=K().calm(),P=K().parts(170),E=K().ease,clamp=K().clamp,lerp=K().lerp,rnd=K().rnd;
     const G={x:0,y:0,h:100},V={x:0,y:0,z:1},VT={x:0,y:0,z:1};
-    const paint={c:me.paint.c|0,p:me.paint.p|0};
+    const within=(v,n)=>v>=0&&v<n?v|0:0,paint={c:within(me.paint.c,8),p:within(me.paint.p,4)};      // a damaged save still has a colour
     const s=S={id,act:"build",have:[],open:[],bones:[],miss:{},sel:null,drag:null,G,V,W:0,H:0,k:1,t:0,dir:1,paint,charge:0,step:0,dark:0,bench:1,busy:false,dead:false};
     let L=null,timers=[],bg,plat,benchC,ghostC,solidC,darkC,litC,whiteC,beamC,snapC=null,still=false,shake=0,thud=0,flash=0,talk=0,hand=null,keyTag=0;
     const at=(sec,fn)=>timers.push({t:s.t+sec,fn});
@@ -181,8 +181,9 @@ const DinoLab=(()=>{
       for(let i=0;i<8;i++)P.add({x:G.x+rnd(-.4,.4)*G.h,y:G.y,vx:rnd(-70,70),vy:rnd(-30,-5),life:.8,size:9,color:"rgba(230,210,170,.7)"});
       at(.75,more);
     }
+    // once: two last bones placed quickly both come here
     function whole(){
-      s.busy=true;save_.tut.lab=true;save();sfx("levelup","win");K().say(LINE.whole);thud=1.6;jolt(12);
+      if(s.busy||s.act!=="build")return;s.busy=true;save_.tut.lab=true;save();sfx("levelup","win");K().say(LINE.whole);thud=1.6;jolt(12);
       d.bones.forEach((w,i)=>at(i*.09,()=>{const p=bone(w).p;P.burst(p.x,p.y,7,{speed:150,shape:"star",size:7,colors:[GOLD,"#fff",CYAN]});}));
       at(1.5,()=>toPaint(true));
     }
@@ -246,7 +247,7 @@ const DinoLab=(()=>{
       at(2.75,()=>{s.act="black";s.dark=s.darkTo=1;ui.innerHTML="";s.eyes=0;});
       at(3.35,()=>thump(.2));at(3.5,()=>{s.eyesOn=1;sfx("ping","pop");});at(4.25,()=>thump(.3));
       at(4.75,()=>{
-        s.act="show";s.pose="idle";s.dark=0;s.darkTo=.36;flash=calm?.25:1;s.eyesOn=0;s.rays=1;jolt(16);sfx("levelup","fanfare");note(60,38,.9,.3);view(true);
+        s.act="show";s.pose="idle";s.dark=0;s.darkTo=.36;flash=calm?0:1;s.eyesOn=0;s.rays=1;jolt(16);sfx("levelup","fanfare");note(60,38,.9,.3);view(true);
         const m=onScreen(G.x,G.y-G.h*.5);[90,170,280].forEach((z,i)=>P.add({x:m[0],y:m[1],life:.6+i*.15,size:z,color:i?GOLD:"#fff",shape:"ring"}));P.burst(m[0],m[1],44,{speed:520,life:1.1,size:11,shape:"star",colors:[GOLD,"#fff",CYAN,colour(paint.c)[0]]});});
       [5.5,6.1].forEach((t,i)=>at(t,()=>{s.pose="walk";s.step=i+1;view();}));
       [5.85,6.45].forEach(t=>at(t,()=>{sfx("bigstep","thud");note(70,34,.3,.3);jolt(11);thud=.8;for(let i=0;i<14;i++)P.add({x:V.x+rnd(-.5,.5)*G.h*V.z,y:V.y,vx:rnd(-150,150),vy:rnd(-60,-10),life:.9,size:12,color:"rgba(235,215,175,.7)"});}));
@@ -257,13 +258,14 @@ const DinoLab=(()=>{
       const party=["#FFD76A","#FF7F6B","#6FD3C7","#8FB8FF","#fff"];
       for(let j=0;j<3;j++)at(j*.28,()=>{for(let i=0;i<20;i++)P.add({x:rnd(0,s.W),y:-12,vx:rnd(-60,60),vy:rnd(60,220),g:130,life:rnd(1.6,2.8),size:rnd(9,15),shape:"chip",color:party[i%5]});});
     }
+    const prize=()=>{if(s.newborn){s.newborn=0;K().pay(5);}};      // also when he leaves before the card
     function card(){
-      if(s.newborn){s.newborn=0;K().pay(5);}
+      prize();
       s.act="card";s.busy=false;s.pose="idle";view();music("lab");sfx("whoosh","chime");const f=(WCV.dinos.facts||{})[id]||{},site=WCV.dinos.sites.find(x=>x.dinos.indexOf(id)>=0)||{};
       ui.innerHTML=`<div class="dnl-card"><div class="dnl-in" style="--c:${colour(paint.c)[0]}"><small>${esc(site.period||"")} \u2022 ${esc(site.mya||"")} million years ago</small><h2>${esc(d.name)}</h2>
         ${f.name_means?`<p>${esc(f.name_means)}</p>`:""}<button class="dnl-run">Run! \u{1F43E}</button><div><button class="dnl-isl">\u{1F3DD}\uFE0F<br>Island</button><button class="dnl-bk">\u{1F4D6}<br>Field guide</button></div></div></div>`;
       const go=(q,a,b)=>ui.querySelector(q).onclick=()=>{sfx("pop","pop");if(!Dino.go(a,b))Dino.go("map");};go(".dnl-run","run",{id});go(".dnl-isl","park",{focus:id});go(".dnl-bk","book",{id});
-      if(f.alive)K().say(f.alive);
+      if(s.keys)ui.querySelector(".dnl-run").focus();if(f.alive)K().say(f.alive);
     }
 
     // ---------- the frame ----------
@@ -375,7 +377,7 @@ const DinoLab=(()=>{
     // keys: arrows choose, space takes and puts
     function key(e){
       if(s.dead||Modes.top()!=="dino"||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase(),l=k==="arrowleft"||k==="a"||k==="arrowup"||k==="w",r=k==="arrowright"||k==="d"||k==="arrowdown"||k==="s",ok=k===" "||k==="enter";if(!l&&!r&&!ok&&k!=="escape")return;
-      if(s.act==="card")return;e.preventDefault();const dv=l?-1:1;
+      if(s.act==="card")return;e.preventDefault();s.keys=1;if(ok&&e.repeat)return;const dv=l?-1:1;
       if(s.act==="build"&&!s.busy&&!s.drag){const left=s.bones.filter(b=>!b.done&&!(b.fly&&b.fly.snap)).sort((a,b)=>a.i-b.i);if(!left.length)return;hand=null;s.first=1;s.key=s.key||{};
         if(!s.sel){let i=left.indexOf(s.key.b);if(l||r){i=i<0?0:(i+dv+left.length)%left.length;s.key={b:left[i]};sfx("pop","soft");}else if(ok&&i>=0){s.sel=left[i];s.key.tag=s.open[0];sfx("pick","pop");}else if(ok)s.key={b:left[0]};}
         else if(l||r){const o=s.open.slice().sort((a,b)=>spots[a].x-spots[b].x),i=o.indexOf(s.key.tag);s.key.tag=o[(i+dv+o.length)%o.length];s.ping={w:s.key.tag,t:s.t};}
@@ -386,7 +388,7 @@ const DinoLab=(()=>{
     window.addEventListener("keydown",key);
 
     // ---------- begin ----------
-    if(me.built)s.have=d.bones.slice();else if(Array.isArray(me.lab))s.have=me.lab.filter(w=>d.bones.indexOf(w)>=0);
+    if(me.built)s.have=d.bones.slice();else if(Array.isArray(me.lab))s.have=d.bones.filter(w=>me.lab.indexOf(w)>=0);
     const mix=Read.shuffle(d.bones.slice());
     s.bones=mix.map((w,i)=>({w,i,x:0,y:0,z:90,r:(i%2?.12:-.14),hr:(i%2?.12:-.14),done:s.have.indexOf(w)>=0,p:{x:0,y:0,rot:0,size:90}}));
     if(me.built)s.act="paint";
@@ -396,7 +398,7 @@ const DinoLab=(()=>{
     if(me.built)toPaint(false);
     else if(s.have.length>=5)at(.4,whole);
     else at(.45,()=>{more();if(!save_.tut.lab&&!s.have.length){hand={t:s.t+.2};K().say(LINE.start);}else if(!s.have.length)K().say(LINE.start);});
-    return()=>{s.dead=true;talk++;timers=[];L.stop();window.removeEventListener("keydown",key);music(null);if(S===s)S=null;};
+    return()=>{prize();s.dead=true;talk++;timers=[];L.stop();window.removeEventListener("keydown",key);music(null);if(S===s)S=null;};
   }
   Dino.screens.lab={title:a=>{const d=DinoKit.dino(a.id);return d?d.short:"Dino Lab";},mount};
   const css=`

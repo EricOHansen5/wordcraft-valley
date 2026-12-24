@@ -407,7 +407,7 @@ const DinoBook=(()=>{
     const mouth=(p,w)=>w==="fib"?{x:p.vol.x,y:p.vol.y-p.vol.h*.9}:{x:p.mus.x,y:p.mus.y-p.mus.h*.22};
     const cur=()=>S.cards[S.round];
     function paint(){// the card's picture, once a round
-      const f=cur(),w=300,h=340;art=document.createElement("canvas");art.width=w*2;art.height=h*2;const c=art.getContext("2d");c.scale(2,2);
+      const f=cur(),w=300,h=340;if(art)K.zero(art);art=K.cv(w*2,h*2);const c=art.getContext("2d");c.scale(2,2);
       box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
       const m=PIC.filter(p=>p[0].test(f.say)).slice(0,2),id=f.dino||["trex","steg","tri","raptor"][S.round%4],a=asp(id),hh=Math.min(h*.5,(w-60)/a);
       if(m[1])prop(c,m[1][1],w*.8,h*.73,h*.36,0);drawD(c,id,{x:w/2,y:h*.76,h:hh,t:.6,pose:"idle",dir:1,paint:rec(id).built?paintOf(id):{c:S.round%8,p:S.round%4}});if(m[0])prop(c,m[0][1],w*.23,h*.88,h*.2,0);
@@ -449,7 +449,7 @@ const DinoBook=(()=>{
     }
     // ---------- the studio ----------
     let back=null;
-    function studio(W,H){back=document.createElement("canvas");back.width=W;back.height=H;const c=back.getContext("2d"),p=P(W,H),g=c.createRadialGradient(W/2,H*.35,20,W/2,H*.4,Math.max(W,H)*.75);g.addColorStop(0,"#6a4bc4");g.addColorStop(.55,"#35247a");g.addColorStop(1,"#170f3a");c.fillStyle=g;c.fillRect(0,0,W,H);
+    function studio(W,H){if(back)K.zero(back);back=K.cv(W,H);const c=back.getContext("2d"),p=P(W,H),g=c.createRadialGradient(W/2,H*.35,20,W/2,H*.4,Math.max(W,H)*.75);g.addColorStop(0,"#6a4bc4");g.addColorStop(.55,"#35247a");g.addColorStop(1,"#170f3a");c.fillStyle=g;c.fillRect(0,0,W,H);
       for(let i=0;i<70;i++){c.fillStyle=`rgba(255,240,190,${.12+Math.random()*.35})`;c.beginPath();c.arc(Math.random()*W,Math.random()*H*.6,1+Math.random()*2,0,6.3);c.fill();}
       const f=c.createLinearGradient(0,H*.76,0,H);f.addColorStop(0,"#4b37a0");f.addColorStop(1,"#221650");c.fillStyle=f;c.beginPath();c.ellipse(W/2,H*1.06,W*.85,H*.32,0,0,6.3);c.fill();
       // the host's stand

@@ -27,9 +27,11 @@ const DinoMap=(()=>{
 .dncard .st{background:#2e2620;color:#fff;border-radius:12px;padding:5px 12px;font-size:16px}.dncard.next .st{background:#e2572b}
 .dndots{display:flex;gap:5px}.dndots i{width:12px;height:12px;border-radius:50%;border:2px solid #2e2620;background:#fff}.dndots i.on{background:#ffc53d}`;
   let st=null;
+  // inset came with Safari 14.1: an older iPad gets the four sides written out, in every screen's styles
+  const long=s=>s.replace(/([;{\s])inset:([^;}]+)/g,(m,a,v)=>{const p=v.trim().split(/\s+/);return`${a}top:${p[0]};right:${p[1]||p[0]};bottom:${p[2]||p[0]};left:${p[3]||p[1]||p[0]}`;});
   function styles(){
     if(document.getElementById("dnCss"))return;const el=document.createElement("style");el.id="dnCss";
-    el.textContent=[css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n");
+    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
     document.head.appendChild(el);
   }
   const doing=d=>{const s=S()[d.id];return s.built?"run":s.bones.length>=d.bones.length?"lab":"dig";};
@@ -49,7 +51,7 @@ const DinoMap=(()=>{
     const pos=(W,H)=>(W>H?AT.land:AT.port).map(p=>[p[0]*W,p[1]*H]);
     // the sea, the three lands and the path: drawn once per size
     function paint(W,H){
-      back=document.createElement("canvas");const k=1.5;back.width=W*k;back.height=H*k;const c=back.getContext("2d");c.scale(k,k);
+      if(back)K.zero(back);const k=1.5;back=K.cv(W*k,H*k);const c=back.getContext("2d");c.scale(k,k);
       const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#5cc4d8");g.addColorStop(1,"#1f7f9c");c.fillStyle=g;c.fillRect(0,0,W,H);
       const P=pos(W,H),R=Math.min(W,H*1.35)*.172,rn=mul(7);
       const blob=(x,y,r,col,sq,seed)=>{const q=mul(seed);c.fillStyle=col;c.beginPath();const pts=[];for(let i=0;i<14;i++){const a=i/14*6.283,z=r*(.88+q()*.24);pts.push([x+Math.cos(a)*z*1.25,y+Math.sin(a)*z*sq]);}

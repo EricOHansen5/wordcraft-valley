@@ -4,7 +4,7 @@
 
 **The loop.** Pick a real dig site -> **Dig** up 5 bones -> read each bone's tag -> **Lab**: snap the skeleton together, paint the dinosaur -> it comes ALIVE with a roar -> **Run** as that dinosaur with its own power -> it lives on **the Island** (feed, pet, play) and in the **Field guide** (real facts, how big, when, Fact or Fib).
 
-12 real dinosaurs, 3 real dig sites (`app/content/dinos.js`). First site: Hell Creek with T. rex and Triceratops, so the first ten minutes give him a T. rex. A site opens when two dinosaurs of the one before are built.
+12 real dinosaurs, 3 real dig sites (`app/content/dinos.js`). First site: Bone Creek with T. rex and Triceratops, so the first ten minutes give him a T. rex. A site opens when two dinosaurs of the one before are built.
 
 ## Rules for all code
 - Offline, no libraries, no network. Older iPad Safari: no `.at()`, `structuredClone`, top-level await, `:has()`, no `ctx.roundRect`, no `ctx.filter`, no OffscreenCanvas, no lookbehind regex. Touch first (tap targets 56 px or more), keyboard too (arrows/WASD, space). Works at 1024x768 and 768x1024, not broken at 390x844.

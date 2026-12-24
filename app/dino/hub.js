@@ -22,17 +22,22 @@ const Dino=(()=>{
     DinoS().seen=true;save();
     if(!ov){ov=document.createElement("div");ov.className="overlay";ov.id="ovDino";
       ov.innerHTML=`<div class="dnbar"><button class="hpill dnback" id="dnBack" aria-label="Back">\u2B05</button><b class="dntitle"></b><span class="hpill" id="dnGems"></span></div><div class="dnbody"></div>`;
-      document.body.appendChild(ov);ov.querySelector("#dnBack").onclick=back;}
+      document.body.appendChild(ov);ov.querySelector("#dnBack").onclick=back;
+      // no page zoom from two busy hands (Safari pinches even with user-scalable=no) and no long-press menu on a picture
+      ["gesturestart","gesturechange"].forEach(k=>ov.addEventListener(k,e=>e.preventDefault(),{passive:false}));
+      ov.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});ov.addEventListener("contextmenu",e=>e.preventDefault());}
     DinoMap.styles();ov.classList.add("on");Modes.open("dino",ov);go("map");
   }
   function bar(){if(ov)ov.querySelector("#dnGems").textContent="\u{1F48E} "+(+state.gems||0);}
-  function leave(){DinoKit.cancelAsk();if(un){try{un();}catch(e){console.warn("dino unmount:",e&&e.message);}un=null;}}
+  function leave(){DinoKit.cancelAsk();if(un){try{un();}catch(e){console.warn("dino unmount:",e&&e.message);}un=null;}
+    // the canvases of the screen he leaves go back at once: an old iPad closes the page when they pile up
+    if(ov)ov.querySelectorAll(".dnbody canvas").forEach(DinoKit.zero);DinoKit.freeCv();}
   function go(id,args){
     const s=screens[id];if(!s)return false;leave();cur=id;const b=ov.querySelector(".dnbody");b.innerHTML="";b.className="dnbody dn-"+id;
     ov.querySelector(".dntitle").textContent=typeof s.title==="function"?s.title(args||{}):s.title;bar();
     un=s.mount(b,args||{})||null;return true;
   }
   function back(){Sound.sfx.soft();if(cur==="map")close();else go("map");}
-  function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}try{DinoArt.clear();}catch(e){}}
+  function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}try{DinoArt.clear();}catch(e){}try{DinoScene.clear();}catch(e){}}
   return{screens,open,go,back,close,bar,built,siteOpen,cur:()=>cur};
 })();

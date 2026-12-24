@@ -189,7 +189,7 @@ const DinoPark=(()=>{
   }
   function drawCloud(c,q){const x=q.x-S.cam*.35,s=q.s*S.U*(1+.12*Math.sin(q.pop*12)*q.pop);q.sx=x;if(x<-s*2||x>S.W+s*2)return;
     c.fillStyle=q.rain>0?"#8b98ab":dark()>.5?"rgba(120,135,175,.75)":"rgba(255,255,255,.93)";c.beginPath();c.arc(x-s*.55,q.y,s*.36,0,6.3);c.arc(x,q.y-s*.2,s*.5,0,6.3);c.arc(x+s*.55,q.y,s*.38,0,6.3);c.rect(x-s*.55,q.y,s*1.1,s*.36);c.fill();
-    if(q.rain>0){c.strokeStyle="rgba(170,215,255,.85)";c.lineWidth=3;c.beginPath();const n=saverOn()?16:28;for(let i=0;i<n;i++){const u=((i*.618)%1),v=(S.t*1.5+i*.37)%1,X=x+(u-.5)*s*2.6,Y=lerp(q.y+s*.4,S.bot,v);c.moveTo(X,Y);c.lineTo(X-4,Y+20);}c.stroke();}}
+    if(q.rain>0){c.strokeStyle="rgba(205,235,255,.95)";c.lineWidth=3;c.beginPath();const n=saverOn()?34:56;for(let i=0;i<n;i++){const u=((i*.618)%1),v=(S.t*1.5+i*.37)%1,X=x+(u-.5)*s*4.4,Y=lerp(q.y+s*.4,S.bot,v);c.moveTo(X,Y);c.lineTo(X-5,Y+26);}c.stroke();}}
   function drawVolcano(c){const x=volX(),y=S.G+6,h=S.U*.27;put(c,"volcano",x,y,h,0);
     if((S.vt-=S.dt)<0){S.vt=S.vhot>0?.09:rnd(.7,1.3);S.fx.add({x:x+rnd(-8,8),y:y-h*.98,vx:rnd(6,26),vy:rnd(-55,-25)*(S.vhot>0?2.2:1),life:S.vhot>0?1.8:2.6,size:S.vhot>0?rnd(14,26):rnd(8,14),color:S.vhot>0&&Math.random()<.35?"#ff9a3d":"rgba(236,232,226,.75)"});}
     S.vhot=Math.max(0,S.vhot-S.dt);}
@@ -230,7 +230,7 @@ const DinoPark=(()=>{
     put(c,"nest",x,yAt(e.d),h*.9,0);c.save();c.translate(x,yAt(e.d)-h*.22);c.rotate(Math.sin(S.t*(k>.5?13:5))*.09*k*(Math.sin(S.t*1.4)>0?1:0)+(e.wob>0?Math.sin(S.t*30)*.2:0));put(c,mine(a.id).fed>=HATCH-1?"eggcrack":"egg",0,0,h,0);c.restore();e.wob=Math.max(0,(e.wob||0)-S.dt);}
   // the picture it is thinking of
   function drawBubble(c){
-    const f=S.feed;if(!f.show)return;f.pop=Math.min(1,(f.pop||0)+S.dt*3);const m=headOf(f.a,"idle"),k=K.ease.back(f.pop),r=clamp(S.U*.105,58,96)*k,s=f.a.dir,x=clamp(m.x+s*r*1.5,r+12,S.W-r-12),y=clamp(m.y-r*1.25,r+10,S.H);f.at=[x,y,r];
+    const f=S.feed;if(!f.show)return;f.pop=Math.min(1,(f.pop||0)+S.dt*3);const m=headOf(f.a,"idle"),k=K.ease.back(f.pop),r=clamp(S.U*.105,58,96)*k,s=f.a.dir,x=clamp(m.x+s*r*1.5,r*1.42+6,S.W-r*1.42-6),y=clamp(m.y-r*1.25,r+10,S.H);f.at=[x,y,r];
     c.fillStyle="#fffaf0";c.strokeStyle="#2e2620";c.lineWidth=4;[[.24,.13],[.52,.2]].forEach(q=>{c.beginPath();c.arc(lerp(m.x+s*16,x,q[0]),lerp(m.y-14,y,q[0]),r*q[1],0,6.3);c.fill();c.stroke();});
     c.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283+.3+Math.sin(S.t)*.03,q=r*(.42+.09*(i%3)),X=x+Math.cos(a)*r*.86,Y=y+Math.sin(a)*r*.62;c.moveTo(X+q,Y);c.arc(X,Y,q,0,6.3);}c.stroke();c.fill();c.beginPath();c.arc(x,y,r*.85,0,6.3);c.fill();
     const h=r*1.05*(1+Math.sin(S.t*3)*.03);put(c,f.want.art,x,y+h*.48,h,0);

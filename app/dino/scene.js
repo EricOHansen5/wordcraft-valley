@@ -325,5 +325,9 @@ const DinoScene=(()=>{
     d={key,cv,w,h,q};DT.unshift(d);while(DT.length>3)free(DT.pop().cv);return d;}
   function dirt(ctx,W,H,id,layer){const d=dirtTile(id,cl(layer|0,0,2));for(let y=0;y<H;y+=d.h)for(let x=0;x<W;x+=d.w){const w=Math.min(d.w,W-x),h=Math.min(d.h,H-y);ctx.drawImage(d.cv,0,0,w*d.q,h*d.q,x,y,w,h);}}
 
-  return{site:(c,id,W,H,o)=>paint("site",c,id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id,W,H,o),prop,tool,dirt,html};
+  // leaving the island: every kept layer, stamp, tile and glow goes back (they are painted again when he returns)
+  function clear(){SC.forEach(s=>s.L.forEach(l=>free(l.cv)));SC.length=0;scPx=0;SP.forEach(s=>free(s.cv));SP.clear();spPx=0;DT.forEach(d=>free(d.cv));DT.length=0;CL.forEach(free);CL.length=0;
+    Object.keys(soft).forEach(k=>{free(soft[k]);delete soft[k];});skyKey="";skyNow=skyCtx=null;}
+
+  return{clear,site:(c,id,W,H,o)=>paint("site",c,id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id,W,H,o),prop,tool,dirt,html};
 })();

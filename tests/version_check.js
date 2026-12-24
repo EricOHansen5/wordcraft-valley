@@ -15,5 +15,5 @@ const src=require("./page").scripts(),uncached=src.filter(f=>SHELL.indexOf(f)<0)
 console.log(src.length&&!uncached.length?`PASS every <script src> in index.html is in sw.js's SHELL (${src.join(", ")})`:
   `FAIL index.html loads ${uncached.join(", ")||"no data scripts"}${uncached.length?", which sw.js's SHELL doesn't keep: offline, the game would not start":""}`);
 // and every data file is one the page loads (a file left out would never reach the game)
-const data=["art","content"].reduce((a,d)=>a.concat(fs.existsSync(path.join(app,d))?fs.readdirSync(path.join(app,d)).map(f=>d+"/"+f):[]),[]),unused=data.filter(f=>src.indexOf(f)<0);
-console.log(!unused.length?`PASS index.html loads every file in app/art and app/content (${data.length})`:`FAIL ${unused.join(", ")} in app/ but index.html doesn't load it`);
+const data=["art","content","dino"].reduce((a,d)=>a.concat(fs.existsSync(path.join(app,d))?fs.readdirSync(path.join(app,d)).map(f=>d+"/"+f):[]),[]),unused=data.filter(f=>src.indexOf(f)<0);
+console.log(!unused.length?`PASS index.html loads every file in app/art, app/content and app/dino (${data.length})`:`FAIL ${unused.join(", ")} in app/ but index.html doesn't load it`);

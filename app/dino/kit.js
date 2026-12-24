@@ -8,7 +8,8 @@ const DinoKit=(()=>{
   const loops=new Set();let armed=false;
   // a parked loop looks again whenever Rest wakes or what is open changes
   const arm=()=>{if(armed)return;armed=true;const go=()=>loops.forEach(l=>l.kick());Rest.onWake(go);document.addEventListener("visibilitychange",go);window.addEventListener("resize",()=>loops.forEach(l=>l.size()));
-    setInterval(()=>{if(loops.size)go();},700);};      // and now and then, for a wake that was missed (nothing runs when no screen is open)
+    // and now and then, for a wake that was missed, or a turn of the iPad whose resize came before the new layout did
+    setInterval(()=>{if(loops.size&&!document.hidden){loops.forEach(l=>l.size());go();}},700);};
   const awake=()=>!Rest.quiet()&&Modes.top()==="dino"&&!!document.querySelector("#ovDino.on");
   const calm=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){return false;}};
   // loop(canvas, fn(ctx,dt,t,W,H), {onSize(W,H), paused()}) -> {stop, kick, size, W, H, ctx}. W, H, and drawing are in CSS pixels;
@@ -32,11 +33,16 @@ const DinoKit=(()=>{
   function ptr(el,h){
     let on=null,px=0,py=0;el.style.touchAction="none";
     const at=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
-    el.addEventListener("pointerdown",e=>{if(on!=null)return;on=e.pointerId;try{el.setPointerCapture(on);}catch(x){}const p=at(e);px=p[0];py=p[1];e.preventDefault();h.down&&h.down(p[0],p[1],e);});
+    el.addEventListener("pointerdown",e=>{if(on!=null){if(!e.isPrimary||e.pointerId===on)return;on=null;h.up&&h.up(px,py,{type:"pointercancel"});}on=e.pointerId;try{el.setPointerCapture(on);}catch(x){}const p=at(e);px=p[0];py=p[1];e.preventDefault();h.down&&h.down(p[0],p[1],e);});
     el.addEventListener("pointermove",e=>{if(e.pointerId!==on)return;const p=at(e);h.move&&h.move(p[0],p[1],p[0]-px,p[1]-py,e);px=p[0];py=p[1];});
-    const up=e=>{if(e.pointerId!==on)return;on=null;const p=at(e);h.up&&h.up(p[0],p[1],e);};
+    // a cancelled touch (a system swipe, a call) can come without a place: it ends where it last was
+    const up=e=>{if(e.pointerId!==on)return;on=null;const p=e.type==="pointercancel"?[px,py]:at(e);h.up&&h.up(p[0],p[1],e);};
     el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
   }
+  // off-screen canvases: cv(w,h) makes one (sizes in real pixels) and freeCv() gives them all back when the screen is left.
+  // An iPad counts a canvas's memory until it is collected, which can be minutes later; at width 0 it is free at once.
+  let cvs=[];const cv=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));cvs.push(c);return c;};
+  const zero=c=>{c.width=c.height=0;},freeCv=()=>{cvs.forEach(zero);cvs=[];};
   // particles: P=parts(200); P.add({x,y,vx,vy,g,life,size,color,shape:"dot"|"chip"|"star"|"heart"|"ring"|"text",text}); P.draw(ctx,dt)
   function parts(cap){
     const a=[];cap=cap||160;
@@ -89,5 +95,5 @@ const DinoKit=(()=>{
   }
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{D,dino,loop,ptr,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{D,dino,loop,ptr,cv,freeCv,zero,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();
