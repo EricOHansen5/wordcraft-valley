@@ -842,6 +842,17 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 ### v10.20 — A backup says which version made it
 - Every backup names the version of the game that made it (`ver`), and `tools/progress.js` prints it on its first line ("made by 2026-10-22a"; an older backup says "made by a version older than 2026-10-22a"). The first backup after v10.19 had none of his voice's templates, most likely because the iPad was still on the version before; this answers that question next time without guessing.
 
+### v10.21 — Dino Island
+- **🦖 Dino Island on Home**: a new game about real dinosaurs. He picks a dig site on the map, digs up five bones, builds the dinosaur in the lab, and it comes alive on his island. Three sites with four dinosaurs each: **Bone Creek** (T. rex, Triceratops, Ankylosaurus, Pachycephalosaurus), **Rock Ridge** (Stegosaurus, Brachiosaurus, Diplodocus, Allosaurus) and **Red Sands** (Velociraptor, Oviraptor, Protoceratops, Therizinosaurus). The next site opens after two dinosaurs of the one before.
+- **Dig:** radar finds the bones, the pick breaks rock, the brush clears sand. Each bone gets its tag when he reads the word that names it.
+- **Lab:** he fits the skeleton together, picks colours and a pattern, builds the dinosaur's long name from its sound chunks, and wakes it up.
+- **Run:** a side-scrolling run as his own dinosaur, with its own power, babies to collect, and five word gates that wait for him to read.
+- **Island:** his dinosaurs live there; he reads what each wants to eat, pets them and watches them.
+- **Field guide and Fact or Fib:** the size next to him or a bus, an X-ray, when it lived, and statements to judge true or not.
+- **Reading:** his own level sets the words. The word is printed and not spoken first; a wrong try takes nothing away, gives the sounds and pays no gem. The lab shows one tag at a time and nothing points to the bone until he picks the right one, so he has to read it. Words count toward the daily goal like any other.
+- **Facts** were checked against museum and science pages (each dinosaur's sources are in `app/content/dinos.js`). Some hip heights and the colours are estimates: nobody knows most dinosaurs' colours, and the game says so.
+- Badges earned while he plays wait for the map, so they never cover a question. Save: `state.dino`.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

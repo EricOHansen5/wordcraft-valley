@@ -19,7 +19,7 @@ const APP=path.join(__dirname,"../app"),PAGE=path.join(APP,"index.html");
 const TYPES={".html":"text/html",".js":"text/javascript",".json":"application/json",".mp3":"audio/mpeg",".png":"image/png",
   ".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
 // the folders the page's data scripts live in
-const OWN=["art/","content/"];
+const OWN=["art/","content/","dino/"];
 const TAG=/<script\s+src="([^"]+)"\s*><\/script>/g;
 // a path under app/ (no scheme, no leading slash, no ..), else null
 function under(src){

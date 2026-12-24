@@ -10,6 +10,12 @@ norm=lambda t:re.sub(r"\s+"," ",re.sub(r"[^a-z0-9' ]+"," ",t.lower().replace("â€
 name=lambda key:hashlib.sha1(f"{REV}:{key}".encode()).hexdigest()[:12]+".mp3"
 # a key that starts with an unvoiced sound (s, f, p, t, c, k, q; not th, kn, ps): the only starts lead() can judge
 UNVOICED=re.compile(r"^(s|f|p(?!s)|t(?!h)|c|k(?!n)|q)")
+# names the model reads wrong, respelled for it alone (the key and the clip's name keep the real spelling)
+SAY={"Pachycephalosaurus":"Pakkysefalosaurus","Therizinosaurus":"Therry-zeenosaurus","Protoceratops":"Protosairatops","Ankylosaurus":"An-kylosaurus",
+  "Oviraptor":"Ohvi-raptor","Diplodocus":"Dih-plodocus","Gobi":"Goby"}
+def spoken(t):
+    for k in SAY:t=re.sub(r"\b"+k,SAY[k],t)
+    return t
 def lead(x,sr):
     """How many 10 ms frames right after the clip's first sound are loud (within 12 dB of its loudest frame) and
     voiced (over 80 % of their energy under 600 Hz) before any noise is heard (a frame with under half its energy
