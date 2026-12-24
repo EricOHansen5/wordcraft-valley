@@ -75,7 +75,7 @@ const DinoPark=(()=>{
     if(S.feed){const a=S.feed.a,q=feedSpot(a);if(a.st&&a.st.k==="go"){a.st.x=q[0];a.st.d=q[1];}else{a.x=q[0];a.d=q[1];}} // the iPad turned: it still stands above the bags
     if(S.mode==="size")sizeLay();
   }
-  function wipe(){Object.keys(S.spr).forEach(k=>K.zero(S.spr[k].c));S.spr={};S.vol=null;}
+  function wipe(){Object.keys(S.spr).forEach(k=>K.zero(S.spr[k].c));S.spr={};S.vol=null;S.whole=0;}
   /* Nobody stands on the pond. pool(a) is its rim for an animal this wide: [x,d,half width in px,half depth]; wet() is under 1
      inside it; dry() is the nearest place on the rim. */
   const pool=a=>{const p=S.pond;return[p.x*S.WW,p.d,p.w*S.U*1.6+hOf(a)*asp(a.id)*.2*zAt(p.d),p.h*.72+.03];};
@@ -192,7 +192,7 @@ const DinoPark=(()=>{
   function repaint(v){
     S.avg=lerp(S.avg||.016,S.dt,.05);let n=S.avg<.0185?3:S.avg<.027?2:1;
     v.forEach(x=>{const b=x[0].buf;x.old=!b?99:S.t-b.at+(b.pose!==x[3]?2:0)+(Math.abs(b.hb/Math.min(x[2],900/asp(x[1]))-1)>.3?1:0);});v.sort((a,b)=>b.old-a.old);
-    for(const x of v){if(n<=0||x.old<.045)break;skin.apply(null,x);n--;}
+    for(const x of v){if(n<=0||x.old<.045)break;const first=!x[0].buf;skin.apply(null,x);n-=first?3:1;}
   }
   function drawActor(c,a){
     if(!a.buf)return;const b=box(a),w=b.h*asp(a.id);if(b.x+w*.75<0||b.x-w*.75>S.W)return;
@@ -225,11 +225,11 @@ const DinoPark=(()=>{
   const HOURS=[[0,.76],[.07,.66],[.15,.35],[.42,.45],[.54,.68],[.62,.86],[.9,.92],[1,.76]];
   function sunAt(p){let i=0;while(i<HOURS.length-2&&p>HOURS[i+1][0])i++;const a=HOURS[i],b=HOURS[i+1];return lerp(a[1],b[1],clamp((p-a[0])/(b[0]-a[0]),0,1));}
   function bg(c,W,H,time){
-    try{if(typeof DinoScene!=="undefined"&&DinoScene.world){DinoScene.world(c,"hell",W,H,{t:S.t,cam:S.mode==="size"?0:S.cam,ground:S.G,time:sunAt(time)});return;}}catch(e){}
+    try{if(typeof DinoScene!=="undefined"&&DinoScene.world){DinoScene.world(c,"hell",W,H,{t:S.t,cam:S.mode==="size"?0:S.cam,ground:S.G,time:sunAt(time),hold:!S.whole&&S.odd&&S.mode!=="empty"})!==false&&(S.whole=1);return;}}catch(e){}
     const n=dark(),g=c.createLinearGradient(0,0,0,S.G);g.addColorStop(0,n>.5?"#1c2550":"#7fd0ee");g.addColorStop(1,n>.5?"#4a4f86":"#fdf0c8");c.fillStyle=g;c.fillRect(0,0,W,S.G);c.fillStyle="#86b35a";c.fillRect(0,S.G,W,H-S.G);
   }
   function draw(c,dt,t,W,H){
-    S.t=t;S.dt=dt;S.made=0;
+    S.t=t;S.dt=dt;S.made=S.whole||(S.odd=!S.odd)?0:1;      // while the land is still coming, a frame paints a piece of it or one plant, not both
     for(let i=S.jobs.length-1;i>=0;i--){const j=S.jobs[i];if((j.t-=dt)<=0){S.jobs.splice(i,1);j.f();if(!S)return;}}
     if(S.mode==="size"){drawSize(c,dt,W,H);S.fx.draw(c,dt);return;}
     live(dt);

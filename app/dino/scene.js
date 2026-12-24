@@ -303,17 +303,17 @@ const DinoScene=(()=>{
     c.globalAlpha=1;c.fillStyle=s.g;c.fillRect(0,0,W,H);
   }
   function paint(kind,ctx,id,W,H,o){
-    o=o||{};W=Math.round(W);H=Math.round(H);if(W<2||H<2)return;const t=o.t||0,cam=o.cam||0,g=Math.round(o.ground==null?H*.78:o.ground),s=scene(kind,id,W,H,g),S=s.S,time=kind==="site"?(id==="gobi"?.52:.33):o.time==null?.3:cl(o.time,0,1),k=skyAt(time),w=s.tw,live=kind==="world";if(s.todo.length)build(s,SLICE);const now=clock();
+    o=o||{};W=Math.round(W);H=Math.round(H);if(W<2||H<2)return;const t=o.t||0,cam=o.cam||0,g=Math.round(o.ground==null?H*.78:o.ground),s=scene(kind,id,W,H,g),S=s.S,time=kind==="site"?(id==="gobi"?.52:.33):o.time==null?.3:cl(o.time,0,1),k=skyAt(time),w=s.tw,live=kind==="world";if(s.todo.length&&!o.hold)build(s,SLICE);const now=clock();if(!s.L.some(l=>l.f===1&&!l.cv))s.nl=(s.nl||0)+1;      // the near plants come one a frame
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.clearRect(0,0,W,H);
     s.L.forEach((l,i)=>{const x0=-(((cam*l.f)%w)+w)%w;if(!l.cv)return;ctx.globalAlpha=cl((now-l.born)/260,0,1);for(let x=x0;x<W;x+=w)if(x+l.w>0)ctx.drawImage(l.cv,x,l.y,l.w,l.h);ctx.globalAlpha=1;
       if(!live)return;
       if(i===0&&s.o.vol){const v=s.o.vol;for(let x=x0;x<W+w;x+=w){const X=x+v[0];if(X>-w*.3&&X<W+60){if(k.n>.1){ctx.globalAlpha=k.n*.8;ctx.drawImage(puff("#FF7A3C"),X-v[2]*3,v[1]-v[2]*3,v[2]*6,v[2]*6);ctx.globalAlpha=1;}smoke(ctx,X,v[1],v[2],t,6,.85);}}}
       if(i===2){ctx.fillStyle="#FFFFFF";s.o.gl.forEach(q=>{const a=Math.sin(t*1.8+q[3]);if(a<.1)return;for(let x=x0+q[0];x<W+20;x+=w)if(x>-20){ctx.globalAlpha=a*.85;ctx.beginPath();ctx.ellipse(x+Math.sin(t*.5+q[3])*5,q[1],q[2]*a,1.3*S+.3,0,0,TAU);ctx.fill();}});ctx.globalAlpha=1;}
-      if(l.f===1)s.o.live.forEach((q,j)=>{for(let x=x0+q[0]*w;x<W+120;x+=w)if(x>-120)stamp(ctx,q[1],x,g-13*S,q[2]*S,{ink:1,q:dpr(),v:j%3,sway:Math.sin(t*1.3+j*1.9)*.055+Math.sin(t*3.1+j)*.012});});});
+      if(l.f===1)s.o.live.forEach((q,j)=>{if(j>=s.nl)return;for(let x=x0+q[0]*w;x<W+120;x+=w)if(x>-120)stamp(ctx,q[1],x,g-13*S,q[2]*S,{ink:1,q:dpr(),v:j%3,sway:Math.sin(t*1.3+j*1.9)*.055+Math.sin(t*3.1+j)*.012});});});
     if(k.a>.005){ctx.globalCompositeOperation="source-atop";ctx.fillStyle=rgba(k.l,k.a);ctx.fillRect(0,0,W,H);}
     ctx.globalCompositeOperation="destination-over";
     // until the ground is painted: its plain colour, so nobody stands on the sky
-    if(s.L.some(l=>l.f===1&&now-l.born<260)){ctx.fillStyle=GR[id]||GR.hell;ctx.fillRect(0,g-4,W,H-g+4);}
+    if(s.L.some(l=>l.f===1&&(!l.cv||now-l.born<260))){ctx.fillStyle=GR[id]||GR.hell;ctx.fillRect(0,g-4,W,H-g+4);}
     sky(ctx,W,g,H,t,time,cam,id);ctx.globalCompositeOperation="source-over";
     if(k.n>.3&&live){const f=puff("#F4FF9A");for(let i=0;i<18;i++){const x=(((i*W*.137+Math.sin(t*.31+i*2)*46-cam*(.6+i%3*.2))%(W+40))+W+40)%(W+40)-20,y=g*(.66+.36*((i*.618)%1))+Math.sin(t*.7+i)*14,a=(k.n-.3)/.7*Math.sin(t*1.5+i*1.7);if(a>.03){ctx.globalAlpha=a;const r=(i%3+5)*1.5*S+3;ctx.drawImage(f,x-r,y-r,r*2,r*2);ctx.fillStyle="#FFFFE0";ctx.fillRect(x-1.3,y-1.3,2.6,2.6);}}}
     ctx.restore();

@@ -321,7 +321,7 @@ const DinoRun=(()=>{
     const PH={log:"#8a5a35",rock:"#8d8578",boulder:"#8d8578",meat:"#d9674e",fish:"#6aa9d8",egg:"#f6ecd4",berry:"#b7407a"};
     const prop=(n,h)=>spr("p:"+n+":"+h,h*2.8,h*1.7,h*1.4,h*1.4,c=>{if(scn())DinoScene.prop(c,n,{x:0,y:0,h,t:0});else{c.fillStyle=PH[n]||"#5c9b43";c.strokeStyle="#2e2620";c.lineWidth=3;c.beginPath();c.ellipse(0,-h/2,h*.5,h/2,0,0,6.3);c.fill();c.stroke();}});
     // plants by the way can wait their turn: one new picture a frame, null until then
-    let made=0;const soft=(n,h)=>{const have=sprites["p:"+n+":"+h];if(have)return have;if(made)return null;made=1;return prop(n,h);};
+    let made=0,odd=false,whole=false;const soft=(n,h)=>{const have=sprites["p:"+n+":"+h];if(have)return have;if(made)return null;made=1;return prop(n,h);};
     const rr=(c,x,y,w,h,r)=>{r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
     // the ground he runs on: one long tile per site, grass or sand on top, layers and old bones in it
     const G=[["#7cb84a","#5a9438","#8a6844","#6b4e33","#54402c"],["#9dbb52","#78983e","#a87449","#88583a","#6b4630"],["#e8b872","#d29a56","#c4753f","#a45a32","#7e4428"]][S.site];
@@ -399,7 +399,8 @@ const DinoRun=(()=>{
       if(s.pt>0){const q=1-s.pt/s.pw.dur;c.strokeStyle="#fff";c.lineCap="round";
         if(P==="slash"||P==="club"||P==="whip"||P==="spike"){for(let i=0;i<3;i++){c.globalAlpha=Math.max(0,1-q*1.5);c.lineWidth=(P==="slash"?11:8)-i*2;c.beginPath();c.arc(x+s.w*.2,-y-s.m.h*.5,s.m.h*(.65+i*.17+q*.5),-1.3+q,.7+q);c.stroke();}c.globalAlpha=1;}}
     }
-    function draw(c,dt,t){made=0;
+    function draw(c,dt,t){odd=!odd;made=whole||odd?0:1;      // while the land is still coming, a frame paints a piece of it or one plant
+
       const s=S,al=K.clamp(acc/STEP,0,1),x=K.lerp(s.px,s.x,al),y=K.lerp(s.py,s.y,al);
       // the camera leads a little when he is fast and looks up when he is high
       const lead=s.boost>0?46:s.pt>0&&s.pw.push?30:0,tc=x-at()+(s.mode==="gate"?20:lead);s.cam=s.t<.05?tc:s.cam+(tc-s.cam)*Math.min(1,dt*(s.mode==="run"?14:7));if(Math.abs(tc-s.cam)>160)s.cam=tc-160*Math.sign(tc-s.cam);
@@ -407,7 +408,7 @@ const DinoRun=(()=>{
       s.shake=Math.max(0,s.shake-dt*28);const kx=s.shake?(Math.random()-.5)*s.shake:0,ky=s.shake?(Math.random()-.5)*s.shake:0,up=s.cy*z;
       const day=K.clamp(x/s.len,0,1);
       if(typeof DinoScene!=="undefined"&&DinoScene.world){// when he is high the far world grows a little to follow the ground down (its layers are kept for one ground height)
-        const k=1+up/gy;c.save();if(up>.5){c.translate(W/2*(1-k),0);c.scale(k,k);}DinoScene.world(c,siteId,W,H,{t,cam:s.cam*z,ground:gy,time:.3+day*.39});c.restore();}
+        const k=1+up/gy;c.save();if(up>.5){c.translate(W/2*(1-k),0);c.scale(k,k);}DinoScene.world(c,siteId,W,H,{t,cam:s.cam*z,ground:gy,time:.3+day*.39,hold:!whole&&odd})!==false&&(whole=true);c.restore();}
       else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,day>.8?"#f2a65a":"#86d3ee");g.addColorStop(1,"#e8f3cf");c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle="#9cc48f";for(let i=-1;i<6;i++){const w=W*.4;c.beginPath();c.ellipse(i*w-(s.cam*.25)%w,gy+up,w*.7,H*.2,0,3.14,6.3);c.fill();}}
       const x0=s.cam-80,x1=s.cam+W/z+80;
       c.save();c.translate(-s.cam*z+kx,gy+up+ky);c.scale(z,z);

@@ -98,7 +98,7 @@ const DinoDig=(()=>{
     S.gw=Math.ceil(p.w/G);S.gh=Math.ceil(p.h/G);const n=S.gw*S.gh;S.sand=new Float32Array(n).fill(1);S.clay=new Float32Array(n).fill(1);S.rockAt=new Int16Array(n).fill(-1);
     S.cSand=flat(p.w,p.h,q,P[0]);S.cClay=flat(p.w,p.h,q,P[2]);S.deep=flat(p.w,p.h,q,P[3]);
     const lay=(n,l,cv)=>()=>{try{if(DinoScene.dirtReady&&!DinoScene.dirtReady(S.site.id,n===1?2:n,22))return false;}catch(e){}texture(cv,S.site.id,p.w,p.h,q,n,seed+l);if(n===2)paintUnder();compose(0,0,p.w,p.h);return true;};
-    S.jobs=[lay(0,1,S.cSand),lay(1,2,S.cClay),lay(2,3,S.deep)];
+    S.jobs=(S.jobs||[]).filter(f=>f.icon).concat([lay(0,1,S.cSand),lay(1,2,S.cClay),lay(2,3,S.deep)]);      // a turn in the first frames keeps the tool pictures still to draw
     S.cWall=mk(p.w*q,p.h*q);const wx=S.cWall.getContext("2d");wx.fillStyle=P[1];wx.fillRect(0,0,S.cWall.width,S.cWall.height);
     S.under=mk(p.w*q,p.h*q);S.comp=mk(p.w*q,p.h*q);
     S.br=K().clamp(Math.min(p.w,p.h)*.078,28,38);S.st=[stamp(48,3),stamp(48,5),stamp(48,9)];
@@ -408,7 +408,7 @@ const DinoDig=(()=>{
       fx:K().parts(150),rings:[],fly:[],dirt:{on:false},keys:{},told:{},sti:0,shake:0,swing:0,again:0,brT:-9,upT:-9,combo:0,sup:0,supShow:0,waste:0,rub:0,swapT:0,idle:0,hint:0,mx:0,my:0,pt:0,doneT:0,target:null,cur:null};
     S.tools.forEach(b=>{b.onclick=()=>choose(b.dataset.tool);});
     const r=cv.getBoundingClientRect();build(Math.round(r.width),Math.round(r.height));S.mx=S.L.p.w/2;S.my=S.L.p.h/2;place();
-    S.tools.slice().reverse().forEach(b=>S.jobs.unshift(()=>{tool(b.querySelector("canvas").getContext("2d"),b.dataset.tool,72,72,136,0);return true;}));
+    S.tools.slice().reverse().forEach(b=>{const f=()=>{tool(b.querySelector("canvas").getContext("2d"),b.dataset.tool,72,72,136,0);return true;};f.icon=1;S.jobs.unshift(f);});
     function place(){const L=S.L;body.classList.toggle("dnd-port",!L.land);body.classList.toggle("dnd-small",L.small);body.style.setProperty("--dndtop",(L.land?L.top:L.H-L.tray-L.bar)+"px");body.style.setProperty("--dndbar",L.bar+"px");}
     S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;S.down=false;S.mx=K().clamp(S.mx,1,S.L.p.w-2);S.my=K().clamp(S.my,1,S.L.p.h-2);place();}});
     K().ptr(cv,{down,move,up});window.addEventListener("keydown",onKey);window.addEventListener("keyup",onKey);
