@@ -3,7 +3,8 @@
   sites:[
     {id:"hell",name:"Bone Creek",place:"Montana, USA",period:"Cretaceous",mya:66,dinos:["trex","tri","anky","pachy"]},
     {id:"morrison",name:"Rock Ridge",place:"Colorado, USA",period:"Jurassic",mya:150,dinos:["steg","brachi","allo","diplo"]},
-    {id:"gobi",name:"Red Sands",place:"Gobi Desert, Mongolia",period:"Cretaceous",mya:72,dinos:["raptor","proto","theri","ovi"]}],
+    {id:"gobi",name:"Red Sands",place:"Gobi Desert, Mongolia",period:"Cretaceous",mya:72,dinos:["raptor","proto","theri","ovi"]},
+    {id:"alberta",name:"River Bend",place:"Alberta, Canada",period:"Cretaceous",mya:75,dinos:["para","styra","gorgo","strut"]}],
   // bones: the word on each bone's tag, in the order he digs them
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -17,14 +18,19 @@
     {id:"raptor",name:"Velociraptor",short:"Velociraptor",syl:["vel","OSS","ee","RAP","tor"],diet:"meat",power:"leap",bones:["leg","rib","arm","claw","skull"]},
     {id:"proto",name:"Protoceratops",short:"Protoceratops",syl:["PRO","toe","SAIR","uh","tops"],diet:"plants",power:"dig",bones:["leg","rib","beak","tail","skull"]},
     {id:"theri",name:"Therizinosaurus",short:"Therizinosaurus",syl:["THARE","uh","ZEEN","oh","SORE","us"],diet:"plants",power:"slash",bones:["leg","rib","foot","arm","claw"]},
-    {id:"ovi",name:"Oviraptor",short:"Oviraptor",syl:["OH","vee","RAP","tor"],diet:"both",power:"dash",bones:["leg","rib","arm","beak","skull"]}],
+    {id:"ovi",name:"Oviraptor",short:"Oviraptor",syl:["OH","vee","RAP","tor"],diet:"both",power:"dash",bones:["leg","rib","arm","beak","skull"]},
+    {id:"para",name:"Parasaurolophus",short:"Parasaurolophus",syl:["PARE","uh","sore","OL","oh","fuss"],diet:"plants",power:"toot",bones:["leg","rib","tail","skull","crest"]},
+    {id:"styra",name:"Styracosaurus",short:"Styracosaurus",syl:["sty","RACK","oh","SORE","us"],diet:"plants",power:"charge",bones:["leg","rib","horn","spike","skull"]},
+    {id:"gorgo",name:"Gorgosaurus",short:"Gorgosaurus",syl:["GORE","go","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","foot","jaw","skull"]},
+    {id:"strut",name:"Struthiomimus",short:"Struthiomimus",syl:["STROOTH","ee","oh","MEEM","us"],diet:"both",power:"dash",bones:["leg","rib","neck","claw","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
     jaw:{p:["j","aw"],t:8,look:["jam","saw"]},tail:{p:["t","ai","l"],t:7,look:["tall","nail"]},skull:{p:["s","k","u","ll"],t:4,look:["skill","shell"]},
     horn:{p:["h","or","n"],t:6,look:["corn","hand"]},plate:{p:["p","l","a_e","t"],t:5,look:["plant","skate"]},club:{p:["c","l","u","b"],t:4,look:["clap","cub"]},
     spike:{p:["s","p","i_e","k"],t:5,look:["spin","smoke"]},foot:{p:["f","oo","t"],t:7,look:["food","fort"]},neck:{p:["n","e","ck"],t:3,look:["nest","net"]},claw:{p:["c","l","aw"],t:8,look:["clap","crow"]},
-    arm:{p:["ar","m"],t:6,look:["ram","art"]},beak:{p:["b","ea","k"],t:7,look:["bake","back"]}},
+    arm:{p:["ar","m"],t:6,look:["ram","art"]},beak:{p:["b","ea","k"],t:7,look:["bake","back"]},
+    crest:{p:["c","r","e","s","t"],t:4,look:["crust","chest"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
   // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri); src = where it was checked
   facts:{
@@ -87,7 +93,27 @@
       tell:"Oviraptor means egg thief, but that was a mistake. The eggs were its own!",
       more:["Oviraptor had a beak and no teeth, a bit like a parrot.","Its strong jaws could crush hard food.","Its close cousins were found sitting on their nests, with their arms around the eggs."],
       alive:"Your Oviraptor is alive! It wants to find its nest!",lengthM:2,heightM:0.8,weightKg:35,mya:75,where:"Mongolia",name_means:"egg thief",food:["berry","fish","leaf"],
-      src:["https://www.nhm.ac.uk/discover/dino-directory/oviraptor.html","https://embryo.asu.edu/pages/oviraptor-philoceratops-dinosaurs","https://en.wikipedia.org/wiki/Oviraptor"]}},
+      src:["https://www.nhm.ac.uk/discover/dino-directory/oviraptor.html","https://embryo.asu.edu/pages/oviraptor-philoceratops-dinosaurs","https://en.wikipedia.org/wiki/Oviraptor"]},
+    para:{read:"It had a long crest on top of its skull.",
+      tell:"Parasaurolophus had a long, hollow crest. Maybe it blew air through it, like a trumpet!",
+      more:["It could walk on four legs, or stand up on just two.","It had hundreds of teeth! When old ones wore down, new ones were ready.","Scientists used a computer to guess its sound. It came out deep and low, like a trumpet."],
+      alive:"Your Parasaurolophus is alive! Listen to that toot!",lengthM:9,heightM:2.7,weightKg:5000,mya:75,where:"Canada and the USA",name_means:"like Saurolophus",food:["conifer","leaf","horsetail"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/parasaurolophus.html","https://www.sandia.gov/labnews/1997/12/19/dinosaur-story/"]},
+    styra:{read:"It had six long spikes on its frill of bone.",
+      tell:"Styracosaurus means spiked lizard. It had long spikes on its frill, and one big horn on its nose!",
+      more:["Many of them were found all together, so maybe they lived in a herd.","It had a beak like a parrot, to snip tough plants.","It was a cousin of Triceratops, but it lived millions of years before."],
+      alive:"Your Styracosaurus is alive! Look at that ring of spikes!",lengthM:5.5,heightM:1.7,weightKg:2700,mya:75,where:"Canada and the USA",name_means:"spiked lizard",food:["fern","cycad","bush"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/styracosaurus.html"]},
+    gorgo:{read:"It ran on two legs. It had to hunt to get its lunch.",
+      tell:"Gorgosaurus was a cousin of T. rex, but it lived millions of years before!",
+      more:["Its name means fierce lizard.","One young Gorgosaurus fossil still had its last meal inside: the legs of two baby dinosaurs!","People have found at least twelve Gorgosaurus skulls. That is a lot!"],
+      alive:"Your Gorgosaurus is alive! The river hunter is back!",lengthM:8.6,heightM:2.7,weightKg:2500,mya:76,where:"Canada and the USA",name_means:"fierce lizard",food:["meat"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/gorgosaurus.html","https://www.science.org/doi/10.1126/sciadv.adi0505","https://en.wikipedia.org/wiki/Gorgosaurus"]},
+    strut:{read:"It had long, thin legs. It ran fast!",
+      tell:"Struthiomimus means ostrich mimic. It looked a lot like an ostrich with a long tail!",
+      more:["It had a beak, and no teeth at all.","It may have run as fast as a horse!","Nobody knows just what it ate. Maybe plants, and maybe small animals too."],
+      alive:"Your Struthiomimus is alive! Ready, set, zoom!",lengthM:4,heightM:1.4,weightKg:150,mya:75,where:"Canada",name_means:"ostrich mimic",food:["berry","leaf","fish"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/struthiomimus.html","https://en.wikipedia.org/wiki/Struthiomimus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -130,13 +156,20 @@
     {id:"poop",say:"Dinosaur poop can turn into a fossil.",ok:true,why:"It's true! Fossil poop shows us what dinosaurs ate. T. rex poop had bits of bone in it!",dino:"trex",src:"https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html"},
     {id:"oldbones",say:"A bone buried for a very long time can turn hard like rock.",ok:true,why:"Yes! Tiny bits of rock fill all the little holes in the bone. Then it is a fossil.",dino:null,src:"https://www.nps.gov/articles/000/permineralization-and-replacement.htm"},
     {id:"milk",say:"Baby Protoceratops drank milk, like a kitten.",ok:false,why:"Only mammals make milk. Protoceratops was a dinosaur, and its babies came out of eggs.",dino:"proto",src:"https://www.amnh.org/explore/news-blogs/soft-dinosaur-eggs"},
-    {id:"allbig",say:"Every dinosaur was bigger than an elephant.",ok:false,why:"Some were very small! Velociraptor weighed only about as much as a medium dog.",dino:"raptor",src:"https://en.wikipedia.org/wiki/Velociraptor"}],
+    {id:"allbig",say:"Every dinosaur was bigger than an elephant.",ok:false,why:"Some were very small! Velociraptor weighed only about as much as a medium dog.",dino:"raptor",src:"https://en.wikipedia.org/wiki/Velociraptor"},
+    {id:"snorkel",say:"Parasaurolophus used its crest to breathe under water.",ok:false,why:"The top of its crest had no hole, so no air could get in. Maybe it made sounds!",dino:"para",src:"https://en.wikipedia.org/wiki/Parasaurolophus"},
+    {id:"nosehorn",say:"Styracosaurus had one big horn on its nose.",ok:true,why:"Yes! It had one big horn on its nose, and long spikes all around its frill.",dino:"styra",src:"https://www.nhm.ac.uk/discover/dino-directory/styracosaurus.html"},
+    {id:"gorgorex",say:"Gorgosaurus and T. rex hunted together.",ok:false,why:"They never met! Gorgosaurus lived millions of years before T. rex.",dino:"gorgo",src:"https://www.nhm.ac.uk/discover/dino-directory/gorgosaurus.html"},
+    {id:"ostrich",say:"Struthiomimus looked a lot like an ostrich.",ok:true,why:"Yes! It had long legs, a long neck and a beak. Its name even means ostrich mimic.",dino:"strut",src:"https://www.nhm.ac.uk/discover/dino-directory/struthiomimus.html"},
+    {id:"tracks",say:"Fossil footprints can show us how a dinosaur moved.",ok:true,why:"Yes! They show if it went on two legs or four, and if it took long steps or short ones.",dino:null,src:"https://www.nhm.ac.uk/discover/dinosaur-footprints.html"},
+    {id:"exact",say:"One footprint always tells us just which dinosaur made it.",ok:false,why:"Lots of dinosaurs had feet that look the same. Track scientists look for more clues!",dino:null,src:"https://www.nhm.ac.uk/discover/dinosaur-footprints.html"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
     new_site:"A new dig site is open!",
-    all_done:"You built all twelve dinosaurs! You are a real dinosaur expert!",
+    all_done:"You built all sixteen dinosaurs! You are a real dinosaur expert!",
     tell_hell:"The skeleton that gave T. rex its name was dug up right here in Montana!",
     tell_morrison:"These Colorado rocks are one hundred and fifty million years old. The first Stegosaurus came from here!",
-    tell_gobi:"The Gobi Desert is a real place in Mongolia. Dinosaur nests with eggs were found in its red cliffs!"}
+    tell_gobi:"The Gobi Desert is a real place in Mongolia. Dinosaur nests with eggs were found in its red cliffs!",
+    tell_alberta:"This is a real park in Canada, called Dinosaur Provincial Park. So many dinosaurs were found here!"}
 };

@@ -15,9 +15,10 @@ const DinoPark=(()=>{
     steg:{h:.28,v:.08,likes:["graze","graze","drink","herd"]},brachi:{h:.52,v:.08,likes:["reach","reach","drink","herd"]},
     allo:{h:.3,v:.13,likes:["stalk","play","roar","drink"]},diplo:{h:.32,v:.08,likes:["reach","herd","graze","drink"]},
     raptor:{h:.16,v:.2,likes:["dash","dash","play","drink"]},proto:{h:.14,v:.12,likes:["herd","graze","play","dash"]},
-    theri:{h:.37,v:.08,likes:["reach","graze","reach","drink"]},ovi:{h:.18,v:.19,likes:["dash","play","nest","drink"]}};
+    theri:{h:.37,v:.08,likes:["reach","graze","reach","drink"]},ovi:{h:.18,v:.19,likes:["dash","play","nest","drink"]},
+    para:{h:.33,v:.11,likes:["graze","roar","herd","drink"]},styra:{h:.2,v:.1,likes:["graze","herd","graze","drink"]},gorgo:{h:.32,v:.14,likes:["stalk","play","roar","drink"]},strut:{h:.26,v:.21,likes:["dash","play","dash","drink"]}};
   // true sizes if the facts are not there: length and height in metres
-  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8]};
+  const SIZE={trex:[12,4],tri:[9,2.2],anky:[8,2.2],pachy:[4.5,1.4],steg:[9,2.5],brachi:[22,12],allo:[9.7,2.3],diplo:[26,3.3],raptor:[1.8,.5],proto:[1.8,.7],theri:[10,5],ovi:[2,.8],para:[9,2.7],styra:[5.5,1.7],gorgo:[8.6,2.7],strut:[4,1.4]};
   const FOODS=[{w:"fern",art:"fern",kind:"plants",t:6,look:[]},{w:"leaf",art:"leaf",kind:"plants",t:7,look:[]},{w:"fish",art:"fish",kind:"meat",t:3,look:[]},{w:"meat",art:"meat",kind:"meat",t:7,look:[]}];
   const TRICKS=[{at:3,id:"spin",icon:"\u{1F300}",name:"Spin"},{at:6,id:"dance",icon:"\u{1F3B5}",name:"Stomp"},{at:9,id:"roar",icon:"\u{1F4E3}",name:"Roar"}];
   const EGG=6,HATCH=8;
@@ -29,12 +30,13 @@ const DinoPark=(()=>{
     trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",
     size:"This is about how big they really were! Tap one to hear about it.",bus:"A big school bus is about forty feet long.",kid:"This is about how big you are!",rain:"Rain! The ferns love rain.",
     night:"Shh! Night time. The dinosaurs are sleepy.",friends:"They just wanted to play!"};
-  const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!"};
+  const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!",para:"Parasaurolophus!",styra:"Styracosaurus!",gorgo:"Gorgosaurus!",strut:"Struthiomimus!"};
   const BIG={trex:"T. rex was about as long as a school bus. Its head was longer than you are tall!",tri:"Triceratops could weigh more than an elephant! It had three horns on its face.",
     anky:"Ankylosaurus was low and wide, with bony armor all over its back.",pachy:"The bone on top of its head was thicker than your hand is long!",
     steg:"Stegosaurus was huge, but its brain was only about as big as a plum!",brachi:"Brachiosaurus could look right over the roof of a house!",
     allo:"Allosaurus was about as long as two cars!",diplo:"Diplodocus was about as long as two school buses!",raptor:"Velociraptor was only about as big as a turkey. It had feathers, too!",
-    proto:"Protoceratops weighed about as much as a big sheep.",theri:"Therizinosaurus may have had the longest claws of any land animal ever!",ovi:"Oviraptor was about as long as a grown-up is tall."};
+    proto:"Protoceratops weighed about as much as a big sheep.",theri:"Therizinosaurus may have had the longest claws of any land animal ever!",ovi:"Oviraptor was about as long as a grown-up is tall.",
+    para:"Parasaurolophus was about as long as two cars, and it had a crest on its head!",styra:"Styracosaurus was heavier than a big car!",gorgo:"Gorgosaurus was about as long as two cars. T. rex was even bigger!",strut:"Struthiomimus was about as long as one car, but a lot of that was tail."};
   const voiceLines=()=>[LINES,NAMES,BIG].reduce((a,o)=>a.concat(Object.keys(o).map(k=>o[k])),[]);
 
   // ---------- small helpers ----------
@@ -378,7 +380,7 @@ const DinoPark=(()=>{
   function foods(){const f=(WCV.dinos.foods||[]).filter(x=>x&&x.w&&x.art).map(x=>PIC[x.w]?Object.assign({},x,{art:x.w}):x);return f.length>=4?f:FOODS;}
   // what each could eat, less what we have no good reason to think it did: no flowering plants (nut, bud) in the Jurassic, tall ones
   // ate no moss, few signs of fish for the two hunters of dry land, and no eggs for anyone (his hatch, and Oviraptor was no thief)
-  const NOT={steg:"nut bud",diplo:"nut bud",brachi:"nut bud moss",theri:"moss",trex:"egg",allo:"egg fish",raptor:"egg fish",ovi:"egg bone"};
+  const NOT={steg:"nut bud",diplo:"nut bud",brachi:"nut bud moss",theri:"moss",trex:"egg",allo:"egg fish",raptor:"egg fish",ovi:"egg bone",gorgo:"egg fish",strut:"egg bone meat"};
   const can=(id,f)=>{const d=K.dino(id).diet;return f.kind==="both"||d==="both"||(d==="plants")===(f.kind==="plants");},
     fits=(id,f)=>can(id,f)&&(NOT[id]||"").split(" ").indexOf(f.w)<0;
   // pictures two words would fit (a frond is a leaf, a cut of meat has its bone): never in the same three bags

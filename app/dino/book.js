@@ -1,6 +1,6 @@
 /* ================================================================
    DINO FIELD GUIDE: screens "book" and "fib"
-   book: a grid of all twelve (dark shapes until he has built them), and a page for each dinosaur he has. The top of a
+   book: a grid of all sixteen (dark shapes until he has built them), and a page for each dinosaur he has. The top of a
    page is one live picture (the stage) with five looks: alive, X-ray, how big, when, where. Under it: the name in parts
    to tap, a sentence to READ, and three sealed secrets that open once he has read it.
    fib: Fact or Fib?, a game show. The card says something; he throws it in the volcano (fib) or the museum (fact).
@@ -17,6 +17,7 @@ const DinoBook=(()=>{
     found:"You found it! This is when it lived.",place:"Tap the X to see where its bones were found.",
     hell:"This is Montana, in the United States. People still dig up dinosaur bones here.",morrison:"This is Colorado, in the United States. Its red rocks are full of dinosaur bones.",
     gobi:"This is the Gobi Desert, in Mongolia. The red sand hides bones, nests and eggs.",
+    alberta:"This is Alberta, in Canada. The river cuts into the hills, and old bones come out.",
     read:"Your turn to read! Then tap the green button.",open:"You opened the secrets! Tap one.",
     fib:"Fact or fib? Throw a fact to the museum. Throw a fib in the volcano!",tricky:"Tricky one!",
     yes1:"Yes! You got it!",yes2:"You know your dinosaurs!",yes3:"Wow! Right again!",end:"What a show! Now you know even more about dinosaurs."};
@@ -83,9 +84,9 @@ const DinoBook=(()=>{
     s2:svg('<path fill="#fff" d="M12 42C6 24 16 8 38 6 28 14 26 26 26 42z"/><path d="M12 34h14"/>')};
   // ---------- small helpers: another file's part may be missing, so every call falls back to something plain ----------
   const facts=id=>(WCV.dinos.facts||{})[id]||{},rec=id=>DinoS().dinos[id],siteOf=id=>WCV.dinos.sites.find(s=>s.dinos.indexOf(id)>=0);
-  const LEN={trex:12,tri:8.5,anky:7,pachy:4.5,steg:8,brachi:22,allo:9,diplo:26,raptor:2,proto:2,theri:10,ovi:2};
+  const LEN={trex:12,tri:8.5,anky:7,pachy:4.5,steg:8,brachi:22,allo:9,diplo:26,raptor:2,proto:2,theri:10,ovi:2,para:9,styra:5.5,gorgo:8.6,strut:4};
   // how tall it stood, in metres, as it is drawn (top of the head, back or plates)
-  const TALL={trex:4.6,tri:3,anky:1.8,pachy:1.8,steg:4,brachi:12,allo:3.4,diplo:5,raptor:.8,proto:.9,theri:4.8,ovi:1.1};
+  const TALL={trex:4.6,tri:3,anky:1.8,pachy:1.8,steg:4,brachi:12,allo:3.4,diplo:5,raptor:.8,proto:.9,theri:4.8,ovi:1.1,para:4,styra:2.4,gorgo:3.4,strut:2.3};
   const len=id=>+facts(id).lengthM||LEN[id]||6,mya=id=>{const m=+facts(id).mya||siteOf(id).mya;return m<70?68.5:m;};// (the last ones lived 68 to 66 million years ago: a little before the rock)
   const asp=id=>{try{return DinoArt.aspect(id)||2;}catch(e){return 2;}};
   const blob=(c,o,id,col)=>{const w=asp(id)*o.h;c.fillStyle=col;c.beginPath();c.ellipse(o.x,o.y-o.h*.5,w*.42,o.h*.42,0,0,6.3);c.fill();};
@@ -121,7 +122,7 @@ const DinoBook=(()=>{
     [-9,37,-9,43,-1,44,-4,48,3,51,9,54,10,58,5,60,14,68,28,71,45,67,70,73,100,77,135,73,180,70,180,66,163,60,157,51,155,59,140,59,135,54,141,47,130,42,127,35,121,39,122,30,117,23,108,21,109,12,103,10,100,14,104,1,98,9,94,17,88,22,80,15,77,8,73,18,67,25,57,26,50,30,59,23,52,16,43,13,35,29,36,36,27,37,23,37,19,42,17,39,9,44,3,43,-1,37],
     [-6,50,2,51,-1,59,-7,58,-5,54],[114,-22,122,-17,131,-12,137,-15,142,-11,146,-19,153,-27,150,-37,140,-38,131,-32,115,-34],[130,31,140,35,145,44,139,42],[109,1,117,7,118,-3,111,-4],[95,6,106,-5,102,-6],
     [131,-1,141,-2,150,-10,139,-9],[43,-16,50,-14,48,-25,44,-25],[172,-34,179,-38,171,-47,166,-46],[-24,66,-14,66,-15,63,-23,63]];
-  const SPOT={hell:[-107,47],morrison:[-107,39],gobi:[103,43]};let cells=null;
+  const SPOT={hell:[-107,47],morrison:[-107,39],gobi:[103,43],alberta:[-111,51]};let cells=null;
   const inside=(P,x,y)=>{let r=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){if((P[i+1]>y)!==(P[j+1]>y)&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])r=!r;}return r;};
   function land(){if(!cells){cells=[];for(let r=0;r<35;r++)for(let q=0;q<90;q++){const x=-178+q*4,y=82-r*4;if(LAND.some(P=>inside(P,x,y)))cells.push([q,r,(q*7+r*13)%5]);}}return cells;}
   /* ================= THE BOOK ================= */
@@ -141,7 +142,7 @@ const DinoBook=(()=>{
         x.onclick=()=>{if(b){snd("pop","pop");page(id);}else{x.classList.remove("wig");void x.offsetWidth;x.classList.add("wig");who(id);}};});
       tip("hello");
     }
-    const SKY={hell:["#ffe3ac","#8ccf9c"],morrison:["#c9ecff","#9ed27e"],gobi:["#ffd9b8","#f0a06a"]};
+    const SKY={hell:["#ffe3ac","#8ccf9c"],morrison:["#c9ecff","#9ed27e"],gobi:["#ffd9b8","#f0a06a"],alberta:["#cdeef0","#7fbf95"]};
     function face(cv,id,b){
       const r=cv.getBoundingClientRect(),W=r.width||200,H=r.height||140,c=cv.getContext("2d");cv.width=W*2;cv.height=H*2;c.scale(2,2);
       const s=b?SKY[siteOf(id).id]:["#35635a","#24443e"],g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,s[0]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -408,7 +409,7 @@ const DinoBook=(()=>{
     const cur=()=>S.cards[S.round];
     function paint(){// the card's picture, once a round
       const f=cur(),w=300,h=340;if(art)K.zero(art);art=K.cv(w*2,h*2);const c=art.getContext("2d");c.scale(2,2);
-      box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
+      box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"],alberta:["#cdeef0","#69b27c"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
       const m=PIC.filter(p=>p[0].test(f.say)).slice(0,2),id=f.dino||["trex","steg","tri","raptor"][S.round%4],a=asp(id),hh=Math.min(h*.5,(w-60)/a);
       if(m[1])prop(c,m[1][1],w*.8,h*.73,h*.36,0);drawD(c,id,{x:w/2,y:h*.76,h:hh,t:.6,pose:"idle",dir:1,paint:rec(id).built?paintOf(id):{c:S.round%8,p:S.round%4}});if(m[0])prop(c,m[0][1],w*.23,h*.88,h*.2,0);
       c.restore();c.fillStyle="#ffc53d";c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.arc(w-46,50,27,0,6.3);c.fill();c.stroke();text(c,"?",w-46,52,38,INK);

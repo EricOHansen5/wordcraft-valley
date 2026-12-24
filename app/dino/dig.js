@@ -29,8 +29,9 @@ const DinoDig=(()=>{
   const PAL={ // sand, its wall, clay, deep, rock, rock light
     hell:["#D9BC88","#A98656","#A9825A","#7A5A41","#8D8578","#B5AC9C"],
     morrison:["#D99A6C","#A8643F","#AE6B47","#7B4733","#8A7A74","#B3A198"],
-    gobi:["#E59A5C","#B4652F","#C0713F","#8A4A2C","#9A7360","#C39A82"]};
-  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"]};
+    gobi:["#E59A5C","#B4652F","#C0713F","#8A4A2C","#9A7360","#C39A82"],
+    alberta:["#CBBE9C","#94866A","#9C8F78","#6C6456","#857E74","#B4AC9E"]};
+  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"]};
   let S=null;
   const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};

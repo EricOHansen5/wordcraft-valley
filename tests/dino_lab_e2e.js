@@ -64,7 +64,7 @@ const {launch,check,waitFor}=require("./lib");
   const bad=await p.evaluate(async()=>{const out=[];for(const d of WCV.dinos.list){const s=DinoS().dinos[d.id];s.built=false;s.bones=d.bones.slice();s.lab=d.bones.slice(0,2);Dino.go("lab",{id:d.id});await new Promise(r=>setTimeout(r,800));
     const off=[...document.querySelectorAll(".dnl-tag,.dnl-snds button")].filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.top<50;}).length;if(DinoLab._S().open.length!==1||off)out.push(d.id+" tags "+DinoLab._S().open.length+" off "+off);
     if(DinoLab.chunks(d).join("").toLowerCase()!==d.name.replace(/ /g,"").toLowerCase())out.push(d.id+" parts");}return out;});
-  t.ok(!bad.length,"all twelve: the tag and its sounds on screen, parts spell the name "+bad.join(", "));
+  t.ok(!bad.length,"all sixteen: the tag and its sounds on screen, parts spell the name "+bad.join(", "));
   t.ok(await S(()=>typeof DinoLab.css==="string"&&DinoLab.voiceLines.length>12),"css and voice lines are exported");
   // level: above his, the sounds are there from the start; at his level only after a miss. On a phone they fit too.
   await p.setViewportSize({width:390,height:844});

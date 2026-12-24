@@ -1,5 +1,5 @@
 /* ================================================================
-   DINO ART: the twelve dinosaurs, and their bones, drawn from one jointed rig
+   DINO ART: the sixteen dinosaurs, and their bones, drawn from one jointed rig
    Everything is in "units" with y UP and the ground at 0, facing right: rig() bends a species' spine, neck, tail,
    legs (two-bone IK, so the feet stay on the ground) and arms for a pose; the painter lays skin on those joints and
    the bone list lays bones on the very same ones, so a skeleton always sits inside its animal.
@@ -73,11 +73,29 @@ const DinoArt=(()=>{
     theri:{paint:{c:5,p:3},hip:[0,104,31],tail:[[-30,99,22],[-56,94,14],[-80,92,8],[-98,92,4]],fwd:[[22,112,40],[46,132,31],[62,156,17],[70,180,11.5],[78,202,9.5],[88,219,9]],nk:3,ha:-.02,feather:1,frond:"tuft",
       hind:{j:[4,88],a:46,b:42,m:20,ma:1.85,r:[25,13,9,8.5],fx:4,f:27,k:"claw"},arm:{j:[56,130],a:34,b:32,r:[11,8,5.6],a0:-1.75,b0:-.35,n:3,c:44},st:.5,
       h:{up:[[-8,1],[-4,11],[6,15],[16,13],[26,8],[35,4],[39,-2],[37,-7,1],[25,-7],[12,-3],[0,-10],[-8,-8]],jaw:[[-3,-4],[10,-6],[24,-4],[35,-6],[32,-11],[18,-13],[4,-13],[-5,-9]],jp:[1,-6],
-        z:1.3,lip:[7,9],eye:[13,5,6.2],nos:[32,2],beak:[[29,7],[36,3],[39,-3],[37,-8,1],[31,-5]],holes:[[25,2,3.4,2.4]]}}
+        z:1.3,lip:[7,9],eye:[13,5,6.2],nos:[32,2],beak:[[29,7],[36,3],[39,-3],[37,-8,1],[31,-5]],holes:[[25,2,3.4,2.4]]}},
+    para:{paint:{c:2,p:3},hip:[0,106,33],tail:[[-34,108,26],[-72,106,17.5],[-112,102,10.5],[-154,99,4]],fwd:[[32,103,35],[62,95,28],[84,103,18.5],[99,121,14],[108,138,12.5]],nk:3,ha:-.12,quad:1,
+      hind:{j:[-2,92],a:48,b:43,m:22,ma:1.85,r:[25,13.5,9,9.5],fx:0,f:21,k:"pad"},fore:{j:[64,82],a:33,b:31,m:13,ma:1.7,r:[11.5,7.5,5.4,6],fx:3,f:12,k:"pad"},st:.62,
+      h:{up:[[-9,3],[-5,13],[5,19],[16,18],[28,12],[40,8],[53,7],[62,3],[63,-6,1],[50,-5],[32,-6],[15,-4],[2,-11],[-8,-9]],jaw:[[-3,-5],[12,-7],[30,-6],[48,-6],[59,-8],[55,-14],[38,-14],[20,-15],[4,-15],[-6,-10]],jp:[2,-7],
+        z:1.06,crest:[[20,16],[12,25],[-6,35],[-28,45],[-50,53],[-60,50],[-56,41],[-40,31],[-22,21],[-6,9]],lip:[8,10],eye:[14,8,6.2],nos:[52,3],beak:[[50,8],[59,5],[63,-1],[63,-6,1],[53,-3]],holes:[[34,3,7,2.8],[2,4,2.6,4]]}},
+    styra:{paint:{c:3,p:2},hip:[0,72,32],tail:[[-32,64,21],[-58,51,12.5],[-80,40,6.5],[-98,33,2.5]],fwd:[[30,74,36],[58,69,34],[80,67,27],[93,69,22]],nk:3,ha:-.12,quad:1,
+      hind:{j:[-2,60],a:33,b:28,m:10,ma:1.75,r:[22,13.5,10.5,11],fx:-2,f:18,k:"pad"},fore:{j:[67,53],a:26,b:24,m:10,ma:1.6,r:[16.5,11.5,9.2,10],fx:2,f:16,k:"pad"},st:.62,
+      h:{frill:[[10,-16],[-10,-10],[-25,8],[-31,28],[-25,46],[-10,53],[7,48],[18,34],[24,18]],fholes:[[-9,28,6,9,-.35]],
+        spikes:[[[-28,16],[-31,29],[-66,24],3],[[-31,28],[-27,42],[-68,54],3],[[-25,42],[-14,52],[-50,82],3],[[-12,51],[1,51],[-14,88],2]],
+        up:[[-4,8],[4,19],[17,23],[31,17],[43,11],[55,5],[65,-4],[68,-16],[63,-23,1],[53,-17],[38,-20],[21,-14],[4,-20],[-6,-10]],jaw:[[2,-10],[20,-14],[40,-13],[53,-13],[60,-19],[51,-25],[34,-28],[16,-28],[0,-20]],jp:[6,-14],
+        lip:[8,11],eye:[24,7,6],nos:[57,-4],beak:[[52,5],[59,4],[66,-4],[68,-16],[63,-23,1],[54,-15]],horns:[[[37,12],[53,7],[60,56],2]],holes:[[53,-6,4,3.6]]}},
+    gorgo:{paint:{c:5,p:1},hip:[0,104,26],tail:[[-34,107,19],[-70,111,12.5],[-108,115,7.4],[-148,118,2.6]],fwd:[[30,104,28],[58,110,24],[78,127,18],[91,142,18]],nk:3,ha:.01,
+      hind:{j:[0,95],a:50,b:50,m:34,ma:2.0,r:[20.5,11,6.4,6],fx:4,f:28,k:"claw"},arm:{j:[64,99],a:12,b:11,r:[5.6,4.2,3.2],a0:-1.9,b0:-.5,n:2,c:6},st:.68,
+      h:{up:[[-12,6],[-5,19],[9,24],[21,22],[35,18],[50,15],[62,9],[65,0],[63,-7,1],[48,-7],[32,-9],[15,-5],[1,-14],[-11,-12]],jaw:[[-4,-6],[13,-6],[32,-5],[48,-3],[59,-4],[58,-10],[45,-15],[24,-18],[3,-19],[-8,-14]],jp:[3,-7],
+        lip:[8,11],eye:[20,12,5.8],nos:[57,6],teeth:[28,60,-6,7,5],browhorn:[[21,21],[30,18],[25,30]],holes:[[37,6,7,5],[4,6,4.4,7],[53,5,3.2,2.6]]}},
+    strut:{paint:{c:6,p:0},hip:[0,103,20],tail:[[-28,105,14],[-60,107,8.5],[-96,107,5.6],[-132,104,3]],fwd:[[24,103,21.5],[46,109,16.5],[60,128,9.5],[69,150,7.6],[79,170,7.4]],nk:3,ha:-.05,feather:1,wing:1,frond:"fan",
+      hind:{j:[0,96],a:42,b:54,m:38,ma:2.0,r:[17.5,8.4,4.6,4.6],fx:4,f:23,k:"claw"},arm:{j:[47,99],a:23,b:23,r:[5.8,4.4,3.2],a0:-1.85,b0:-.15,n:3,c:10},st:.8,
+      h:{up:[[-8,1],[-5,11],[4,16],[14,14],[24,8],[36,4],[43,-1],[42,-6,1],[28,-6],[14,-3],[2,-9],[-7,-7]],jaw:[[-3,-4],[10,-5],[26,-5],[40,-6],[36,-10],[22,-11],[6,-12],[-5,-9]],jp:[1,-5],
+        z:1.02,lip:[6,8],eye:[11,6,6.2],nos:[33,2],beak:[[24,8],[36,4],[43,-1],[42,-6,1],[28,-4]],holes:[[25,1,4,2.4]]}}
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,br:1+.014*sin(t*2.1)};
@@ -252,7 +270,7 @@ const DinoArt=(()=>{
       if(s.armour)armour(c,T,C,lw,hip,n);
     }
     if(H.farhorn)both(c,blob(hornAt(at,H.farhorn)),CREAM2,lw*2);
-    if(H.frill){if(H.studs)studs(H,at,9,6).forEach(p=>both(c,blob(p),CREAM,lw*2));
+    if(H.frill){if(H.studs)studs(H,at,9,6).forEach(p=>both(c,blob(p),CREAM,lw*2));if(H.spikes)H.spikes.forEach(h=>both(c,blob(hornAt(at,h)),CREAM,lw*2));
       both(c,blob(m(H.frill)),C.main,lw*2);if(!flat){const z=H.frill.reduce((q,p)=>[q[0]+p[0]/H.frill.length,q[1]+p[1]/H.frill.length],[0,0]);fillOf(c,blob(m(H.frill.map(p=>[z[0]+(p[0]-z[0])*.74,z[1]+(p[1]-z[1])*.74]))),mix(C.accent,C.main,.25));}}
     if(R.head.jaw>.05){const a=at(H.up[H.lip[0]]),tp=H.jaw[tipOf(H)],b=jt(tp),z=at(H.jp);fillOf(c,blob([[a[0],a[1],1],[(a[0]+b[0])*.4+z[0]*.2,(a[1]+b[1])*.4+z[1]*.2],[b[0],b[1],1],jt([H.jp[0]+8,H.jp[1]-4]),[z[0],z[1]],at([H.jp[0]+8,H.jp[1]+4])]),"#8E2F35");
       if(!flat)fillOf(c,blob(mj([[H.jp[0]+8,H.jp[1]-3],[(H.jp[0]+tp[0])*.55,tp[1]+4],[tp[0]-7,tp[1]+1],[H.jp[0]+10,H.jp[1]-7]])),"#E8808A");}
@@ -304,7 +322,7 @@ const DinoArt=(()=>{
   /* ---------- bones: a list of {w word, own the word of his five it goes with, p points, k "hole"|"line"|"tooth", far} on the same joints ---------- */
   // where a part goes when his five bones have no word for it. "*" = always there: no Therizinosaurus neck or skull has ever
   // been found, so those are never a bone to dig up, just part of the frame.
-  const HOME={foot:["leg"],hip:["leg"],neck:["rib"],arm:["rib"],tail:["hip","rib"],jaw:["skull"],horn:["skull"],beak:["skull"],skull:["rib"],claw:["arm"],plate:["rib"],spike:["tail","rib"],club:["tail","rib"]};
+  const HOME={foot:["leg"],hip:["leg"],neck:["rib"],arm:["rib"],tail:["hip","rib"],jaw:["skull"],horn:["skull"],beak:["skull"],crest:["skull"],skull:["rib"],claw:["arm"],plate:["rib"],spike:["tail","rib"],club:["tail","rib"]};
   const wordsOf=id=>{try{return WCV.dinos.list.find(d=>d.id===id).bones;}catch(e){return["leg","rib","skull"];}};
   const ownOf=(id,W,w)=>{let g=0;while(W.indexOf(w)<0&&g++<5){if(id==="theri"&&(w==="neck"||w==="skull"))return"*";const h=HOME[w]||["rib"];w=h.find(x=>W.indexOf(x)>=0)||h[h.length-1];}return w;};
   // a limb bone: a shaft with a knob at each end
@@ -336,9 +354,9 @@ const DinoArt=(()=>{
     // the skull is the head itself, drawn in a little, with its windows
     const zc=H.up.reduce((q,p)=>[q[0]+p[0]/H.up.length,q[1]+p[1]/H.up.length],[0,0]),inn=(p,k)=>[zc[0]+(p[0]-zc[0])*k,zc[1]+(p[1]-zc[1])*k,p[2]],e=H.eye;
     if(H.farhorn)add("horn",hornAt(at,H.farhorn),"",1);
-    if(H.frill){if(H.studs)studs(H,at,7,5.4).forEach(p=>add("skull",p));
+    if(H.frill){if(H.studs)studs(H,at,7,5.4).forEach(p=>add("skull",p));if(H.spikes)H.spikes.forEach(h=>add("spike",hornAt(at,h)));
       add("skull",H.frill.map(p=>at([p[0]*.95,20+(p[1]-20)*.95])));H.fholes.forEach(q=>{const w=at(q);add("skull",ring(w[0],w[1],q[2],q[3],q[4]+R.head.a),"hole");});}
-    if(H.crest)add("skull",H.crest.map(p=>at(inn(p,.95))));
+    if(H.crest)add("crest",H.crest.map(p=>at(inn(p,.95))));
     add("jaw",H.jaw.map(p=>jt([p[0]*.97,p[1]*.94])));
     if(H.teeth)teethPts(H,jt,-1,1.15).forEach(p=>add("jaw",p,"tooth"));
     if(H.beak){const i=tipOf(H),p=H.jaw[i],q=H.jaw[i+1];add("beak",[[p[0]-13,p[1]+1],[p[0]+.5,p[1]+1.5,1],[p[0]-4,(p[1]+q[1])/2-1],[p[0]-13,q[1]+1]].map(jt));}
@@ -380,7 +398,7 @@ const DinoArt=(()=>{
   // all the room a pose can need, from the joints alone (cheap)
   const extent=(id,pose)=>once("ex"+id+pose,()=>{const s=S[id],H=s.h,b=[1e9,1e9,-1e9,-1e9],put=(p,r)=>{b[0]=Math.min(b[0],p[0]-r);b[1]=Math.min(b[1],p[1]-r);b[2]=Math.max(b[2],p[0]+r);b[3]=Math.max(b[3],p[1]+r);},f=CYC[pose]?beat(id,pose):0;
     for(let i=0;i<24;i++){const R=rig(id,pose,f?i/24/f:i*.271,1),at=headAt(R),jt=headAt(R,1);R.sp.forEach((p,j)=>put(p,p[2]+(j===0&&(s.frond||s.club||s.thag)?36:s.feather||s.armour?14:4)));if(s.plates)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+48);});
-      H.up.concat(H.frill||[],H.crest||[],H.browhorn||[]).forEach(p=>put(at(p),8));H.jaw.forEach(p=>put(jt(p),4));(H.horns||[]).concat(H.farhorn?[H.farhorn]:[]).forEach(h=>put(at(h[2]),4));
+      H.up.concat(H.frill||[],H.crest||[],H.browhorn||[]).forEach(p=>put(at(p),8));H.jaw.forEach(p=>put(jt(p),4));(H.horns||[]).concat(H.spikes||[],H.farhorn?[H.farhorn]:[]).forEach(h=>put(at(h[2]),4));
       [R.hn,R.hf,R.fn,R.ff].forEach(g=>{if(g){put(g.foot,g.L.f+10);put(g.knee,g.L.r[1]+4);}});[R.an,R.af].forEach(a=>{if(a){put(a.wr,Math.max(a.A.c,s.wing?a.A.b*1.9:0)+8);put(a.el,a.A.r[1]+4);}});}
     return{x0:b[0]-4,y0:Math.max(b[1],-22)-2,x1:b[2]+4,y1:b[3]+4};});
   const drop=e=>{kept.splice(kept.indexOf(e),1);const g=groups[e.key];g.splice(g.indexOf(e),1);if(!g.length)delete groups[e.key];bytes-=e.size;e.size=0;};
@@ -429,7 +447,7 @@ const DinoArt=(()=>{
   // one bone alone: the near side's, exactly as it lies in the skeleton
   const single=(id,w)=>once("one"+id+w,()=>{const all=bonesOf(rig(id,"idle",0)),W=wordsOf(id),near=k=>all.filter(b=>!(b.far&&k!=="plate")&&(b.w===k||(k==="leg"&&b.w==="foot"&&W.indexOf("foot")<0)));let B=near(w);
     if((w==="leg"||w==="foot")&&S[id].quad)B=B.slice(B.length/2);
-    if(w==="skull"){B=all.filter(b=>!b.far&&b.own==="skull"&&["skull","jaw","horn","beak"].indexOf(b.w)>=0);}
+    if(w==="skull"){B=all.filter(b=>!b.far&&b.own==="skull"&&["skull","jaw","horn","beak","crest"].indexOf(b.w)>=0);}
     if(w==="claw"&&S[id].hind.sickle)B=B.slice(0,1);// the famous one
     if(w==="plate")B=S[id].plates?B.filter(b=>!b.far).slice(4,7):B.filter(b=>b.p[0][0]>8&&b.p[0][0]<62);// a few of the biggest, so it reads on a tag
     if(!B.length)B=near("leg");

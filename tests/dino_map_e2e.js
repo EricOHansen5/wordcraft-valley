@@ -9,9 +9,9 @@ const {launch,check,waitFor,merge}=require("./lib");
     await p.click('.htile[data-game="dino"]');
     t.ok(await waitFor(p,()=>Modes.top()==="dino"&&Dino.cur()==="map"),tag+": it opens on the map");
     await p.waitForTimeout(500);if(shots)await p.screenshot({path:shots+"/map-"+tag+".png"});
-    t.ok(await E(()=>Dino.siteOpen(0)&&!Dino.siteOpen(1)&&!Dino.siteOpen(2)),tag+": only the first site is open at the start");
+    t.ok(await E(()=>Dino.siteOpen(0)&&!Dino.siteOpen(1)&&!Dino.siteOpen(2)&&!Dino.siteOpen(3)),tag+": only the first site is open at the start");
     // tap the first site's land, then the third (locked)
-    const box=await p.locator("#ovDino canvas").boundingBox(),at=vp.width>vp.height?[[.2,.62],[.81,.6]]:[[.3,.74],[.32,.24]];
+    const box=await p.locator("#ovDino canvas").boundingBox(),at=vp.width>vp.height?[[.18,.62],[.605,.62]]:[[.29,.71],[.3,.35]];
     await p.mouse.click(box.x+at[1][0]*box.width,box.y+at[1][1]*box.height);
     t.ok(await E(()=>!document.querySelector(".dncards")),tag+": a locked site opens no digs");
     await p.mouse.click(box.x+at[0][0]*box.width,box.y+at[0][1]*box.height);
@@ -32,6 +32,6 @@ const {launch,check,waitFor,merge}=require("./lib");
   // a save from before Dino Island, and a damaged one, both open
   for(const d of [undefined,null,{dinos:{trex:null},tut:3}]){
     const {errs,close,E}=await launch({seed:{dino:d},settle:0});
-    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===12&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
+    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===16&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
     await close();}
   t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

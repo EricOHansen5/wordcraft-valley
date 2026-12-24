@@ -1,13 +1,13 @@
 /* ================================================================
    DINO ISLAND: the hub. One overlay (#ovDino, mode "dino"); Dino.go(screen,args) swaps the screen inside it.
    A screen is Dino.screens.<id>={title, mount(body,args)} -> unmount(); body fills the space under the bar.
-   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}.
+   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective.
    The save is state.dino (DinoS() fills it for any save).
    ================================================================ */
 function DinoS(){
   const s=state.dino&&typeof state.dino==="object"?state.dino:(state.dino={});
   const obj=k=>{if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k]))s[k]={};};
-  if(typeof s.seen!=="boolean")s.seen=false;["dinos","tut","fibs"].forEach(obj);
+  if(typeof s.seen!=="boolean")s.seen=false;["dinos","tut","fibs","tracks"].forEach(obj);
   WCV.dinos.list.forEach(d=>{let x=s.dinos[d.id];if(!x||typeof x!=="object")x=s.dinos[d.id]={};
     if(!Array.isArray(x.bones))x.bones=[];if(typeof x.built!=="boolean")x.built=false;if(!x.paint||typeof x.paint!=="object"){x.paint={c:0,p:0};try{x.paint=Object.assign({},DinoArt.defaults(d.id));}catch(e){}}
     ["fed","runs","best","pets"].forEach(k=>{if(typeof x[k]!=="number")x[k]=0;});if(typeof x.book!=="boolean")x.book=false;});
