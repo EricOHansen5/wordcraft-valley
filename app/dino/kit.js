@@ -7,7 +7,8 @@ const DinoKit=(()=>{
   const D=()=>WCV.dinos,dino=id=>D().list.find(d=>d.id===id);
   const loops=new Set();let armed=false;
   // a parked loop looks again whenever Rest wakes or what is open changes
-  const arm=()=>{if(armed)return;armed=true;const go=()=>loops.forEach(l=>l.kick());Rest.onWake(go);document.addEventListener("visibilitychange",go);window.addEventListener("resize",()=>loops.forEach(l=>l.size()));};
+  const arm=()=>{if(armed)return;armed=true;const go=()=>loops.forEach(l=>l.kick());Rest.onWake(go);document.addEventListener("visibilitychange",go);window.addEventListener("resize",()=>loops.forEach(l=>l.size()));
+    setInterval(()=>{if(loops.size)go();},700);};      // and now and then, for a wake that was missed (nothing runs when no screen is open)
   const awake=()=>!Rest.quiet()&&Modes.top()==="dino"&&!!document.querySelector("#ovDino.on");
   const calm=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){return false;}};
   // loop(canvas, fn(ctx,dt,t,W,H), {onSize(W,H), paused()}) -> {stop, kick, size, W, H, ctx}. W, H, and drawing are in CSS pixels;
@@ -69,7 +70,7 @@ const DinoKit=(()=>{
       const el=document.createElement("div");el.className="dnask overlay";el.id="ovDinoAsk";el.innerHTML=`<div class="sheet dnsheet">${o.title?`<h2>${esc(o.title)}</h2>`:""}<div class="dnq"></div></div>`;
       document.body.appendChild(el);el.classList.add("on");Modes.open("dinoread",el);
       const host=el.querySelector(".dnq");
-      const done=Read.once(first=>{Modes.shut(el);el.remove();readOne(!!first,o.gems==null?1:o.gems);res({ok:true,first:!!first});});
+      const done=Read.once(first=>{asking=null;Modes.shut(el);el.remove();readOne(!!first,o.gems==null?1:o.gems);res({ok:true,first:!!first});});
       asking=()=>{asking=null;Modes.shut(el);el.remove();res({ok:false});};
       let k=o.kind||"any";if(k==="any")k=["pic","wordPick","build"].concat(currentTier()>=2?["sentence"]:[])[Math.floor(Math.random()*(currentTier()>=2?4:3))];
       if(k==="tag")tag(host,done,o.word,o.art);else Read[k](host,done);

@@ -9,7 +9,7 @@ function DinoS(){
   const obj=k=>{if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k]))s[k]={};};
   if(typeof s.seen!=="boolean")s.seen=false;["dinos","tut","fibs"].forEach(obj);
   WCV.dinos.list.forEach(d=>{let x=s.dinos[d.id];if(!x||typeof x!=="object")x=s.dinos[d.id]={};
-    if(!Array.isArray(x.bones))x.bones=[];if(typeof x.built!=="boolean")x.built=false;if(!x.paint||typeof x.paint!=="object")x.paint={c:0,p:0};
+    if(!Array.isArray(x.bones))x.bones=[];if(typeof x.built!=="boolean")x.built=false;if(!x.paint||typeof x.paint!=="object"){x.paint={c:0,p:0};try{x.paint=Object.assign({},DinoArt.defaults(d.id));}catch(e){}}
     ["fed","runs","best","pets"].forEach(k=>{if(typeof x[k]!=="number")x[k]=0;});if(typeof x.book!=="boolean")x.book=false;});
   return s;
 }
@@ -23,7 +23,7 @@ const Dino=(()=>{
     if(!ov){ov=document.createElement("div");ov.className="overlay";ov.id="ovDino";
       ov.innerHTML=`<div class="dnbar"><button class="hpill dnback" id="dnBack" aria-label="Back">\u2B05</button><b class="dntitle"></b><span class="hpill" id="dnGems"></span></div><div class="dnbody"></div>`;
       document.body.appendChild(ov);ov.querySelector("#dnBack").onclick=back;}
-    ov.classList.add("on");Modes.open("dino",ov);go("map");
+    DinoMap.styles();ov.classList.add("on");Modes.open("dino",ov);go("map");
   }
   function bar(){if(ov)ov.querySelector("#dnGems").textContent="\u{1F48E} "+(+state.gems||0);}
   function leave(){DinoKit.cancelAsk();if(un){try{un();}catch(e){console.warn("dino unmount:",e&&e.message);}un=null;}}
@@ -33,6 +33,6 @@ const Dino=(()=>{
     un=s.mount(b,args||{})||null;return true;
   }
   function back(){Sound.sfx.soft();if(cur==="map")close();else go("map");}
-  function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}}
+  function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}try{DinoArt.clear();}catch(e){}}
   return{screens,open,go,back,close,bar,built,siteOpen,cur:()=>cur};
 })();

@@ -1,0 +1,71 @@
+// DINO RUN: a run as his dinosaur, with real taps and keys (the first tips, a jump, the power, a word gate got wrong and
+// then right), then a bot plays whole runs as all twelve, careful and doing nothing, to show nothing can stop him; the
+// finish (stars, gems, best score, buttons), portrait, and leaving it.
+"use strict";
+const {launch,check,waitFor}=require("./lib");
+// plays a whole run in one go: style "good" jumps and uses the power, "idle" only answers the gates
+function installBot(){window.__bot=(id,seed,style)=>{
+  Dino.go("run",{id,seed});const R=DinoRun,I=R._in;let S=R._S(),T=0,lastX=0,still=0,most=0,rel=0;const dt=1/30;
+  while(S&&!S.over&&!S.arr&&T<240){
+    if(S.teach){if(S.teach==="jump")I.press();else I.power();I.release();}
+    const g=R._gate();if(g&&g.ready)I.pick(g.i);
+    if(style==="good"&&S.mode==="run"){for(const it of S.items){if(!it.on)continue;const d=it.x-S.x;
+        if((it.k==="log"||it.k==="rock")&&d>0&&d<S.v*.34+20&&S.on){I.press();rel=T+.18;}
+        if(it.k==="pob"&&d>0&&d<S.pw.reach*.9)I.power();
+        if(it.k==="river"&&!it.pond&&d>0&&d<20&&S.on){I.press();rel=T+.3;if(it.wide)I.power();}}
+      if(rel&&T>rel){I.release();rel=0;}}
+    R._skip(dt);T+=dt;if(S.x-lastX>2||S.mode!=="run"){still=0;lastX=S.x;}else{still+=dt;most=Math.max(most,still);}}
+  return{T,done:!!S.arr,still:most,words:S.words,gates:S.gx.length,food:S.food,all:S.foodAll,eggs:S.eggs,bumps:S.bumps,smash:S.smash};};}
+(async()=>{const t=check("dino run");
+  const {page:p,errs,close}=await launch({seed:{gems:50,settings:{goal:0}},viewport:{width:1024,height:768},home:true});
+  const st=f=>p.evaluate(f);
+  await p.evaluate(installBot);
+  await st(()=>{["trex","tri"].forEach(i=>{DinoS().dinos[i].built=true;});Dino.open();Dino.go("run",{id:"trex",seed:5});});
+  t.ok(await waitFor(p,()=>DinoRun._S()&&DinoRun._S().x>100),"the run starts by itself");
+  t.ok(await waitFor(p,()=>DinoRun._S().teach==="jump"&&!!document.querySelector(".dnrtap"),{timeout:15000}),"first time: it stops at the log and a finger shows the tap");
+  const x0=await st(()=>DinoRun._S().x);await p.waitForTimeout(900);
+  t.ok(await st(()=>DinoRun._S().x)-x0<30,"and waits for him");
+  await p.touchscreen.tap(400,420);
+  t.ok(await waitFor(p,()=>DinoRun._S().y>60),"a tap jumps");
+  t.ok(await waitFor(p,()=>DinoRun._S().teach==="power",{timeout:15000})&&await st(()=>DinoRun._S().bumps===0),"that jump clears the log, and then the power is shown");
+  {const r=await p.evaluate(()=>{const b=document.querySelector(".dnrpow").getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2];});await p.touchscreen.tap(r[0],r[1]);}
+  t.ok(await waitFor(p,()=>DinoRun._S().smash===1)&&await st(()=>DinoS().tut.run===1),"the big button uses the power: the way is clear, the tips are done");
+  t.ok(await st(()=>document.querySelector(".dnrpow span").textContent)==="roar","the button has the power's word");
+  t.ok(await waitFor(p,()=>{const g=DinoRun._gate();return g&&g.ready;},{timeout:25000}),"a word gate");
+  const g=await st(()=>Object.assign(DinoRun._gate(),{ans2:document.querySelector(".dnrun").dataset.ans,pic:!!document.querySelector(".dnrbub svg,.dnrbub img"),gems:state.gems,wr:state.wordsRead}));
+  t.ok(g.ans===g.ans2&&g.opts.includes(g.ans)&&new Set(g.opts).size===g.opts.length&&g.pic,"a picture and words that differ: "+g.opts.join(" / "));
+  const gx=await st(()=>DinoRun._S().x);await p.waitForTimeout(1500);t.ok(Math.abs(await st(()=>DinoRun._S().x)-gx)<20,"it waits as long as he needs");
+  const bad=g.opts.findIndex(o=>o!==g.ans);let q=await p.evaluate(i=>DinoRun._tap(i),bad);await p.touchscreen.tap(q.x,q.y);
+  t.ok(await waitFor(p,()=>{const g=DinoRun._gate();return g&&g.miss===1&&g.ready;}),"a wrong banner bounces him back and he can go again");
+  q=await p.evaluate(i=>DinoRun._tap(i),g.i);await p.touchscreen.tap(q.x,q.y);
+  t.ok(await waitFor(p,()=>DinoRun._S().words===1&&DinoRun._S().boost>0),"the right one: he bursts through and is fast");
+  t.ok(await p.evaluate(a=>state.wordsRead===a.wr+1&&state.gems===a.gems&&DinoRun._S().first===0,g),"the word counts as read, no gem on a second try");
+  // keys
+  await waitFor(p,()=>{const g=DinoRun._gate();return g&&g.ready;},{timeout:40000});
+  const k=await st(()=>DinoRun._gate());if(k){await p.keyboard.press(String(k.i+1));}
+  t.ok(k&&await waitFor(p,()=>DinoRun._S().first===1),"keys work at a gate");
+  t.ok(await st(()=>state.gems)===g.gems+1,"right first time is a gem");
+  await waitFor(p,()=>DinoRun._S().on&&DinoRun._S().mode==="run");await p.keyboard.press(" ");t.ok(await waitFor(p,()=>!DinoRun._S().on),"space jumps");
+  // a gate cannot be passed by without answering
+  const held=await st(()=>{DinoRun._S();for(let i=0;i<4000&&!(DinoRun._gate()&&DinoRun._gate().ready);i++)DinoRun._skip(.03);const S=DinoRun._S(),a=S.x;DinoRun._in.press();DinoRun._skip(30);return Math.abs(S.x-a);});
+  t.ok(held<20,"thirty seconds at a gate and it is still waiting");
+  // every dinosaur, whole runs
+  await st(()=>WCV.dinos.list.forEach(d=>{DinoS().dinos[d.id].built=true;}));
+  for(const id of await st(()=>WCV.dinos.list.map(d=>d.id))){
+    const a=await p.evaluate(i=>__bot(i,11,"good"),id),b=await p.evaluate(i=>__bot(i,23,"idle"),id);
+    t.ok(a.done&&b.done&&a.still<1.5&&b.still<1.5&&a.words===a.gates&&b.words===b.gates&&a.T>55&&b.T<125,`${id}: whole runs (${a.T.toFixed(0)} s, ${b.T.toFixed(0)} s doing nothing), never stuck, food ${a.food}/${a.all}, eggs ${a.eggs}, bumps ${a.bumps}/${b.bumps}`);
+  }
+  // the finish
+  const f0=await st(()=>({gems:state.gems,runs:DinoS().dinos.tri.runs}));await st(()=>__bot("tri",11,"good"));
+  t.ok(await waitFor(p,".dnrend",{timeout:8000}),"the water, then the stars");await p.waitForTimeout(600);
+  t.ok(await p.evaluate(a=>{const x=DinoS().dinos.tri,S=DinoRun._S();return x.runs===a.runs+1&&x.best>=S.score&&S.stars>=1&&document.querySelectorAll(".dnrst .on").length===S.stars;},f0),"at least one star, the run and best score saved");
+  t.ok(await st(()=>[...document.querySelectorAll(".dnrend button")].every(b=>{const r=b.getBoundingClientRect();return r.height>=56&&r.width>=56&&r.right<=innerWidth&&r.left>=0;})),"three big buttons");
+  await p.click('.dnrend [data-a="again"]');t.ok(await waitFor(p,()=>DinoRun._S()&&!DinoRun._S().over&&DinoRun._S().id==="tri"&&!document.querySelector(".dnrend")),"again runs again");
+  // portrait: the banners are on the screen
+  await p.setViewportSize({width:768,height:1024});
+  await st(()=>{for(let i=0;i<4000&&!(DinoRun._gate()&&DinoRun._gate().ready);i++)DinoRun._skip(.03);});await p.waitForTimeout(900);
+  t.ok(await st(()=>DinoRun._S().g.opts.every((_,i)=>{const q=DinoRun._tap(i);return q.x>100&&q.x<innerWidth-100&&q.y>120&&q.y<innerHeight-40;})),"portrait: every banner is on the screen");
+  await p.click("#dnBack");t.ok(await st(()=>DinoRun._S()===null&&Dino.cur()==="map"),"back goes to the map and the run is gone");
+  t.ok(await st(()=>DinoRun.voiceLines().every(x=>typeof x==="string"&&x)&&DinoRun.css.length>100),"exports its lines and styles");
+  t.ok(!errs.length,"no page errors: "+errs.join(" | "));
+  await close();t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

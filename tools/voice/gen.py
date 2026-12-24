@@ -1,6 +1,6 @@
 import json,sys,os,re,subprocess,soundfile as sf,numpy as np
 from kokoro_onnx import Kokoro
-from clips import norm,name,lead,UNVOICED
+from clips import norm,name,lead,spoken,UNVOICED
 part,nparts=int(sys.argv[1]),int(sys.argv[2])
 OUT="out"
 os.makedirs(OUT,exist_ok=True)
@@ -36,7 +36,7 @@ for i,key in enumerate(keys):
     text,speed=items[key]
     # a lone word reads more naturally with a full stop
     say=text if re.search(r"[.!?]$",text) else text+("." if speed<.9 else "")
-    n,sp,s,sr=take(say,key)
+    n,sp,s,sr=take(spoken(say),key)
     if sp!=TAKES[0]:again+=1
     if n>=3:left.append(key)
     wav=f"out/_tmp_{part}.wav";sf.write(wav,s,sr)

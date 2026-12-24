@@ -29,6 +29,7 @@ const {launch,reload,waitFor,check,tile}=require("./lib");
   IDS.push("mail");       // WORD MAIL
   IDS.push("eggs");       // EGG HUNT
   IDS.push("ocean");      // MY OCEAN
+  IDS.push("dino","dinoread");   // DINO ISLAND
   IDS.push("factory");    // FACTORY
   IDS.push("talk");       // TALK
   const L=await E(()=>Modes.list());
