@@ -37,7 +37,7 @@ const {launch,check,waitFor,seed}=require("./lib");
   const ix=()=>E(()=>document.querySelectorAll(".overlay.on").forEach(o=>{if(o.id!=="ovHome")Modes.shut(o);}));
   await ix();
   await E(()=>{Goal.ensure().words=12;
-    ["crates","valley","quests","dungeons","mine","adventure","books","jobs","factory"].forEach(id=>{state.home.seen[id]="2026-10-01";});
+    ["crates","valley","quests","dungeons","mine","adventure","books","jobs","factory","dino"].forEach(id=>{state.home.seen[id]="2026-10-01";});
     Games.add({id:"t1",name:"Test",icon:"🧪",order:15,show:()=>true,open:()=>{window.__t1=(window.__t1||0)+1;}});
     Games.add({id:"t2",name:"Test 2",icon:"🧩",order:16,show:()=>true,badge:()=>"3",open:()=>{window.__t2=(window.__t2||0)+1;}});
     state.home.seen.t1="2026-10-01";

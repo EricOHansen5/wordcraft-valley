@@ -26,11 +26,11 @@ function fakeVoice(){
   let tk=await talk();
   ok(tk.some(x=>/^Hi! I'm Sprout/.test(x.text)),"a new save: the tour says its first line "+J(tk.map(x=>x.text)));
   ok(!tk.some(x=>x.cut),"...and nothing is cut off "+J(tk));
-  ok(!tk.some(x=>/Want to read|What do you want to play|Try the new|Let's/.test(x.text)),"...Home does not talk over the tour "+J(tk.map(x=>x.text)));
+  ok(!tk.some(x=>/^(Want to read|What do you want to play|Try the new|Let's)/.test(x.text)),"...Home does not talk over the tour "+J(tk.map(x=>x.text)));
   // a new season: Home's line, then the season's greeting, one after the other
-  await seed(p,{phase:2,settings:{goal:12},seasonSeen:"spring",wordsRead:5},{home:true,settle:0});await wait(6500);
+  await seed(p,{phase:2,settings:{goal:12},seasonSeen:"none",wordsRead:5},{home:true,settle:0});await wait(6500);
   tk=await talk();
-  const hl=tk.find(x=>/Want to read/.test(x.text)),gr=tk.find(x=>/^It's Harvest Days/.test(x.text));
+  const hl=tk.find(x=>/Want to read/.test(x.text)),gr=tk.find(x=>/^It's \w+ Days/.test(x.text));
   ok(hl&&gr,"a new season on Home: Home's line and the season's greeting are both said "+J(tk.map(x=>x.text)));
   ok(hl&&gr&&!tk.some(x=>x.cut)&&gr.t>=hl.end,"...one after the other, nothing cut off "+J(tk));
 

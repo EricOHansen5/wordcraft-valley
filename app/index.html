@@ -18909,6 +18909,8 @@ document.getElementById("exportWords").onclick=()=>{
 /* ================================================================
    7l. SEASONS
    ================================================================ */
+// DINO ISLAND: a note from the valley (a greeting, a free plan) would cover the dig or a question, so it waits until he leaves
+function offDino(f,ms){setTimeout(()=>{let c=null;try{c=Dino.cur();}catch(e){}if(c)offDino(f,3000);else f();},ms);}
 function applySeason(){
   const z=season();
   document.getElementById("seasonTint").style.background=z.tint;
@@ -18920,8 +18922,8 @@ function applySeason(){
   if(state.seasonSeen!==z.id){
     state.seasonSeen=z.id;
     if(!state.blueprints.includes(z.plan.id))state.blueprints.push(z.plan.id);
-    setTimeout(()=>Home.whenValley("season",()=>{buddySay(z.greet);Sound.speakQuiet(z.greet,.95);toast("Free plan: "+z.plan.name+" — it's in your plans 📐");
-      document.getElementById("planBadge").classList.add("on");}),2200);   // not over a game he opened from Home
+    offDino(()=>{buddySay(z.greet);Sound.speakQuiet(z.greet,.95);toast("Free plan: "+z.plan.name+" — it's in your plans 📐");
+      document.getElementById("planBadge").classList.add("on");},2200);
     save();
   }
 }
@@ -21051,7 +21053,7 @@ function bootFixups(){
   if(!state.blueprints.includes("factory")){
     state.blueprints.push("factory");save();
     const later=state.seasonSeen!==season().id;
-    setTimeout(()=>Home.whenValley("factoryplan",()=>{toast("Free plan: Factory — it's in your plans 📐");const b=document.getElementById("planBadge");if(b)b.classList.add("on");}),later?5200:1600);
+    offDino(()=>{toast("Free plan: Factory — it's in your plans 📐");const b=document.getElementById("planBadge");if(b)b.classList.add("on");},later?5200:1600);
   }
 }
 
