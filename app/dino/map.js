@@ -40,8 +40,8 @@ const DinoMap=(()=>{
     const fresh=WCV.dinos.sites.find((x,i)=>i&&Dino.siteOpen(i)&&!x.dinos.some(id=>S()[id].built));  // a site that has just opened comes first
     return open.find(id=>S()[id].bones.length)||(fresh?fresh.dinos[0]:open[0])||null;}
   // where the sites sit, as shares of the picture (landscape, portrait)
-  const AT={land:[[.165,.61],[.33,.29],[.5,.61],[.67,.29],[.835,.61]],port:[[.28,.735],[.71,.6],[.29,.44],[.71,.295],[.29,.145]]},RAD=(W,H)=>Math.min(W*.95,H*1.35)*.128;
-  const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"]];
+  const AT={land:[[.17,.62],[.17,.27],[.5,.27],[.5,.62],[.83,.62],[.83,.27]],port:[[.27,.74],[.73,.74],[.73,.45],[.27,.45],[.27,.16],[.73,.16]]},RAD=(W,H)=>Math.min(W*.95,H*1.35)*(W>H?.115:.135);
+  const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"],["#c9bd72","#94864a"]];
   function mount(b){
     b.innerHTML=`<canvas class="dnfill"></canvas><div class="dnmapfoot"></div>`;
     const cv=b.querySelector("canvas"),foot=b.querySelector(".dnmapfoot"),fx=K.parts(60);let back=null,cards=null,shake=null;
@@ -63,13 +63,13 @@ const DinoMap=(()=>{
       for(let i=0;i<P.length-1;i++){const a=P[i],z=P[i+1];for(let j=0;j<6;j++){const q=.3+j*.08,x=K.lerp(a[0],z[0],q),y=K.lerp(a[1],z[1],q)+Math.sin(q*3.14)*-R*.35,an=Math.atan2(z[1]-a[1],z[0]-a[0]);
         c.save();c.translate(x,y);c.rotate(an+1.57);c.translate(j%2?8:-8,0);c.fillStyle="rgba(255,250,240,.8)";for(const t of[-.5,0,.5]){c.save();c.rotate(t);c.beginPath();c.ellipse(0,-7,3.2,8,0,0,6.3);c.fill();c.restore();}c.beginPath();c.arc(0,2,5,0,6.3);c.fill();c.restore();}}
       const pr=(n,x,y,h)=>{try{DinoScene.prop(c,n,{x,y,h,t:0});}catch(e){}};
-      const [A,B,C,E,M]=P;pr("sage",M[0]-R*1.02,M[1]+R*.2,R*.22);pr("clam",M[0]-R*.3,M[1]+R*.58,R*.16);pr("sage",M[0]+R*.7,M[1]+R*.46,R*.16);pr("tent",M[0]-R*.68,M[1]-R*.12,R*.38);pr("fern",A[0]-R*1.08,A[1]+R*.16,R*.24);pr("jeep",A[0]+R*.72,A[1]-R*.2,R*.32);pr("tent",A[0]-R*.8,A[1]-R*.2,R*.34);
+      const [A,B,C,E,M,I]=P;pr("conifer",I[0]-R*.98,I[1]+R*.1,R*.62);pr("mud",I[0]+R*.72,I[1]+R*.42,R*.13);pr("bush",I[0]+R*1.02,I[1]+R*.12,R*.26);pr("tent",I[0]+R*.66,I[1]-R*.14,R*.36);pr("sage",M[0]-R*1.02,M[1]+R*.2,R*.22);pr("clam",M[0]-R*.3,M[1]+R*.58,R*.16);pr("sage",M[0]+R*.7,M[1]+R*.46,R*.16);pr("tent",M[0]-R*.68,M[1]-R*.12,R*.38);pr("fern",A[0]-R*1.08,A[1]+R*.16,R*.24);pr("jeep",A[0]+R*.72,A[1]-R*.2,R*.32);pr("tent",A[0]-R*.8,A[1]-R*.2,R*.34);
       pr("conifer",B[0]-R*.95,B[1]+R*.1,R*.75);pr("conifer",B[0]-R*.68,B[1]-R*.12,R*.6);pr("cycad",B[0]+R*.92,B[1]+R*.2,R*.4);pr("tent",B[0]+R*.62,B[1]-R*.15,R*.38);
       pr("boulder",C[0]-R*.9,C[1]+R*.22,R*.34);pr("nest",C[0]+R*.85,C[1]+R*.3,R*.28);pr("tent",C[0]+R*.6,C[1]-R*.12,R*.38);
       pr("conifer",E[0]-R*.95,E[1]+R*.12,R*.62);pr("palm",E[0]+R*.98,E[1]+R*.16,R*.55);pr("horsetail",E[0]+R*.72,E[1]+R*.4,R*.26);pr("tent",E[0]-R*.66,E[1]-R*.14,R*.38);
     }
     const mul=s=>{let a=s;return()=>{a=(a*16807)%2147483647;return a/2147483647;};};
-    // each finished animal has a small canvas, painted again in turn, three a frame: twenty drawn every frame is too much for an old iPad
+    // each finished animal has a small canvas, painted again in turn, three a frame: two dozen drawn every frame is too much for an old iPad
     const pics={};let turn=[];
     function pic(id,h){let p=pics[id];if(!p||Math.abs(p.h-h)>.5){const w=h*DinoArt.aspect(id)*1.5+20,H=h*1.9;if(p)K.zero(p.cv);p=pics[id]={h,w,H,cv:K.cv(w*2,H*2),n:turn.length*1.3,at:-1};}return p;}
     function repaint(t){turn.sort((a,b)=>a[1].at-b[1].at);turn.slice(0,3).forEach(x=>{const p=x[1],c=p.cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,p.cv.width,p.cv.height);c.setTransform(2,0,0,2,0,0);DinoArt.draw(c,x[0],{x:p.w/2,y:p.H-p.h*.2,h:p.h,t:t+p.n,pose:"idle",dir:x[2],paint:S()[x[0]].paint});p.at=t;});}
@@ -95,7 +95,7 @@ const DinoMap=(()=>{
       const s=WCV.dinos.sites[i];
       if(!Dino.siteOpen(i)){shake={i,t:1};Sound.sfx.soft();line("site_locked");return;}
       Sound.sfx.pop();const nx=next();cards=document.createElement("div");cards.className="dncards";
-      cards.innerHTML=`<div class="in"><h2>${s.name}</h2><p class="pl">${s.place} \u00B7 ${s.mya} million years ago</p><div class="dngrid">${s.dinos.map(id=>{const d=K.dino(id),x=S()[id],w=doing(d);
+      cards.innerHTML=`<div class="in"><h2>${s.name}</h2><p class="pl">${s.place} \u00B7 ${s.ago||s.mya+" million years ago"}</p><div class="dngrid">${s.dinos.map(id=>{const d=K.dino(id),x=S()[id],w=doing(d);
         let img="";try{img=DinoArt.img(id,x.built?{paint:x.paint,size:220}:{silhouette:true,size:220});}catch(e){}
         return`<button class="dncard${x.built?" done":""}${id===nx?" next":""}" data-d="${id}" aria-label="${d.name}">${String(img).charAt(0)==="<"?img:`<img alt="" src="${img}">`}<span>${d.short}</span>
           <span class="dndots">${d.bones.map((_,k)=>`<i class="${k<x.bones.length?"on":""}"></i>`).join("")}</span><span class="st">${{dig:"\u26CF Dig!",lab:"\u{1F9B4} Build!",run:d.swim?"\u{1F30A} Swim!":"\u{1F3C3} Run!"}[w]}</span></button>`;}).join("")}</div>

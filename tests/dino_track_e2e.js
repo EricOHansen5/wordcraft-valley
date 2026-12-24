@@ -6,7 +6,7 @@ const {launch,check,waitFor}=require("./lib");
   for(const vp of [{width:1024,height:768},{width:768,height:1024}]){
     const tag=vp.width+"x"+vp.height,{page:p,errs,close,E}=await launch({seed:{gems:50,settings:{goal:0,tierOverride:4}},home:true,viewport:vp,settle:300,context:{hasTouch:true}});
     if(vp.width===1024){
-      const fair=await E(()=>{const all=WCV.dinos.list.filter(d=>d.kind!=="reptile").map(d=>d.id),bad=[],val=DinoTrack._val;
+      const fair=await E(()=>{const all=WCV.dinos.list.filter(d=>!d.kind).map(d=>d.id),bad=[],val=DinoTrack._val;
         for(let n=0;n<320;n++){const c=DinoTrack._make(all[n%16],all);if(!c){bad.push("no case "+all[n%16]);continue;}
           if(new Set(c.sus).size!==4||c.sus.indexOf(c.id)<0||c.clues.length!==3)bad.push(c.id);let left=c.sus.slice();
           for(const q of c.clues){const v=val(q.k,c.id),o=left.filter(x=>val(q.k,x)!==v);if(v==null||left.some(x=>val(q.k,x)==null)||o.length!==1||o[0]!==q.out)bad.push(c.id+": "+q.t);left=left.filter(x=>x!==q.out);}

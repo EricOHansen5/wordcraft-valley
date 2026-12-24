@@ -867,6 +867,13 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **Tracks** leaves the four out: they have no footprint cases.
 - **What is true and what is made up:** sizes, food, live babies and where they were found are real, with a source for each. The colours, the calls and Archelon crunching clams (a guess scientists have made from its beak) are not known for sure.
 
+### v10.24 — The Tar Pits, the Ice Age island
+- **A sixth dig site, the Tar Pits** (a real place in Los Angeles, USA, where sticky tar still bubbles up), with four mammals of the Ice Age, and the game never calls them dinosaurs: the **Columbian mammoth**, **Smilodon** (the saber-toothed cat), the **dire wolf** and **Harlan's ground sloth**. It opens after two animals of Shell Bay, or at once for someone who has built all twenty. New dig words: tusk, fang. Eight new Fact or Fib statements.
+- **Babies, not eggs:** these four are mammals. On the island a baby just appears at eight feeds, and on the run they find lost babies in bubbles.
+- **The time machine** in the field guide has an Ice Age stop, right beside Now: people and mammoths lived at the same time, and T. rex was gone long before.
+- **Two new colours** in the lab, Bark and Snow. **Tracks** leaves these four out too.
+- **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. The fur colours and the calls are not known for sure.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

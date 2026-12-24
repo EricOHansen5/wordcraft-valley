@@ -10,7 +10,9 @@ const DinoDig=(()=>{
   // everything said here, whole lines (each gets a recorded clip)
   const LN={
     start:"Let's dig! A dinosaur is hiding in the rock.",
-    start2:"Let's dig! Old bones are hiding in the rock.",done2:"You found every bone! Now let's build it!",
+    start2:"Let's dig! Old bones are hiding in the rock.",start3:"Let's dig! Old bones are hiding in the sticky tar.",
+    beetle:"A beetle! It got stuck in the tar, too.",cone:"A pine cone! The tar kept it safe for thousands of years.",mouse:"A tiny mouse jaw! The tar pits are full of little bones, too.",
+   done2:"You found every bone! Now let's build it!",
     tooth:"A shark tooth! Sharks swam here long ago.",clam:"A piece of a giant clam! Some clams here were longer than a bed!",ammo:"An ammonite! It was a bit like a squid that lived in a shell.",
     radar:"Tap the radar. It can find bones.",
     pick:"Hard rock! Tap it with the pick.",
@@ -33,8 +35,9 @@ const DinoDig=(()=>{
     morrison:["#D99A6C","#A8643F","#AE6B47","#7B4733","#8A7A74","#B3A198"],
     gobi:["#E59A5C","#B4652F","#C0713F","#8A4A2C","#9A7360","#C39A82"],
     alberta:["#CBBE9C","#94866A","#9C8F78","#6C6456","#857E74","#B4AC9E"],
-    kansas:["#E6D9B4","#B8A574","#BFAE84","#8C7E60","#A0978A","#CEC6B4"]};
-  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"]};
+    kansas:["#E6D9B4","#B8A574","#BFAE84","#8C7E60","#A0978A","#CEC6B4"],
+    tar:["#A58F69","#6B583F","#66523C","#33281F","#57504A","#837A70"]};
+  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"]};
   let S=null;
   const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};
@@ -118,7 +121,7 @@ const DinoDig=(()=>{
         if(b.cells.length<12)for(let k=0;k<n;k++){const dx=(k%S.gw+.5)*G-b.x,dy=(Math.floor(k/S.gw)+.5)*G-b.y;if(dx*dx+dy*dy<size*size*.1)b.cells.push(k);}}
       return b;});
     // surprises in the gaps
-    const got=S.save.finds,site=FINDS[S.site.id]||FINDS.hell,kinds=["gem",R()<.5||S.site.id==="kansas"?"worm":"poop",site[Math.floor(R()*3)]].filter(k=>got.indexOf(k)<0);
+    const got=S.save.finds,site=FINDS[S.site.id]||FINDS.hell,kinds=["gem",R()<.5||S.dino.kind?"worm":"poop",site[Math.floor(R()*3)]].filter(k=>got.indexOf(k)<0);
     S.items=[];kinds.forEach(kind=>{let best=null,bd=-1;for(let i=0;i<60;i++){const x=36+R()*(p.w-72),y=36+R()*(p.h-72);let d=1e9;S.bones.forEach(b=>{d=Math.min(d,Math.hypot(b.x-x,b.y-y)-size*.42);});S.items.forEach(o=>{d=Math.min(d,Math.hypot(o.x-x,o.y-y)-50);});if(d>bd){bd=d;best={x,y};}}
       const it={kind,x:best.x,y:best.y,share:0,cells:[]};disc(it.x,it.y,20,k=>it.cells.push(k));S.items.push(it);});
     // rocks: mostly over the bones
@@ -166,6 +169,9 @@ const DinoDig=(()=>{
     else if(k==="shell"||k==="ammo"){c.fillStyle="#E4CFA6";c.beginPath();c.arc(0,0,18,0,TAU);c.fill();c.stroke();c.lineWidth=2.2;c.beginPath();for(let i=0;i<=40;i++){const a=i*.36,d=17-i*.4;c[i?"lineTo":"moveTo"](Math.cos(a)*d,Math.sin(a)*d);}c.stroke();}
     else if(k==="tooth"){c.fillStyle="#5E6470";c.beginPath();c.moveTo(-17,-12);c.quadraticCurveTo(0,-20,17,-12);c.lineTo(12,-4);c.quadraticCurveTo(0,-9,-12,-4);c.closePath();c.fill();c.stroke();c.fillStyle="#F2EEE2";c.beginPath();c.moveTo(-12,-5);c.quadraticCurveTo(0,-10,12,-5);c.quadraticCurveTo(7,8,2,19);c.quadraticCurveTo(-8,8,-12,-5);c.closePath();c.fill();c.stroke();}
     else if(k==="clam"){c.fillStyle="#E7D9C0";c.beginPath();c.moveTo(0,17);c.bezierCurveTo(-26,8,-26,-16,0,-17);c.bezierCurveTo(26,-16,26,8,0,17);c.fill();c.stroke();c.lineWidth=1.8;c.beginPath();[-14,-7,0,7,14].forEach(x=>{c.moveTo(0,15);c.quadraticCurveTo(x,2,x,-12+Math.abs(x)*.35);});c.stroke();}
+    else if(k==="beetle"){c.lineWidth=2.4;c.beginPath();[[-8,-1],[0,0],[8,1]].forEach(a=>{c.moveTo(a[0],-8);c.lineTo(a[0]+a[1]*6-1,-19);c.moveTo(a[0],8);c.lineTo(a[0]+a[1]*6-1,19);});c.moveTo(19,-3);c.lineTo(26,-10);c.moveTo(19,3);c.lineTo(26,10);c.stroke();c.fillStyle="#3E2F5E";c.beginPath();c.arc(16,0,7,0,TAU);c.fill();c.stroke();c.fillStyle="#4C7A5A";c.beginPath();c.ellipse(-3,0,17,12,0,0,TAU);c.fill();c.stroke();c.lineWidth=1.8;c.beginPath();c.moveTo(-20,0);c.lineTo(13,0);c.stroke();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.ellipse(-5,-6,8,2.4,-.1,0,TAU);c.fill();}
+    else if(k==="cone"){c.fillStyle="#8A5A36";c.beginPath();c.moveTo(0,-20);c.bezierCurveTo(20,-12,18,14,0,19);c.bezierCurveTo(-18,14,-20,-12,0,-20);c.fill();c.stroke();c.lineWidth=1.8;c.beginPath();[-10,-2,6,13].forEach((y,i)=>{const w=[9,13,13,8][i];for(let j=0;j<3;j++){const x=-w+j*w*2/3;c.moveTo(x,y-3);c.quadraticCurveTo(x+w/3,y+5,x+w*2/3,y-3);}});c.stroke();}
+    else if(k==="mouse"){c.fillStyle="#C9A777";c.beginPath();c.moveTo(-20,-10);c.quadraticCurveTo(-14,-16,-9,-7);c.quadraticCurveTo(2,-3,20,-12);c.quadraticCurveTo(24,-8,17,0);c.quadraticCurveTo(4,12,-12,8);c.quadraticCurveTo(-20,4,-20,-10);c.closePath();c.fill();c.stroke();c.fillStyle="#F2EEE2";c.lineWidth=1.7;[-3,3,9].forEach(x=>{c.beginPath();c.moveTo(x-3,-4);c.lineTo(x-2,-11);c.lineTo(x+2,-12);c.lineTo(x+3,-6);c.closePath();c.fill();c.stroke();});}
     else if(k==="wood"){c.fillStyle="#B4653F";rr(c,-21,-12,42,24,8);c.fill();c.stroke();c.fillStyle="#E8B98A";c.beginPath();c.ellipse(14,0,9,12,0,0,TAU);c.fill();c.stroke();c.lineWidth=1.5;c.beginPath();c.ellipse(14,0,5,7,0,0,TAU);c.moveTo(16,0);c.ellipse(14,0,2,3,0,0,TAU);c.moveTo(-16,-4);c.lineTo(0,-4);c.moveTo(-14,4);c.lineTo(-2,4);c.stroke();}
     else{c.fillStyle="#EFE0C2";c.beginPath();c.moveTo(-17,7);c.quadraticCurveTo(-14,-16,2,-18);c.quadraticCurveTo(17,-12,18,8);c.lineTo(9,2);c.lineTo(3,11);c.lineTo(-5,3);c.closePath();c.fill();c.stroke();c.fillStyle="#B89A6C";[[-6,-5],[4,-9],[9,-3],[0,-1]].forEach(d=>{c.beginPath();c.arc(d[0],d[1],2,0,TAU);c.fill();});}
     c.restore();
@@ -264,7 +270,7 @@ const DinoDig=(()=>{
     S.fx.burst(s.x,s.y,16,{speed:190,size:9,shape:"chip",life:.6,colors:["#fff","#EFE9DC","#DDD3C0"]});S.fx.burst(s.x,s.y,8,{speed:150,size:8,shape:"star",life:.7,color:"#FFE066"});
     retarget(b.x,b.y);if(!S.st0.tut.dig&&S.save.bones.length){S.st0.tut.dig=true;save();}
     if(!left().length)finish(true);else{S.phase="dig";setTool(need(),true);S.idle=0;}}
-  function finish(fresh){S.phase="done";S.doneT=0;if(fresh){sfx("levelup");try{confetti();}catch(e){}K().say(S.dino.kind==="reptile"?LN.done2:LN.done);}
+  function finish(fresh){S.phase="done";S.doneT=0;if(fresh){sfx("levelup");try{confetti();}catch(e){}K().say(S.dino.kind?LN.done2:LN.done);}
     const b=document.createElement("button");b.className="dnd-go";b.innerHTML="Build it!";b.setAttribute("aria-label","Build it");b.onclick=()=>{sfx("pop");Dino.go("lab",{id:S.id});};S.body.appendChild(b);}
 
   // --- the tray ---
@@ -419,7 +425,7 @@ const DinoDig=(()=>{
     S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;S.down=false;S.mx=K().clamp(S.mx,1,S.L.p.w-2);S.my=K().clamp(S.my,1,S.L.p.h-2);place();}});
     K().ptr(cv,{down,move,up});window.addEventListener("keydown",onKey);window.addEventListener("keyup",onKey);
     try{if(typeof DinoSfx!=="undefined"&&DinoSfx.music)DinoSfx.music("dig");}catch(e){}
-    if(!left().length)finish(false);else{setTool(need());K().say(S.dino.kind==="reptile"?LN.start2:LN.start);}
+    if(!left().length)finish(false);else{setTool(need());K().say(S.site.id==="tar"?LN.start3:S.dino.kind?LN.start2:LN.start);}
     return()=>{me.dead=true;me.loop.stop();window.removeEventListener("keydown",onKey);window.removeEventListener("keyup",onKey);try{if(typeof DinoSfx!=="undefined"&&DinoSfx.stop)DinoSfx.stop();}catch(e){}try{VoicePack.stop();}catch(e){}if(S===me)S=null;};
   }
   Dino.screens.dig={title:a=>{const d=K().dino(a.id);return"Dig: "+(d?d.short:"");},mount};

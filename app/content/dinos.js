@@ -5,8 +5,9 @@
     {id:"morrison",name:"Rock Ridge",place:"Colorado, USA",period:"Jurassic",mya:150,dinos:["steg","brachi","allo","diplo"]},
     {id:"gobi",name:"Red Sands",place:"Gobi Desert, Mongolia",period:"Cretaceous",mya:72,dinos:["raptor","proto","theri","ovi"]},
     {id:"alberta",name:"River Bend",place:"Alberta, Canada",period:"Cretaceous",mya:75,dinos:["para","styra","gorgo","strut"]},
-    {id:"kansas",name:"Shell Bay",place:"Kansas, USA",period:"Cretaceous",mya:82,dinos:["tylo","elasmo","arche","ptera"]}],
-  // bones: the word on each bone's tag, in the order he digs them; kind "reptile" = not a dinosaur; swim = lives in the sea; live = had its babies in the sea, no eggs
+    {id:"kansas",name:"Shell Bay",place:"Kansas, USA",period:"Cretaceous",mya:82,dinos:["tylo","elasmo","arche","ptera"]},
+    {id:"tar",name:"Tar Pits",place:"Los Angeles, USA",period:"Ice Age",mya:.02,ago:"20,000 years ago",dinos:["mam","saber","wolf","sloth"]}],
+  // bones: the word on each bone's tag, in the order he digs them; kind "reptile" or "mammal" = not a dinosaur (mammals have their babies alive); swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
     {id:"tri",name:"Triceratops",short:"Triceratops",syl:["try","SAIR","uh","tops"],diet:"plants",power:"charge",bones:["leg","rib","hip","horn","skull"]},
@@ -27,7 +28,11 @@
     {id:"tylo",name:"Tylosaurus",short:"Tylosaurus",syl:["TIE","low","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"ram",bones:["rib","jaw","tail","flipper","skull"]},
     {id:"elasmo",name:"Elasmosaurus",short:"Elasmosaurus",syl:["eh","LAZZ","moe","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"reach",bones:["rib","hip","neck","flipper","skull"]},
     {id:"arche",name:"Archelon",short:"Archelon",syl:["ARK","uh","lon"],kind:"reptile",swim:true,diet:"meat",power:"crunch",bones:["rib","shell","beak","flipper","skull"]},
-    {id:"ptera",name:"Pteranodon",short:"Pteranodon",syl:["tair","AN","oh","don"],kind:"reptile",diet:"meat",power:"glide",bones:["leg","rib","wing","skull","crest"]}],
+    {id:"ptera",name:"Pteranodon",short:"Pteranodon",syl:["tair","AN","oh","don"],kind:"reptile",diet:"meat",power:"glide",bones:["leg","rib","wing","skull","crest"]},
+    {id:"mam",name:"Columbian mammoth",short:"Mammoth",syl:["kuh","LUM","bee","un","MAM","uth"],kind:"mammal",diet:"plants",power:"charge",bones:["leg","rib","hip","tusk","skull"]},
+    {id:"saber",name:"Smilodon",short:"Smilodon",syl:["SMY","luh","don"],kind:"mammal",diet:"meat",power:"leap",bones:["leg","rib","jaw","fang","skull"]},
+    {id:"wolf",name:"Dire wolf",short:"Dire wolf",syl:["DIRE","WOLF"],kind:"mammal",diet:"meat",power:"roar",bones:["leg","rib","tail","jaw","skull"]},
+    {id:"sloth",name:"Harlan's ground sloth",short:"Ground sloth",syl:["HAR","luns","GROUND","SLOTH"],kind:"mammal",diet:"plants",power:"dig",bones:["leg","rib","hip","claw","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -36,7 +41,8 @@
     spike:{p:["s","p","i_e","k"],t:5,look:["spin","smoke"]},foot:{p:["f","oo","t"],t:7,look:["food","fort"]},neck:{p:["n","e","ck"],t:3,look:["nest","net"]},claw:{p:["c","l","aw"],t:8,look:["clap","crow"]},
     arm:{p:["ar","m"],t:6,look:["ram","art"]},beak:{p:["b","ea","k"],t:7,look:["bake","back"]},
     crest:{p:["c","r","e","s","t"],t:4,look:["crust","chest"]},
-    flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]}},
+    flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]},
+    tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
   // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri), or how deep the body is for a swimmer; src = where it was checked
   facts:{
@@ -139,7 +145,27 @@
       tell:"When Pteranodon opened its wings, they were as wide as three beds in a row, end to end!",
       more:["Pteranodon was not a dinosaur. It was a flying reptile called a pterosaur.","Its name means wings and no teeth. It had a long beak, a bit like a pelican's.","On the ground, pterosaurs folded up their wings and walked on all fours. Their footprints show us that!"],
       alive:"Your Pteranodon is alive! Open those wings and fly!",lengthM:2.6,heightM:1.8,weightKg:50,mya:85,where:"the USA",name_means:"wing without teeth",food:["fish"],
-      src:["https://en.wikipedia.org/wiki/Pteranodon","https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html","https://www.britannica.com/animal/Pteranodon"]}},
+      src:["https://en.wikipedia.org/wiki/Pteranodon","https://www.nhm.ac.uk/discover/the-truth-about-pterosaurs.html","https://www.britannica.com/animal/Pteranodon"]},
+    mam:{read:"It had a long trunk and two long, bent tusks.",
+      tell:"A Columbian mammoth was so tall that you would have to go upstairs to pat its head!",
+      more:["Its big, flat teeth had ridges, just right for grinding up grass all day.","It did not have much fur. Its cousin, the woolly mammoth, lived where it was colder.","Scientists found one mammoth here with almost all of its bones. They named it Zed!"],
+      alive:"Your mammoth is alive! Listen to it trumpet!",lengthM:5.6,heightM:4,weightKg:10000,mya:.02,where:"North America",name_means:"mammoth named after Columbus",food:["leaf","bush","stem"],
+      src:["https://en.wikipedia.org/wiki/Columbian_mammoth","https://www.nps.gov/articles/000/columbian-mammoth.htm","https://www.nps.gov/whsa/learn/nature/mammoth.htm"]},
+    saber:{read:"It was a big, strong cat with two long fangs.",
+      tell:"Smilodon was a saber-toothed cat. Its two fangs were about as long as a new pencil!",
+      more:["It could open its mouth almost twice as wide as a lion can!","It hid, jumped out, and held its dinner down with its strong front legs.","Smilodon is the state fossil of California. More than two thousand were found in the tar!"],
+      alive:"Your Smilodon is alive! Look at those fangs!",lengthM:2.1,heightM:1,weightKg:220,mya:.02,where:"North and South America",name_means:"knife tooth",food:["meat"],
+      src:["https://en.wikipedia.org/wiki/Smilodon","https://tarpits.org/stories/here-kitty-kitty"]},
+    wolf:{read:"It was a big, strong wolf with a hard bite.",
+      tell:"Dire wolves were real! More than four thousand of them were found here in the sticky tar.",
+      more:["They looked a lot like gray wolves, but the two were only distant cousins.","A dire wolf stood about as tall as a kitchen counter.","When an animal got stuck in the tar, hungry wolves came to eat it. Then they got stuck too!"],
+      alive:"Your dire wolf is alive! Can you howl with it?",lengthM:1.5,heightM:.97,weightKg:68,mya:.02,where:"North and South America",name_means:"terrible wolf",food:["meat","bone"],
+      src:["https://www.nps.gov/articles/000/dire-wolf.htm","https://news.liverpool.ac.uk/2021/01/13/","https://en.wikipedia.org/wiki/La_Brea_Tar_Pits"]},
+    sloth:{read:"It had thick fur and bits of bone in its skin.",
+      tell:"This giant sloth was as heavy as a small car, and it could stand up on its back legs!",
+      more:["Sloths today are small and live in trees. This one was much too big to climb!","It used its long claws to dig, to grab plants, and to keep safe.","Its back feet turned in when it walked. Its footprints were found in New Mexico!"],
+      alive:"Your ground sloth is alive! Look at those long claws!",lengthM:3,heightM:1.7,weightKg:1200,mya:.02,where:"North America",name_means:"named after a scientist, Richard Harlan",food:["bush","leaf","flower"],
+      src:["https://www.nps.gov/whsa/learn/nature/ground-sloth.htm","https://www.santacruzmuseum.org/harlans-ground-sloth-an-ice-age-giant/","https://nhm.org/stories/walking-giant-sloths"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -196,7 +222,15 @@
     {id:"wronghead",say:"A scientist once put the head of Elasmosaurus on its tail.",ok:true,why:"It's true! The neck was so long that he thought it was the tail.",dino:"elasmo",src:"https://www.nhm.ac.uk/discover/what-is-a-plesiosaur.html"},
     {id:"turtlecar",say:"There was once a turtle as long as a car.",ok:true,why:"Yes! It was called Archelon, and it swam in the sea with giant flippers.",dino:"arche",src:"https://www.nhm.ac.uk/discover/giant-prehistoric-turtles.html"},
     {id:"pteeth",say:"Pteranodon had a mouth full of sharp teeth.",ok:false,why:"It had no teeth at all! It had a long, thin beak.",dino:"ptera",src:"https://en.wikipedia.org/wiki/Pteranodon"},
-    {id:"seaeggs",say:"Mosasaurs crawled up the beach to lay eggs.",ok:false,why:"They did not lay eggs on land. Their babies were born right in the sea!",dino:"tylo",src:"https://insider.si.edu/2015/05/fossil-proves-prehistoric-reptile-gave-birth-in-open-ocean/"}],
+    {id:"seaeggs",say:"Mosasaurs crawled up the beach to lay eggs.",ok:false,why:"They did not lay eggs on land. Their babies were born right in the sea!",dino:"tylo",src:"https://insider.si.edu/2015/05/fossil-proves-prehistoric-reptile-gave-birth-in-open-ocean/"},
+    {id:"mamdino",say:"A mammoth was a kind of dinosaur.",ok:false,why:"It was a mammal, like an elephant. The big dinosaurs were gone long before the first mammoth!",dino:"mam",src:"https://en.wikipedia.org/wiki/Columbian_mammoth"},
+    {id:"mamhunt",say:"People once hunted mammoths.",ok:true,why:"Yes! People lived in the Ice Age too. But no person ever saw a living T. rex!",dino:"mam",src:"https://www.nps.gov/whsa/learn/nature/mammoth.htm"},
+    {id:"tuskteeth",say:"Tusks are very long teeth.",ok:true,why:"Yes! A mammoth's tusks were two teeth that grew and grew.",dino:"mam",src:"https://en.wikipedia.org/wiki/Tusk"},
+    {id:"tiger",say:"Smilodon was a kind of tiger.",ok:false,why:"It was a cat, but not a tiger. Its part of the cat family is all gone now.",dino:"saber",src:"https://en.wikipedia.org/wiki/Smilodon"},
+    {id:"madeup",say:"Dire wolves are only in made up stories.",ok:false,why:"They were real! Thousands of them were found in the tar pits.",dino:"wolf",src:"https://www.nps.gov/articles/000/dire-wolf.htm"},
+    {id:"tarcity",say:"You can see real tar pits in the middle of a big city.",ok:true,why:"Yes! They are in Los Angeles, and scientists still dig up fossils there.",dino:null,src:"https://en.wikipedia.org/wiki/La_Brea_Tar_Pits"},
+    {id:"slothtree",say:"Giant ground sloths slept up in the trees.",ok:false,why:"They were as heavy as a car! They lived on the ground.",dino:"sloth",src:"https://www.nps.gov/whsa/learn/nature/ground-sloth.htm"},
+    {id:"brownbones",say:"Bones from the tar pits are dark brown.",ok:true,why:"Yes! The tar soaked into the bones and turned them brown.",dino:null,src:"https://en.wikipedia.org/wiki/La_Brea_Tar_Pits"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -206,5 +240,6 @@
     tell_morrison:"These Colorado rocks are one hundred and fifty million years old. The first Stegosaurus came from here!",
     tell_gobi:"The Gobi Desert is a real place in Mongolia. Dinosaur nests with eggs were found in its red cliffs!",
     tell_alberta:"This is a real park in Canada, called Dinosaur Provincial Park. So many dinosaurs were found here!",
-    tell_kansas:"Long ago, a warm sea covered Kansas! These white cliffs are full of sea fossils."}
+    tell_kansas:"Long ago, a warm sea covered Kansas! These white cliffs are full of sea fossils.",
+    tell_tar:"This is a real place in Los Angeles, California. Animals got stuck here in sticky tar during the Ice Age!"}
 };
