@@ -14,6 +14,7 @@ UNVOICED=re.compile(r"^(s|f|p(?!s)|t(?!h)|c|k(?!n)|q)")
 SAY={"Pachycephalosaurus":"Pakkysefalosaurus","Therizinosaurus":"Therry-zeenosaurus","Protoceratops":"Protosairatops","Ankylosaurus":"An-kylosaurus",
   "Oviraptor":"Ohvi-raptor","Diplodocus":"Dih-plodocus","Gobi":"Goby",
   "Parasaurolophus":"Parra-sore-ollofus","Styracosaurus":"Sty-rackosaurus","Struthiomimus":"Strootheeo-meemus","Archelon":"Arkalon","Smilodon":"Smyla-don",
+  "Dunkleosteus":"Dunkle-osteeus","Titanichthys":"Tie-tan-ick-theez","Cladoselache":"Klado-sellakee","Ctenacanthus":"Teena-canthus",
   "Dimetrodon":"Dye-metroh-don","Eryops":"Airy-ops","Cotylorhynchus":"Kotty-low-rinkus"}
 def spoken(t):
     for k in SAY:t=re.sub(r"\b"+k,SAY[k],t)

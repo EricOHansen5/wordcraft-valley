@@ -11,7 +11,7 @@ const {launch,check,waitFor,merge}=require("./lib");
     await p.waitForTimeout(500);if(shots)await p.screenshot({path:shots+"/map-"+tag+".png"});
     t.ok(await E(()=>Dino.siteOpen(0)&&!Dino.siteOpen(1)&&!Dino.siteOpen(2)&&!Dino.siteOpen(3)),tag+": only the first site is open at the start");
     // tap the first site's land, then the third (locked)
-    const box=await p.locator("#ovDino canvas").boundingBox(),at=vp.width>vp.height?[[.18,.62],[.605,.62]]:[[.29,.71],[.3,.35]];
+    const box=await p.locator("#ovDino canvas").boundingBox(),at=vp.width>vp.height?[[.17,.65],[.5,.65]]:[[.28,.735],[.28,.45]];
     await p.mouse.click(box.x+at[1][0]*box.width,box.y+at[1][1]*box.height);
     t.ok(await E(()=>!document.querySelector(".dncards")),tag+": a locked site opens no digs");
     await p.mouse.click(box.x+at[0][0]*box.width,box.y+at[0][1]*box.height);
@@ -25,6 +25,17 @@ const {launch,check,waitFor,merge}=require("./lib");
     await E(()=>{["trex","tri"].forEach(id=>{const x=DinoS().dinos[id];x.bones=DinoKit.dino(id).bones.slice();x.built=true;});Dino.go("map");});
     t.ok(await E(()=>Dino.siteOpen(1)&&!Dino.siteOpen(2)),tag+": two built dinosaurs open the second site");
     await p.waitForTimeout(400);if(shots)await p.screenshot({path:shots+"/map2-"+tag+".png"});
+    // two pages, an arrow between them
+    const turn=q=>p.click(".dnturn."+q),n=()=>E(()=>DinoMap._S().page());
+    t.ok(await n()===0&&await p.locator(".dnturn.r").isVisible()&&!await p.locator(".dnturn.l").isVisible(),tag+": the map starts on its first page, with one arrow");
+    await turn("r");await p.waitForTimeout(600);t.ok(await n()===1&&await p.locator(".dnturn.l").isVisible()&&!await p.locator(".dnturn.r").isVisible(),tag+": the arrow turns to the second page");
+    t.ok(await E(()=>document.querySelector(".dnturn.l").classList.contains("now")),tag+": and the way back to his next dig glows");if(shots)await p.screenshot({path:shots+"/page2-"+tag+".png"});
+    const far=await E(()=>DinoMap._S().at(7)),bx=await p.locator("#ovDino canvas").boundingBox();await p.mouse.click(bx.x+far[0],bx.y+far[1]);t.ok(await E(()=>!document.querySelector(".dncards")),tag+": a site there is locked too");
+    await turn("l");await p.waitForTimeout(600);t.ok(await n()===0,tag+": and back");
+    t.ok(await E(()=>{const r=RADS();return r;function RADS(){const S=DinoMap._S(),f=document.querySelector(".dnmapfoot button").getBoundingClientRect(),a=[...document.querySelectorAll(".dnturn")].filter(x=>x.style.display!=="none").map(x=>x.getBoundingClientRect());return a.every(b=>b.width>=56&&b.right<=innerWidth&&b.top>=0&&b.bottom<f.top)&&[0,1,2,3,4].every(i=>S.at(i)[1]<f.top-60);}}),tag+": the arrow and the sites are clear of the buttons");
+    await E(()=>{["steg","brachi","raptor","proto","para","styra","tylo","elasmo"].forEach(id=>{const x=DinoS().dinos[id];x.bones=DinoKit.dino(id).bones.slice();x.built=true;});["tri","trex","anky","pachy","allo","diplo","theri","ovi","gorgo","strut","arche","ptera"].forEach(id=>{DinoS().dinos[id].built=true;});Dino.go("map");});
+    t.ok(await n()===1&&await E(()=>DinoMap.next()==="mam"),tag+": when his next dig is on the second page, the map opens there");
+    await E(()=>DinoMap._S().site(0));t.ok(await n()===0&&await E(()=>!!document.querySelector(".dncard[data-d=trex]")),tag+": opening a site turns to its page");await p.click(".dncards [data-x]");
     await p.click("#dnBack");t.ok(await waitFor(p,()=>Modes.top()==="home"),tag+": back from the map is Home");
     t.ok(await E(()=>!document.querySelector("#ovDino canvas")&&!!state.home.seen.dino),tag+": nothing is left drawing, and the tile is not NEW any more");
     t.ok(!errs.length,tag+": no page errors "+errs.slice(0,3).join(" | "));await close();
@@ -32,6 +43,6 @@ const {launch,check,waitFor,merge}=require("./lib");
   // a save from before Dino Island, and a damaged one, both open
   for(const d of [undefined,null,{dinos:{trex:null},tut:3}]){
     const {errs,close,E}=await launch({seed:{dino:d},settle:0});
-    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===28&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
+    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===32&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
     await close();}
   t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});
