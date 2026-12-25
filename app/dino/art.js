@@ -17,7 +17,8 @@ const DinoArt=(()=>{
     {name:"Sun",main:"#E9BC45",belly:"#FFF4CC",dark:"#AC7F20",accent:"#3F8FA8"},
     {name:"Stone",main:"#9A8B78",belly:"#EDE2CC",dark:"#625545",accent:"#D9793A"},
     {name:"Bark",main:"#A8744A",belly:"#F0DDBB",dark:"#6B4527",accent:"#E0A24A"},
-    {name:"Snow",main:"#BFD0DA",belly:"#F7FBFC",dark:"#71899A",accent:"#5B9BD6"}];
+    {name:"Snow",main:"#BFD0DA",belly:"#F7FBFC",dark:"#71899A",accent:"#5B9BD6"},
+    {name:"Raven",main:"#4B5D75",belly:"#A9BCCB",dark:"#26334A",accent:"#5FA6C4"}];
   const PATTERNS=["plain","stripes","spots","bands"];
   const mix=(a,b,k)=>{const f=(s,i)=>parseInt(s.substr(1+i*2,2),16);let o="#";for(let i=0;i<3;i++)o+=("0"+Math.round(f(a,i)+(f(b,i)-f(a,i))*k).toString(16)).slice(-2);return o;};
 
@@ -76,6 +77,23 @@ const DinoArt=(()=>{
       hind:{j:[4,88],a:46,b:42,m:20,ma:1.85,r:[25,13,9,8.5],fx:4,f:27,k:"claw"},arm:{j:[56,130],a:34,b:32,r:[11,8,5.6],a0:-1.75,b0:-.35,n:3,c:44},st:.5,
       h:{up:[[-8,1],[-4,11],[6,15],[16,13],[26,8],[35,4],[39,-2],[37,-7,1],[25,-7],[12,-3],[0,-10],[-8,-8]],jaw:[[-3,-4],[10,-6],[24,-4],[35,-6],[32,-11],[18,-13],[4,-13],[-5,-9]],jp:[1,-6],
         z:1.3,lip:[7,9],eye:[13,5,6.2],nos:[32,2],beak:[[29,7],[36,3],[39,-3],[37,-8,1],[31,-5]],holes:[[25,2,3.4,2.4]]}},
+    // the feathered ones of China: micro has a wing on each arm and each leg (plume), sino a ringed tail and a mask, psit quills on its tail
+    micro:{paint:{c:10,p:0},hip:[0,56,14],tail:[[-20,59,8.6],[-50,63,4.6],[-84,67,3.2],[-116,72,2.2]],fwd:[[18,59,15],[33,67,12.4],[41,81,9],[47,94,8.6]],nk:3,ha:0,feather:1,wing:1.45,frond:"vane",
+      hind:{j:[0,50],a:27,b:28,m:21,ma:2.0,r:[12.5,6.8,3.9,3.7],fx:3,f:16,k:"claw",sickle:1,plume:34},arm:{j:[33,60],a:18,b:19,r:[5.2,4.2,3],a0:-2.0,b0:-.1,n:3,c:7},st:.85,
+      h:{up:[[-9,2],[-5,13],[5,18],[15,16],[25,9],[34,5],[39,0],[38,-5,1],[27,-5],[14,-2],[3,-9],[-8,-8]],jaw:[[-3,-4],[10,-5],[22,-3],[36,-4],[34,-9],[22,-11],[7,-12],[-5,-9]],jp:[1,-5],
+        lip:[7,9],eye:[12,7,6.4],nos:[34,2],teeth:[20,36,-5,6,2.4],holes:[[24,3,4,2.8]]}},
+    sino:{paint:{c:1,p:0},hip:[0,54,15],tail:[[-24,57,10.4],[-56,62,7.4],[-94,66,5.6],[-134,66,4.4],[-172,61,3]],fwd:[[18,57,16.4],[34,65,13.4],[44,79,9],[51,92,8.6]],nk:3,ha:0,feather:1,rings:1,
+      hind:{j:[0,48],a:27,b:28,m:21,ma:2.0,r:[13,7,4,3.8],fx:3,f:16,k:"claw"},arm:{j:[36,60],a:11,b:10,r:[5,4,3],a0:-1.8,b0:-.3,n:2,c:8},st:.85,
+      h:{up:[[-9,2],[-4,12],[6,16],[16,14],[27,8],[36,5],[41,0],[40,-5,1],[28,-5],[15,-2],[4,-9],[-8,-8]],jaw:[[-3,-4],[10,-5],[22,-3],[38,-4],[36,-9],[23,-11],[7,-12],[-5,-9]],jp:[1,-5],mask:1,
+        lip:[7,9],eye:[12,6,5.8],nos:[36,2],teeth:[20,38,-5,6,2.4],holes:[[25,2,4,2.8]]}},
+    yuty:{paint:{c:9,p:0},hip:[0,100,30],tail:[[-34,104,22],[-70,109,14.5],[-108,113,9],[-146,114,4]],fwd:[[32,101,32],[62,108,27],[83,127,21],[95,144,21]],nk:3,ha:.02,feather:2.2,
+      hind:{j:[0,90],a:49,b:45,m:30,ma:2.0,r:[23,13,7.6,7.2],fx:4,f:28,k:"claw"},arm:{j:[68,98],a:22,b:20,r:[8,6,4.4],a0:-1.8,b0:-.4,n:3,c:9},st:.66,
+      h:{up:[[-14,8],[-6,21],[10,27],[22,25],[34,22],[50,21],[63,14],[68,4],[66,-6,1],[50,-7],[34,-9],[17,-5],[2,-15],[-12,-14]],jaw:[[-4,-6],[14,-6],[34,-5],[50,-3],[62,-4],[62,-11],[48,-18],[26,-21],[4,-21],[-8,-16]],jp:[4,-8],
+        crest:[[26,18],[31,29],[40,27],[48,32],[57,25],[62,15],[44,14]],lip:[8,11],eye:[20,14,6.4],nos:[60,7],brow:1,teeth:[30,64,-6,7,6],holes:[[42,8,7,6],[4,9,4,6]]}},
+    psit:{paint:{c:8,p:2},hip:[0,60,22],tail:[[-26,60,14.5],[-56,56,9],[-88,51,5.4],[-118,48,2.6]],fwd:[[22,65,24],[42,75,19.5],[56,88,13.5],[64,100,12.6]],nk:3,ha:-.04,quill:1,
+      hind:{j:[-1,53],a:29,b:28,m:17,ma:1.95,r:[17,9.5,6.4,6],fx:3,f:18,k:"claw"},arm:{j:[42,64],a:17,b:16,r:[7,5.4,4.2],a0:-1.8,b0:-.6,n:3,c:5},st:.72,
+      h:{up:[[-11,2],[-7,20],[6,29],[19,28],[30,21],[37,10],[38,-4],[34,-14,1],[27,-9],[16,-7],[4,-13],[-9,-10]],jaw:[[-3,-8],[10,-9],[24,-10],[31,-15],[25,-21],[10,-21],[-5,-14]],jp:[2,-9],
+        lip:[7,9],eye:[15,12,6.6],nos:[31,11],beak:[[27,23],[34,14],[38,2],[37,-6],[34,-14,1],[27,-8]],horns:[[[-1,2],[7,-8],[-13,-14],0]],holes:[[25,8,3,3.6]]}},
     para:{paint:{c:2,p:3},hip:[0,106,33],tail:[[-34,108,26],[-72,106,17.5],[-112,102,10.5],[-154,99,4]],fwd:[[32,103,35],[62,95,28],[84,103,18.5],[99,121,14],[108,138,12.5]],nk:3,ha:-.12,quad:1,
       hind:{j:[-2,92],a:48,b:43,m:22,ma:1.85,r:[25,13.5,9,9.5],fx:0,f:21,k:"pad"},fore:{j:[64,82],a:33,b:31,m:13,ma:1.7,r:[11.5,7.5,5.4,6],fx:3,f:12,k:"pad"},st:.62,
       h:{up:[[-9,3],[-5,13],[5,19],[16,18],[28,12],[40,8],[53,7],[62,3],[63,-6,1],[50,-5],[32,-6],[15,-4],[2,-11],[-8,-9]],jaw:[[-3,-5],[12,-7],[30,-6],[48,-6],[59,-8],[55,-14],[38,-14],[20,-15],[4,-15],[-6,-10]],jp:[2,-7],
@@ -168,7 +186,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};
@@ -203,6 +221,8 @@ const DinoArt=(()=>{
       else if(w==="swing"){P.tail=.5*e+.12;P.amp=.2;P.tf=9;P.head=.1;P.pitch=.02*e;P.jaw=.12;}
       else if(w==="reach"){P.pitch=.07;P.neck=.13+.03*sin(t*3);P.head=.32;P.jaw=.15+.12*sin(t*8);P.tail=-.1;}
       else if(w==="leap"){P.tuck=1.5;P.pitch=.2;P.arm=1.2;P.jaw=.35;P.tail=.12;P.head=-.1;}
+      else if(w==="glide"){P.tuck=.7;P.pitch=.08;P.arm=.95+.14*sin(t*9);P.tail=.05;P.jaw=.16;P.head=-.05;}
+      else if(w==="crunch"){P.pitch=-.1;P.neck=-.12;P.head=-.1+.1*sin(t*15);P.jaw=.3+.26*sin(t*15);P.tail=.1;}
       else if(w==="dig"){P.neck=-.22;P.head=-.1;P.fore=1;P.pitch=-.05;P.tail=.2;P.amp=.12;P.tf=10;P.ph=t*3.2;}
       else if(w==="slash"){P.arm=1.1+.75*sin(t*7);P.pitch=.06;P.neck=.08;P.jaw=.22;P.head=.05;}
       else{go(2.8,1.15,.4);P.pitch=-.2;P.neck=-.35;P.head=.42;P.tail=.16;P.amp=.08;P.tf=12;P.arm=.5;P.bob=3*sin(P.ph*4*PI);}}
@@ -331,6 +351,7 @@ const DinoArt=(()=>{
     if(g.tip){both(c,blob(skinOf(g)),far?mix(C.accent,INK,.28):C.accent,lw*2);if(!flat){c.strokeStyle=C.accent2;c.lineWidth=lw*1.1;if(g.open)[.35,.68].forEach(k=>c.stroke(line([[g.ank[0]+(g.tip[0]-g.ank[0])*k,g.ank[1]+(g.tip[1]-g.ank[1])*k],[g.root[0]+(g.hip[0]-g.root[0])*(1-k),g.root[1]+(g.hip[1]-g.root[1])*(1-k)]])));}
       if(g.open){const T=tube([[g.hip[0],g.hip[1],7],[g.knee[0],g.knee[1],5.4],[g.ank[0],g.ank[1],4.6],[g.tip[0],g.tip[1],1.6]],4);both(c,poly(T.all()),far?C.far:C.main,lw*2);return;}
       const F=tube([[g.ank[0],g.ank[1],4.4],[(g.ank[0]+g.tip[0])/2+3,(g.ank[1]+g.tip[1])/2+2,3.4],[g.tip[0],g.tip[1],1.3]],4);both(c,poly(F.all()),far?C.far:C.main,lw*2);}
+    if(g.L.plume)for(let i=0;i<7;i++){const k=i/6,p=k<.5?[g.ank[0]+(g.foot[0]-g.ank[0])*(.7-k*1.4),g.ank[1]+(g.foot[1]-g.ank[1])*(.7-k*1.4)]:[g.ank[0]+(g.knee[0]-g.ank[0])*(k-.5)*1.5,g.ank[1]+(g.knee[1]-g.ank[1])*(k-.5)*1.5];both(c,blob(leaf(p[0],p[1],PI+.42-k*.5,g.L.plume*(1-k*.3),4.6)),i%2?(far?C.far:C.main):far?mix(C.accent,INK,.25):C.accent,lw*1.4);}
     const T=legTube(g),F=footPts(g),body=poly(T.all()),ft=blob(F.o),col=far?C.far:C.main,L=g.L,r=L.r[3],f=L.f;
     if(far)inkOf(c,body,lw*2);else{inkOf(c,line(T.top.slice(5)),lw*2);inkOf(c,line(T.bot.slice(5)),lw*2);}
     inkOf(c,ft,lw*2);if(!far)fillOf(c,oval(g.hip[0],g.hip[1],L.r[0],L.r[0]),col);fillOf(c,body,col);fillOf(c,ft,col);
@@ -343,7 +364,7 @@ const DinoArt=(()=>{
   const clawOf=(a,i)=>{const A=a.A,an=a.b-.75+i*.34;return A.c>20?spikeAt(a.wr[0]+cos(an+1.2)*(i-1)*3,a.wr[1]+sin(an+1.2)*(i-1)*3,an,A.c,4.6,-5):null;};
   function paintArm(c,a,C,lw,far,s){
     const A=a.A,T=tube([[a.j[0],a.j[1],A.r[0]],[a.el[0],a.el[1],A.r[1]],[a.wr[0],a.wr[1],A.r[2]]],4),col=far?C.far:C.main;
-    if(s.wing)for(let i=0;i<6;i++){const k=i/5,x=a.wr[0]+(a.el[0]-a.wr[0])*k,y=a.wr[1]+(a.el[1]-a.wr[1])*k;both(c,blob(leaf(x,y,a.fold?PI+.1-k*.25:a.b-1.15-k*.95,A.b*(1.75-k*.55),A.b*.2)),i%2?col:(far?mix(C.accent,INK,.25):C.accent),lw*1.4);}
+    if(s.wing)for(let i=0;i<6;i++){const k=i/5,x=a.wr[0]+(a.el[0]-a.wr[0])*k,y=a.wr[1]+(a.el[1]-a.wr[1])*k;both(c,blob(leaf(x,y,a.fold?PI+.1-k*.25:a.b-1.15-k*.95,A.b*(1.75-k*.55)*s.wing,A.b*.2*s.wing)),i%2?col:(far?mix(C.accent,INK,.25):C.accent),lw*1.4);}
     for(let i=0;i<A.n;i++){const an=a.b-.55+i*.5;both(c,blob(clawOf(a,i)||spikeAt(a.wr[0]+cos(an)*A.r[2]*.4,a.wr[1]+sin(an)*A.r[2]*.4,an,A.c+A.r[2]*.6,A.r[2]*.72,-1)),far?CREAM2:CREAM,lw*1.6);}
     const p=poly(T.all()),h=oval(a.wr[0],a.wr[1],A.r[2]*.95,A.r[2]*.95);
     if(!far)fillOf(c,oval(a.j[0],a.j[1],A.r[0]*1.05,A.r[0]*1.05),col);
@@ -366,20 +387,21 @@ const DinoArt=(()=>{
     if(s.plates){PLATES.forEach(p=>both(c,blob(plateAt(T,p,1)),C.accent2,lw*2));PLATES.forEach(p=>{const q=plateAt(T,p,0);both(c,blob(q),C.accent,lw*2);
       if(!flat&&p[1]>14){c.strokeStyle=C.accent2;c.lineWidth=lw;const b=[(q[0][0]+q[6][0])/2,(q[0][1]+q[6][1])/2],t=q[3],g=k=>[b[0]+(t[0]-b[0])*k,b[1]+(t[1]-b[1])*k];c.stroke(line([g(.35),g(.8)]));}});}
     if(s.sail){const q=sailAt(T,s,hip);both(c,poly(q.all),C.accent,lw*2);if(!flat){const N=q.top.length,m=(i,k)=>[q.base[i][0]+(q.top[i][0]-q.base[i][0])*k,q.base[i][1]+(q.top[i][1]-q.base[i][1])*k];fillOf(c,poly(q.top.map((p,i)=>m(i,.62)).concat(q.base.slice().reverse())),mix(C.accent,C.main,.45));c.strokeStyle=C.accent2;c.lineWidth=lw*1.4;for(let i=1;i<N-1;i+=2)c.stroke(line([m(i,.1),m(i,.5),m(i,.95)]));}}
-    if(s.frond){const e=T.mid[0],an=Math.atan2(-e[3],e[4])+PI,k=s.frond,N=k==="tuft"?4:7;
-      for(let i=0;i<N;i++){const u=i/(N-1),lg=k==="long",q=lg?T.mid[Math.round(u*7)]:e,A2=lg?an+(i?(i%2?1:-1)*(.2+u*.12):0):an+(u-.5)*(k==="fan"?1.5:.9),len=lg?31-u*5:k==="fan"?38-Math.abs(u-.5)*12:24;
-        both(c,blob(leaf(q[0],q[1],A2,len,k==="fan"?7:4.8)),i%2?C.main:C.accent,lw*2);}}
+    if(s.frond){const e=T.mid[0],an=Math.atan2(-e[3],e[4])+PI,k=s.frond,N=k==="tuft"?4:k==="vane"?9:7;
+      for(let i=0;i<N;i++){const u=i/(N-1),vn=k==="vane",lg=k==="long"||vn,q=lg?T.mid[Math.round(u*7)]:e,A2=lg?an+(i?(i%2?1:-1)*(.2+u*.12):0):an+(u-.5)*(k==="fan"?1.5:.9),len=vn?40-u*14:lg?31-u*5:k==="fan"?38-Math.abs(u-.5)*12:24;
+        both(c,blob(leaf(q[0],q[1],A2,len,k==="fan"||vn?7:4.8)),i%2?C.main:C.accent,lw*2);}}
+    if(s.quill)quillsAt(T,hip).forEach(q=>{c.strokeStyle=flat||INK;c.lineWidth=lw*3.1;c.stroke(line(q));if(!flat){c.strokeStyle=C.accent;c.lineWidth=lw*1.3;c.stroke(line(q));}});
     if(s.armour)scutes(T).forEach(p=>both(c,blob(p),C.accent2,lw*2));if(s.fluke)both(c,blob(flukeAt(T,s)),C.main,lw*2);
     if(s.dor)s.dor.forEach(d=>{const q=dorAt(T,hip,d);both(c,blob(q.fin),C.main,lw*2);if(!flat){c.strokeStyle=C.mark;c.lineWidth=lw;[.12,-.08,-.26].forEach(k=>c.stroke(line([q.f(d[2]*k,d[1]*.2),q.f(d[2]*(k-.2),d[1]*.62)])));}if(q.spine)both(c,blob(q.spine),CREAM,lw*1.8);});
     if(s.club){both(c,blob(clubAt(T)),C.accent2,lw*2);if(!flat){const p=T.mid[0];fillOf(c,oval(p[0]-9,p[1]+9,7,3.4,.2),"rgba(255,255,255,.22)");c.strokeStyle=INK;c.lineWidth=lw;c.stroke(line([[p[0]-20,p[1]+7],[p[0]-15,p[1]],[p[0]-20,p[1]-7]]));}}
     // one silhouette: ink it all, then fill it all
-    const tufts=s.feather||s.fur?tuftPath(T,hip,n,s.fur):null,head=blob(m(H.up)),jaw=blob(mj(H.jaw));
+    const tufts=s.feather||s.fur?tuftPath(T,hip,n,s.fur,s.feather):null,head=blob(m(H.up)),jaw=blob(mj(H.jaw));
     if(H.tusk){const f=headTube(R,H.tusk.map(p=>[p[0]+7,p[1]+3,p[2]]));both(c,poly(f.all()),CREAM2,lw*2);}
     if(H.ears)both(c,blob(roundEar(H,p=>at([p[0]+9,p[1]+1]))),C.far,lw*2);if(H.fangs)both(c,blob(hornAt(at,H.fangs.slice(0,3).map(p=>[p[0]+5,p[1]+1]).concat(H.fangs[3]))),CREAM2,lw*1.6);
     if(!H.frill){if(H.crest)both(c,blob(m(H.crest)),C.accent,lw*2);if(H.knobs)H.knobs.slice(0,2).forEach(k=>{const w=at(k);both(c,oval(w[0],w[1],k[2],k[2]),CREAM,lw*2);});inkOf(c,head,lw*2);inkOf(c,jaw,lw*2);}if(tufts)inkOf(c,tufts,lw*2);inkOf(c,body,lw*2);if(tufts)fillOf(c,tufts,C.main);fillOf(c,body,C.main);
     if(!flat){
       fillOf(c,poly(strip(T,2,n,-1,-.34)),C.belly);
-      pattern(c,T,C,pat,n);
+      pattern(c,T,C,pat,n);if(s.rings)for(let i=1;i<hip-6;i+=4)fillOf(c,poly([off(T,i,1),off(T,i+1,1),off(T,i+2,1),off(T,i+2,0),off(T,i+2,-1),off(T,i+1,-1),off(T,i,-1),off(T,i,0)]),C.belly);
       fillOf(c,poly(strip(T,hip-6,n-(s.nk<s.fwd.length-2?6:2),-1,-.7,5)),C.shade);
       fillOf(c,poly(strip(T,Math.max(1,hip-10),n-3,.84,.56,6)),C.hi);
       if(s.armour)armour(c,T,C,lw,hip,n);
@@ -398,6 +420,7 @@ const DinoArt=(()=>{
     if(H.blades){both(c,blob(m(H.blades.up)),CREAM,lw*1.7);inkOf(c,line(m(H.up.slice(4,6).concat([H.up[6]]))),lw*2);fillOf(c,blob(m(H.up.slice(0,H.up.length))),C.mail);}
     if(H.seams&&!flat){c.strokeStyle=C.dark;c.lineWidth=lw*1.3;H.seams.forEach(q=>c.stroke(line(m(q))));}
     if(!flat){
+      if(H.mask)fillOf(c,blob(m([[-1,8],[8,14],[20,11],[33,3],[20,0],[8,1]])),C.dark);
       if(H.dome){fillOf(c,blob(m(H.dome)),C.accent);c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=lw*1.6;c.stroke(line(m([[3,28],[11,30],[18,27]])));}
       if(H.knobs)H.knobs.slice(2).forEach(k=>{const w=at(k);both(c,oval(w[0],w[1],k[2]*.8,k[2]*.8),CREAM,lw*1.4);});if(H.beak)fillOf(c,blob(m(H.beak)),mix(CREAM,C.accent2,.35));
       if(H.teeth)teeth(c,H,at,lw,1);
@@ -416,7 +439,9 @@ const DinoArt=(()=>{
     if(s.thag)thagAt(T,0).forEach(p=>both(c,blob(p),CREAM,lw*2));
     if(R.fn)paintLeg(c,R.fn,C,lw,0);paintLeg(c,R.hn,C,lw,0);if(R.an)paintArm(c,R.an,C,lw,0,s);
   }
-  function tuftPath(T,hip,n,fur){const c=new Path2D();for(let i=fur?2:3;i<n-1;i+=2){const p=T.mid[i],z0=clamp(p[2]*.4,3.4,10)*(fur||1),tx=-p[4],ty=p[3];
+  // quills: long thin bristles that stand on the tail
+  const quillsAt=(T,hip)=>{const o=[];for(let i=2;i<hip-5;i+=1){const a=off(T,i,.7),p=T.mid[i],an=Math.atan2(p[4],p[3])+.5+(i%3)*.16,L=31+(i%4)*4;o.push([a,[a[0]+cos(an-.1)*L*.5,a[1]+sin(an-.1)*L*.5],[a[0]+cos(an+.16)*L,a[1]+sin(an+.16)*L]]);}return o;};
+  function tuftPath(T,hip,n,fur,fe){const c=new Path2D();for(let i=fur?2:3;i<n-1;i+=2){const p=T.mid[i],z0=clamp(p[2]*.4,3.4,10)*(fur||fe||1),tx=-p[4],ty=p[3];
       [1,-1].forEach(sd=>{const z=fur&&sd>0?z0/fur*.7:z0;if(sd<0&&i>hip+(fur?20:12))return;const a=off(T,i,.9*sd),b=off(T,Math.min(n,i+2),.9*sd);line([a,[a[0]+p[3]*sd*z*.6+tx*z*.9,a[1]+p[4]*sd*z*.6+ty*z*.9],b],c);c.closePath();});}return c;}
   const lipY=(H,x)=>{const u=H.up;for(let i=H.lip[0];i<H.lip[1];i++){const a=u[i],b=u[i+1];if(x<=a[0]&&x>=b[0])return a[1]+(b[1]-a[1])*(a[0]-x)/(a[0]-b[0]);}return u[H.lip[0]][1];};
   const teethPts=(H,f,sd,k)=>{const q=H.teeth,o=[];for(let i=0;i<q[3];i++){const u=(i+.5)/q[3],x=q[0]+(q[1]-q[0])*u,w=(q[1]-q[0])/q[3]*.43,y=sd>0?lipY(H,x):q[2],z=q[4]*(sd>0?1:.7)*(i%2?.8:1)*(k||1);o.push([[x-w,y+1.5,1],[x+w,y+1.5,1],[x+w*.2,sd>0?y-z:y+z+1,1]].map(f));}return o;};
@@ -451,7 +476,7 @@ const DinoArt=(()=>{
   /* ---------- bones: a list of {w word, own the word of his five it goes with, p points, k "hole"|"line"|"tooth", far} on the same joints ---------- */
   // where a part goes when his five bones have no word for it. "*" = always there: no Therizinosaurus neck or skull has ever
   // been found, so those are never a bone to dig up, just part of the frame.
-  const HOME={fin:["tail"],gill:["jaw"],rib:["tail","plate"],sail:["rib"],flipper:["rib"],wing:["rib"],shell:["rib"],foot:["leg"],hip:["leg"],neck:["rib"],arm:["rib"],tail:["hip","rib"],jaw:["skull"],horn:["skull"],tusk:["skull"],fang:["skull"],beak:["skull"],crest:["skull"],skull:["rib"],claw:["arm"],plate:["rib"],spike:["tail","rib"],club:["tail","rib"]};
+  const HOME={quill:["tail"],fin:["tail"],gill:["jaw"],rib:["tail","plate"],sail:["rib"],flipper:["rib"],wing:["rib"],shell:["rib"],foot:["leg"],hip:["leg"],neck:["rib"],arm:["rib"],tail:["hip","rib"],jaw:["skull"],horn:["skull"],tusk:["skull"],fang:["skull"],beak:["skull"],crest:["skull"],skull:["rib"],claw:["arm"],plate:["rib"],spike:["tail","rib"],club:["tail","rib"]};
   const wordsOf=id=>{try{return WCV.dinos.list.find(d=>d.id===id).bones;}catch(e){return["leg","rib","skull"];}};
   const ownOf=(id,W,w)=>{let g=0;while(W.indexOf(w)<0&&g++<5){if(id==="theri"&&(w==="neck"||w==="skull"))return"*";const h=HOME[w]||["rib"];w=h.find(x=>W.indexOf(x)>=0)||h[h.length-1];}return w;};
   // a limb bone: a shaft with a knob at each end
@@ -491,6 +516,7 @@ const DinoArt=(()=>{
     if(!s.fish)for(let i=hip+3;i<=neck0-1;i+=2){const a=off(T,i,.56),p=T.mid[i],tp=(i>=neck0-2||i===hip+3)?.78:1,d=p[2]*1.32*tp,w=clamp(p[2]*.075,1.5,2.8),nx=p[3]*.45,ny=p[4]*.45+.55,f=(k,v)=>[a[0]-nx*d*k+v,a[1]-ny*d*k];add("rib",[f(0,-w),f(.3,-w*3.2),f(.65,-w*2.8),f(1,w*.8),f(1,w*2.4),f(.66,-w*.6),f(.3,-w),f(0,w)]);}
     if(!s.fish){const p=R.hn.hip,r=s.hip[2]*.42,y=off(T,hip,.45);add("hip",[[y[0]-r*1.25,y[1]-1],[y[0]-r*.4,y[1]+r*.42],[y[0]+r*.8,y[1]+r*.4],[y[0]+r*1.4,y[1]-r*.2],[p[0]+r*.62,p[1]+r*.1],[p[0]+r*.9,p[1]-r],[p[0]+r*.35,p[1]-r*.95],[p[0]+r*.02,p[1]-r*.25],[p[0]-r*.7,p[1]-r],[p[0]-r*1.2,p[1]-r*.75],[p[0]-r*.5,p[1]+r*.2]]);add("hip",ring(p[0],p[1],r*.24),"hole");}
     if(s.club){add("club",clubAt(T));const p=T.mid[0];add("club",[[p[0]-4,p[1]+13],[p[0]-9,p[1]],[p[0]-4,p[1]-12]],"line");}
+    if(s.quill)quillsAt(T,hip).forEach((q,i)=>{if(i%2===0){const d=[q[2][0]-q[0][0],q[2][1]-q[0][1]];add("quill",spikeAt(q[0][0],q[0][1],Math.atan2(d[1],d[0]),Math.hypot(d[0],d[1]),1.9,-1));};});
     if(s.armour){scutes(T,1.35).forEach(p=>add("plate",p));for(let i=hip-6;i<n-4;i+=3)for(let j=0;j<2;j++){const w=T.mid[i+j][2],u=off(T,i+j,j?.6:.28);add("plate",ring(u[0],u[1],w*.17,w*.13));}}
     if(s.thag)thagAt(T,0).forEach(p=>add("spike",p));
     // the skull is the head itself, drawn in a little, with its windows
@@ -541,9 +567,9 @@ const DinoArt=(()=>{
   const beatTick=()=>{if(waiting||typeof requestAnimationFrame!=="function")return;waiting=true;requestAnimationFrame(()=>{waiting=false;tick++;left=BUILDS;});};
   // all the room a pose can need, from the joints alone (cheap)
   const extent=(id,pose)=>once("ex"+id+pose,()=>{const s=S[id],H=s.h,b=[1e9,1e9,-1e9,-1e9],put=(p,r)=>{b[0]=Math.min(b[0],p[0]-r);b[1]=Math.min(b[1],p[1]-r);b[2]=Math.max(b[2],p[0]+r);b[3]=Math.max(b[3],p[1]+r);},f=CYC[pose]?beat(id,pose):0;
-    for(let i=0;i<24;i++){const R=rig(id,pose,f?i/24/f:i*.271,1),at=headAt(R),jt=headAt(R,1);R.sp.forEach((p,j)=>put(p,p[2]+(j===0&&(s.frond||s.club||s.thag||s.fluke)?(s.fish?62:42):s.feather||s.armour||s.fur?20:4)));if(s.sail)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+s.sail[0]+6);b[0]=Math.min(b[0],p[0]-30);b[2]=Math.max(b[2],p[0]+30);});if(s.dor)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+34);});if(s.plates||s.shell)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+48);});
+    for(let i=0;i<24;i++){const R=rig(id,pose,f?i/24/f:i*.271,1),at=headAt(R),jt=headAt(R,1);R.sp.forEach((p,j)=>put(p,p[2]+(j===0&&(s.frond||s.quill||s.club||s.thag||s.fluke)?(s.fish?62:42):s.feather||s.armour||s.fur?20:4)));if(s.sail)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+s.sail[0]+6);b[0]=Math.min(b[0],p[0]-30);b[2]=Math.max(b[2],p[0]+30);});if(s.dor)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+34);});if(s.plates||s.shell)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+48);});
       H.up.concat(H.frill||[],H.crest||[],H.browhorn||[]).forEach(p=>put(at(p),8));H.jaw.forEach(p=>put(jt(p),4));(H.trunk||[]).concat(H.tusk||[]).forEach(p=>put(at(p),16));(H.ears?[H.ears]:[]).concat(H.fangs?[H.fangs]:[],H.horns||[],H.spikes||[],H.farhorn?[H.farhorn]:[]).forEach(h=>put(at(h[2]),4));
-      [R.hn,R.hf,R.fn,R.ff].forEach(g=>{if(g){if(g.tip)put(g.tip,9);put(g.foot,g.L.f+10);put(g.knee,g.L.r[1]+4);}});[R.an,R.af].forEach(a=>{if(a){put(a.wr,Math.max(a.A.c,s.wing?a.A.b*1.9:0)+8);put(a.el,a.A.r[1]+4);}});}
+      [R.hn,R.hf,R.fn,R.ff].forEach(g=>{if(g){if(g.tip)put(g.tip,9);put(g.foot,Math.max(g.L.f+10,(g.L.plume||0)+6));put(g.knee,g.L.r[1]+4);}});[R.an,R.af].forEach(a=>{if(a){put(a.wr,Math.max(a.A.c,s.wing?a.A.b*1.9*s.wing:0)+8);put(a.el,a.A.r[1]+4);}});}
     return{x0:b[0]-4,y0:(s.swim?b[1]:Math.max(b[1],-22))-2,x1:b[2]+4,y1:b[3]+4};});
   const drop=e=>{kept.splice(kept.indexOf(e),1);const g=groups[e.key];g.splice(g.indexOf(e),1);if(!g.length)delete groups[e.key];bytes-=e.size;e.size=0;};
   // when full, a cycle that does not fit gives up its own newest frame, not its oldest: so the rest of its frames still get used

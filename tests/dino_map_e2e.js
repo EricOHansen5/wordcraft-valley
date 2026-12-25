@@ -43,6 +43,6 @@ const {launch,check,waitFor,merge}=require("./lib");
   // a save from before Dino Island, and a damaged one, both open
   for(const d of [undefined,null,{dinos:{trex:null},tut:3}]){
     const {errs,close,E}=await launch({seed:{dino:d},settle:0});
-    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===32&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
+    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===36&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
     await close();}
   t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

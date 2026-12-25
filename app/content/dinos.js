@@ -8,7 +8,8 @@
     {id:"kansas",name:"Shell Bay",place:"Kansas, USA",period:"Cretaceous",mya:82,dinos:["tylo","elasmo","arche","ptera"]},
     {id:"tar",name:"Tar Pits",place:"Los Angeles, USA",period:"Ice Age",mya:.02,ago:"20,000 years ago",dinos:["mam","saber","wolf","sloth"]},
     {id:"pond",name:"Mud Pond",place:"Oklahoma, USA",period:"Permian",mya:280,dinos:["dime","eryo","boom","coty"]},
-    {id:"ohio",name:"Shark Cove",place:"Ohio, USA",period:"Devonian",mya:360,dinos:["dunk","titan","clado","cten"]}],
+    {id:"ohio",name:"Shark Cove",place:"Ohio, USA",period:"Devonian",mya:360,dinos:["dunk","titan","clado","cten"]},
+    {id:"china",name:"Feather Lake",place:"Liaoning, China",period:"Cretaceous",mya:125,dinos:["micro","sino","yuty","psit"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -42,7 +43,11 @@
     {id:"dunk",name:"Dunkleosteus",short:"Dunkleosteus",syl:["DUNK","ul","OSS","tee","us"],kind:"fish",swim:true,diet:"meat",power:"crunch",bones:["plate","fin","fang","jaw","skull"]},
     {id:"titan",name:"Titanichthys",short:"Titanichthys",syl:["tie","TAN","ick","theez"],kind:"fish",swim:true,diet:"meat",power:"gulp",bones:["plate","fin","tail","jaw","skull"]},
     {id:"clado",name:"Cladoselache",short:"Cladoselache",syl:["klad","oh","SELL","uh","kee"],kind:"fish",swim:true,diet:"meat",power:"dash",bones:["fin","gill","tail","jaw","skull"]},
-    {id:"cten",name:"Ctenacanthus",short:"Ctenacanthus",syl:["teen","uh","CAN","thuss"],kind:"fish",swim:true,diet:"meat",power:"ram",bones:["fin","spike","tail","jaw","skull"]}],
+    {id:"cten",name:"Ctenacanthus",short:"Ctenacanthus",syl:["teen","uh","CAN","thuss"],kind:"fish",swim:true,diet:"meat",power:"ram",bones:["fin","spike","tail","jaw","skull"]},
+    {id:"micro",name:"Microraptor",short:"Microraptor",syl:["my","crow","RAP","tor"],diet:"meat",power:"glide",bones:["leg","arm","claw","tail","skull"]},
+    {id:"sino",name:"Sinosauropteryx",short:"Sinosauropteryx",syl:["SIGH","no","sore","OP","ter","icks"],diet:"meat",power:"dash",bones:["leg","rib","tail","jaw","skull"]},
+    {id:"yuty",name:"Yutyrannus",short:"Yutyrannus",syl:["YOU","tie","RAN","us"],diet:"meat",power:"roar",bones:["leg","arm","crest","jaw","skull"]},
+    {id:"psit",name:"Psittacosaurus",short:"Psittacosaurus",syl:["SIT","uh","co","SORE","us"],diet:"plants",power:"crunch",bones:["quill","leg","horn","beak","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -54,7 +59,7 @@
     flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]},
     tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]},
     sail:{p:["s","ai","l"],t:7,look:["snail","sand"]},
-    fin:{p:["f","i","n"],t:2,look:["fan","pin"]},gill:{p:["g","i","ll"],t:3,look:["hill","gull"]}},
+    fin:{p:["f","i","n"],t:2,look:["fan","pin"]},gill:{p:["g","i","ll"],t:3,look:["hill","gull"]},quill:{p:["qu","i","ll"],t:4,look:["quit","pill"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
   // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri), or how deep the body is for a swimmer; src = where it was checked
   facts:{
@@ -217,7 +222,27 @@
       tell:"Ctenacanthus was a shark with a big, sharp spine in front of each fin on its back!",
       more:["Its name starts with a C that you do not say. It means comb spine!","The spines may have helped keep hungry animals away. Some sharks today still have them.","Most of the time, we find only its spines. The rest of a shark is too soft to last."],
       alive:"Your Ctenacanthus is alive! Mind those sharp spines!",lengthM:1.7,heightM:.4,weightKg:45,mya:360,where:"North America and Europe",name_means:"comb spine",food:["fish","shrimp"],
-      src:["https://www.uky.edu/KGS/fossils/fossil-month-cten.php","https://en.wikipedia.org/wiki/Ctenacanthus"]}},
+      src:["https://www.uky.edu/KGS/fossils/fossil-month-cten.php","https://en.wikipedia.org/wiki/Ctenacanthus"]},
+    micro:{read:"It had wings on its arms and legs!",
+      tell:"Microraptor had four wings! It had long feathers on its arms and legs, and it could glide between trees.",
+      more:["Scientists found out its real color! It was black and shiny, like a crow.","It was one of the smallest dinosaurs of all. It weighed about as much as a small chicken.","It ate all sorts of things. Fossils show fish, birds and lizards in its tummy!"],
+      alive:"Your Microraptor is alive! Look at its four wings!",lengthM:.8,heightM:.3,weightKg:1,mya:120,where:"China",name_means:"tiny robber",food:["fish","meat"],
+      src:["https://en.wikipedia.org/wiki/Microraptor","https://www.amnh.org/explore/news-blogs/microraptor-black-iridescent-feathers"]},
+    sino:{read:"It had red fuzz and a dark mask.",
+      tell:"Sinosauropteryx was the first dinosaur that was not a bird to be found with feathers! They were soft and fuzzy.",
+      more:["Scientists know its real colors! It was reddish brown, with rings on its tail.","It had a dark mask over its eyes, like a raccoon.","One of them had a whole lizard inside. That was its last meal!"],
+      alive:"Your Sinosauropteryx is alive! See its fluffy, stripy tail!",lengthM:1,heightM:.3,weightKg:1,mya:124,where:"China",name_means:"Chinese lizard wing",food:["meat"],
+      src:["https://en.wikipedia.org/wiki/Sinosauropteryx","https://www.bristol.ac.uk/news/2017/october/feathered-dinosaur-camouflage.html"]},
+    yuty:{read:"It was as long as a bus, with fuzz like a chick!",
+      tell:"Yutyrannus was a huge hunter covered in fuzzy feathers. It is the biggest dinosaur we know had feathers!",
+      more:["Its feathers were as long as your hand and more. They may have kept it warm.","It lived in a cool place, with chilly winters.","It was a cousin of T. rex, but it lived long, long before T. rex."],
+      alive:"Your Yutyrannus is alive! What a big, fluffy hunter!",lengthM:8,heightM:2.7,weightKg:1300,mya:125,where:"China",name_means:"feathered tyrant",food:["meat"],
+      src:["https://en.wikipedia.org/wiki/Yutyrannus","https://www.nhm.ac.uk/discover/dino-directory/yutyrannus.html"]},
+    psit:{read:"It can crack hard nuts, and it had long quills.",
+      tell:"Psittacosaurus means parrot lizard. It had a beak like a parrot, and long bristles on its tail!",
+      more:["It swallowed stones to help mash up the plants in its tummy. More than fifty were found in one!","Its back was dark and its belly was light. That made it hard to see in the forest.","It was a small, early cousin of Triceratops, and the grown-ups walked on two legs."],
+      alive:"Your Psittacosaurus is alive! Hello, parrot beak!",lengthM:1.8,heightM:.7,weightKg:20,mya:125,where:"China, Mongolia and Russia",name_means:"parrot lizard",food:["nut","fern","leaf"],
+      src:["https://en.wikipedia.org/wiki/Psittacosaurus","https://www.nhm.ac.uk/discover/dino-directory/psittacosaurus.html"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -299,7 +324,15 @@
     {id:"dunkdino",say:"Dunkleosteus ate baby dinosaurs.",ok:false,why:"There were no dinosaurs yet! It ate other fish.",dino:"dunk",src:"https://en.wikipedia.org/wiki/Dunkleosteus"},
     {id:"titanbig",say:"Titanichthys was big, so it hunted big animals.",ok:false,why:"It was big, but its food was tiny! It gulped its food as it swam.",dino:"titan",src:"https://www.bristol.ac.uk/news/2020/may/titanichthys-feeding.html"},
     {id:"sealily",say:"A sea lily is a flower.",ok:false,why:"It looks like one, but it is an animal! It is a cousin of the starfish.",dino:null,src:"https://en.wikipedia.org/wiki/Crinoid"},
-    {id:"fishwalk",say:"Dunkleosteus could walk on land.",ok:false,why:"Silly! It was a fish. It had fins, and it lived in the sea.",dino:"dunk",src:"https://en.wikipedia.org/wiki/Dunkleosteus"}],
+    {id:"fishwalk",say:"Dunkleosteus could walk on land.",ok:false,why:"Silly! It was a fish. It had fins, and it lived in the sea.",dino:"dunk",src:"https://en.wikipedia.org/wiki/Dunkleosteus"},
+    {id:"fourwing",say:"One dinosaur had four wings.",ok:true,why:"Yes! Microraptor had feathers for flying on its arms and on its legs.",dino:"micro",src:"https://en.wikipedia.org/wiki/Microraptor"},
+    {id:"colors",say:"We know the real colors of some dinosaurs.",ok:true,why:"It's true! Tiny bits inside their feathers show the color. Sinosauropteryx was reddish brown.",dino:"sino",src:"https://en.wikipedia.org/wiki/Sinosauropteryx"},
+    {id:"stones",say:"Some dinosaurs swallowed stones.",ok:true,why:"Yes! The stones helped to mash up the plants in their tummies.",dino:"psit",src:"https://en.wikipedia.org/wiki/Psittacosaurus"},
+    {id:"fluffy",say:"A cousin of T. rex was covered in fluff.",ok:true,why:"Yes! Yutyrannus had long, fuzzy feathers.",dino:"yuty",src:"https://en.wikipedia.org/wiki/Yutyrannus"},
+    {id:"parrot",say:"Psittacosaurus was a parrot.",ok:false,why:"It had a beak like a parrot, but it was a cousin of Triceratops!",dino:"psit",src:"https://en.wikipedia.org/wiki/Psittacosaurus"},
+    {id:"featherfly",say:"Every dinosaur with feathers could fly.",ok:false,why:"Yutyrannus had feathers, and it was much too heavy to fly! Its feathers may have kept it warm.",dino:"yuty",src:"https://en.wikipedia.org/wiki/Yutyrannus"},
+    {id:"allhot",say:"All dinosaurs lived in hot places.",ok:false,why:"Some lived where it was cool. Yutyrannus had fuzzy feathers and chilly winters.",dino:"yuty",src:"https://en.wikipedia.org/wiki/Yutyrannus"},
+    {id:"microbig",say:"Microraptor was as big as a horse.",ok:false,why:"It was tiny! It weighed about as much as a small chicken.",dino:"micro",src:"https://en.wikipedia.org/wiki/Microraptor"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -312,5 +345,6 @@
     tell_kansas:"Long ago, a warm sea covered Kansas! These white cliffs are full of sea fossils.",
     tell_tar:"This is a real place in Los Angeles, California. Animals got stuck here in sticky tar during the Ice Age!",
     tell_pond:"These red rocks are in Oklahoma. Before the dinosaurs, they were red mud with ponds and streams!",
-    tell_ohio:"This creek is in Ohio. Long ago, a deep, dark sea was here, full of giant fish and sharks!"}
+    tell_ohio:"This creek is in Ohio. Long ago, a deep, dark sea was here, full of giant fish and sharks!",
+    tell_china:"This is Liaoning, in China. Ash from volcanoes fell into lakes here, and it kept even the feathers of dinosaurs!"}
 };
