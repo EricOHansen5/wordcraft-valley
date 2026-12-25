@@ -905,6 +905,11 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **New to play:** Argentinosaurus has a move of its own, the stomp, which breaks the boulders in its way. A piece of fossil dinosaur skin can turn up in the digs. All four are in Track Detective, with one new clue (long spikes on its neck).
 - **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. Only a few bones of Argentinosaurus have been found, so its size and shape are a best guess, and the game says that too. The colours and the calls are made up.
 
+### v10.30 — Big River, the giants of the Sahara
+- **An eleventh dig site, Big River**, in the Sahara, and the first island on a third page of the map. It is a hot desert today, but it had wide rivers when these four lived there: **Spinosaurus** (longer than T. rex, with a sail and a tail like a paddle), **Sarcosuchus** (not a dinosaur: a crocodile cousin as long as a bus), **Nigersaurus** (a long-necked dinosaur with more than five hundred teeth in a mouth as wide as a vacuum cleaner) and **Ouranosaurus** (a plant eater with a sail or a hump). It opens after two animals of Giant Land, or at once for someone who has built all forty. Eight new Fact or Fib statements.
+- **New to play:** Spinosaurus swims. Its river is wide and full of fish, and its new move is a fast swim under the water. Nigersaurus munches a thicket of ferns out of the way, and Sarcosuchus crunches a fallen tree. A Spinosaurus tooth can turn up in the digs. The three dinosaurs are in Track Detective, with one new clue (a big fin on its back).
+- **What is true and what is made up:** sizes, food and places are real, with a source for each. Scientists still argue about how well Spinosaurus could swim, and whether Ouranosaurus had a sail or a hump, and the game says the second one out loud. Spinosaurus lived about fifteen million years after the other three. The colours and the calls are made up.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

@@ -44,31 +44,34 @@ const {launch,check,waitFor,reload}=require("./lib");
   await tap("#dnBack");t.ok(await waitFor(p,()=>Modes.top()==="home"),"back to Home");
   const keep=()=>E(()=>JSON.stringify([state.gems,state.wordsRead,DinoS().dinos.trex,DinoS().dinos.tri])),a=await keep();await p.waitForTimeout(1200);
   await reload(p,{home:true,settle:300});t.ok(await keep()===a,"a reload keeps it all");
-  // all forty
+  // all forty four
   await E(()=>WCV.dinos.list.forEach(d=>{const x=DinoS().dinos[d.id];x.built=true;x.bones=d.bones.slice();}));await tap('.htile[data-game="dino"]');await cur("map");await p.waitForTimeout(500);
-  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(9)&&Dino.built().length===40&&DinoS().tut.all===40),"all forty built: the map says so, once");
-  for(const g of["park","run","track","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all forty: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
+  t.ok(await E(()=>DinoMap.next()===null&&Dino.siteOpen(10)&&Dino.built().length===44&&DinoS().tut.all===44),"all forty four built: the map says so, once");
+  for(const g of["park","run","track","book","fib"]){await tap(`[data-go="${g}"]`);t.ok(await cur(g),"with all forty four: "+g);await p.waitForTimeout(300);await tap("#dnBack");await cur("map");}
   // someone who had all twelve before the fourth site came: River Bend is open, and the big cheer comes again when all are built
-  await E(()=>{const S=DinoS();["para","styra","gorgo","strut","tylo","elasmo","arche","ptera","mam","saber","wolf","sloth","dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga"].forEach(id=>{delete S.dinos[id];});delete S.tracks;S.tut.all=1;Dino.go("map");});await p.waitForTimeout(400);
+  await E(()=>{const S=DinoS();["para","styra","gorgo","strut","tylo","elasmo","arche","ptera","mam","saber","wolf","sloth","dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga","spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});delete S.tracks;S.tut.all=1;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(3)&&DinoMap.next()==="para"&&DinoS().dinos.para.bones.length===0),"an older save with all twelve: River Bend is open, Parasaurolophus is next");
   await site(3);t.ok(await waitFor(p,'.dncard.next[data-d="para"]'),"and its digs open");await tap('.dncard[data-d="para"]');t.ok(await cur("dig"),"to the new dig");
   // and someone who had all sixteen before the sea came
-  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["tylo","elasmo","arche","ptera","mam","saber","wolf","sloth","dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga"].forEach(id=>{delete S.dinos[id];});S.tut.all=16;Dino.go("map");});await p.waitForTimeout(400);
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["tylo","elasmo","arche","ptera","mam","saber","wolf","sloth","dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga","spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});S.tut.all=16;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(4)&&DinoMap.next()==="tylo"),"an older save with all sixteen: Shell Bay is open, Tylosaurus is next");
   // and someone who had all twenty before the Ice Age came
-  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["mam","saber","wolf","sloth","dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga"].forEach(id=>{delete S.dinos[id];});S.tut.all=20;Dino.go("map");});await p.waitForTimeout(400);
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["mam","saber","wolf","sloth","dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga","spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});S.tut.all=20;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(5)&&DinoMap.next()==="mam"),"an older save with all twenty: the Tar Pits are open, the mammoth is next");
   // and someone who had all twenty four before Mud Pond came
-  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga"].forEach(id=>{delete S.dinos[id];});S.tut.all=24;Dino.go("map");});await p.waitForTimeout(400);
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["dime","eryo","boom","coty","dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga","spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});S.tut.all=24;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(6)&&DinoMap.next()==="dime"),"an older save with all twenty four: Mud Pond is open, Dimetrodon is next");
   // and someone who had all twenty eight before Shark Cove came
-  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga"].forEach(id=>{delete S.dinos[id];});S.tut.all=28;Dino.go("map");});await p.waitForTimeout(400);
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["dunk","titan","clado","cten","micro","sino","yuty","psit","argen","giga","carno","amarga","spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});S.tut.all=28;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(7)&&DinoMap.next()==="dunk"&&DinoMap._S().page()===1),"an older save with all twenty eight: Shark Cove is open, Dunkleosteus is next");
   // and someone who had all thirty two before Feather Lake came
   await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["micro","sino","yuty","psit"].forEach(id=>{delete S.dinos[id];});S.tut.all=32;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(8)&&DinoMap.next()==="micro"&&DinoMap._S().page()===1),"an older save with all thirty two: Feather Lake is open, Microraptor is next");
   // and someone who had all thirty six before Giant Land came
-  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["argen","giga","carno","amarga"].forEach(id=>{delete S.dinos[id];});S.tut.all=36;Dino.go("map");});await p.waitForTimeout(400);
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["argen","giga","carno","amarga","spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});S.tut.all=36;Dino.go("map");});await p.waitForTimeout(400);
   t.ok(await E(()=>Dino.siteOpen(9)&&DinoMap.next()==="argen"&&DinoMap._S().page()===1),"an older save with all thirty six: Giant Land is open, Argentinosaurus is next");
+  // and someone who had all forty before Big River came
+  await E(()=>{const S=DinoS();WCV.dinos.list.forEach(d=>{const x=S.dinos[d.id];x.built=true;x.bones=d.bones.slice();});["spino","sarco","niger","ouran"].forEach(id=>{delete S.dinos[id];});S.tut.all=40;Dino.go("map");});await p.waitForTimeout(400);
+  t.ok(await E(()=>Dino.siteOpen(10)&&DinoMap.next()==="spino"&&DinoMap._S().page()===2),"an older save with all forty: Big River is open, Spinosaurus is next");
   t.ok(!errs.length,"no page errors: "+errs.slice(0,3).join(" | "));await close();t.done();
 })().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});
