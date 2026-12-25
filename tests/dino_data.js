@@ -17,14 +17,14 @@ ok(/^[\x00-\x7f]*$/.test(src)&&!/<\/script/i.test(src),"plain ASCII, no closing 
 
 // ---------- sites, dinosaurs, bones ----------
 const ids=D.list.map(d=>d.id);
-ok(ids.length===64&&uniq(ids),"64 animals, each id once");
-ok(D.sites.length===16&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"16 sites, every animal at exactly one");
+ok(ids.length===68&&uniq(ids),"68 animals, each id once");
+ok(D.sites.length===17&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"17 sites, every animal at exactly one");
 ok(D.sites.every(s=>str(s.name)&&str(s.place)&&str(s.period)&&s.mya>0),"every site has a name, place, period and age");
 for(const d of D.list){
   ok(str(d.name)&&str(d.short)&&d.syl.length>1&&["meat","plants","both"].includes(d.diet)&&str(d.power),`${d.id}: name, syllables, diet, power`);
   ok(d.bones.length===5&&uniq(d.bones)&&d.bones.every(b=>D.words[b]),`${d.id}: five different bones, each a known word`);
 }
-ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche,ptera,sarco,posto,desma,drepa,boa,carbo"&&D.list.filter(d=>d.swim).map(d=>d.id).join()==="tylo,elasmo,arche,dunk,titan,clado,cten,anoma,trilo,opab,hallu"&&D.list.filter(d=>d.live).map(d=>d.id).join()==="tylo,elasmo,boa","ten reptiles that are not dinosaurs: three swim, three have live babies");
+ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche,ptera,sarco,posto,desma,drepa,boa,carbo,ichthy,plesi,dimor"&&D.list.filter(d=>d.swim).map(d=>d.id).join()==="tylo,elasmo,arche,dunk,titan,clado,cten,anoma,trilo,opab,hallu,ichthy,plesi"&&D.list.filter(d=>d.live).map(d=>d.id).join()==="tylo,elasmo,boa,ichthy,plesi","thirteen reptiles that are not dinosaurs: five swim, five have live babies");
 ok(["tylo","elasmo","arche","ptera"].every(id=>!/dinosaur/i.test(D.facts[id].read)),"no page of theirs calls them dinosaurs");
 ok(D.list.filter(d=>d.kind==="mammal").map(d=>d.id).join()==="mam,saber,wolf,sloth,parac"&&D.list.every(d=>d.kind===undefined||["reptile","mammal","early","fish","bug","bird"].includes(d.kind)),"four mammals of the Ice Age, and one from long before it");
 ok(["mam","saber","wolf","sloth"].every(id=>!/dinosaur/i.test([D.facts[id].read,D.facts[id].tell,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");

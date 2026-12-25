@@ -946,6 +946,13 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - **What is true and what is made up:** Troodon sat on its eggs, and Maiasaura put plants in its nests and fed its babies there. Nobody has found eggs that are surely of Orodromeus or Einiosaurus, and the game says it is guessing. The colours, the sounds and the red leaves are made up.
 - Three new finds can turn up in the digs there: a wasp's cocoon, a piece of Troodon eggshell and a small furry animal's burrow. All three were really found at Egg Mountain.
 
+### v10.37 — The Jurassic Coast, and Mary Anning's treasure map
+- **A seventeenth dig site, the Jurassic Coast**, in England: **Ichthyosaurus** and **Plesiosaurus** (they swim), **Dimorphodon** (it flies) and **Scelidosaurus**. It opens with 8 of the 12 stars of Egg Mountain.
+- **Mary's beach.** When all four are alive, *Beach* opens on the map. Mary Anning and her dog Tray stand on the beach with a note: "Go up. Dig by the rock." He taps the place it means. The other places each fit only a part of the note, so he has to read all of it. Notes get longer as he goes: *in* or *on* against *by* from the fifth fossil, and *left* and *right* from the ninth, once he reads at level 6.
+- **Three right places make a fossil**, the tide washes in new things, and the fossil goes on the shelf of Mary's shop. There are twelve, 36 notes in all. Every fourth is a great find she really made: the giant ichthyosaur, the first whole Plesiosaurus and the first flying reptile found in England.
+- **Nothing is ever lost.** The tide only brings. A wrong place is just sand; after two, the word he missed lights up and is said, and the right place glows. The note is not read to him.
+- **What is true and what is made up:** the finds, the names "snake stone" and "verteberry", the ink in the belemnite and the dog are true, from the Natural History Museum and other sources. The map, the notes and the colours of the animals are made up. The game leaves out how Tray died.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
