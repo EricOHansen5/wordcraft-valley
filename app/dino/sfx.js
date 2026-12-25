@@ -161,15 +161,23 @@ const DinoSfx=(()=>{
     // a deep boom that swells, then a hoarse breath
     yuty:(G,t,p,d,g)=>{G.throat([[0,78*p],[.3,122*p],[1,70*p]],t,1.05*d,g*1.1,{F:[[340,3,1.2],[820,4,.7],[1700,6,.2]],a:.12*d,r:.4*d,am:[19,.55]});G.noise(t+.15*d,.9*d,g*.4,{f:[420*p,900*p,360*p],q:1.1,a:.15*d,r:.45*d});},
     // a parrot's squawk, and two clicks of the beak
-    psit:(G,t,p,d,g)=>{G.throat([[0,430*p],[.25,620*p],[1,380*p]],t,.34*d,g*.9,{F:[[950,4,1.1],[1900,5,.7]],a:.015,r:.14*d,am:[26,.65]});[.46,.6].forEach(n=>G.noise(t+n*d,.03,g,{f:2300*p,q:3}));}};
+    psit:(G,t,p,d,g)=>{G.throat([[0,430*p],[.25,620*p],[1,380*p]],t,.34*d,g*.9,{F:[[950,4,1.1],[1900,5,.7]],a:.015,r:.14*d,am:[26,.65]});[.46,.6].forEach(n=>G.noise(t+n*d,.03,g,{f:2300*p,q:3}));},
+    // the biggest of all: a very low, slow call, and a thump you can feel
+    argen:(G,t,p,d,g)=>{const f=[[0,74*p],[.4,118*p],[.7,110*p],[1,62*p]],L=2.6*d,o={a:L*.22,r:L*.45,vib:[3.6,.012]};[1,2,3,4].forEach((h,i)=>G.osc("sine",f.map(x=>[x[0],x[1]*h]),t,L,g*[.5,.6,.36,.16][i],o));G.noise(t,L,g*.08,{f:300,q:1,a:L*.4,r:L*.5});},
+    // a roar with a hiss in it
+    giga:(G,t,p,d,g)=>{boom(G,t,74*p,1.4*d,g*.86,[[210,3,1],[380,3,1.9],[640,4,1.5],[1060,5,.8]],{rough:[23,.09],am:[17,.45]});G.noise(t+.2*d,1.1*d,g*.36,{f:[900,1700,700],q:1,a:.4*d,r:.6*d,am:[24,.5]});},
+    // a bull's snort, then a short bellow
+    carno:(G,t,p,d,g)=>{G.noise(t,.16*d,g*.8,{f:[700*p,420*p],q:1.4,a:.01,r:.09*d});G.throat([[0,104*p],[.35,168*p],[1,96*p]],t+.24*d,.75*d,g,{F:[[290,3,1.2],[660,4,1],[1250,5,.3]],a:.06*d,r:.3*d,am:[21,.4]});},
+    // a long, reedy hoot, and its spines rattle
+    amarga:(G,t,p,d,g)=>{[1,2,3].forEach((h,i)=>G.osc(i?"sine":"triangle",[150*p*h,205*p*h,160*p*h],t,1.1*d,g*[.6,.4,.16][i],{a:.2*d,r:.45*d,vib:[5,.016]}));for(let i=0;i<7;i++)G.noise(t+(.75+i*.07)*d,.03,g*.45,{f:(1700+i%3*320)*p,q:4});}};
   function bubbles(G,t,n,p,d,g){for(let i=0;i<n;i++){const f=(330+(i*37%5)*90)*p;G.osc("sine",[[0,f],[1,f*2.1]],t+i*.095*d,.085*d,g*.45,{a:.012*d,r:.05*d});}}
   // [loudness, size]: size 1 is the biggest; it sets how deep the crunching and the breathing are
-  const BODY={trex:[.5,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35],tylo:[.75,.9],elasmo:[.5,.6],arche:[.8,.7],ptera:[.55,.35],mam:[.7,.95],saber:[.8,.45],wolf:[.7,.35],sloth:[.7,.7],dime:[.75,.6],eryo:[.7,.55],boom:[.6,.25],coty:[.55,.65],dunk:[.64,.6],titan:[.8,.7],clado:[.75,.35],cten:[.66,.35],micro:[.55,.15],sino:[.5,.15],yuty:[.72,.85],psit:[.6,.3]};
+  const BODY={trex:[.5,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35],tylo:[.75,.9],elasmo:[.5,.6],arche:[.8,.7],ptera:[.55,.35],mam:[.7,.95],saber:[.8,.45],wolf:[.7,.35],sloth:[.7,.7],dime:[.75,.6],eryo:[.7,.55],boom:[.6,.25],coty:[.55,.65],dunk:[.64,.6],titan:[.8,.7],clado:[.75,.35],cten:[.66,.35],micro:[.55,.15],sino:[.5,.15],yuty:[.72,.85],psit:[.6,.3],argen:[.4,1],giga:[.66,.95],carno:[.8,.75],amarga:[.55,.75]};
   function crunch(G,t,n,size,g){for(let i=0;i<n;i++){const s=t+i*(.17+size*.07);G.noise(s,.07+size*.05,g,{f:[rnd(1500,2100)-size*700,500],q:.9});
     G.noise(s+.035,.04,g*.6,{f:rnd(2200,3400)-size*900,q:1.4});G.osc("sine",[250-size*70,140-size*30],s,.09,g*.6);}return n*(.17+size*.07);}
   function voice(id,mood){
     if(!own(CALL,id))return;const f=CALL[id],b=BODY[id],v=rnd(.96,1.05);
-    if(mood==="happy")shoot(b[0]*.8,(G,t)=>{f(G,t,1.2*v,.42,.9);f(G,t+(id==="brachi"||id==="diplo"?1.05:.72),1.36*v,.48,1);});
+    if(mood==="happy")shoot(b[0]*.8,(G,t)=>{f(G,t,1.2*v,.42,.9);f(G,t+(id==="brachi"||id==="diplo"||id==="argen"?1.05:.72),1.36*v,.48,1);});
     else if(mood==="sleepy")shoot(b[0]*.42,(G,t)=>{f(G,t,.86*v,.8,.8);      // a small call, then a long breath in and out
       G.noise(t+1.5,.9,.3/b[0],{f:[420-b[1]*120,900-b[1]*300],q:1,a:.5,r:.35});G.noise(t+2.5,1.2,.34/b[0],{f:[800-b[1]*300,300],q:1,a:.3,r:.8});});
     else if(mood==="eat")shoot(1+b[1]*.25,(G,t)=>{const at=crunch(G,t,3,b[1],.42);f(G,t+at+.1,1.1*v,.34,b[0]*.45);});

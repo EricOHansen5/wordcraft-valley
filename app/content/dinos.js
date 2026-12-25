@@ -9,7 +9,8 @@
     {id:"tar",name:"Tar Pits",place:"Los Angeles, USA",period:"Ice Age",mya:.02,ago:"20,000 years ago",dinos:["mam","saber","wolf","sloth"]},
     {id:"pond",name:"Mud Pond",place:"Oklahoma, USA",period:"Permian",mya:280,dinos:["dime","eryo","boom","coty"]},
     {id:"ohio",name:"Shark Cove",place:"Ohio, USA",period:"Devonian",mya:360,dinos:["dunk","titan","clado","cten"]},
-    {id:"china",name:"Feather Lake",place:"Liaoning, China",period:"Cretaceous",mya:125,dinos:["micro","sino","yuty","psit"]}],
+    {id:"china",name:"Feather Lake",place:"Liaoning, China",period:"Cretaceous",mya:125,dinos:["micro","sino","yuty","psit"]},
+    {id:"patag",name:"Giant Land",place:"Patagonia, Argentina",period:"Cretaceous",mya:95,dinos:["argen","giga","carno","amarga"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -47,7 +48,11 @@
     {id:"micro",name:"Microraptor",short:"Microraptor",syl:["my","crow","RAP","tor"],diet:"meat",power:"glide",bones:["leg","arm","claw","tail","skull"]},
     {id:"sino",name:"Sinosauropteryx",short:"Sinosauropteryx",syl:["SIGH","no","sore","OP","ter","icks"],diet:"meat",power:"dash",bones:["leg","rib","tail","jaw","skull"]},
     {id:"yuty",name:"Yutyrannus",short:"Yutyrannus",syl:["YOU","tie","RAN","us"],diet:"meat",power:"roar",bones:["leg","arm","crest","jaw","skull"]},
-    {id:"psit",name:"Psittacosaurus",short:"Psittacosaurus",syl:["SIT","uh","co","SORE","us"],diet:"plants",power:"crunch",bones:["quill","leg","horn","beak","skull"]}],
+    {id:"psit",name:"Psittacosaurus",short:"Psittacosaurus",syl:["SIT","uh","co","SORE","us"],diet:"plants",power:"crunch",bones:["quill","leg","horn","beak","skull"]},
+    {id:"argen",name:"Argentinosaurus",short:"Argentinosaurus",syl:["are","jen","TEEN","oh","SORE","us"],diet:"plants",power:"stomp",bones:["leg","rib","hip","neck","skull"]},
+    {id:"giga",name:"Giganotosaurus",short:"Giganotosaurus",syl:["jig","uh","NO","toe","SORE","us"],diet:"meat",power:"roar",bones:["leg","arm","tail","jaw","skull"]},
+    {id:"carno",name:"Carnotaurus",short:"Carnotaurus",syl:["car","no","TORE","us"],diet:"meat",power:"dash",bones:["leg","arm","jaw","horn","skull"]},
+    {id:"amarga",name:"Amargasaurus",short:"Amargasaurus",syl:["uh","MARG","uh","SORE","us"],diet:"plants",power:"whip",bones:["rib","tail","neck","spike","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -242,7 +247,27 @@
       tell:"Psittacosaurus means parrot lizard. It had a beak like a parrot, and long bristles on its tail!",
       more:["It swallowed stones to help mash up the plants in its tummy. More than fifty were found in one!","Its back was dark and its belly was light. That made it hard to see in the forest.","It was a small, early cousin of Triceratops, and the grown-ups walked on two legs."],
       alive:"Your Psittacosaurus is alive! Hello, parrot beak!",lengthM:1.8,heightM:.7,weightKg:20,mya:125,where:"China, Mongolia and Russia",name_means:"parrot lizard",food:["nut","fern","leaf"],
-      src:["https://en.wikipedia.org/wiki/Psittacosaurus","https://www.nhm.ac.uk/discover/dino-directory/psittacosaurus.html"]}},
+      src:["https://en.wikipedia.org/wiki/Psittacosaurus","https://www.nhm.ac.uk/discover/dino-directory/psittacosaurus.html"]},
+    argen:{read:"It was as long as three big buses!",
+      tell:"Argentinosaurus was one of the biggest animals that ever walked on land! It weighed as much as twelve elephants.",
+      more:["A farmer found the first bone on his farm. He thought it was a very old log!","Only a few of its bones have been found, so scientists still have to work out the rest.","It hatched from an egg! Its cousins laid eggs only as big as a grapefruit."],
+      alive:"Your Argentinosaurus is alive! The ground is shaking!",lengthM:33,heightM:14,weightKg:73000,mya:94,where:"Argentina",name_means:"Argentina lizard",food:["conifer","leaf","fern"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/argentinosaurus.html","https://en.wikipedia.org/wiki/Argentinosaurus"]},
+    giga:{read:"It had long, sharp fangs to cut up its lunch.",
+      tell:"Giganotosaurus was a giant hunter. It was probably longer than T. rex, but not as heavy.",
+      more:["Its teeth were long and thin, with edges like a saw. They were made to slice!","A fossil hunter found it on a drive in a dune buggy.","It lived long before T. rex, and far away from it. The two of them never met!"],
+      alive:"Your Giganotosaurus is alive! What a giant!",lengthM:13,heightM:4,weightKg:8000,mya:97,where:"Argentina",name_means:"giant southern lizard",food:["meat"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/giganotosaurus.html","https://en.wikipedia.org/wiki/Giganotosaurus"]},
+    carno:{read:"It had two horns and ran fast. Its arms were short.",
+      tell:"Carnotaurus means meat-eating bull. It was a hunter with two horns, just like a bull!",
+      more:["Its arms were tiny, even smaller than the arms of T. rex! It could not even bend its fingers.","Its skin left marks in the rock, so we know it had bumpy scales and not feathers.","Nobody is sure what its horns were for. Maybe it pushed with them, or showed them off."],
+      alive:"Your Carnotaurus is alive! Watch out for those horns!",lengthM:8,heightM:3,weightKg:1500,mya:70,where:"Argentina",name_means:"meat-eating bull",food:["meat"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/carnotaurus.html","https://en.wikipedia.org/wiki/Carnotaurus"]},
+    amarga:{read:"It had two lots of long spikes on its neck.",
+      tell:"Amargasaurus had two rows of tall spines down its neck. No other long-necked dinosaur had taller ones!",
+      more:["Nobody knows what the spines were for. Maybe they were for showing off!","It was small for a dinosaur with a long neck, but it was still about as long as a bus.","It is named after the place it was found, La Amarga. That means bitter in Spanish."],
+      alive:"Your Amargasaurus is alive! Look at all those spikes!",lengthM:10,heightM:3.5,weightKg:3000,mya:127,where:"Argentina",name_means:"lizard from La Amarga",food:["fern","bush","leaf"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/amargasaurus.html","https://en.wikipedia.org/wiki/Amargasaurus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -332,7 +357,15 @@
     {id:"parrot",say:"Psittacosaurus was a parrot.",ok:false,why:"It had a beak like a parrot, but it was a cousin of Triceratops!",dino:"psit",src:"https://en.wikipedia.org/wiki/Psittacosaurus"},
     {id:"featherfly",say:"Every dinosaur with feathers could fly.",ok:false,why:"Yutyrannus had feathers, and it was much too heavy to fly! Its feathers may have kept it warm.",dino:"yuty",src:"https://en.wikipedia.org/wiki/Yutyrannus"},
     {id:"allhot",say:"All dinosaurs lived in hot places.",ok:false,why:"Some lived where it was cool. Yutyrannus had fuzzy feathers and chilly winters.",dino:"yuty",src:"https://en.wikipedia.org/wiki/Yutyrannus"},
-    {id:"microbig",say:"Microraptor was as big as a horse.",ok:false,why:"It was tiny! It weighed about as much as a small chicken.",dino:"micro",src:"https://en.wikipedia.org/wiki/Microraptor"}],
+    {id:"microbig",say:"Microraptor was as big as a horse.",ok:false,why:"It was tiny! It weighed about as much as a small chicken.",dino:"micro",src:"https://en.wikipedia.org/wiki/Microraptor"},
+    {id:"threebus",say:"One dinosaur was as long as three buses.",ok:true,why:"Yes! Argentinosaurus was one of the longest animals that ever walked on land.",dino:"argen",src:"https://www.nhm.ac.uk/discover/dino-directory/argentinosaurus.html"},
+    {id:"farmlog",say:"A farmer found a dinosaur bone and thought it was a log.",ok:true,why:"It's true! It was a leg bone from Argentinosaurus.",dino:"argen",src:"https://en.wikipedia.org/wiki/Argentinosaurus"},
+    {id:"bullhorn",say:"One hunting dinosaur had two horns like a bull.",ok:true,why:"Yes! Carnotaurus had a horn over each eye.",dino:"carno",src:"https://www.nhm.ac.uk/discover/dino-directory/carnotaurus.html"},
+    {id:"longgiga",say:"T. rex was the only giant hunter.",ok:false,why:"There were others! Giganotosaurus was probably even longer than T. rex.",dino:"giga",src:"https://www.nhm.ac.uk/discover/dino-directory/giganotosaurus.html"},
+    {id:"egghuge",say:"The biggest dinosaurs laid eggs as big as a car.",ok:false,why:"The eggs of these giants were only about as big as a grapefruit!",dino:"argen",src:"https://en.wikipedia.org/wiki/Titanosauria"},
+    {id:"carnoarm",say:"Carnotaurus had long, strong arms.",ok:false,why:"Its arms were tiny! They were even smaller than the arms of T. rex.",dino:"carno",src:"https://www.nhm.ac.uk/discover/dino-directory/carnotaurus.html"},
+    {id:"spines",say:"One long-necked dinosaur had spikes on its neck.",ok:true,why:"Yes! Amargasaurus had two rows of them.",dino:"amarga",src:"https://www.nhm.ac.uk/discover/dino-directory/amargasaurus.html"},
+    {id:"gigafern",say:"Giganotosaurus ate plants.",ok:false,why:"It was a hunter! Its long teeth were made to slice meat.",dino:"giga",src:"https://www.nhm.ac.uk/discover/dino-directory/giganotosaurus.html"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -346,5 +379,6 @@
     tell_tar:"This is a real place in Los Angeles, California. Animals got stuck here in sticky tar during the Ice Age!",
     tell_pond:"These red rocks are in Oklahoma. Before the dinosaurs, they were red mud with ponds and streams!",
     tell_ohio:"This creek is in Ohio. Long ago, a deep, dark sea was here, full of giant fish and sharks!",
-    tell_china:"This is Liaoning, in China. Ash from volcanoes fell into lakes here, and it kept even the feathers of dinosaurs!"}
+    tell_china:"This is Liaoning, in China. Ash from volcanoes fell into lakes here, and it kept even the feathers of dinosaurs!",
+    tell_patag:"This is Patagonia, in Argentina. Some of the biggest dinosaurs lived here, but not all at the same time!"}
 };

@@ -17,8 +17,8 @@ ok(/^[\x00-\x7f]*$/.test(src)&&!/<\/script/i.test(src),"plain ASCII, no closing 
 
 // ---------- sites, dinosaurs, bones ----------
 const ids=D.list.map(d=>d.id);
-ok(ids.length===36&&uniq(ids),"36 animals, each id once");
-ok(D.sites.length===9&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"9 sites, every animal at exactly one");
+ok(ids.length===40&&uniq(ids),"40 animals, each id once");
+ok(D.sites.length===10&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"10 sites, every animal at exactly one");
 ok(D.sites.every(s=>str(s.name)&&str(s.place)&&str(s.period)&&s.mya>0),"every site has a name, place, period and age");
 for(const d of D.list){
   ok(str(d.name)&&str(d.short)&&d.syl.length>1&&["meat","plants","both"].includes(d.diet)&&str(d.power),`${d.id}: name, syllables, diet, power`);

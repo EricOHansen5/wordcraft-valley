@@ -1,5 +1,5 @@
 // DINO RUN: a run as his dinosaur, with real taps and keys (the first tips, a jump, the power, a word gate got wrong and
-// then right), then a bot plays whole runs as all thirty six, careful and doing nothing, to show nothing can stop him; the
+// then right), then a bot plays whole runs as all forty, careful and doing nothing, to show nothing can stop him; the
 // finish (stars, gems, best score, buttons), portrait, and leaving it.
 "use strict";
 const {launch,check,waitFor}=require("./lib");
@@ -81,6 +81,7 @@ function installBot(){window.__bot=(id,seed,style)=>{
   // mammals lay no eggs: what they find on the way is a lost baby, and the ground is the tar pits; so does an amphibian from before the dinosaurs, while Dimetrodon laid eggs
   t.ok(await st(()=>["dunk","titan"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.sea+" "+S.look+" "+S.world+" "+S.pw.ob;}).join())==="true 8 ohio boulder,true 8 ohio vines","the first big fish swim in their own sea; one crunches shells, one gulps shrimp");
   t.ok(await st(()=>["micro","psit"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.sea+" "+S.look+" "+S.world+" "+S.pw.ob;}).join())==="false 9 china wide,false 9 china boulder","the feathered ones run in their own cool forest; one glides, one crunches giant cones");
+  t.ok(await st(()=>["argen","carno"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.sea+" "+S.look+" "+S.world+" "+S.pw.ob;}).join())==="false 10 patag boulder,false 10 patag reeds","the giants run on their own warm plain; the biggest stomps the boulders");
   t.ok(await st(()=>["mam","trex","boom","dime"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.pup+" "+S.look+" "+S.world;}).join())==="true 6 tar,false 0 hell,true 7 pond,false 7 pond","a mammoth runs by the tar pits and finds babies, not eggs; so does Diplocaulus by the ponds");
   t.ok(swim[0].sea&&swim[0].up&&!swim[0].wet,"Tylosaurus swims: each tap takes it higher, no mud or river in the sea");t.ok(!swim[1].sea&&swim[1].up&&!swim[2].sea,"Pteranodon flaps up over the shore; T. rex runs on land");
   // the finish
