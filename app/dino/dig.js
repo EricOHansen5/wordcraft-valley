@@ -14,6 +14,8 @@ const DinoDig=(()=>{
     wing:"A giant dragonfly wing! It was a little longer than a ruler!",spine:"A shark spine! This shark lived in rivers and ponds.",twist:"Twisty fossil poop! It came from a river shark.",
     beetle:"A beetle! It got stuck in the tar, too.",cone:"A pine cone! The tar kept it safe for thousands of years.",mouse:"A tiny mouse jaw! The tar pits are full of little bones, too.",
    done2:"You found every bone! Now let's build it!",
+    start4:"Let's dig! Old bones are hiding in the frozen ground.",ice:"Hard ice! Pour warm water on it, and it melts.",
+    hair:"Mammoth hair! The ice kept it safe for thousands of years.",seed:"An old, old seed! Scientists grew flowers from frozen seeds like this one.",squir:"A frozen squirrel! It curled up to sleep for the winter, thousands of years ago.",
     snake:"An ammonite! Long ago, people here called them snake stones.",finger:"A belemnite! This hard part was inside an animal like a squid.",vert:"A bone from the back of a sea reptile! People here called these verteberries.",
     coon:"A cocoon! A wasp grew up in it. There are lots of them at Egg Mountain.",curl:"A piece of a Troodon egg! It is smooth, like the egg of a hen.",den:"A tiny furry animal! A bunch of them lived in a hole, all cuddled up.",
     pod:"A bean pod! Beans grew in this jungle after the dinosaurs were gone.",coal:"Coal! Old swamp plants turned into this shiny black rock.",croc:"A tooth from an old cousin of crocodiles! They lived in this swamp too.",
@@ -58,8 +60,9 @@ const DinoDig=(()=>{
     ghost:["#D08B66","#A9603F","#9A5236","#5E2F20","#8A5A48","#C2937C"],
     cerre:["#B8AE98","#7F7666","#6E675C","#2F2C2A","#5C5852","#98928A"],
     eggmt:["#C9BFA0","#A39A80","#9C7F70","#6E6258","#8A7A6A","#B8AE98"],
-    lyme:["#CFC2A0","#A2977F","#7F8790","#4C545E","#6A727C","#A3ABB2"]};
-  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"],ohio:["tooth","lily","coil"],china:["plume","bloom","minnow"],patag:["egg","skin","wood"],sahara:["fang","wood","shell"],burgess:["jelly","wiwax","minifish"],joggins:["roach","bark","snail"],ghost:["print","wood","armor"],cerre:["pod","coal","croc"],eggmt:["coon","curl","den"],lyme:["snake","finger","vert"]};
+    lyme:["#CFC2A0","#A2977F","#7F8790","#4C545E","#6A727C","#A3ABB2"],
+    yukon:["#E3EBF0","#9AA7B2","#8D7F72","#54483F","#8FC3E0","#D8F0FB"]};
+  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"],ohio:["tooth","lily","coil"],china:["plume","bloom","minnow"],patag:["egg","skin","wood"],sahara:["fang","wood","shell"],burgess:["jelly","wiwax","minifish"],joggins:["roach","bark","snail"],ghost:["print","wood","armor"],cerre:["pod","coal","croc"],eggmt:["coon","curl","den"],lyme:["snake","finger","vert"],yukon:["hair","seed","squir"]};
   let S=null;
   const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};
@@ -106,6 +109,11 @@ const DinoDig=(()=>{
   // a rubbing-out stamp: gritty, so the edge of the hole looks like sand and not like a spray can
   function stamp(r,seed){const c=mk(r*2,r*2),x=c.getContext("2d"),R=rng(seed);const g=x.createRadialGradient(r,r,r*.2,r,r,r*.86);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(.7,"rgba(0,0,0,.75)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,r*2,r*2);
     x.fillStyle="#000";for(let i=0;i<90;i++){const a=R()*TAU,d=r*(.5+R()*.46),s=1+R()*r*.07;x.globalAlpha=.4+R()*.6;x.beginPath();x.arc(r+Math.cos(a)*d,r+Math.sin(a)*d,s,0,TAU);x.fill();}return c;}
+  const icy=()=>S&&S.site&&S.site.id==="yukon";
+  // a can of warm water, tipped as it pours: k = how far
+  function can(c,x,y,size,k,t){c.save();c.translate(x,y);const s=size/100;c.scale(s,s);c.rotate(-.15-k*.75);c.strokeStyle=INK;c.lineWidth=5;c.lineJoin=c.lineCap="round";
+    c.beginPath();c.arc(4,-26,22,Math.PI,0);c.stroke();c.fillStyle="#E2572B";c.beginPath();c.moveTo(-24,-24);c.lineTo(32,-24);c.lineTo(28,30);c.lineTo(-20,30);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(-22,6);c.lineTo(-52,-16);c.lineTo(-46,-24);c.lineTo(-23,-10);c.closePath();c.fill();c.stroke();
+    c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=4;[-6,8,20].forEach((q,i)=>{c.beginPath();c.moveTo(q,-46);c.quadraticCurveTo(q+7*Math.sin((t||0)*4+i),-56,q,-66);c.stroke();});c.restore();}
   function rockSprite(r,q,P,R){
     const m=r.r*1.35,c=mk(m*2*q,m*2*q),x=c.getContext("2d"),n=9,pt=[];x.scale(q,q);x.translate(m,m);
     for(let i=0;i<n;i++){const a=i/n*TAU+R()*.25,d=r.r*(.86+R()*.24);pt.push([Math.cos(a)*d,Math.sin(a)*d*.94]);}
@@ -115,7 +123,8 @@ const DinoDig=(()=>{
     x.save();path(.98,0,0);x.clip();x.fillStyle=P[5];path(.8,-r.r*.07,-r.r*.15);x.fill();
     x.fillStyle="rgba(255,255,255,.2)";x.beginPath();x.moveTo(pt[5][0]*.75,pt[5][1]*.75);x.lineTo(pt[6][0]*.8,pt[6][1]*.85);x.lineTo(pt[7][0]*.75,pt[7][1]*.85);x.lineTo(0,-r.r*.18);x.closePath();x.fill();
     x.fillStyle="rgba(40,25,15,.16)";path(1,r.r*.1,r.r*.82);x.fill();
-    for(let i=0;i<16;i++){x.fillStyle=R()<.5?"rgba(255,255,255,.3)":"rgba(40,28,18,.25)";x.beginPath();x.arc((R()-.5)*r.r*1.6,(R()-.5)*r.r*1.6,1+R()*2,0,TAU);x.fill();}x.restore();
+    for(let i=0;i<16;i++){x.fillStyle=R()<.5?"rgba(255,255,255,.3)":"rgba(40,28,18,.25)";x.beginPath();x.arc((R()-.5)*r.r*1.6,(R()-.5)*r.r*1.6,1+R()*2,0,TAU);x.fill();}
+    if(icy()){x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=r.r*.09;x.lineCap="round";[[-.5,-.1,-.1,-.5],[-.3,.12,.1,-.28],[.2,.4,.45,.15]].forEach(k=>{x.beginPath();x.moveTo(k[0]*r.r,k[1]*r.r);x.lineTo(k[2]*r.r,k[3]*r.r);x.stroke();});}x.restore();
     // cracks: each hit shows a few more of these
     r.cracks=[];for(let i=0;i<7;i++){const a=i*2.4+R()*.7,L=[[0,0]];let px=0,py=0;for(let j=1;j<4;j++){px=Math.cos(a+(R()-.5)*.9)*r.r*.3*j;py=Math.sin(a+(R()-.5)*.9)*r.r*.28*j;L.push([px,py]);}r.cracks.push(L);}
     r.m=m;return c;
@@ -178,8 +187,8 @@ const DinoDig=(()=>{
     c.restore();
   }
   function dirty(x,y,r){const d=S.dirt,a=x-r,b=y-r,e=x+r,f=y+r+16;if(!d.on){d.on=true;d.x=a;d.y=b;d.X=e;d.Y=f;}else{d.x=Math.min(d.x,a);d.y=Math.min(d.y,b);d.X=Math.max(d.X,e);d.Y=Math.max(d.Y,f);}}
-  function drawRock(c,r,x,y,s,rot){c.save();c.translate(x,y);if(rot)c.rotate(rot);c.scale(s,s);c.drawImage(r.spr,-r.m,-r.m,r.m*2,r.m*2);
-    const n=r.hp===3?0:r.hp===2?3:7;if(n){for(let k=0;k<2;k++){c.strokeStyle=k?"#2E2620":"rgba(255,255,255,.35)";c.lineWidth=k?(r.hp===1?3.6:2.6):2;c.lineJoin="round";c.beginPath();for(let i=0;i<n;i++)r.cracks[i].forEach((p,j)=>c[j?"lineTo":"moveTo"](p[0]*(r.hp===1?1:.75)+(k?0:1.5),p[1]*(r.hp===1?1:.75)+(k?0:1.5)));c.stroke();}}
+  function drawRock(c,r,x,y,s,rot){c.save();c.translate(x,y);if(rot)c.rotate(rot);if(icy())s*=[1,.74,.87,1][r.hp]||1;c.scale(s,s);c.drawImage(r.spr,-r.m,-r.m,r.m*2,r.m*2);
+    const n=r.hp===3||icy()?0:r.hp===2?3:7;if(n){for(let k=0;k<2;k++){c.strokeStyle=k?"#2E2620":"rgba(255,255,255,.35)";c.lineWidth=k?(r.hp===1?3.6:2.6):2;c.lineJoin="round";c.beginPath();for(let i=0;i<n;i++)r.cracks[i].forEach((p,j)=>c[j?"lineTo":"moveTo"](p[0]*(r.hp===1?1:.75)+(k?0:1.5),p[1]*(r.hp===1?1:.75)+(k?0:1.5)));c.stroke();}}
     c.restore();}
   function drawItem(c,k,x,y,s,t){
     c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2.5;c.strokeStyle=INK;c.lineJoin=c.lineCap="round";
@@ -188,6 +197,9 @@ const DinoDig=(()=>{
     else if(k==="poop"){c.fillStyle="#8B6B4C";[[0,11,20,8],[0,2,14,7],[1,-7,8,6]].forEach(e=>{c.beginPath();c.ellipse(e[0],e[1],e[2],e[3],-.08,0,TAU);c.fill();c.stroke();});c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.ellipse(-6,0,4,2,-.3,0,TAU);c.fill();}
     else if(k==="leaf"){c.fillStyle="#C9B48E";c.beginPath();c.ellipse(0,0,23,18,.2,0,TAU);c.fill();c.stroke();c.fillStyle="#5D4A33";c.beginPath();c.moveTo(-14,10);c.quadraticCurveTo(-12,-13,15,-10);c.quadraticCurveTo(13,12,-14,10);c.fill();c.strokeStyle="#C9B48E";c.lineWidth=1.6;c.beginPath();c.moveTo(-14,10);c.lineTo(12,-8);c.moveTo(-6,4);c.lineTo(-6,-4);c.moveTo(1,0);c.lineTo(2,-8);c.moveTo(-3,2);c.lineTo(6,4);c.moveTo(4,-3);c.lineTo(11,-1);c.stroke();}
     else if(k==="amber"){c.fillStyle="#F4A52B";c.beginPath();c.moveTo(-17,3);c.bezierCurveTo(-18,-17,6,-21,15,-9);c.bezierCurveTo(23,6,8,19,-5,16);c.closePath();c.fill();c.stroke();c.fillStyle="#5B2F0C";c.beginPath();c.ellipse(0,0,5,3,.4,0,TAU);c.arc(6,2,2.6,0,TAU);c.fill();c.strokeStyle="#5B2F0C";c.lineWidth=1.3;c.beginPath();c.moveTo(-2,2);c.lineTo(-5,8);c.moveTo(1,3);c.lineTo(1,9);c.moveTo(-1,-3);c.lineTo(-5,-9);c.moveTo(2,-2);c.lineTo(3,-9);c.stroke();c.fillStyle="rgba(255,255,255,.6)";c.beginPath();c.ellipse(-8,-8,5,2.5,-.7,0,TAU);c.fill();}
+    else if(k==="hair"){for(let i=0;i<13;i++){const x=-24+i*4;[[7,INK],[3.6,i%2?"#C0703A":"#8E4A24"]].forEach(q=>{c.strokeStyle=q[1];c.lineWidth=q[0];c.beginPath();c.moveTo(x*.5,-24);c.bezierCurveTo(x*1.3,-8,x*.7,6,x+Math.sin(i)*5,25);c.stroke();});}}
+    else if(k==="seed"){c.strokeStyle=INK;c.lineWidth=3;[[-11,6,-.5],[12,8,.5],[0,-11,0]].forEach(q=>{c.save();c.translate(q[0],q[1]);c.rotate(q[2]);c.fillStyle="#8A5A34";c.beginPath();c.moveTo(0,-14);c.bezierCurveTo(12,-6,10,12,0,13);c.bezierCurveTo(-10,12,-12,-6,0,-14);c.fill();c.stroke();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.ellipse(-3,-1,2.2,5,.2,0,TAU);c.fill();c.restore();});}
+    else if(k==="squir"){c.strokeStyle=INK;c.lineWidth=3;c.fillStyle="#B98A58";c.beginPath();c.ellipse(0,0,27,23,0,0,TAU);c.fill();c.stroke();c.fillStyle="#D9B384";c.beginPath();c.moveTo(-24,8);c.bezierCurveTo(-10,30,22,26,25,2);c.bezierCurveTo(16,14,-6,18,-24,8);c.fill();c.stroke();c.fillStyle="#B98A58";c.beginPath();c.ellipse(-9,5,12,10,.3,0,TAU);c.fill();c.stroke();c.beginPath();c.arc(-5,-6,4,0,TAU);c.fill();c.stroke();c.beginPath();c.arc(-13,5,3.4,.2,2.9);c.stroke();}
     else if(k==="snake"){c.strokeStyle=INK;c.lineWidth=3;c.fillStyle="#B98F5C";c.beginPath();c.arc(0,0,23,0,TAU);c.fill();c.stroke();c.lineWidth=2.4;c.beginPath();for(let i=0;i<=46;i++){const a=i*.4,d=23-i*.46;c[i?"lineTo":"moveTo"](Math.cos(a)*d,Math.sin(a)*d);}c.stroke();c.strokeStyle="rgba(70,45,20,.6)";c.lineWidth=2;for(let i=0;i<18;i++){const a=i*TAU/18;c.beginPath();c.moveTo(Math.cos(a)*22,Math.sin(a)*22);c.lineTo(Math.cos(a+.12)*16,Math.sin(a+.12)*16);c.stroke();}}
     else if(k==="finger"){c.save();c.rotate(.6);c.strokeStyle=INK;c.lineWidth=3;c.fillStyle="#8A6B4E";c.beginPath();c.moveTo(-26,-8);c.lineTo(8,-8);c.quadraticCurveTo(24,-6,30,0);c.quadraticCurveTo(24,6,8,8);c.lineTo(-26,8);c.closePath();c.fill();c.stroke();c.fillStyle="#C4A67F";c.beginPath();c.ellipse(-26,0,4,8,0,0,TAU);c.fill();c.stroke();c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=3;c.beginPath();c.moveTo(-16,-3);c.lineTo(12,-3);c.stroke();c.restore();}
     else if(k==="vert"){c.strokeStyle=INK;c.lineWidth=3;c.fillStyle="#D9CBAE";c.beginPath();c.moveTo(-5,-8);c.lineTo(-7,-27);c.lineTo(7,-27);c.lineTo(5,-8);c.closePath();c.fill();c.stroke();c.beginPath();c.ellipse(0,6,21,17,0,0,TAU);c.fill();c.stroke();c.fillStyle="#A8977A";c.beginPath();c.ellipse(0,7,11,8.5,0,0,TAU);c.fill();c.lineWidth=2;c.stroke();}
@@ -273,8 +285,9 @@ const DinoDig=(()=>{
     if(r.hp<=0)return;const p=S.L.p;r.hp-=n;r.wob=.22;progress();const cx=p.x+r.x,cy=p.y+r.y;
     if(!K().calm())S.shake=Math.max(S.shake,r.hp>0?3:6);
     S.fx.burst(cx,cy,r.hp>0?5:12,{speed:r.hp>0?150:230,size:r.hp>0?8:13,g:620,life:.6,shape:"chip",colors:[S.P[4],S.P[5]]});
-    if(r.hp>0){sfx("pick");dirty(r.x,r.y,r.m);return;}
-    sfx("pick");sfx("land");S.fx.add({x:cx,y:cy,shape:"ring",size:r.r,life:.3,color:"#fff"});
+    if(icy())S.fx.burst(cx,cy,8,{speed:90,size:9,g:300,life:.7,color:"#8FD3F4"});
+    if(r.hp>0){sfx(icy()?"splash":"pick");dirty(r.x,r.y,r.m);return;}
+    sfx(icy()?"splash":"pick");if(!icy())sfx("land");S.fx.add({x:cx,y:cy,shape:"ring",size:r.r,life:.3,color:"#fff"});
     for(let i=0;i<S.rockAt.length;i++)if(S.rockAt[i]===r.i)S.rockAt[i]=-1;
     dab(r.x,r.y,r.r*.95,1,0);dab(r.x,r.y,r.r*.8,1,0);dirty(r.x,r.y,r.m);
     S.rocks.forEach(o=>{if(o.hp>1&&Math.hypot(o.x-r.x,o.y-r.y)<r.r+o.r+14){o.hp--;o.wob=.22;dirty(o.x,o.y,o.m);}});  // the rock next to it cracks too
@@ -288,7 +301,7 @@ const DinoDig=(()=>{
     S.fly.push({kind:o.kind,x:p.x+o.x,y:p.y+o.y,t:0});if(o.kind==="gem")K().pay(1);else save();K().say(LN[o.kind]);progress();
   }
   // a teaching line: once a visit each
-  function tell(k){if(S.told[k])return;S.told[k]=1;K().say(K().soft(S.dino,LN[k]));}
+  function tell(k){if(S.told[k])return;S.told[k]=1;K().say(K().soft(S.dino,LN[k==="pick"&&icy()?"ice":k]));}
 
   // --- a bone comes up ---
   function pop(b){S.phase="pop";S.cur=b;S.pt=0;b.up=true;S.down=false;S.keys={};b.big=sprite(S.id,b.w,340,S.q,.15);
@@ -411,7 +424,7 @@ const DinoDig=(()=>{
     for(let i=0;i<4;i++){const x=i%2?p.x+p.w+3:p.x-3,y=i>1?p.y+p.h+4:p.y-2;c.fillStyle="#C58B4E";c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.rect(x-5,y-9,10,16);c.fill();c.stroke();}
     c.lineWidth=2;for(let z=0;z<2;z++){c.strokeStyle=z?"rgba(255,250,235,.55)":"rgba(30,15,5,.2)";c.beginPath();const o=z?0:5;[1,2].forEach(i=>{if(p.w>p.h){c.moveTo(p.x+p.w*i/3,p.y);c.lineTo(p.x+p.w*i/3+o,p.y+p.h);}else{c.moveTo(p.x,p.y+p.h*i/3);c.lineTo(p.x+p.w,p.y+p.h*i/3+o);}});if(p.w>p.h){c.moveTo(p.x,p.y+p.h/2+o);c.lineTo(p.x+p.w,p.y+p.h/2+o);}else{c.moveTo(p.x+p.w/2+o,p.y);c.lineTo(p.x+p.w/2+o,p.y+p.h);}c.stroke();}
     // the tool in his hand, a little above the finger so he sees what he does
-    if(S.phase==="dig"&&(S.down||S.key||S.t-S.upT<.25)&&S.tool!=="radar"){const x=p.x+S.mx,y=p.y+S.my;if(S.tool==="pick"){const a=S.swing;tool(c,"pick",x+34,y-30+a*8,100,.5-a*.9);}else tool(c,"brush",x+30,y-28,96,Math.sin(S.mx*.06)*.22);}
+    if(S.phase==="dig"&&(S.down||S.key||S.t-S.upT<.25)&&S.tool!=="radar"){const x=p.x+S.mx,y=p.y+S.my;if(S.tool==="pick"&&icy())can(c,x+46,y-44,96,S.swing,t);else if(S.tool==="pick"){const a=S.swing;tool(c,"pick",x+34,y-30+a*8,100,.5-a*.9);}else tool(c,"brush",x+30,y-28,96,Math.sin(S.mx*.06)*.22);}
     if(S.combo>.12&&S.phase==="dig"&&S.sup<=0){const x=p.x+S.mx,y=p.y+S.my;c.lineCap="round";c.strokeStyle="#FF9ECF";c.lineWidth=6;c.beginPath();c.arc(x,y,S.br+12,-1.57,-1.57+TAU*S.combo);c.stroke();}
     c.restore();
     c.drawImage(S.trayC,0,L.ty,W,L.tray);
@@ -461,19 +474,19 @@ const DinoDig=(()=>{
 
   function mount(body,args){
     const st0=DinoS(),id=st0.dinos[args.id]?args.id:K().D().list[0].id,sv=st0.dinos[id];if(!Array.isArray(sv.finds))sv.finds=[];
-    body.innerHTML=`<canvas class="dnd-c" aria-label="Dig pit"></canvas><div class="dnd-tools">${["radar","pick","brush"].map(n=>`<button class="dnd-tool" data-tool="${n}" aria-label="${n}"><canvas width="144" height="144"></canvas><b>${n}</b></button>`).join("")}</div>
+    body.innerHTML=`<canvas class="dnd-c" aria-label="Dig pit"></canvas><div class="dnd-tools">${["radar","pick","brush"].map(n=>`<button class="dnd-tool" data-tool="${n}" aria-label="${n}"><canvas width="144" height="144"></canvas><b>${n==="pick"&&siteOf(id).id==="yukon"?"water":n}</b></button>`).join("")}</div>
       <svg class="dnd-hand" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 6c5 0 7 3 7 7v17l17 4c6 1 9 5 8 11l-3 13c-1 6-5 9-11 9H29c-5 0-8-2-11-6L6 45c-3-5 2-9 6-6l4 4V13c0-4 2-7 6-7z" fill="#fff" stroke="#2E2620" stroke-width="4" stroke-linejoin="round"/></svg>`;
     const cv=body.querySelector(".dnd-c");
     const me=S={body,id,st0,save:sv,dino:K().dino(id),site:siteOf(id),t:0,phase:"dig",tool:"",tools:[...body.querySelectorAll(".dnd-tool")],hand:body.querySelector(".dnd-hand"),handOn:false,glow:"",
       fx:K().parts(150),rings:[],fly:[],dirt:{on:false},keys:{},told:{},sti:0,shake:0,swing:0,again:0,brT:-9,upT:-9,combo:0,sup:0,supShow:0,waste:0,rub:0,swapT:0,idle:0,hint:0,mx:0,my:0,pt:0,doneT:0,target:null,cur:null};
     S.tools.forEach(b=>{b.onclick=()=>choose(b.dataset.tool);});
     const r=cv.getBoundingClientRect();build(Math.round(r.width),Math.round(r.height));S.mx=S.L.p.w/2;S.my=S.L.p.h/2;place();
-    S.tools.slice().reverse().forEach(b=>{const f=()=>{tool(b.querySelector("canvas").getContext("2d"),b.dataset.tool,72,72,136,0);return true;};f.icon=1;S.jobs.unshift(f);});
+    S.tools.slice().reverse().forEach(b=>{const f=()=>{const x=b.querySelector("canvas").getContext("2d");if(b.dataset.tool==="pick"&&icy())can(x,82,82,118,.1,0);else tool(x,b.dataset.tool,72,72,136,0);return true;};f.icon=1;S.jobs.unshift(f);});
     function place(){const L=S.L;body.classList.toggle("dnd-port",!L.land);body.classList.toggle("dnd-small",L.small);body.style.setProperty("--dndtop",(L.land?L.top:L.H-L.tray-L.bar)+"px");body.style.setProperty("--dndbar",L.bar+"px");}
     S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;S.down=false;S.mx=K().clamp(S.mx,1,S.L.p.w-2);S.my=K().clamp(S.my,1,S.L.p.h-2);place();}});
     K().ptr(cv,{down,move,up});window.addEventListener("keydown",onKey);window.addEventListener("keyup",onKey);
     try{if(typeof DinoSfx!=="undefined"&&DinoSfx.music)DinoSfx.music("dig");}catch(e){}
-    if(!left().length)finish(false);else{setTool(need());K().say(K().soft(S.dino,S.site.id==="tar"?LN.start3:S.dino.kind?LN.start2:LN.start));}
+    if(!left().length)finish(false);else{setTool(need());K().say(K().soft(S.dino,S.site.id==="tar"?LN.start3:icy()?LN.start4:S.dino.kind?LN.start2:LN.start));}
     return()=>{me.dead=true;me.loop.stop();window.removeEventListener("keydown",onKey);window.removeEventListener("keyup",onKey);try{if(typeof DinoSfx!=="undefined"&&DinoSfx.stop)DinoSfx.stop();}catch(e){}try{VoicePack.stop();}catch(e){}if(S===me)S=null;};
   }
   Dino.screens.dig={title:a=>{const d=K().dino(a.id);return"Dig: "+(d?d.short:"");},mount};

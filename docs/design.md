@@ -953,6 +953,15 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - **Nothing is ever lost.** The tide only brings. A wrong place is just sand; after two, the word he missed lights up and is said, and the right place glows. The note is not read to him.
 - **What is true and what is made up:** the finds, the names "snake stone" and "verteberry", the ink in the belemnite and the dog are true, from the Natural History Museum and other sources. The map, the notes and the colours of the animals are made up. The game leaves out how Tray died.
 
+### v10.38 — The Frozen North, and the mammoth herd
+- **An eighteenth dig site, the Frozen North**, in the Yukon and Siberia: the **woolly mammoth**, **woolly rhino**, **cave lion** and **steppe bison**. It opens with 8 of the 12 stars of the Jurassic Coast.
+- **The bones are in frozen ground.** Here the pick is a can of warm water: three pours melt a block of ice. Hidden in the ground are mammoth hair, old seeds and a sleeping squirrel, all things people really found there.
+- **The herd.** When all four are alive, *Herd* opens on the map. He reads where the mammoths should go and taps the place. First it is named ("Go to the big pond."). From the fourth campfire it says only what they need ("They must drink."), and later it also tells what they have done already ("They must rest. They just had a drink."). Every word is at reading level 5 or below; the thinking is what gets harder.
+- **Snow drifts** lie in the way between two stops; he pushes them away with the tusks.
+- **Three right places reach a campfire** with a picture on the cave wall: twelve of them, 36 stops in all, each like a picture that people of the Ice Age really made.
+- **Nothing is ever lost.** A wrong place is only a walk; after two, the word that matters lights up and is said, and the right place glows. The words are not read to him.
+- **What is true and what is made up:** the facts come from the Yukon Beringia Interpretive Centre, the University of Alaska Museum, the Metropolitan Museum and other sources. The painted caves are in France and Spain, not in the Yukon, and the spoken lines say so for most of them. Blowing drifts away with tusks is a good guess by scientists, not a sure thing. The mammoth's bright orange is a game colour.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

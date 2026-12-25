@@ -18,7 +18,8 @@
     {id:"cerre",name:"Snake Swamp",place:"Colombia, South America",period:"After the dinosaurs",mya:58,ago:"after the dinosaurs",dinos:["boa","carbo","kelen","parac"]},
     // stars: how many of the twelve at the site before open this one
     {id:"eggmt",name:"Egg Mountain",place:"Montana, USA",period:"Cretaceous",mya:76,stars:8,dinos:["maia","oro","trood","eini"]},
-    {id:"lyme",name:"Jurassic Coast",place:"Dorset, England",period:"Jurassic",mya:195,stars:8,dinos:["ichthy","plesi","dimor","sceli"]}],
+    {id:"lyme",name:"Jurassic Coast",place:"Dorset, England",period:"Jurassic",mya:195,stars:8,dinos:["ichthy","plesi","dimor","sceli"]},
+    {id:"yukon",name:"Frozen North",place:"Yukon and Siberia",period:"Ice Age",mya:.03,ago:"30,000 years ago",stars:8,dinos:["woolly","rhino","clion","steppe"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -88,7 +89,11 @@
     {id:"ichthy",name:"Ichthyosaurus",short:"Ichthyosaurus",syl:["IK","thee","oh","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"dash",bones:["rib","tail","flipper","jaw","skull"]},
     {id:"plesi",name:"Plesiosaurus",short:"Plesiosaurus",syl:["PLEE","zee","oh","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"reach",bones:["rib","hip","flipper","neck","skull"]},
     {id:"dimor",name:"Dimorphodon",short:"Dimorphodon",syl:["dy","MOR","foh","don"],kind:"reptile",diet:"meat",power:"glide",bones:["leg","rib","tail","wing","skull"]},
-    {id:"sceli",name:"Scelidosaurus",short:"Scelidosaurus",syl:["SKEL","eye","doh","SORE","us"],diet:"plants",power:"ram",bones:["leg","rib","tail","plate","skull"]}],
+    {id:"sceli",name:"Scelidosaurus",short:"Scelidosaurus",syl:["SKEL","eye","doh","SORE","us"],diet:"plants",power:"ram",bones:["leg","rib","tail","plate","skull"]},
+    {id:"woolly",name:"Woolly mammoth",short:"Woolly mammoth",syl:["WOO","lee","MAM","uth"],kind:"mammal",diet:"plants",power:"charge",bones:["leg","rib","hip","tusk","skull"]},
+    {id:"rhino",name:"Woolly rhino",short:"Woolly rhino",syl:["WOO","lee","RYE","noh"],kind:"mammal",diet:"plants",power:"dig",bones:["leg","rib","hip","horn","skull"]},
+    {id:"clion",name:"Cave lion",short:"Cave lion",syl:["CAVE","LIE","un"],kind:"mammal",diet:"meat",power:"leap",bones:["leg","rib","tail","jaw","skull"]},
+    {id:"steppe",name:"Steppe bison",short:"Steppe bison",syl:["STEP","BY","sun"],kind:"mammal",diet:"plants",power:"ram",bones:["leg","rib","tail","horn","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -446,7 +451,27 @@
       tell:"Scelidosaurus wore armor! It was one of the first dinosaurs with bony plates in its skin.",
       more:["It lived on land. After it died, a river may have washed it out to sea.","It was the first dinosaur ever found with almost all of its bones.","Many years later, dinosaurs like Ankylosaurus had even thicker armor."],
       alive:"Your Scelidosaurus is alive! Nobody can bite that!",lengthM:4,heightM:1.3,weightKg:270,mya:193,where:"England",name_means:"leg lizard",food:["fern","horsetail","cycad"],
-      src:["https://www.cam.ac.uk/stories/scelidosaurus","https://en.wikipedia.org/wiki/Scelidosaurus"]}},
+      src:["https://www.cam.ac.uk/stories/scelidosaurus","https://en.wikipedia.org/wiki/Scelidosaurus"]},
+    woolly:{read:"It had thick fur and long, bent tusks.",
+      tell:"A woolly mammoth had fur down to its knees, and a thick layer of fat to keep it warm!",
+      more:["It may have used its tusks to sweep the snow away and find grass.","Gold miners in the Yukon found a baby mammoth in the frozen ground. It still had its skin and hair!","The last ones lived on an island when the pyramids of Egypt were already old."],
+      alive:"Your woolly mammoth is alive! Feel that warm fur!",lengthM:4.5,heightM:3,weightKg:5000,mya:.03,where:"North America, Europe and Asia",name_means:"mammoth with thick wool",food:["stem","flower","leaf"],
+      src:["https://www.beringia.com/exhibit/ice-age-animals/woolly-mammoth","https://www.smithsonianmag.com/history/well-preserved-30000-year-old-baby-woolly-mammoth-emerges-from-yukon-permafrost-180980388/","https://en.wikipedia.org/wiki/Woolly_mammoth"]},
+    rhino:{read:"It had thick fur and a long horn on its nose.",
+      tell:"A woolly rhino had two horns. The front one could grow longer than you are tall!",
+      more:["Its front horn was flat, like a board. It may have pushed snow away with it to find grass.","Its horns were made of the same stuff as your nails!","It lived in Europe and Asia, but it never came to America."],
+      alive:"Your woolly rhino is alive! Look at that horn!",lengthM:3.6,heightM:1.6,weightKg:2000,mya:.03,where:"Europe and Asia",name_means:"rhino with thick wool",food:["stem","moss","flower"],
+      src:["https://en.wikipedia.org/wiki/Woolly_rhinoceros","https://www.smithsonianmag.com/smart-news/miners-unearth-a-mummified-woolly-rhino-in-siberia-with-an-intact-horn-and-soft-tissue-180984982/"]},
+    clion:{read:"It was a big cat, but it had no mane.",
+      tell:"People who lived in the Ice Age painted cave lions on the walls of caves. The lions have no manes!",
+      more:["Scientists found a cub called Sparta in the frozen ground. You can still see its whiskers!","It hunted animals like bison and horses.","The fur of the frozen cubs was light, a good color for hiding in the snow."],
+      alive:"Your cave lion is alive! Listen to it roar!",lengthM:2.1,heightM:1.2,weightKg:200,mya:.03,where:"North America, Europe and Asia",name_means:"lion whose bones were found in caves",food:["meat","bone"],
+      src:["https://www.beringia.com/exhibit/ice-age-animals/beringian-lion","https://www.mdpi.com/2571-550x/4/3/24","https://en.wikipedia.org/wiki/Panthera_spelaea"]},
+    steppe:{read:"It had a hump on its back and long, sharp horns.",
+      tell:"One steppe bison was frozen so well that people named it Blue Babe. Its skin had turned blue!",
+      more:["Its horns were much bigger than the horns of bison today.","Most of the Ice Age bones in the gold mines of the Yukon come from this bison.","The bison that live in America today came from it."],
+      alive:"Your steppe bison is alive! Watch out for those horns!",lengthM:3,heightM:1.8,weightKg:800,mya:.03,where:"North America, Europe and Asia",name_means:"bison of the grassy plains",food:["stem","leaf","flower"],
+      src:["https://www.beringia.com/exhibit/ice-age-animals/steppe-bison","https://www.uaf.edu/museum/press/spotlight/blue-babe/","https://en.wikipedia.org/wiki/Steppe_bison"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -602,7 +627,15 @@
     {id:"dimorteeth",say:"Dimorphodon had two kinds of teeth.",ok:true,why:"Yes! It had fangs in front and tiny teeth in back. That is what its name means.",dino:"dimor",src:"https://www.amnh.org/explore/news-blogs/dimorphodon-pterosaur"},
     {id:"dimorbird",say:"Dimorphodon was a bird with a long tail.",ok:false,why:"It was a flying reptile called a pterosaur. Its wings were made of skin.",dino:"dimor",src:"https://www.amnh.org/explore/news-blogs/dimorphodon-pterosaur"},
     {id:"sceliarmor",say:"Scelidosaurus had bones in its skin.",ok:true,why:"Yes! Rows of bony plates kept it safe from sharp teeth.",dino:"sceli",src:"https://www.cam.ac.uk/stories/scelidosaurus"},
-    {id:"scelimeat",say:"Scelidosaurus hunted other dinosaurs.",ok:false,why:"No! It ate plants close to the ground.",dino:"sceli",src:"https://en.wikipedia.org/wiki/Scelidosaurus"}],
+    {id:"scelimeat",say:"Scelidosaurus hunted other dinosaurs.",ok:false,why:"No! It ate plants close to the ground.",dino:"sceli",src:"https://en.wikipedia.org/wiki/Scelidosaurus"},
+    {id:"woollyfur",say:"A woolly mammoth had thick fur and fat to stay warm.",ok:true,why:"Yes! Some were frozen so well that their fur is still there.",dino:"woolly",src:"https://en.wikipedia.org/wiki/Woolly_mammoth"},
+    {id:"woollymeat",say:"Woolly mammoths ate other animals.",ok:false,why:"No! They ate grass and flowers, all day long.",dino:"woolly",src:"https://www.beringia.com/exhibit/ice-age-animals/woolly-mammoth"},
+    {id:"rhinohorns",say:"A woolly rhino had two horns.",ok:true,why:"Yes! It had a very long one in front, and a small one behind it.",dino:"rhino",src:"https://en.wikipedia.org/wiki/Woolly_rhinoceros"},
+    {id:"rhinousa",say:"Woolly rhinos lived in America.",ok:false,why:"They lived in Europe and Asia. They never came across to America.",dino:"rhino",src:"https://en.wikipedia.org/wiki/Woolly_rhinoceros"},
+    {id:"lionmane",say:"A cave lion had a big, fluffy mane.",ok:false,why:"The people who saw them painted them with no mane at all!",dino:"clion",src:"https://www.beringia.com/exhibit/ice-age-animals/beringian-lion"},
+    {id:"lioncub",say:"Cave lion cubs were found frozen in the ground.",ok:true,why:"Yes! One is named Sparta. She still has her fur and her whiskers.",dino:"clion",src:"https://www.mdpi.com/2571-550x/4/3/24"},
+    {id:"bluebabe",say:"A frozen bison was found with blue skin.",ok:true,why:"Yes! Something in the ground turned it blue. Its name is Blue Babe.",dino:"steppe",src:"https://www.beringia.com/exhibit/ice-age-animals/steppe-bison"},
+    {id:"bisondino",say:"Steppe bison lived with the dinosaurs.",ok:false,why:"The big dinosaurs were gone long, long before the first bison.",dino:"steppe",src:"https://en.wikipedia.org/wiki/Steppe_bison"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -629,5 +662,7 @@
     nest_locked:"Build all four animals here first. Then you can take care of their eggs!",nest_open:"There are eggs on Egg Mountain! Tap Nests, and keep them warm.",
     tell_eggmt:"This is Egg Mountain, in Montana! Dinosaurs came here to lay their eggs and raise their babies.",
     beach_locked:"Build all four animals here first. Then Mary will show you her beach!",beach_open:"Mary Anning has a treasure map! Tap Beach, and help her look for fossils.",
+    trek_locked:"Build all four animals here first. Then you can lead the herd!",trek_open:"The herd is ready to go! Tap Herd, and lead them to the campfires.",
+    tell_yukon:"This is the far, far north! The ground here stays frozen all year long.",
     tell_lyme:"This is the Jurassic Coast, in England! The sea washes fossils out of the cliffs."}
 };
