@@ -153,6 +153,8 @@ const {launch,check,waitFor}=require("./lib");
   await E(()=>{const d=today(),y=ymd(new Date(Date.now()-864e5));
     state.daily[d]=4;state.answers[d]={n:4,ok:3,ms:8000};
     // yesterday: a late-night session that stopped in the Mine
+    // (just after midnight, this suite's own play from the last few minutes is yesterday's too, and later: it goes first)
+    state.sessions=state.sessions.filter(x=>ymd(new Date(x.s))!==y);
     const late=new Date(Date.now()-864e5);late.setHours(22,40,0,0);
     state.sessions.push({s:+late,e:+late+9*60000,m:9,last:"mine"});state.sessions.sort((a,b)=>a.s-b.s);
     state.helps[y]={blend:10,ear:1,tiles:4,hint:0};

@@ -67,7 +67,9 @@ const COUNT_READS=()=>{
 
   // ---- 3. the puffs come from a pool: no new elements once it is warm ----
   await wait(1500);
-  await drive("v1",2);await wait(1500);      // warm
+  // warm: the drives alone leave 3 to 12 puffs in the pool, as their bursts overlap or not (3 on a slow machine, and a
+  // later drive then needs 6), so it is filled to what overlapping bursts can use
+  await drive("v1",2);await E(()=>puffAt(50,50,"#fff",12,{pool:1}));await wait(1500);
   await E(()=>{window.__pa=0;});
   let maxShown=0,fresh=true;
   for(let i=0;i<4;i++){await drive("v1",i%2?2:-2);await wait(200);maxShown=Math.max(maxShown,await shown());

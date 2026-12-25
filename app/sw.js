@@ -1,6 +1,6 @@
 // Wordcraft Valley service worker: offline app shell, cache-only and replaced whole on each VERSION.
 // Bump VERSION (npm run release) whenever anything in app/ changes (index.html, art/, content/) so the iPad picks up the new build.
-const VERSION = "wcv-2026-12-24e";
+const VERSION = "wcv-2026-12-24f";
 // the game voice lives in its own cache so a new build doesn't re-download it. A clip made another way has another
 // name (REV in tools/voice/clips.py); the cache name moves on with it, so the old takes are dropped.
 const VOICE = "wcv-voice-2";
@@ -10,8 +10,18 @@ const SHELL = ["./", "index.html", "manifest.webmanifest",
   "dino/kit.js", "dino/hub.js", "dino/art.js", "dino/scene.js", "dino/sfx.js", "dino/dig.js", "dino/lab.js", "dino/run.js", "dino/park.js", "dino/book.js", "dino/track.js", "dino/map.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
+// Every file comes from the server, never from the browser's own HTTP cache: a file kept there for a day (dino/ was)
+// put old code beside a new page. addAll keeps nothing unless all of it arrived.
+const fetchShell = () => caches.open(VERSION).then(c => c.addAll(SHELL.map(f => new Request(f, {cache: "reload"}))));
+
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(fetchShell().then(() => self.skipWaiting()));
+});
+
+// the Grown-up menu's Refresh button: fetch this version's files again, and say whether that worked
+self.addEventListener("message", e => {
+  if (e.data !== "refresh" || !e.ports[0]) return;
+  e.waitUntil(fetchShell().then(() => e.ports[0].postMessage(true), () => e.ports[0].postMessage(false)));
 });
 
 self.addEventListener("activate", e => {
