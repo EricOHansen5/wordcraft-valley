@@ -13,7 +13,8 @@
     {id:"patag",name:"Giant Land",place:"Patagonia, Argentina",period:"Cretaceous",mya:95,dinos:["argen","giga","carno","amarga"]},
     {id:"sahara",name:"Big River",place:"the Sahara, North Africa",period:"Cretaceous",mya:112,dinos:["spino","sarco","niger","ouran"]},
     {id:"burgess",name:"Strange Sea",place:"the Rocky Mountains, Canada",period:"Cambrian",mya:508,dinos:["anoma","trilo","opab","hallu"]},
-    {id:"joggins",name:"Bug Forest",place:"Nova Scotia, Canada",period:"Carboniferous",mya:315,dinos:["arthro","megan","pulmo","hylo"]}],
+    {id:"joggins",name:"Bug Forest",place:"Nova Scotia, Canada",period:"Carboniferous",mya:315,dinos:["arthro","megan","pulmo","hylo"]},
+    {id:"ghost",name:"Ghost Ranch",place:"New Mexico, USA",period:"Triassic",mya:212,dinos:["coelo","posto","desma","drepa"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -67,7 +68,11 @@
     {id:"arthro",name:"Arthropleura",short:"Arthropleura",syl:["ar","throh","PLOOR","uh"],kind:"bug",diet:"plants",power:"ram",bones:["leg","jaw","ring","tail","plate"]},
     {id:"megan",name:"Meganeura",short:"Meganeura",syl:["MEG","uh","NOOR","uh"],kind:"bug",diet:"meat",power:"glide",bones:["leg","jaw","wing","tail","chest"]},
     {id:"pulmo",name:"Pulmonoscorpius",short:"Pulmonoscorpius",syl:["pul","MOH","noh","SKOR","pee","us"],kind:"bug",diet:"meat",power:"snip",bones:["leg","claw","back","tail","sting"]},
-    {id:"hylo",name:"Hylonomus",short:"Hylonomus",syl:["hie","LON","uh","mus"],kind:"early",diet:"meat",power:"dash",bones:["leg","rib","jaw","tail","skull"]}],
+    {id:"hylo",name:"Hylonomus",short:"Hylonomus",syl:["hie","LON","uh","mus"],kind:"early",diet:"meat",power:"dash",bones:["leg","rib","jaw","tail","skull"]},
+    {id:"coelo",name:"Coelophysis",short:"Coelophysis",syl:["SEE","loh","FIE","sis"],diet:"meat",power:"dash",bones:["leg","rib","tail","neck","skull"]},
+    {id:"posto",name:"Postosuchus",short:"Postosuchus",syl:["POST","oh","SOO","kus"],kind:"reptile",diet:"meat",power:"roar",bones:["leg","rib","jaw","plate","skull"]},
+    {id:"desma",name:"Desmatosuchus",short:"Desmatosuchus",syl:["dez","MAT","oh","SOO","kus"],kind:"reptile",diet:"plants",power:"ram",bones:["leg","rib","tail","plate","spike"]},
+    {id:"drepa",name:"Drepanosaurus",short:"Drepanosaurus",syl:["dreh","PAN","oh","SORE","us"],kind:"reptile",diet:"meat",power:"hook",bones:["leg","rib","tail","beak","hook"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -80,6 +85,7 @@
     tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]},
     sail:{p:["s","ai","l"],t:7,look:["snail","sand"]},
     sting:{p:["s","t","i","ng"],t:4,look:["string","stick"]},chest:{p:["ch","e","s","t"],t:4,look:["check","nest"]},
+    hook:{p:["h","oo","k"],t:7,look:["hood","book"]},
     flap:{p:["f","l","a","p"],t:4,look:["flip","flag"]},fan:{p:["f","a","n"],t:2,look:["fin","pan"]},ring:{p:["r","i","ng"],t:3,look:["king","rang"]},trunk:{p:["t","r","u","n","k"],t:4,look:["truck","trick"]},back:{p:["b","a","ck"],t:3,look:["pack","bank"]},
     fin:{p:["f","i","n"],t:2,look:["fan","pin"]},gill:{p:["g","i","ll"],t:3,look:["hill","gull"]},quill:{p:["qu","i","ll"],t:4,look:["quit","pill"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
@@ -344,7 +350,27 @@
       tell:"Hylonomus looked like a little lizard. It lived long, long before the dinosaurs!",
       more:["Its bones were found inside old, hollow tree stumps! Maybe it lived in there, or maybe it fell in.","Its name means one who lives in the forest.","It had small, sharp teeth for crunching bugs."],
       alive:"Your Hylonomus is alive! It is very quick!",lengthM:.22,heightM:.05,weightKg:.05,mya:318,where:"Nova Scotia, Canada",name_means:"forest dweller",food:["bug","worm"],
-      src:["https://en.wikipedia.org/wiki/Hylonomus"]}},
+      src:["https://en.wikipedia.org/wiki/Hylonomus"]},
+    coelo:{read:"It was thin and it ran fast on long legs.",
+      tell:"Coelophysis was one of the first dinosaurs! It was thin and quick, and its bones were light.",
+      more:["Hundreds of them were found in one place, at Ghost Ranch!","Its name means hollow form. It comes from its hollow bones. Birds have hollow bones too!","A Coelophysis skull once went to space! Astronauts took it up in a space shuttle."],
+      alive:"Your Coelophysis is alive! Look how quick it is!",lengthM:3,heightM:1,weightKg:20,mya:208,where:"New Mexico and Arizona, USA",name_means:"hollow form",food:["meat","fish"],
+      src:["https://en.wikipedia.org/wiki/Coelophysis"]},
+    posto:{read:"It had a big jaw to grab things on land.",
+      tell:"Postosuchus looks like a dinosaur, but it is a cousin of crocodiles! It was the top hunter back then.",
+      more:["It was much bigger than the first dinosaurs. They had to watch out for it!","Its arms were short, so it may have walked on two legs.","Rows of bony plates ran down its back, just like a crocodile today."],
+      alive:"Your Postosuchus is alive! What big teeth!",lengthM:5,heightM:1.8,weightKg:300,mya:215,where:"Texas, Arizona, New Mexico and North Carolina, USA",name_means:"crocodile from Post, a town in Texas",food:["meat"],
+      src:["https://en.wikipedia.org/wiki/Postosuchus"]},
+    desma:{read:"It had long spikes and a hard back.",
+      tell:"Desmatosuchus had a coat of armor, and two giant spikes at its shoulders! It was a gentle plant eater.",
+      more:["Its nose turned up like a shovel. Maybe it dug up roots to eat.","Each of its big spikes was about as long as a ruler!","It was not a dinosaur. It was a cousin of crocodiles that ate plants."],
+      alive:"Your Desmatosuchus is alive! Watch out for those spikes!",lengthM:4.8,heightM:1.2,weightKg:290,mya:220,where:"Texas, Arizona and New Mexico, USA",name_means:"link crocodile",food:["fern","stem","frond"],
+      src:["https://en.wikipedia.org/wiki/Desmatosuchus"]},
+    drepa:{read:"It went up trees to get bugs.",
+      tell:"Drepanosaurus had a claw on the end of its tail! It may have used it to hang on to branches.",
+      more:["It had one giant claw on each hand. Maybe it ripped open bark to find bugs, like an anteater.","Its name means sickle lizard. A sickle is a tool with a curved blade.","It was not a dinosaur. It was a small reptile, about as long as your arm."],
+      alive:"Your Drepanosaurus is alive! Look at the hook on its tail!",lengthM:.5,heightM:.2,weightKg:.5,mya:212,where:"Italy and New Mexico, USA",name_means:"sickle lizard",food:["bug","worm"],
+      src:["https://en.wikipedia.org/wiki/Drepanosaurus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -468,7 +494,15 @@
     {id:"scorpold",say:"There were scorpions long before there were dinosaurs.",ok:true,why:"Yes! And there are still scorpions today.",dino:"pulmo",src:"https://en.wikipedia.org/wiki/Scorpion"},
     {id:"pulmosea",say:"Pulmonoscorpius lived at the bottom of the sea.",ok:false,why:"It lived on land, and it breathed air just like you.",dino:"pulmo",src:"https://en.wikipedia.org/wiki/Pulmonoscorpius"},
     {id:"stumps",say:"Some very old bones were found inside tree stumps.",ok:true,why:"It's true! Hylonomus was found inside hollow stumps that turned to stone.",dino:"hylo",src:"https://en.wikipedia.org/wiki/Hylonomus"},
-    {id:"hylobig",say:"Hylonomus was as big as an elephant.",ok:false,why:"It was only about as long as your shoe!",dino:"hylo",src:"https://en.wikipedia.org/wiki/Hylonomus"}],
+    {id:"hylobig",say:"Hylonomus was as big as an elephant.",ok:false,why:"It was only about as long as your shoe!",dino:"hylo",src:"https://en.wikipedia.org/wiki/Hylonomus"},
+    {id:"coelospace",say:"A dinosaur skull once went to space.",ok:true,why:"It's true! Astronauts took a Coelophysis skull up in a space shuttle, and brought it home.",dino:"coelo",src:"https://www.smithsonianmag.com/science-nature/dinosaurs-in-space-3945429/"},
+    {id:"hollow",say:"Coelophysis had bones as heavy as rocks.",ok:false,why:"Its bones were hollow and light, like the bones of a bird.",dino:"coelo",src:"https://en.wikipedia.org/wiki/Coelophysis"},
+    {id:"postodino",say:"Postosuchus was a kind of dinosaur.",ok:false,why:"It only looked like one! It was a cousin of crocodiles.",dino:"posto",src:"https://en.wikipedia.org/wiki/Postosuchus"},
+    {id:"crocarmor",say:"Crocodiles today have bony plates in their backs.",ok:true,why:"Yes! Postosuchus had plates like that too.",dino:"posto",src:"https://en.wikipedia.org/wiki/Osteoderm"},
+    {id:"desmaplant",say:"Some cousins of crocodiles ate only plants.",ok:true,why:"Yes! Desmatosuchus munched plants, and its spikes kept it safe.",dino:"desma",src:"https://en.wikipedia.org/wiki/Desmatosuchus"},
+    {id:"desmaspikes",say:"Desmatosuchus had long spikes on its feet.",ok:false,why:"The long spikes were at its shoulders!",dino:"desma",src:"https://en.wikipedia.org/wiki/Desmatosuchus"},
+    {id:"tailclaw",say:"One old reptile had a claw on the end of its tail.",ok:true,why:"It's true! That was Drepanosaurus. What a good hook!",dino:"drepa",src:"https://en.wikipedia.org/wiki/Drepanosaurus"},
+    {id:"drepafly",say:"Drepanosaurus had wings and it could fly.",ok:false,why:"It had no wings. It held on to branches with its claws.",dino:"drepa",src:"https://en.wikipedia.org/wiki/Drepanosaurus"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -486,5 +520,6 @@
     tell_patag:"This is Patagonia, in Argentina. Some of the biggest dinosaurs lived here, but not all at the same time!",
     tell_sahara:"This is the Sahara, in Africa. It is a hot desert now, but long ago it had big rivers!",
     tell_burgess:"This is Canada, high up in the mountains. Long ago, this rock was mud at the bottom of the sea!",
-    tell_joggins:"This is Nova Scotia, in Canada. Long ago, a hot, wet forest stood here, full of giant bugs!"}
+    tell_joggins:"This is Nova Scotia, in Canada. Long ago, a hot, wet forest stood here, full of giant bugs!",
+    tell_ghost:"This is Ghost Ranch, in New Mexico. Some of the first dinosaurs lived here, in the red mud!"}
 };

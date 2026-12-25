@@ -59,25 +59,25 @@ const {launch,check,waitFor}=require("./lib");
   // again: straight to the paint, and no second prize
   await enter("trex",true);t.ok(await waitFor(p,()=>DinoLab._S().act==="paint"&&!!document.querySelector(".dnl-go")),"a built dinosaur opens at the paint");
   g0=await S(()=>state.gems);await p.waitForTimeout(700);await p.click(".dnl-go");await waitFor(p,()=>!!document.querySelector(".dnl-card"),{timeout:9000});t.ok(await S(g=>state.gems===g,g0),"no second prize");
-  // those with no bones, and the little lizard: every piece can be read, dragged and put in its place
-  for(const id of["anoma","trilo","opab","hallu","arthro","megan","pulmo","hylo"]){await enter(id,true);let ok=await ready();o=await at();
+  // those with no bones, the little lizard, and two with new parts: every piece can be read, dragged and put in its place
+  for(const id of["anoma","trilo","opab","hallu","arthro","megan","pulmo","hylo","desma","drepa"]){await enter(id,true);let ok=await ready();o=await at();
     for(let n=1;n<6&&ok;n++){ok=await ready();w=await S(()=>DinoLab._S().open[0]);a=await bone(w);await drag(a.x,a.y,a.px,a.py);ok=ok&&await settle(n);}t.ok(ok,id+": all five pieces fit");}
   t.ok(await S(()=>DinoKit.soft(DinoKit.dino("opab"),"You found a bone!")!=="You found a bone!"&&DinoKit.soft(DinoKit.dino("trex"),"You found a bone!")==="You found a bone!"),"nobody calls their pieces bones");
-  // every name is cut into parts that spell it, on a tall screen too
+  // every name is cut into parts that spell it, on a tall screen too (a poke each: with no touch for a minute the pictures rest)
   await p.setViewportSize({width:768,height:1024});
-  const bad=await p.evaluate(async()=>{const out=[];for(const d of WCV.dinos.list){const s=DinoS().dinos[d.id];s.built=false;s.bones=d.bones.slice();s.lab=d.bones.slice(0,2);Dino.go("lab",{id:d.id});await new Promise(r=>setTimeout(r,800));
+  const bad=await p.evaluate(async()=>{const out=[];for(const d of WCV.dinos.list){Rest.poke();const s=DinoS().dinos[d.id];s.built=false;s.bones=d.bones.slice();s.lab=d.bones.slice(0,2);Dino.go("lab",{id:d.id});await new Promise(r=>setTimeout(r,800));
     const off=[...document.querySelectorAll(".dnl-tag,.dnl-snds button")].filter(b=>{const r=b.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.top<50;}).length;if(DinoLab._S().open.length!==1||off)out.push(d.id+" tags "+DinoLab._S().open.length+" off "+off);
     if(DinoLab.chunks(d).join("").toLowerCase()!==d.name.replace(/ /g,"").toLowerCase())out.push(d.id+" parts");}return out;});
-  t.ok(!bad.length,"all sixteen: the tag and its sounds on screen, parts spell the name "+bad.join(", "));
+  t.ok(!bad.length,"every one: the tag and its sounds on screen, parts spell the name "+bad.join(", "));
   t.ok(await S(()=>typeof DinoLab.css==="string"&&DinoLab.voiceLines.length>12),"css and voice lines are exported");
   // level: above his, the sounds are there from the start; at his level only after a miss. On a phone they fit too.
   await p.setViewportSize({width:390,height:844});
-  t.ok(await p.evaluate(async()=>{const s=DinoS().dinos.trex;s.built=false;const at=async(tier,lab)=>{state.settings.tierOverride=tier;s.lab=lab;Dino.go("lab",{id:"trex"});await new Promise(r=>setTimeout(r,1000));return document.querySelectorAll(".dnl-snds button").length;};
+  t.ok(await p.evaluate(async()=>{Rest.poke();const s=DinoS().dinos.trex;s.built=false;const at=async(tier,lab)=>{state.settings.tierOverride=tier;s.lab=lab;Dino.go("lab",{id:"trex"});await new Promise(r=>setTimeout(r,1000));return document.querySelectorAll(".dnl-snds button").length;};
     const hard=await at(2,["leg","rib","jaw","skull"]),fit=[...document.querySelectorAll(".dnl-word button")].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;}),easy=await at(9,["leg","rib","jaw","skull"]);return hard===3&&easy===0&&fit;}),"a word above his level has its sounds from the start");
   if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+"/lab_phone.png"});
   await p.setViewportSize({width:1024,height:768});
   // a damaged save: a colour that is not there, a bone listed twice
-  await S(()=>{const s=DinoS().dinos.tri;s.built=false;s.bones=DinoKit.dino("tri").bones.slice();s.paint={c:99,p:"x"};s.lab=["leg","leg","rib","rib","hip","nope"];Dino.go("lab",{id:"tri"});});
+  await S(()=>{Rest.poke();const s=DinoS().dinos.tri;s.built=false;s.bones=DinoKit.dino("tri").bones.slice();s.paint={c:99,p:"x"};s.lab=["leg","leg","rib","rib","hip","nope"];Dino.go("lab",{id:"tri"});});
   t.ok(await waitFor(p,()=>{const s=DinoLab._S();return !!(s&&s.have&&s.open)&&s.have.length===3&&s.open.length===1;}),"a damaged save still builds");
   await S(()=>{window.__whole=0;const o=DinoKit.say;DinoKit.say=(t,r)=>{if(/All the bones fit/.test(t))window.__whole++;return o(t,r);};});
   for(let n=4;n<6;n++){await ready();w=await S(()=>DinoLab._S().open[0]);a=await bone(w);await drag(a.x,a.y,a.px,a.py);await settle(n);}
