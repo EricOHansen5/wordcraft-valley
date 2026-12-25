@@ -900,6 +900,11 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **An eleventh paint colour**, a blue black.
 - **What is true and what is made up:** this is the one place where some of the colours are known: scientists worked out Microraptor's black, and Sinosauropteryx's reddish brown, its mask and its ringed tail, from the fossil feathers. The other colours, and all the calls, are made up.
 
+### v10.29 — Giant Land, the giants of Argentina
+- **A tenth dig site, Giant Land**, in Patagonia, Argentina: a warm plain with monkey puzzle trees and a slow river. **Argentinosaurus** (one of the biggest animals that ever walked on land, as long as three buses), **Giganotosaurus** (a hunter probably longer than T. rex), **Carnotaurus** (two horns like a bull, and tiny arms) and **Amargasaurus** (two rows of tall spines on its neck). It opens after two animals of Feather Lake, or at once for someone who has built all thirty-six. Eight new Fact or Fib statements. The four did not all live at the same time, and the game says so.
+- **New to play:** Argentinosaurus has a move of its own, the stomp, which breaks the boulders in its way. A piece of fossil dinosaur skin can turn up in the digs. All four are in Track Detective, with one new clue (long spikes on its neck).
+- **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. Only a few bones of Argentinosaurus have been found, so its size and shape are a best guess, and the game says that too. The colours and the calls are made up.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

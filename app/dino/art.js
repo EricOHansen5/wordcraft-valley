@@ -77,6 +77,23 @@ const DinoArt=(()=>{
       hind:{j:[4,88],a:46,b:42,m:20,ma:1.85,r:[25,13,9,8.5],fx:4,f:27,k:"claw"},arm:{j:[56,130],a:34,b:32,r:[11,8,5.6],a0:-1.75,b0:-.35,n:3,c:44},st:.5,
       h:{up:[[-8,1],[-4,11],[6,15],[16,13],[26,8],[35,4],[39,-2],[37,-7,1],[25,-7],[12,-3],[0,-10],[-8,-8]],jaw:[[-3,-4],[10,-6],[24,-4],[35,-6],[32,-11],[18,-13],[4,-13],[-5,-9]],jp:[1,-6],
         z:1.3,lip:[7,9],eye:[13,5,6.2],nos:[32,2],beak:[[29,7],[36,3],[39,-3],[37,-8,1],[31,-5]],holes:[[25,2,3.4,2.4]]}},
+    // the giants of Argentina: amarga has two rows of tall spines on its neck
+    argen:{paint:{c:7,p:2},hip:[0,114,37],tail:[[-40,110,26],[-86,99,17],[-134,88,10.5],[-184,80,6.4],[-232,77,4],[-276,80,2]],fwd:[[36,116,43],[72,121,40],[106,133,28],[138,150,19.5],[169,170,15],[198,190,12.8],[225,210,11.6],[250,229,11]],nk:3,ha:-.1,quad:1,
+      hind:{j:[-2,99],a:51,b:45,m:13,ma:1.7,r:[28,18,13.6,14],fx:-1,f:21,k:"pad"},fore:{q:1.05,j:[78,98],a:47,b:42,m:13,ma:1.6,r:[22,14.5,12,13],fx:1,f:19,k:"pad"},st:.5,
+      h:{up:[[-8,2],[-3,11],[7,17],[18,15],[29,10],[38,3],[38,-6,1],[25,-7],[10,-3],[0,-10],[-8,-8]],jaw:[[-3,-5],[10,-6],[24,-4],[36,-6],[33,-11],[18,-13],[4,-13],[-6,-10]],jp:[1,-6],z:1.3,
+        lip:[6,8],eye:[11,6,6],nos:[24,9],teeth:[21,36,-5,6,2.4],holes:[[20,6,4,3.4]]}},
+    giga:{paint:{c:3,p:1},hip:[0,104,31],tail:[[-36,108,23],[-76,113,15],[-118,117,8.8],[-160,119,3]],fwd:[[34,104,33],[66,110,28],[89,128,22],[103,144,22]],nk:3,ha:.02,
+      hind:{j:[0,94],a:51,b:47,m:31,ma:2.0,r:[23,13,7.6,7.2],fx:4,f:29,k:"claw"},arm:{j:[74,98],a:17,b:15,r:[6.6,5,3.7],a0:-1.9,b0:-.45,n:3,c:8},st:.64,
+      h:{up:[[-14,8],[-6,20],[8,25],[24,24],[42,22],[60,19],[74,12],[78,3],[76,-7,1],[56,-8],[36,-9],[17,-5],[2,-15],[-12,-14]],jaw:[[-4,-6],[14,-6],[38,-5],[60,-4],[72,-5],[73,-14],[56,-19],[28,-21],[4,-21],[-8,-16]],jp:[4,-8],
+        lip:[8,11],eye:[21,13,6.2],nos:[69,6],brow:1,teeth:[32,73,-6,9,6],holes:[[47,7,9,6],[5,8,4,6]]}},
+    carno:{paint:{c:1,p:2},hip:[0,106,26],tail:[[-34,109,20],[-72,113,13.5],[-112,116,8],[-150,117,2.8]],fwd:[[30,107,27],[58,115,23],[78,133,17.5],[89,151,17]],nk:3,ha:.02,
+      hind:{j:[0,97],a:52,b:51,m:33,ma:2.0,r:[22,11.5,6.8,6.4],fx:4,f:27,k:"claw"},arm:{j:[64,104],a:7,b:5,r:[5,4,3.2],a0:-1.7,b0:-.6,n:3,c:3},st:.72,
+      h:{up:[[-12,8],[-7,22],[4,29],[18,28],[32,24],[43,16],[48,4],[46,-8,1],[33,-9],[20,-7],[4,-7],[-2,-15],[-11,-14]],jaw:[[-4,-7],[10,-8],[26,-7],[42,-7],[42,-14],[30,-18],[14,-19],[0,-19],[-9,-15]],jp:[2,-9],
+        lip:[7,10],eye:[17,15,6],nos:[41,9],teeth:[20,44,-7,6,4.6],horns:[[[7,25],[20,27],[17,47],3]],farhorn:[[15,26],[26,26],[27,45],3],holes:[[31,7,6,6],[3,8,4,6]]}},
+    amarga:{paint:{c:6,p:1},hip:[0,86,28],tail:[[-34,84,20],[-70,78,13],[-108,72,8],[-148,69,4.8],[-188,71,3],[-224,77,1.7]],fwd:[[30,88,32],[60,90,28],[86,101,20],[108,117,14.5],[127,136,12],[143,155,10.8]],nk:3,ha:-.12,quad:1,spines:1,
+      hind:{j:[-2,74],a:40,b:35,m:12,ma:1.7,r:[22,13.5,10.5,11],fx:-1,f:17,k:"pad"},fore:{q:1.06,j:[62,68],a:34,b:31,m:12,ma:1.6,r:[16,10.5,8.8,9.8],fx:1,f:14,k:"pad"},st:.55,
+      h:{up:[[-7,2],[-1,10],[9,12],[20,9],[32,5],[38,0],[37,-6,1],[24,-7],[10,-3],[0,-9],[-7,-7]],jaw:[[-3,-4],[10,-6],[24,-4],[35,-6],[32,-11],[18,-12],[4,-12],[-5,-9]],jp:[1,-6],
+        z:1.12,lip:[6,8],eye:[11,4,6],nos:[20,7],teeth:[25,36,-5,5,2.6],holes:[[22,2,4,2.6]]}},
     // the feathered ones of China: micro has a wing on each arm and each leg (plume), sino a ringed tail and a mask, psit quills on its tail
     micro:{paint:{c:10,p:0},hip:[0,56,14],tail:[[-20,59,8.6],[-50,63,4.6],[-84,67,3.2],[-116,72,2.2]],fwd:[[18,59,15],[33,67,12.4],[41,81,9],[47,94,8.6]],nk:3,ha:0,feather:1,wing:1.45,frond:"vane",
       hind:{j:[0,50],a:27,b:28,m:21,ma:2.0,r:[12.5,6.8,3.9,3.7],fx:3,f:16,k:"claw",sickle:1,plume:34},arm:{j:[33,60],a:18,b:19,r:[5.2,4.2,3],a0:-2.0,b0:-.1,n:3,c:7},st:.85,
@@ -186,7 +203,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};
@@ -219,6 +236,7 @@ const DinoArt=(()=>{
       if(w==="roar")return poseOf(id,"roar",t,sp);if(w==="fly"){const F=poseOf(id,"jump",t*.55,sp);F.pitch=-.04;return F;}
       if(w==="ram"){go(q?1.9:2.3,.95,.34);P.pitch=q?-.06:-.26;P.neck=q?-.3:-.5;P.head=q?-.38:-.75;P.tail=.24;P.amp=.08;P.tf=9;P.bob=2.5*sin(P.ph*4*PI);}
       else if(w==="swing"){P.tail=.5*e+.12;P.amp=.2;P.tf=9;P.head=.1;P.pitch=.02*e;P.jaw=.12;}
+      else if(w==="stomp"){const u=Math.max(0,sin(t*6.5));P.pitch=.16*u;P.fore=1;P.ph=t*2.07;P.neck=.1*u;P.head=-.12*u;P.jaw=.14;P.bob=-3*(1-u);}
       else if(w==="reach"){P.pitch=.07;P.neck=.13+.03*sin(t*3);P.head=.32;P.jaw=.15+.12*sin(t*8);P.tail=-.1;}
       else if(w==="leap"){P.tuck=1.5;P.pitch=.2;P.arm=1.2;P.jaw=.35;P.tail=.12;P.head=-.1;}
       else if(w==="glide"){P.tuck=.7;P.pitch=.08;P.arm=.95+.14*sin(t*9);P.tail=.05;P.jaw=.16;P.head=-.05;}
@@ -390,6 +408,7 @@ const DinoArt=(()=>{
     if(s.frond){const e=T.mid[0],an=Math.atan2(-e[3],e[4])+PI,k=s.frond,N=k==="tuft"?4:k==="vane"?9:7;
       for(let i=0;i<N;i++){const u=i/(N-1),vn=k==="vane",lg=k==="long"||vn,q=lg?T.mid[Math.round(u*7)]:e,A2=lg?an+(i?(i%2?1:-1)*(.2+u*.12):0):an+(u-.5)*(k==="fan"?1.5:.9),len=vn?40-u*14:lg?31-u*5:k==="fan"?38-Math.abs(u-.5)*12:24;
         both(c,blob(leaf(q[0],q[1],A2,len,k==="fan"||vn?7:4.8)),i%2?C.main:C.accent,lw*2);}}
+    if(s.spines){spinesAt(T,hip,n,1).forEach(p=>both(c,blob(p),C.accent2,lw*2));spinesAt(T,hip,n,0).forEach(p=>both(c,blob(p),C.accent,lw*2));}
     if(s.quill)quillsAt(T,hip).forEach(q=>{c.strokeStyle=flat||INK;c.lineWidth=lw*3.1;c.stroke(line(q));if(!flat){c.strokeStyle=C.accent;c.lineWidth=lw*1.3;c.stroke(line(q));}});
     if(s.armour)scutes(T).forEach(p=>both(c,blob(p),C.accent2,lw*2));if(s.fluke)both(c,blob(flukeAt(T,s)),C.main,lw*2);
     if(s.dor)s.dor.forEach(d=>{const q=dorAt(T,hip,d);both(c,blob(q.fin),C.main,lw*2);if(!flat){c.strokeStyle=C.mark;c.lineWidth=lw;[.12,-.08,-.26].forEach(k=>c.stroke(line([q.f(d[2]*k,d[1]*.2),q.f(d[2]*(k-.2),d[1]*.62)])));}if(q.spine)both(c,blob(q.spine),CREAM,lw*1.8);});
@@ -439,6 +458,8 @@ const DinoArt=(()=>{
     if(s.thag)thagAt(T,0).forEach(p=>both(c,blob(p),CREAM,lw*2));
     if(R.fn)paintLeg(c,R.fn,C,lw,0);paintLeg(c,R.hn,C,lw,0);if(R.an)paintArm(c,R.an,C,lw,0,s);
   }
+  // two rows of tall spines, longest half way up the neck, leaning back
+  const spinesAt=(T,hip,n,far)=>{const o=[];for(let i=hip+3;i<n-2;i+=3){const u=(i-hip-3)/(n-hip-5),a=off(T,i,far?.95:.62),p=T.mid[i];o.push(spikeAt(a[0],a[1],Math.atan2(p[4],p[3])+(far?.2:.04),13+37*sin(PI*Math.pow(u,1.25)),4.6,-3));}return o;};
   // quills: long thin bristles that stand on the tail
   const quillsAt=(T,hip)=>{const o=[];for(let i=2;i<hip-5;i+=1){const a=off(T,i,.7),p=T.mid[i],an=Math.atan2(p[4],p[3])+.5+(i%3)*.16,L=31+(i%4)*4;o.push([a,[a[0]+cos(an-.1)*L*.5,a[1]+sin(an-.1)*L*.5],[a[0]+cos(an+.16)*L,a[1]+sin(an+.16)*L]]);}return o;};
   function tuftPath(T,hip,n,fur,fe){const c=new Path2D();for(let i=fur?2:3;i<n-1;i+=2){const p=T.mid[i],z0=clamp(p[2]*.4,3.4,10)*(fur||fe||1),tx=-p[4],ty=p[3];
@@ -516,6 +537,7 @@ const DinoArt=(()=>{
     if(!s.fish)for(let i=hip+3;i<=neck0-1;i+=2){const a=off(T,i,.56),p=T.mid[i],tp=(i>=neck0-2||i===hip+3)?.78:1,d=p[2]*1.32*tp,w=clamp(p[2]*.075,1.5,2.8),nx=p[3]*.45,ny=p[4]*.45+.55,f=(k,v)=>[a[0]-nx*d*k+v,a[1]-ny*d*k];add("rib",[f(0,-w),f(.3,-w*3.2),f(.65,-w*2.8),f(1,w*.8),f(1,w*2.4),f(.66,-w*.6),f(.3,-w),f(0,w)]);}
     if(!s.fish){const p=R.hn.hip,r=s.hip[2]*.42,y=off(T,hip,.45);add("hip",[[y[0]-r*1.25,y[1]-1],[y[0]-r*.4,y[1]+r*.42],[y[0]+r*.8,y[1]+r*.4],[y[0]+r*1.4,y[1]-r*.2],[p[0]+r*.62,p[1]+r*.1],[p[0]+r*.9,p[1]-r],[p[0]+r*.35,p[1]-r*.95],[p[0]+r*.02,p[1]-r*.25],[p[0]-r*.7,p[1]-r],[p[0]-r*1.2,p[1]-r*.75],[p[0]-r*.5,p[1]+r*.2]]);add("hip",ring(p[0],p[1],r*.24),"hole");}
     if(s.club){add("club",clubAt(T));const p=T.mid[0];add("club",[[p[0]-4,p[1]+13],[p[0]-9,p[1]],[p[0]-4,p[1]-12]],"line");}
+    if(s.spines){spinesAt(T,hip,n,1).forEach(p=>add("spike",p,"",1));spinesAt(T,hip,n,0).forEach(p=>add("spike",p));}
     if(s.quill)quillsAt(T,hip).forEach((q,i)=>{if(i%2===0){const d=[q[2][0]-q[0][0],q[2][1]-q[0][1]];add("quill",spikeAt(q[0][0],q[0][1],Math.atan2(d[1],d[0]),Math.hypot(d[0],d[1]),1.9,-1));};});
     if(s.armour){scutes(T,1.35).forEach(p=>add("plate",p));for(let i=hip-6;i<n-4;i+=3)for(let j=0;j<2;j++){const w=T.mid[i+j][2],u=off(T,i+j,j?.6:.28);add("plate",ring(u[0],u[1],w*.17,w*.13));}}
     if(s.thag)thagAt(T,0).forEach(p=>add("spike",p));
@@ -567,7 +589,7 @@ const DinoArt=(()=>{
   const beatTick=()=>{if(waiting||typeof requestAnimationFrame!=="function")return;waiting=true;requestAnimationFrame(()=>{waiting=false;tick++;left=BUILDS;});};
   // all the room a pose can need, from the joints alone (cheap)
   const extent=(id,pose)=>once("ex"+id+pose,()=>{const s=S[id],H=s.h,b=[1e9,1e9,-1e9,-1e9],put=(p,r)=>{b[0]=Math.min(b[0],p[0]-r);b[1]=Math.min(b[1],p[1]-r);b[2]=Math.max(b[2],p[0]+r);b[3]=Math.max(b[3],p[1]+r);},f=CYC[pose]?beat(id,pose):0;
-    for(let i=0;i<24;i++){const R=rig(id,pose,f?i/24/f:i*.271,1),at=headAt(R),jt=headAt(R,1);R.sp.forEach((p,j)=>put(p,p[2]+(j===0&&(s.frond||s.quill||s.club||s.thag||s.fluke)?(s.fish?62:42):s.feather||s.armour||s.fur?20:4)));if(s.sail)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+s.sail[0]+6);b[0]=Math.min(b[0],p[0]-30);b[2]=Math.max(b[2],p[0]+30);});if(s.dor)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+34);});if(s.plates||s.shell)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+48);});
+    for(let i=0;i<24;i++){const R=rig(id,pose,f?i/24/f:i*.271,1),at=headAt(R),jt=headAt(R,1);R.sp.forEach((p,j)=>put(p,p[2]+(j===0&&(s.frond||s.quill||s.club||s.thag||s.fluke)?(s.fish?62:42):s.feather||s.armour||s.fur?20:4)));if(s.sail)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+s.sail[0]+6);b[0]=Math.min(b[0],p[0]-30);b[2]=Math.max(b[2],p[0]+30);});if(s.dor)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+34);});if(s.plates||s.shell||s.spines)R.sp.forEach(p=>{b[3]=Math.max(b[3],p[1]+p[2]+48);});
       H.up.concat(H.frill||[],H.crest||[],H.browhorn||[]).forEach(p=>put(at(p),8));H.jaw.forEach(p=>put(jt(p),4));(H.trunk||[]).concat(H.tusk||[]).forEach(p=>put(at(p),16));(H.ears?[H.ears]:[]).concat(H.fangs?[H.fangs]:[],H.horns||[],H.spikes||[],H.farhorn?[H.farhorn]:[]).forEach(h=>put(at(h[2]),4));
       [R.hn,R.hf,R.fn,R.ff].forEach(g=>{if(g){if(g.tip)put(g.tip,9);put(g.foot,Math.max(g.L.f+10,(g.L.plume||0)+6));put(g.knee,g.L.r[1]+4);}});[R.an,R.af].forEach(a=>{if(a){put(a.wr,Math.max(a.A.c,s.wing?a.A.b*1.9*s.wing:0)+8);put(a.el,a.A.r[1]+4);}});}
     return{x0:b[0]-4,y0:(s.swim?b[1]:Math.max(b[1],-22))-2,x1:b[2]+4,y1:b[3]+4};});
