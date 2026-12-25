@@ -894,6 +894,12 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **The time machine** goes back to the Carboniferous and the Devonian.
 - **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. Only the front half of the two armored fish is ever found, so their tails are a best guess, and the game says so. The colours and the sounds are not known. Nobody knows how these fish had their babies, and the game says that too.
 
+### v10.28 — Feather Lake, the dinosaurs with feathers
+- **A ninth dig site, Feather Lake**, in Liaoning, China, as it was about 125 million years ago: a cool forest round a lake, with volcanoes behind. **Microraptor** (four wings, shiny black like a crow), **Sinosauropteryx** (the first dinosaur that was not a bird to be found with feathers), **Yutyrannus** (a fuzzy cousin of T. rex, as long as a bus) and **Psittacosaurus** (a parrot beak and long quills on its tail). It opens after two animals of Shark Cove, or at once for someone who has built all thirty-two. New dig word: quill. Eight new Fact or Fib statements.
+- **New to play:** Microraptor glides over wide gaps, and Psittacosaurus crunches giant cones out of the way. A feather, a fossil flower and a tiny fish can turn up in the digs. They are dinosaurs, so they are in Track Detective too, with two new clues (wings on its legs, rings on its tail).
+- **An eleventh paint colour**, a blue black.
+- **What is true and what is made up:** this is the one place where some of the colours are known: scientists worked out Microraptor's black, and Sinosauropteryx's reddish brown, its mask and its ringed tail, from the fossil feathers. The other colours, and all the calls, are made up.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

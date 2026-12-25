@@ -14,8 +14,9 @@ const DinoDig=(()=>{
     wing:"A giant dragonfly wing! It was a little longer than a ruler!",spine:"A shark spine! This shark lived in rivers and ponds.",twist:"Twisty fossil poop! It came from a river shark.",
     beetle:"A beetle! It got stuck in the tar, too.",cone:"A pine cone! The tar kept it safe for thousands of years.",mouse:"A tiny mouse jaw! The tar pits are full of little bones, too.",
    done2:"You found every bone! Now let's build it!",
+    plume:"A feather! It turned to stone, and you can still see every line.",bloom:"A fossil flower! It is one of the oldest flowers ever found.",
     lily:"A sea lily! It looks like a flower, but it was an animal.",coil:"A curly shell! The animal inside was a bit like a squid.",
-    tooth:"A shark tooth! Sharks swam here long ago.",clam:"A piece of a giant clam! Some clams here were longer than a bed!",ammo:"An ammonite! It was a bit like a squid that lived in a shell.",
+    minnow:"A tiny fish! Thousands of them lived in the lakes here.",tooth:"A shark tooth! Sharks swam here long ago.",clam:"A piece of a giant clam! Some clams here were longer than a bed!",ammo:"An ammonite! It was a bit like a squid that lived in a shell.",
     radar:"Tap the radar. It can find bones.",
     pick:"Hard rock! Tap it with the pick.",
     brush:"Now brush the sand away with your finger.",
@@ -40,8 +41,9 @@ const DinoDig=(()=>{
     kansas:["#E6D9B4","#B8A574","#BFAE84","#8C7E60","#A0978A","#CEC6B4"],
     tar:["#A58F69","#6B583F","#66523C","#33281F","#57504A","#837A70"],
     pond:["#D39470","#A5614A","#A05440","#703829","#8A5546","#BE917C"],
-    ohio:["#A9A599","#77736A","#6F6E6B","#454549","#595B62","#8B8E98"]};
-  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"],ohio:["tooth","lily","coil"]};
+    ohio:["#A9A599","#77736A","#6F6E6B","#454549","#595B62","#8B8E98"],
+    china:["#DDD3B8","#A99C7C","#A39A86","#6F6A60","#8E8B80","#BDB9A8"]};
+  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"],ohio:["tooth","lily","coil"],china:["plume","bloom","minnow"]};
   let S=null;
   const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};
@@ -170,6 +172,9 @@ const DinoDig=(()=>{
     else if(k==="poop"){c.fillStyle="#8B6B4C";[[0,11,20,8],[0,2,14,7],[1,-7,8,6]].forEach(e=>{c.beginPath();c.ellipse(e[0],e[1],e[2],e[3],-.08,0,TAU);c.fill();c.stroke();});c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.ellipse(-6,0,4,2,-.3,0,TAU);c.fill();}
     else if(k==="leaf"){c.fillStyle="#C9B48E";c.beginPath();c.ellipse(0,0,23,18,.2,0,TAU);c.fill();c.stroke();c.fillStyle="#5D4A33";c.beginPath();c.moveTo(-14,10);c.quadraticCurveTo(-12,-13,15,-10);c.quadraticCurveTo(13,12,-14,10);c.fill();c.strokeStyle="#C9B48E";c.lineWidth=1.6;c.beginPath();c.moveTo(-14,10);c.lineTo(12,-8);c.moveTo(-6,4);c.lineTo(-6,-4);c.moveTo(1,0);c.lineTo(2,-8);c.moveTo(-3,2);c.lineTo(6,4);c.moveTo(4,-3);c.lineTo(11,-1);c.stroke();}
     else if(k==="amber"){c.fillStyle="#F4A52B";c.beginPath();c.moveTo(-17,3);c.bezierCurveTo(-18,-17,6,-21,15,-9);c.bezierCurveTo(23,6,8,19,-5,16);c.closePath();c.fill();c.stroke();c.fillStyle="#5B2F0C";c.beginPath();c.ellipse(0,0,5,3,.4,0,TAU);c.arc(6,2,2.6,0,TAU);c.fill();c.strokeStyle="#5B2F0C";c.lineWidth=1.3;c.beginPath();c.moveTo(-2,2);c.lineTo(-5,8);c.moveTo(1,3);c.lineTo(1,9);c.moveTo(-1,-3);c.lineTo(-5,-9);c.moveTo(2,-2);c.lineTo(3,-9);c.stroke();c.fillStyle="rgba(255,255,255,.6)";c.beginPath();c.ellipse(-8,-8,5,2.5,-.7,0,TAU);c.fill();}
+    else if(k==="plume"){c.save();c.rotate(.6);c.fillStyle="#6E6458";c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(0,24);c.bezierCurveTo(-13,8,-12,-16,0,-27);c.bezierCurveTo(12,-16,13,8,0,24);c.fill();c.stroke();c.strokeStyle="#C9BDA6";c.lineWidth=1.5;c.beginPath();for(let i=0;i<7;i++){const y=14-i*6;c.moveTo(0,y+4);c.lineTo(-7,y-2);c.moveTo(0,y+4);c.lineTo(7,y-2);}c.stroke();c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(0,31);c.lineTo(0,-20);c.stroke();c.restore();}
+    else if(k==="bloom"){c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.moveTo(0,28);c.quadraticCurveTo(5,12,0,-2);c.stroke();c.lineWidth=2.5;for(let i=0;i<6;i++){c.save();c.translate(0,-8);c.rotate(i*TAU/6);c.fillStyle="#D9B58C";c.beginPath();c.ellipse(0,-11,6,10,0,0,TAU);c.fill();c.stroke();c.restore();}c.fillStyle="#A9764A";c.beginPath();c.arc(0,-8,6,0,TAU);c.fill();c.stroke();c.fillStyle="#8F8A62";c.beginPath();c.ellipse(9,14,9,4,-.5,0,TAU);c.fill();c.stroke();}
+    else if(k==="minnow"){c.strokeStyle=INK;c.lineWidth=3;c.fillStyle="#B9A88A";c.beginPath();c.moveTo(-14,0);c.lineTo(-27,-11);c.lineTo(-24,0);c.lineTo(-27,11);c.closePath();c.fill();c.stroke();c.beginPath();c.ellipse(4,0,21,10,0,0,TAU);c.fill();c.stroke();c.lineWidth=1.8;c.beginPath();c.moveTo(-14,0);c.lineTo(12,0);for(let i=0;i<6;i++){c.moveTo(-10+i*4,-5);c.lineTo(-8+i*4,0);c.lineTo(-10+i*4,5);}c.stroke();c.fillStyle=INK;c.beginPath();c.arc(17,-2,2.6,0,TAU);c.fill();}
     else if(k==="lily"){c.strokeStyle=INK;c.lineWidth=8;c.beginPath();c.moveTo(-3,22);c.quadraticCurveTo(3,10,0,2);c.stroke();c.strokeStyle="#E6D3B0";c.lineWidth=4;c.stroke();[-1,-.6,-.2,.2,.6,1].forEach(a=>{const x=a*19,y=-20+Math.abs(a)*7;[[7,INK],[3.4,"#F0DFC0"]].forEach(z=>{c.strokeStyle=z[1];c.lineWidth=z[0];c.beginPath();c.moveTo(0,1);c.quadraticCurveTo(x*.95,-1,x,y);c.stroke();});});c.strokeStyle=INK;c.lineWidth=2.5;c.fillStyle="#D9BF94";c.beginPath();c.ellipse(0,1,8,6,0,0,TAU);c.fill();c.stroke();}
     else if(k==="shell"||k==="ammo"||k==="coil"){c.fillStyle="#E4CFA6";c.beginPath();c.arc(0,0,18,0,TAU);c.fill();c.stroke();c.lineWidth=2.2;c.beginPath();for(let i=0;i<=40;i++){const a=i*.36,d=17-i*.4;c[i?"lineTo":"moveTo"](Math.cos(a)*d,Math.sin(a)*d);}c.stroke();}
     else if(k==="tooth"){c.fillStyle="#5E6470";c.beginPath();c.moveTo(-17,-12);c.quadraticCurveTo(0,-20,17,-12);c.lineTo(12,-4);c.quadraticCurveTo(0,-9,-12,-4);c.closePath();c.fill();c.stroke();c.fillStyle="#F2EEE2";c.beginPath();c.moveTo(-12,-5);c.quadraticCurveTo(0,-10,12,-5);c.quadraticCurveTo(7,8,2,19);c.quadraticCurveTo(-8,8,-12,-5);c.closePath();c.fill();c.stroke();}
