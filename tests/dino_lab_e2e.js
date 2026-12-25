@@ -7,7 +7,7 @@ const {launch,check,waitFor}=require("./lib");
   // where a bone lies now, and its place on the skeleton
   const bone=w=>p.evaluate(w=>{const b=DinoLab._S().bones.find(b=>b.w===w);return{x:b.x,y:b.y,px:b.p.x,py:b.p.y};},w);
   const drag=async(x,y,X,Y)=>{const o=await at();await p.mouse.move(o[0]+x,o[1]+y);await p.mouse.down();for(let i=1;i<=6;i++)await p.mouse.move(o[0]+x+(X-x)*i/6,o[1]+y+(Y-y)*i/6);await p.waitForTimeout(60);await p.mouse.up();};
-  const ready=()=>waitFor(p,()=>{const s=DinoLab._S();return s&&s.open.length>0&&!s.bones.some(b=>b.fly)&&s.t>.3;});
+  const ready=()=>waitFor(p,()=>{const s=DinoLab._S();return s&&s.open.length>0&&!s.wait&&!s.bones.some(b=>b.fly)&&s.t>.3;},{timeout:12000});
   const settle=n=>waitFor(p,n=>DinoLab._S().have.length===n,{arg:n});
 
   await enter("trex",false);
@@ -27,7 +27,9 @@ const {launch,check,waitFor}=require("./lib");
   t.ok(await S(w=>DinoLab._S().have.length===0&&DinoLab._S().miss[w]===1&&state.gems>=5,w),"a wrong bone goes home, nothing is lost");
   t.ok(await waitFor(p,()=>document.querySelector(".dnl-tag em").offsetWidth>0),"after a try the tag can be heard");
   t.ok(await waitFor(p,w=>{const n=DinoKit.D().words[w].p.map(x=>"sound:"+x).join(),k=window.__say.filter(x=>x.startsWith("sound:")).join();return k===n&&!window.__say.includes("word:"+w)&&document.querySelectorAll(".dnl-snds button").length===DinoKit.D().words[w].p.length;},{arg:w,timeout:12000}),"and its sounds are played, a dot for each, not the word");
-  await ready();t.ok(!(await shown()),"one miss does not light the place");await drag(b.x,b.y,a.px,a.py);await ready();t.ok(await shown(),"two misses do");
+  await waitFor(p,()=>!DinoLab._S().bones.some(b=>b.fly));t.ok(await S(()=>!!DinoLab._S().wait),"after a wrong pick the bones rest while the word is sounded out");
+  await p.mouse.click(o[0]+b.x,o[1]+b.y);t.ok(await S(w=>!DinoLab._S().sel&&!DinoLab._S().drag&&DinoLab._S().miss[w]===1,w),"a bone touched then stays put, and it is no miss");
+  t.ok(await ready(),"then they can be picked up again");t.ok(!(await shown()),"one miss does not light the place");await drag(b.x,b.y,a.px,a.py);await ready();t.ok(await shown(),"two misses do");
   await up(a,a.px,a.py);await p.waitForTimeout(80);await p.mouse.up();t.ok(await settle(1),"the right bone snaps in");
   t.ok(await S(g=>state.gems===g,g0),"no gem for a word that took more tries");
   // tap, then tap: the bone, then its tag

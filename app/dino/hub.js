@@ -7,7 +7,7 @@
 function DinoS(){
   const s=state.dino&&typeof state.dino==="object"?state.dino:(state.dino={});
   const obj=k=>{if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k]))s[k]={};};
-  if(typeof s.seen!=="boolean")s.seen=false;["dinos","tut","fibs","tracks"].forEach(obj);
+  if(typeof s.seen!=="boolean")s.seen=false;["dinos","tut","fibs","tracks","gold"].forEach(obj);
   WCV.dinos.list.forEach(d=>{let x=s.dinos[d.id];if(!x||typeof x!=="object")x=s.dinos[d.id]={};
     if(!Array.isArray(x.bones))x.bones=[];if(typeof x.built!=="boolean")x.built=false;if(!x.paint||typeof x.paint!=="object"){x.paint={c:0,p:0};try{x.paint=Object.assign({},DinoArt.defaults(d.id));}catch(e){}}
     ["fed","runs","best","pets"].forEach(k=>{if(typeof x[k]!=="number")x[k]=0;});if(typeof x.book!=="boolean")x.book=false;});
@@ -16,8 +16,18 @@ function DinoS(){
 const Dino=(()=>{
   const screens={};let ov=null,cur=null,un=null;
   const list=()=>WCV.dinos.list,built=()=>list().filter(d=>DinoS().dinos[d.id].built).map(d=>d.id);
-  // a site opens when two dinosaurs of the site before it are built
-  function siteOpen(i){return i===0||WCV.dinos.sites[i-1].dinos.filter(id=>DinoS().dinos[id].built).length>=2;}
+  // three stars for each animal: he built it, ran with it and read its page. They are read from the save, so old saves have theirs
+  const starsOf=id=>{const x=DinoS().dinos[id];return[!!x.built,!!x.built&&x.runs>0,!!x.built&&!!x.book];};
+  const siteStars=i=>WCV.dinos.sites[i].dinos.reduce((n,id)=>n+starsOf(id).filter(Boolean).length,0),siteAll=i=>WCV.dinos.sites[i].dinos.length*3,gold=i=>siteStars(i)>=siteAll(i);
+  // a star he has just won: its animal's three stars drop in over the screen, the new one last (k: 0 built, 1 run, 2 read)
+  function star(id,k){
+    if(!ov)return;const old=ov.querySelector(".dnstar"),on=starsOf(id),i=WCV.dinos.sites.findIndex(s=>s.dinos.indexOf(id)>=0),e=document.createElement("div");if(old)old.remove();
+    e.className="dnstar"+(gold(i)?" gold":"");e.setAttribute("aria-hidden","true");
+    e.innerHTML=["\u{1F9B4}","\u{1F3C3}","\u{1F4D6}"].map((p,j)=>`<span class="${on[j]?"on":""}${j===k?" new":""}"><b>\u2605</b><i>${p}</i></span>`).join("")+`<em>${siteStars(i)} / ${siteAll(i)}</em>`;
+    ov.appendChild(e);try{DinoSfx.play("sparkle");}catch(x){}setTimeout(()=>e.remove(),2900);
+  }
+  // a site opens when two dinosaurs of the site before it are built, or (a site with `stars`) when the one before has that many stars
+  function siteOpen(i){if(i&&WCV.dinos.sites[i].stars)return siteStars(i-1)>=WCV.dinos.sites[i].stars;return i===0||WCV.dinos.sites[i-1].dinos.filter(id=>DinoS().dinos[id].built).length>=2;}
   function open(){
     DinoS().seen=true;save();
     if(!ov){ov=document.createElement("div");ov.className="overlay";ov.id="ovDino";
@@ -37,5 +47,5 @@ const Dino=(()=>{
   }
   function back(){Sound.sfx.soft();if(cur==="map")close();else go("map");}
   function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}try{DinoArt.clear();}catch(e){}try{DinoScene.clear();}catch(e){}}
-  return{screens,open,go,back,close,bar,built,siteOpen,cur:()=>cur};
+  return{screens,open,go,back,close,bar,built,siteOpen,starsOf,siteStars,siteAll,gold,star,cur:()=>cur};
 })();

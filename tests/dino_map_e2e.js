@@ -41,6 +41,21 @@ const {launch,check,waitFor,merge}=require("./lib");
     t.ok(await E(()=>!document.querySelector("#ovDino canvas")&&!!state.home.seen.dino),tag+": nothing is left drawing, and the tile is not NEW any more");
     t.ok(!errs.length,tag+": no page errors "+errs.slice(0,3).join(" | "));await close();
   }
+  // the stars: three for each animal, read from the save; a site with all twelve turns gold once and sends a gold baby
+  {const {page:p,errs,close,E}=await launch({seed:{gems:50,settings:{goal:0}},home:true,viewport:{width:1024,height:768},settle:300});
+    await E(()=>{window._said=[];const say=Sound.speak;Sound.speak=function(x){_said.push(x);return say.apply(this,arguments);};Dino.open();const D=DinoS();["hell","morrison"].forEach((s,i)=>WCV.dinos.sites[i].dinos.forEach(id=>{const x=D.dinos[id];x.built=true;x.bones=DinoKit.dino(id).bones.slice();x.runs=1;x.book=id!=="tri"&&!i;}));D.tut.site_morrison=1;Dino.go("map");});
+    t.ok(await E(()=>Dino.siteStars(0)===11&&Dino.siteStars(1)===8&&!Dino.gold(0)&&_said.some(x=>/win stars/.test(x))),"an old save has the stars it earned, and he is told about them");
+    await E(()=>{_said.length=0;Dino.go("map");});t.ok(await E(()=>!_said.some(x=>/win stars/.test(x))),"once");
+    await E(()=>DinoMap._S().site(0));t.ok(await E(()=>/Read/.test(document.querySelector('.dncard[data-d="tri"] .st').textContent)&&document.querySelectorAll(".dnthree").length===4&&document.querySelectorAll(".dnthree .on").length===11),"the card says what is left: read");
+    await p.waitForTimeout(400);t.ok(await E(()=>[...document.querySelectorAll(".dnthree button")].every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44;})),"its star buttons are big enough for a finger");
+    await p.click('[data-star="run"][data-id="trex"]');t.ok(await waitFor(p,()=>Dino.cur()==="run"&&DinoRun._S().id==="trex"),"a star button goes to that dinosaur's run");await E(()=>{Dino.go("map");DinoMap._S().site(0);});
+    await p.click('.dncard[data-d="tri"]');t.ok(await waitFor(p,()=>Dino.cur()==="book"&&!!document.querySelector("[data-read]:not([disabled])"),{timeout:15000}),"the card goes to its page");
+    await p.click("[data-read]");t.ok(await E(()=>Dino.gold(0)&&document.querySelectorAll(".dnstar.gold .on").length===3&&/12 \/ 12/.test(document.querySelector(".dnstar").textContent)),"reading it wins the last star");
+    await E(()=>{_said.length=0;Dino.go("map");});t.ok(await E(()=>DinoS().gold.hell===1&&_said.some(x=>/gold now/.test(x))&&document.querySelector('[data-go="park"]').classList.contains("now")),"the site turns gold, and the island button glows");
+    await E(()=>{_said.length=0;Dino.go("park");});await p.waitForTimeout(700);t.ok(await E(()=>DinoS().gold.hell===2&&DinoPark._S().as.filter(a=>a.shiny&&a.x>DinoPark._S().cam&&a.x<DinoPark._S().cam+innerWidth).length===1&&_said.some(x=>/shiny gold baby/.test(x))),"a gold baby comes to his island");if(shots)await p.screenshot({path:shots+"/gold.png"});
+    await E(()=>{_said.length=0;Dino.go("map");Dino.go("park");});await p.waitForTimeout(500);t.ok(await E(()=>DinoPark._S().as.filter(a=>a.shiny).length===1&&!_said.some(x=>/shiny gold baby/.test(x))),"it stays, and is not announced again");
+    t.ok(await E(()=>{const s=WCV.dinos.sites;s[2].stars=8;const a=Dino.siteOpen(2);s[2].stars=9;const b=Dino.siteOpen(2);delete s[2].stars;return a&&!b;}),"a site can ask for stars at the one before");
+    t.ok(!errs.length,"stars: no page errors "+errs.slice(0,3).join(" | "));await close();}
   // a save from before Dino Island, and a damaged one, both open
   for(const d of [undefined,null,{dinos:{trex:null},tut:3}]){
     const {errs,close,E}=await launch({seed:{dino:d},settle:0});

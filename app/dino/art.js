@@ -18,7 +18,8 @@ const DinoArt=(()=>{
     {name:"Stone",main:"#9A8B78",belly:"#EDE2CC",dark:"#625545",accent:"#D9793A"},
     {name:"Bark",main:"#A8744A",belly:"#F0DDBB",dark:"#6B4527",accent:"#E0A24A"},
     {name:"Snow",main:"#BFD0DA",belly:"#F7FBFC",dark:"#71899A",accent:"#5B9BD6"},
-    {name:"Raven",main:"#4B5D75",belly:"#A9BCCB",dark:"#26334A",accent:"#5FA6C4"}];
+    {name:"Raven",main:"#4B5D75",belly:"#A9BCCB",dark:"#26334A",accent:"#5FA6C4"},
+    {name:"Gold",main:"#FFC929",belly:"#FFF6C9",dark:"#B97A00",accent:"#FFE98A"}];      // 11: only for the gold babies; the lab does not offer it
   const PATTERNS=["plain","stripes","spots","bands"];
   const mix=(a,b,k)=>{const f=(s,i)=>parseInt(s.substr(1+i*2,2),16);let o="#";for(let i=0;i<3;i++)o+=("0"+Math.round(f(a,i)+(f(b,i)-f(a,i))*k).toString(16)).slice(-2);return o;};
 
