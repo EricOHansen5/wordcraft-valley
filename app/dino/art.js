@@ -251,6 +251,23 @@ const DinoArt=(()=>{
       hind:{j:[-2,62],a:33,b:28,m:10,ma:1.75,r:[26,17,13,13],fx:-1,f:23,k:"pad"},fore:{j:[62,80],a:38,b:35,m:10,ma:1.6,r:[17,12.5,10.5,10.5],fx:2,f:15,k:"pad",long:1},st:.5,
       h:{up:[[-10,2],[-7,14],[3,19],[15,17],[26,12],[37,9],[43,3],[43,-5,1],[31,-8],[16,-6],[3,-11],[-9,-10]],jaw:[[-3,-6],[12,-8],[26,-9],[38,-9],[36,-15],[22,-17],[6,-17],[-6,-12]],jp:[1,-7],z:1.15,
         lip:[7,10],eye:[14,7,5.2],nos:[40,3],snub:1,ears:[[-7,9],[1,14],[-8,20],2.5],holes:[[28,2,5,3],[2,4,3,5]]}},
+    // the four of the Frozen North: coat = how far the long hair hangs down over the legs
+    woolly:{paint:{c:1,p:0},quad:1,fur:1.7,coat:30,hip:[0,86,31],tail:[[-24,80,17],[-35,64,5.4],[-40,50,5]],fwd:[[30,98,38],[58,114,41],[80,130,34],[94,140,29]],nk:3,ha:-.04,
+      hind:{j:[-2,70],a:35,b:30,m:9,ma:1.7,r:[25,16,13.5,14.5],fx:-1,f:19,k:"pad"},fore:{j:[60,82],a:40,b:37,m:9,ma:1.6,r:[22,15.5,13,14],fx:1,f:18,k:"pad"},st:.5,
+      h:{up:[[-18,-10],[-19,16],[-9,40],[6,53],[20,48],[28,33],[34,16],[40,2],[39,-14,1],[26,-20],[10,-20],[-4,-24],[-15,-22]],jaw:[[-6,-16],[8,-20],[20,-21],[30,-24],[26,-34],[14,-37],[0,-33],[-10,-25]],jp:[0,-18],
+        lip:[8,10],eye:[17,8,5.6],nos:[60,-200],trunk:[[27,6,14],[38,-12,12.5],[46,-32,10.5],[48,-52,8.6],[49,-70,7],[55,-83,5.8],[65,-87,4.6]],tusk:[[26,-16,6.4],[38,-38,7],[62,-52,6.6],[88,-46,5.6],[104,-26,4.2],[104,-4,2.8],[92,8,1.2]],flap:[[-4,14],[-12,16],[-19,8],[-19,-4],[-12,-9],[-5,-4]],holes:[[29,20,5,7]]}},
+    rhino:{paint:{c:7,p:0},quad:1,fur:1.4,coat:20,hip:[0,76,29],tail:[[-24,74,17],[-37,62,4.6],[-43,46,4.4]],fwd:[[32,78,35],[64,88,37],[88,86,29],[104,78,23]],nk:3,ha:-.3,
+      hind:{j:[-2,60],a:29,b:25,m:9,ma:1.7,r:[22,14,11,12.4],fx:-1,f:17,k:"pad"},fore:{j:[66,62],a:28,b:27,m:9,ma:1.6,r:[19,13,11,12],fx:1,f:16,k:"pad"},st:.55,
+      h:{up:[[-15,0],[-13,16],[-2,23],[12,20],[28,13],[44,12],[56,8],[60,-2],[56,-11,1],[40,-11],[20,-9],[4,-14],[-12,-14]],jaw:[[-5,-8],[12,-10],[34,-11],[51,-12],[49,-19],[32,-22],[12,-22],[-7,-17]],jp:[1,-9],z:1.05,
+        lip:[8,10],eye:[18,7,5],nos:[53,1],snub:1,ears:[[-8,15],[2,20],[-9,34],3],horns:[[[24,14],[37,12],[34,34],-3],[[40,11],[57,8],[74,66],-12]],holes:[[40,3,6,3.4],[2,4,4,6]]}},
+    clion:{paint:{c:9,p:0},quad:1,fur:.8,hip:[0,66,19],tail:[[-18,68,8.6],[-40,64,4.6],[-64,54,3.6],[-84,48,3.8],[-98,50,6.4],[-110,54,2]],fwd:[[28,67,20],[56,70,23],[72,80,17.5],[83,90,15]],nk:3,ha:0,
+      hind:{j:[-2,57],a:31,b:29,m:17,ma:1.92,r:[17,9,6.4,7.4],fx:-1,f:17,k:"pad"},fore:{j:[58,58],a:28,b:28,m:10,ma:1.65,r:[14,9.6,8,9],fx:2,f:17,k:"pad"},st:.72,
+      h:{up:[[-15,-2],[-14,14],[-5,24],[8,25],[17,19],[24,13],[32,11],[37,6],[36,-6,1],[27,-10],[15,-8],[3,-12],[-12,-14]],jaw:[[-4,-7],[9,-10],[21,-12],[32,-9],[33,-19],[23,-24],[8,-22],[-7,-16]],jp:[1,-8],z:1.2,whisk:1,
+        lip:[8,11],eye:[14,10,5],nos:[34.5,6],snub:1,ears:[[-12,17],[-2,24],[-10,30],3.4],teeth:[20,31,-9,2,4],holes:[[26,3,3.6,3],[1,5,4,5]]}},
+    steppe:{paint:{c:8,p:0},quad:1,fur:1.5,coat:15,hip:[0,78,25],tail:[[-20,78,14],[-34,68,4],[-42,50,3.4],[-45,36,5.4]],fwd:[[30,84,32],[60,96,40],[84,92,31],[99,84,23]],nk:3,ha:-.26,
+      hind:{j:[-2,66],a:33,b:29,m:14,ma:1.8,r:[20,11.5,7.4,8],fx:-1,f:14,k:"pad"},fore:{j:[62,66],a:30,b:30,m:10,ma:1.65,r:[17,11,7.8,8.4],fx:1,f:13,k:"pad"},st:.62,
+      h:{up:[[-14,0],[-12,16],[0,25],[14,22],[26,13],[37,6],[44,0],[43,-9,1],[32,-13],[17,-10],[3,-15],[-11,-14]],jaw:[[-4,-8],[10,-11],[26,-13],[39,-13],[35,-20],[22,-24],[6,-24],[-7,-17]],jp:[1,-9],z:1.1,beard:[[-4,-17],[8,-22],[30,-21],[27,-30],[20,-35],[14,-46],[7,-37],[0,-32]],
+        lip:[7,9],eye:[17,6,5],nos:[39,-1],snub:1,ears:[[-12,9],[-5,14],[-22,18],2],farhorn:[[10,19],[20,18],[36,42],12],horns:[[[-2,19],[9,22],[6,52],17]],holes:[[29,2,5,3],[2,4,3.4,5]]}},
     // before the dinosaurs: sail = skin over tall spines of the back [height, first and last joint, counted from the hip]; H.boom = a head like a boomerang (its frill is two horns)
     dime:{paint:{c:3,p:3},quad:1,sail:[84,-6,17],hip:[0,50,20],tail:[[-26,47,14],[-56,40,9],[-88,31,5.5],[-118,23,3],[-140,18,1.6]],fwd:[[28,52,23],[54,54,22],[74,59,17],[88,65,15]],nk:3,ha:-.02,
       hind:{j:[-2,42],a:26,b:22,m:9,ma:1.8,r:[14,9,7,7.5],fx:-1,f:17,k:"pad"},fore:{j:[56,44],a:24,b:21,m:9,ma:1.65,r:[12.5,8.5,6.8,7.2],fx:2,f:15,k:"pad"},st:.6,
@@ -295,7 +312,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram",ichthy:"dash",plesi:"reach",dimor:"fly",sceli:"ram"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram",ichthy:"dash",plesi:"reach",dimor:"fly",sceli:"ram",woolly:"ram",rhino:"dig",clion:"leap",steppe:"ram"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};
@@ -548,6 +565,7 @@ const DinoArt=(()=>{
       {const e=H.up[H.lip[1]],z=H.eye[2]*.5,k=at([e[0]-z*1.6,e[1]+z*2.4]);if(!s.armour)fillOf(c,oval(k[0],k[1],z*1.7*(H.z||1),z*1.2*(H.z||1),R.head.a),C.cheek);if(R.head.jaw>.05)inkOf(c,line(mj(H.jaw.slice(1,tipOf(H)+1))),lw*1.25);inkOf(c,line(m(H.up.slice(H.lip[0],H.lip[1]+1).concat([[e[0]-z*.8,e[1]+z*.5],[e[0]-z*.9,e[1]+z*1.3]]))),lw*1.4);}
       const no=at(H.nos);if(!H.trunk)fillOf(c,H.snub?oval(no[0],no[1],4.6*(H.z||1),3.4*(H.z||1),R.head.a-.4):oval(no[0],no[1],1.9,1.2,R.head.a+.5),INK);
     }
+    if(H.beard)both(c,blob(mj(H.beard)),flat||mix(C.main,C.dark,.6),lw*1.8);
     if(H.browhorn)both(c,blob(hornAt(at,H.browhorn)),C.accent,lw*1.6);
     if(H.horns)H.horns.forEach(h=>both(c,blob(hornAt(at,h)),CREAM,lw*2));
     if(H.ears){both(c,blob(roundEar(H,at)),C.main,lw*2);fillOf(c,oval(...at([(H.ears[0][0]+H.ears[1][0])/2+1,(H.ears[0][1]+H.ears[1][1])/2-3]).slice(0,2),(H.ears[1][0]-H.ears[0][0])*.62,4.5,R.head.a+.4),C.main);if(!flat)fillOf(c,blob(roundEar(H,at,.62)),C.cheek);}
@@ -558,7 +576,7 @@ const DinoArt=(()=>{
     if(H.flap)both(c,blob(m(H.flap)),flat||mix(C.main,C.dark,.22),lw*1.8);
     if(!flat)eye(c,R,at,lw,o);
     if(s.thag)thagAt(T,0).forEach(p=>both(c,blob(p),CREAM,lw*2));if(s.lat)latAt(T,s,0).forEach(p=>both(c,blob(p),CREAM,lw*2));
-    if(R.fn)paintLeg(c,R.fn,C,lw,0);if(!s.snake)paintLeg(c,R.hn,C,lw,0);if(R.an)paintArm(c,R.an,C,lw,0,s);
+    if(R.fn)paintLeg(c,R.fn,C,lw,0);if(!s.snake)paintLeg(c,R.hn,C,lw,0);if(s.coat)coat(c,T,C,lw,hip,n,s.coat);if(R.an)paintArm(c,R.an,C,lw,0,s);
   }
   // two rows of tall spines, longest half way up the neck, leaning back
   const spinesAt=(T,hip,n,far)=>{const o=[];for(let i=hip+3;i<n-2;i+=3){const u=(i-hip-3)/(n-hip-5),a=off(T,i,far?.95:.62),p=T.mid[i];o.push(spikeAt(a[0],a[1],Math.atan2(p[4],p[3])+(far?.2:.04),13+37*sin(PI*Math.pow(u,1.25)),4.6,-3));}return o;};
@@ -566,6 +584,12 @@ const DinoArt=(()=>{
   const quillsAt=(T,hip)=>{const o=[];for(let i=2;i<hip-5;i+=1){const a=off(T,i,.7),p=T.mid[i],an=Math.atan2(p[4],p[3])+.5+(i%3)*.16,L=31+(i%4)*4;o.push([a,[a[0]+cos(an-.1)*L*.5,a[1]+sin(an-.1)*L*.5],[a[0]+cos(an+.16)*L,a[1]+sin(an+.16)*L]]);}return o;};
   function tuftPath(T,hip,n,fur,fe){const c=new Path2D();for(let i=fur?2:3;i<n-1;i+=2){const p=T.mid[i],z0=clamp(p[2]*.4,3.4,10)*(fur||fe||1),tx=-p[4],ty=p[3];
       [1,-1].forEach(sd=>{const z=fur&&sd>0?z0/fur*.7:z0;if(sd<0&&i>hip+(fur?20:12))return;const a=off(T,i,.9*sd),b=off(T,Math.min(n,i+2),.9*sd);line([a,[a[0]+p[3]*sd*z*.6+tx*z*.9,a[1]+p[4]*sd*z*.6+ty*z*.9],b],c);c.closePath();});}return c;}
+  // long hair that hangs from the side of the body, in locks, over the tops of the legs
+  function coat(c,T,C,lw,hip,n,len){const a=hip-9,b=n-5,top=[],low=[];for(let i=a;i<=b;i++){top.push(off(T,i,-.28));}
+    const p=off(T,a,-.75),q=off(T,b,-.8),N=11;for(let i=0;i<=N*2;i++){const u=i/(N*2),j=a+(b-a)*u,k=Math.floor(j),e=off(T,k,-.9),e2=off(T,Math.min(b,k+1),-.9),f=j-k;low.push([e[0]+(e2[0]-e[0])*f-(i%2?4:0),e[1]+(e2[1]-e[1])*f-(i%2?len*(.72+.28*sin(i*1.7)):len*.22),1]);}low.forEach(q=>{q[1]=Math.max(q[1],1);});
+    const all=top.concat([q],low.slice().reverse(),[p]);fillOf(c,poly(all),C.shade?mix(C.main,C.dark,.1):C.main);c.strokeStyle=flat||mix(C.main,INK,.62);c.lineWidth=lw;c.stroke(poly2(low));
+    if(!flat){c.strokeStyle=C.mark;c.lineWidth=lw*1.2;for(let i=1;i<N*2;i+=4){const z=low[i];c.stroke(line([[z[0]+3,z[1]+len*.55],[z[0]+5,z[1]+len*.95],[z[0]+4,z[1]+len*1.35]]));}}}
+  const poly2=L=>{const p=new Path2D();L.forEach((q,i)=>p[i?"lineTo":"moveTo"](X(q),Y(q)));return p;};
   const lipY=(H,x)=>{const u=H.up;for(let i=H.lip[0];i<H.lip[1];i++){const a=u[i],b=u[i+1];if(x<=a[0]&&x>=b[0])return a[1]+(b[1]-a[1])*(a[0]-x)/(a[0]-b[0]);}return u[H.lip[0]][1];};
   const teethPts=(H,f,sd,k)=>{const q=H.teeth,o=[];for(let i=0;i<q[3];i++){const u=(i+.5)/q[3],x=q[0]+(q[1]-q[0])*u,w=(q[1]-q[0])/q[3]*.43,y=sd>0?lipY(H,x):q[2],z=q[4]*(sd>0?1:.7)*(i%2?.8:1)*(k||1);o.push([[x-w,y+1.5,1],[x+w,y+1.5,1],[x+w*.2,sd>0?y-z:y+z+1,1]].map(f));}return o;};
   function teeth(c,H,f,lw,sd){const p=new Path2D();teethPts(H,f,sd).forEach(q=>blob(q,0,p));inkOf(c,p,lw*.8);fillOf(c,p,"#FFFBEE");}
