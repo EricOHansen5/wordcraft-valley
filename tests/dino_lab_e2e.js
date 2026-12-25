@@ -59,6 +59,10 @@ const {launch,check,waitFor}=require("./lib");
   // again: straight to the paint, and no second prize
   await enter("trex",true);t.ok(await waitFor(p,()=>DinoLab._S().act==="paint"&&!!document.querySelector(".dnl-go")),"a built dinosaur opens at the paint");
   g0=await S(()=>state.gems);await p.waitForTimeout(700);await p.click(".dnl-go");await waitFor(p,()=>!!document.querySelector(".dnl-card"),{timeout:9000});t.ok(await S(g=>state.gems===g,g0),"no second prize");
+  // the four with no bones: every piece can be read, dragged and put in its place
+  for(const id of["anoma","trilo","opab","hallu"]){await enter(id,true);let ok=await ready();o=await at();
+    for(let n=1;n<6&&ok;n++){ok=await ready();w=await S(()=>DinoLab._S().open[0]);a=await bone(w);await drag(a.x,a.y,a.px,a.py);ok=ok&&await settle(n);}t.ok(ok,id+": all five pieces fit");}
+  t.ok(await S(()=>DinoKit.soft(DinoKit.dino("opab"),"You found a bone!")!=="You found a bone!"&&DinoKit.soft(DinoKit.dino("trex"),"You found a bone!")==="You found a bone!"),"nobody calls their pieces bones");
   // every name is cut into parts that spell it, on a tall screen too
   await p.setViewportSize({width:768,height:1024});
   const bad=await p.evaluate(async()=>{const out=[];for(const d of WCV.dinos.list){const s=DinoS().dinos[d.id];s.built=false;s.bones=d.bones.slice();s.lab=d.bones.slice(0,2);Dino.go("lab",{id:d.id});await new Promise(r=>setTimeout(r,800));

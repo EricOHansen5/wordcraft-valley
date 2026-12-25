@@ -168,6 +168,14 @@ const DinoSfx=(()=>{
     giga:(G,t,p,d,g)=>{boom(G,t,74*p,1.4*d,g*.86,[[210,3,1],[380,3,1.9],[640,4,1.5],[1060,5,.8]],{rough:[23,.09],am:[17,.45]});G.noise(t+.2*d,1.1*d,g*.36,{f:[900,1700,700],q:1,a:.4*d,r:.6*d,am:[24,.5]});},
     // a bull's snort, then a short bellow
     carno:(G,t,p,d,g)=>{G.noise(t,.16*d,g*.8,{f:[700*p,420*p],q:1.4,a:.01,r:.09*d});G.throat([[0,104*p],[.35,168*p],[1,96*p]],t+.24*d,.75*d,g,{F:[[290,3,1.2],[660,4,1],[1250,5,.3]],a:.06*d,r:.3*d,am:[21,.4]});},
+    // nobody knows what these sounded like, so: water, clicks and bubbles. Two claws, and a wave of flaps
+    anoma:(G,t,p,d,g)=>{[0,.12].forEach(n=>G.noise(t+n*d,.03,g*.7,{f:2300*p,q:3}));for(let i=0;i<5;i++)G.noise(t+(.28+i*.11)*d,.1*d,g*.36,{f:[420*p,980*p,420*p],q:1.1,a:.03*d,r:.05*d});bubbles(G,t+.85*d,5,p*.9,d,g);},
+    // a rattle of little legs, then it rolls
+    trilo:(G,t,p,d,g)=>{for(let i=0;i<9;i++)G.noise(t+i*.055*d,.018,g*.5,{f:(1700+i%3*420)*p,q:4});G.osc("sine",[[0,170*p],[.5,250*p],[1,130*p]],t+.55*d,.42*d,g*.45,{a:.05*d,r:.18*d});bubbles(G,t+.95*d,4,p*1.2,d,g);},
+    // a long slurp up the trunk
+    opab:(G,t,p,d,g)=>{G.osc("triangle",[[0,210*p],[.8,760*p],[1,980*p]],t,.55*d,g*.4,{a:.06*d,r:.08*d,vib:[17,.05]});G.noise(t,.55*d,g*.3,{f:[500*p,1900*p],q:2,a:.08*d,r:.08*d});G.osc("sine",[[0,300*p],[1,110*p]],t+.62*d,.14*d,g*.6,{a:.005,r:.08*d});bubbles(G,t+.8*d,5,p*1.3,d,g);},
+    // spikes that ring like a small comb
+    hallu:(G,t,p,d,g)=>{[0,1,2,3,4,5,6].forEach(i=>G.osc("triangle",[(880+i*150)*p,(860+i*150)*p],t+i*.07*d,.2*d,g*.26,{a:.004,r:.14*d}));bubbles(G,t+.7*d,4,p*1.5,d,g);},
     // a deep, wet growl that bubbles
     spino:(G,t,p,d,g)=>{boom(G,t,68*p,1.3*d,g*.8,[[190,3,1],[340,3,1.8],[720,4,1.2],[1180,5,.5]],{rough:[19,.1],am:[13,.5]});for(let i=0;i<6;i++)G.osc("sine",[(210+i%3*90)*p,(420+i%3*120)*p],t+(.35+i*.13)*d,.09,g*.3,{a:.01,r:.05});},
     // a crocodile's low rumble, then a snap
@@ -180,7 +188,7 @@ const DinoSfx=(()=>{
     amarga:(G,t,p,d,g)=>{[1,2,3].forEach((h,i)=>G.osc(i?"sine":"triangle",[150*p*h,205*p*h,160*p*h],t,1.1*d,g*[.6,.4,.16][i],{a:.2*d,r:.45*d,vib:[5,.016]}));for(let i=0;i<7;i++)G.noise(t+(.75+i*.07)*d,.03,g*.45,{f:(1700+i%3*320)*p,q:4});}};
   function bubbles(G,t,n,p,d,g){for(let i=0;i<n;i++){const f=(330+(i*37%5)*90)*p;G.osc("sine",[[0,f],[1,f*2.1]],t+i*.095*d,.085*d,g*.45,{a:.012*d,r:.05*d});}}
   // [loudness, size]: size 1 is the biggest; it sets how deep the crunching and the breathing are
-  const BODY={trex:[.5,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35],tylo:[.75,.9],elasmo:[.5,.6],arche:[.8,.7],ptera:[.55,.35],mam:[.7,.95],saber:[.8,.45],wolf:[.7,.35],sloth:[.7,.7],dime:[.75,.6],eryo:[.7,.55],boom:[.6,.25],coty:[.55,.65],dunk:[.64,.6],titan:[.8,.7],clado:[.75,.35],cten:[.66,.35],micro:[.55,.15],sino:[.5,.15],yuty:[.72,.85],psit:[.6,.3],argen:[.4,1],giga:[.66,.95],carno:[.8,.75],amarga:[.55,.75],spino:[.64,.95],sarco:[.6,.7],niger:[.5,.8],ouran:[.55,.75]};
+  const BODY={trex:[.5,1],allo:[1.1,.75],brachi:[.42,1],diplo:[.42,.95],tri:[.75,.8],proto:[.58,.35],steg:[.85,.85],anky:[.7,.7],pachy:[.95,.45],raptor:[.55,.2],theri:[.58,.75],ovi:[.5,.25],para:[.62,.8],styra:[.75,.65],gorgo:[.7,.85],strut:[.62,.35],tylo:[.75,.9],elasmo:[.5,.6],arche:[.8,.7],ptera:[.55,.35],mam:[.7,.95],saber:[.8,.45],wolf:[.7,.35],sloth:[.7,.7],dime:[.75,.6],eryo:[.7,.55],boom:[.6,.25],coty:[.55,.65],dunk:[.64,.6],titan:[.8,.7],clado:[.75,.35],cten:[.66,.35],micro:[.55,.15],sino:[.5,.15],yuty:[.72,.85],psit:[.6,.3],argen:[.4,1],giga:[.66,.95],carno:[.8,.75],amarga:[.55,.75],spino:[.64,.95],sarco:[.6,.7],niger:[.5,.8],ouran:[.55,.75],anoma:[.8,.5],trilo:[.8,.3],opab:[.7,.3],hallu:[.7,.25]};
   function crunch(G,t,n,size,g){for(let i=0;i<n;i++){const s=t+i*(.17+size*.07);G.noise(s,.07+size*.05,g,{f:[rnd(1500,2100)-size*700,500],q:.9});
     G.noise(s+.035,.04,g*.6,{f:rnd(2200,3400)-size*900,q:1.4});G.osc("sine",[250-size*70,140-size*30],s,.09,g*.6);}return n*(.17+size*.07);}
   function voice(id,mood){
