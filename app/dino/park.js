@@ -555,7 +555,7 @@ const DinoPark=(()=>{
 .dnp-tray.on{visibility:visible;transform:none;transition:transform .3s}
 .dnp-bag{pointer-events:auto;position:relative;width:min(29vw,210px);height:158px;border:4px solid #2e2620;border-radius:12px 12px 22px 22px;background:linear-gradient(100deg,#e2b77c,#cf9d5d);font:900 min(8.6vw,46px)/1 ui-rounded,system-ui,sans-serif;font-family:inherit;color:#2e2620;padding:34px 4px 8px;box-shadow:0 7px 0 rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.2,1.5,.5,1);animation:dnpbag .45s cubic-bezier(.2,1.5,.5,1) backwards;cursor:grab;user-select:none;-webkit-user-select:none}
 .dnp-bag b{position:relative;display:block;background:#fffaf0;border:3px solid #2e2620;border-radius:12px;padding:14px 2px 16px;pointer-events:none}
-.dnp-bag b.lg{font-size:.86em;padding-left:0;padding-right:0}
+.dnp-bag b.lg{font-size:.74em;padding-left:0;padding-right:0}
 .dnp-bag:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:30px;background:#b9854a;border:4px solid #2e2620;border-radius:12px 12px 0 0;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,92% 78%,84% 100%,76% 78%,68% 100%,60% 78%,52% 100%,44% 78%,36% 100%,28% 78%,20% 100%,12% 78%,0 100%)}
 .dnp-bag.drag{transition:none;z-index:5}.dnp-bag.held{transform:translateY(-26px) scale(1.06);box-shadow:0 0 0 7px #ffc53d}.dnp-bag.hint{box-shadow:0 0 0 8px #8fe07a;animation:dnphint .8s infinite alternate!important}.dnp-bag.open:before{display:none}
 .dnp-bag .pic{position:absolute;left:0;right:0;top:-74px;height:100px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}.dnp-bag .pic canvas{max-height:100px;max-width:170px;animation:dnppop .35s cubic-bezier(.2,1.6,.5,1)}
