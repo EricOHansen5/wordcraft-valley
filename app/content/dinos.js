@@ -12,7 +12,8 @@
     {id:"china",name:"Feather Lake",place:"Liaoning, China",period:"Cretaceous",mya:125,dinos:["micro","sino","yuty","psit"]},
     {id:"patag",name:"Giant Land",place:"Patagonia, Argentina",period:"Cretaceous",mya:95,dinos:["argen","giga","carno","amarga"]},
     {id:"sahara",name:"Big River",place:"the Sahara, North Africa",period:"Cretaceous",mya:112,dinos:["spino","sarco","niger","ouran"]},
-    {id:"burgess",name:"Strange Sea",place:"the Rocky Mountains, Canada",period:"Cambrian",mya:508,dinos:["anoma","trilo","opab","hallu"]}],
+    {id:"burgess",name:"Strange Sea",place:"the Rocky Mountains, Canada",period:"Cambrian",mya:508,dinos:["anoma","trilo","opab","hallu"]},
+    {id:"joggins",name:"Bug Forest",place:"Nova Scotia, Canada",period:"Carboniferous",mya:315,dinos:["arthro","megan","pulmo","hylo"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -62,7 +63,11 @@
     {id:"anoma",name:"Anomalocaris",short:"Anomalocaris",syl:["uh","NOM","uh","low","CARE","iss"],kind:"bug",swim:true,diet:"meat",power:"slash",bones:["fan","flap","gill","plate","claw"]},
     {id:"trilo",name:"Trilobite",short:"Trilobite",syl:["TRY","low","bite"],kind:"bug",swim:true,diet:"meat",power:"roll",bones:["leg","gill","ring","spike","shell"]},
     {id:"opab",name:"Opabinia",short:"Opabinia",syl:["oh","puh","BIN","ee","uh"],kind:"bug",swim:true,diet:"meat",power:"gulp",bones:["fan","flap","gill","claw","trunk"]},
-    {id:"hallu",name:"Hallucigenia",short:"Hallucigenia",syl:["huh","LOO","sih","JEN","ee","uh"],kind:"bug",swim:true,diet:"meat",power:"spike",bones:["leg","claw","back","neck","spike"]}],
+    {id:"hallu",name:"Hallucigenia",short:"Hallucigenia",syl:["huh","LOO","sih","JEN","ee","uh"],kind:"bug",swim:true,diet:"meat",power:"spike",bones:["leg","claw","back","neck","spike"]},
+    {id:"arthro",name:"Arthropleura",short:"Arthropleura",syl:["ar","throh","PLOOR","uh"],kind:"bug",diet:"plants",power:"ram",bones:["leg","jaw","ring","tail","plate"]},
+    {id:"megan",name:"Meganeura",short:"Meganeura",syl:["MEG","uh","NOOR","uh"],kind:"bug",diet:"meat",power:"glide",bones:["leg","jaw","wing","tail","chest"]},
+    {id:"pulmo",name:"Pulmonoscorpius",short:"Pulmonoscorpius",syl:["pul","MOH","noh","SKOR","pee","us"],kind:"bug",diet:"meat",power:"snip",bones:["leg","claw","back","tail","sting"]},
+    {id:"hylo",name:"Hylonomus",short:"Hylonomus",syl:["hie","LON","uh","mus"],kind:"early",diet:"meat",power:"dash",bones:["leg","rib","jaw","tail","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -74,6 +79,7 @@
     flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]},
     tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]},
     sail:{p:["s","ai","l"],t:7,look:["snail","sand"]},
+    sting:{p:["s","t","i","ng"],t:4,look:["string","stick"]},chest:{p:["ch","e","s","t"],t:4,look:["check","nest"]},
     flap:{p:["f","l","a","p"],t:4,look:["flip","flag"]},fan:{p:["f","a","n"],t:2,look:["fin","pan"]},ring:{p:["r","i","ng"],t:3,look:["king","rang"]},trunk:{p:["t","r","u","n","k"],t:4,look:["truck","trick"]},back:{p:["b","a","ck"],t:3,look:["pack","bank"]},
     fin:{p:["f","i","n"],t:2,look:["fan","pin"]},gill:{p:["g","i","ll"],t:3,look:["hill","gull"]},quill:{p:["qu","i","ll"],t:4,look:["quit","pill"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
@@ -318,7 +324,27 @@
       tell:"Hallucigenia was so strange that scientists first drew it upside down! They thought its spikes were legs.",
       more:["They mixed up its front and its back, too! It took years to find its eyes.","It was only about as long as your finger.","Its name comes from a word for seeing things that are not there, like in a dream."],
       alive:"Your Hallucigenia is alive, and it is the right way up!",lengthM:.05,heightM:.02,weightKg:.01,mya:508,where:"Canada and China",name_means:"like something in a strange dream",food:["shrimp","bug"],
-      src:["https://en.wikipedia.org/wiki/Hallucigenia"]}},
+      src:["https://en.wikipedia.org/wiki/Hallucigenia"]},
+    arthro:{read:"It was long and flat with lots and lots of legs.",
+      tell:"Arthropleura was a millipede longer than a grown-up! No bug that lived on land has ever been bigger.",
+      more:["Its tracks were found in Canada. They are as wide as a chair!","Its hard skin could not grow. So it climbed out and made a bigger one.","Nobody is sure what it ate. Most millipedes today eat dead leaves."],
+      alive:"Your Arthropleura is alive! Look at all those legs!",lengthM:2.3,heightM:.3,weightKg:50,mya:315,where:"Canada, the USA and Europe",name_means:"jointed rib",food:["fern","leaf","stem"],
+      src:["https://en.wikipedia.org/wiki/Arthropleura"]},
+    megan:{read:"It had long wings and big legs to grab bugs.",
+      tell:"Meganeura looked like a dragonfly, but it was as big as a bird! It caught other bugs to eat.",
+      more:["Each of its wings was as long as a ruler!","Its name means big nerves. It comes from the thin lines in its wings.","There were no birds yet. Bugs were the first animals that could fly!"],
+      alive:"Your Meganeura is alive! Listen to its wings buzz!",lengthM:.45,heightM:.3,weightKg:.12,mya:300,where:"France",name_means:"large-nerved",food:["bug","worm"],
+      src:["https://en.wikipedia.org/wiki/Meganeura"]},
+    pulmo:{read:"It had two big claws and a sting.",
+      tell:"Pulmonoscorpius was a scorpion as long as a dog! It was found in Scotland.",
+      more:["Its name means breathing scorpion. It breathed air, just like you.","It had big eyes, so it may have hunted in the daytime.","There are still scorpions today. Most of them are smaller than your hand."],
+      alive:"Your Pulmonoscorpius is alive! Look at that tail!",lengthM:.7,heightM:.25,weightKg:1,mya:341,where:"Scotland",name_means:"breathing scorpion",food:["worm","bug"],
+      src:["https://en.wikipedia.org/wiki/Pulmonoscorpius"]},
+    hylo:{read:"It was small and it ran fast to catch bugs.",
+      tell:"Hylonomus looked like a little lizard. It lived long, long before the dinosaurs!",
+      more:["Its bones were found inside old, hollow tree stumps! Maybe it lived in there, or maybe it fell in.","Its name means one who lives in the forest.","It had small, sharp teeth for crunching bugs."],
+      alive:"Your Hylonomus is alive! It is very quick!",lengthM:.22,heightM:.05,weightKg:.05,mya:318,where:"Nova Scotia, Canada",name_means:"forest dweller",food:["bug","worm"],
+      src:["https://en.wikipedia.org/wiki/Hylonomus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -434,7 +460,15 @@
     {id:"fiveeyes",say:"One animal of the old sea had five eyes.",ok:true,why:"It's true! That was Opabinia. It had a long trunk with a claw, too.",dino:"opab",src:"https://en.wikipedia.org/wiki/Opabinia"},
     {id:"onlybones",say:"Only animals with bones can turn into fossils.",ok:false,why:"Soft animals can too, when mud covers them very fast. Opabinia had no bones at all!",dino:"opab",src:"https://en.wikipedia.org/wiki/Burgess_Shale"},
     {id:"upsidedown",say:"Scientists once drew an animal upside down.",ok:true,why:"It's true! They thought the spikes of Hallucigenia were its legs.",dino:"hallu",src:"https://en.wikipedia.org/wiki/Hallucigenia"},
-    {id:"halluhorse",say:"Hallucigenia was as big as a horse.",ok:false,why:"It was only about as long as your finger!",dino:"hallu",src:"https://en.wikipedia.org/wiki/Hallucigenia"}],
+    {id:"halluhorse",say:"Hallucigenia was as big as a horse.",ok:false,why:"It was only about as long as your finger!",dino:"hallu",src:"https://en.wikipedia.org/wiki/Hallucigenia"},
+    {id:"longmilli",say:"There was once a millipede that was longer than a grown-up.",ok:true,why:"It's true! That was Arthropleura. Lie down next to it, and it would still win!",dino:"arthro",src:"https://en.wikipedia.org/wiki/Arthropleura"},
+    {id:"bugbones",say:"A millipede has a long bone in its back.",ok:false,why:"Bugs have no bones at all! Their hard skin holds them up.",dino:"arthro",src:"https://en.wikipedia.org/wiki/Exoskeleton"},
+    {id:"meganbird",say:"Meganeura was a kind of bird.",ok:false,why:"It was a giant bug, like a dragonfly. There were no birds yet!",dino:"megan",src:"https://en.wikipedia.org/wiki/Meganeura"},
+    {id:"bugsfly",say:"Bugs were the first animals that could fly.",ok:true,why:"Yes! They flew long before the first flying reptiles, birds and bats.",dino:"megan",src:"https://en.wikipedia.org/wiki/Insect_flight"},
+    {id:"scorpold",say:"There were scorpions long before there were dinosaurs.",ok:true,why:"Yes! And there are still scorpions today.",dino:"pulmo",src:"https://en.wikipedia.org/wiki/Scorpion"},
+    {id:"pulmosea",say:"Pulmonoscorpius lived at the bottom of the sea.",ok:false,why:"It lived on land, and it breathed air just like you.",dino:"pulmo",src:"https://en.wikipedia.org/wiki/Pulmonoscorpius"},
+    {id:"stumps",say:"Some very old bones were found inside tree stumps.",ok:true,why:"It's true! Hylonomus was found inside hollow stumps that turned to stone.",dino:"hylo",src:"https://en.wikipedia.org/wiki/Hylonomus"},
+    {id:"hylobig",say:"Hylonomus was as big as an elephant.",ok:false,why:"It was only about as long as your shoe!",dino:"hylo",src:"https://en.wikipedia.org/wiki/Hylonomus"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -451,5 +485,6 @@
     tell_china:"This is Liaoning, in China. Ash from volcanoes fell into lakes here, and it kept even the feathers of dinosaurs!",
     tell_patag:"This is Patagonia, in Argentina. Some of the biggest dinosaurs lived here, but not all at the same time!",
     tell_sahara:"This is the Sahara, in Africa. It is a hot desert now, but long ago it had big rivers!",
-    tell_burgess:"This is Canada, high up in the mountains. Long ago, this rock was mud at the bottom of the sea!"}
+    tell_burgess:"This is Canada, high up in the mountains. Long ago, this rock was mud at the bottom of the sea!",
+    tell_joggins:"This is Nova Scotia, in Canada. Long ago, a hot, wet forest stood here, full of giant bugs!"}
 };

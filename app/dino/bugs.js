@@ -20,7 +20,7 @@ const DinoBugs=(()=>{
     else if(pose==="jump"){P.pitch=.16;P.flap=1;P.ph=t*3;P.open=.6;P.walk=2;}
     else if(pose==="duck"){go(1.6,.7);P.low=.6;}
     else if(pose==="hurt"){P.eye=3;P.pitch=.07*sin(t*16);P.open=.8;P.ph=t*2.6;P.flap=.7;}
-    else if(pose==="power"){go(2.6,1.1);if(power==="roll"){P.curl=1;P.walk=0;P.bob=0;}else if(power==="spike"){P.up=1.15+.1*sin(t*26);P.open=1;}else if(power==="slash"){P.open=.5+.6*sin(t*14);P.reach=.8+.3*sin(t*7);}else if(power==="gulp"){P.reach=1+.12*sin(t*9);P.open=.5+.5*sin(t*16);}else if(power==="glide"){P.flap=1.2;P.pitch=.1;}else if(power==="sting"||power==="crunch"){P.up=1;P.open=.5+.5*sin(t*13);P.reach=.6;}else{P.open=.8;P.pitch=-.04;}}
+    else if(pose==="power"){go(2.6,1.1);if(power==="roll"){P.curl=1;P.walk=0;P.bob=0;}else if(power==="spike"){P.up=1.15+.1*sin(t*26);P.open=1;}else if(power==="slash"){P.open=.5+.6*sin(t*14);P.reach=.8+.3*sin(t*7);}else if(power==="gulp"){P.reach=1+.12*sin(t*9);P.open=.5+.5*sin(t*16);}else if(power==="glide"){P.flap=1.2;P.pitch=.1;}else if(power==="sting"||power==="crunch"){P.up=1;P.open=.5+.5*sin(t*13);P.reach=.6;}else if(power==="snip"){P.up=.6;P.open=.5+.5*sin(t*15);P.reach=.8+.3*sin(t*7.5);}else{P.open=.8;P.pitch=-.04;}P.glide=power==="glide";P.power=1;}
     return P;
   }
   const rot=(p,a,o)=>[o[0]+(p[0]-o[0])*cos(a)-(p[1]-o[1])*sin(a),o[1]+(p[0]-o[0])*sin(a)+(p[1]-o[1])*cos(a),p[2]];
@@ -94,7 +94,54 @@ const DinoBugs=(()=>{
         [0,1].forEach(i=>{const p=q[3+i*2];L.push({w:"neck",l:[p,[p[0]+3,p[1]-9],[p[0]+5+2*sin(P.t*3+i),p[1]-17]],r:[1.8,.9],f:"dark"});});
         L.push({w:"neck",l:q,r:[6,5],f:"main"});const b=T.map(p=>[p[0],p[1]]);L.push({w:"back",l:b,r:[6.8,4.6],f:"main",body:1});for(let i=1;i<N;i++){const p=T[i];L.push({w:"back",l:[[p[0],p[1]+p[2]-1.4],[p[0]-1.4,p[1]],[p[0],p[1]-p[2]+1.4]],r:.7,f:"line",thin:1,k:i});}
         for(let i=6;i>=0;i--){sp(i,0);leg(i,0);}
-        const E=q[8];L.push({w:"neck",p:oval(E[0]+3,E[1]-.5,9.4,7,a),f:"main"});eyeOf(L,"neck",E[0]+4,E[1]+2.4,3.6,P);L.push({w:"neck",l:[[E[0]+10.6,E[1]-2.6],[E[0]+7.6,E[1]-4.6],[E[0]+4,E[1]-4.2]],r:.9,f:"line",thin:1});if(P.open>.6)L.push({w:"neck",p:oval(E[0]+10,E[1]-3,2.6,2.2),f:"mouth"});return L;}}
+        const E=q[8];L.push({w:"neck",p:oval(E[0]+3,E[1]-.5,9.4,7,a),f:"main"});eyeOf(L,"neck",E[0]+4,E[1]+2.4,3.6,P);L.push({w:"neck",l:[[E[0]+10.6,E[1]-2.6],[E[0]+7.6,E[1]-4.6],[E[0]+4,E[1]-4.2]],r:.9,f:"line",thin:1});if(P.open>.6)L.push({w:"neck",p:oval(E[0]+10,E[1]-3,2.6,2.2),f:"mouth"});return L;}},
+
+    // Arthropleura: a millipede longer than a grown-up, a long row of broad rings on very many legs
+    arthro:{paint:{c:8,p:3},power:"ram",mouth:[114,20],make(P){const L=[],N=16,ln=P.power?8:0,y0=20-P.low*8+P.bob*.4,wv=u=>(P.walk?1.5:.7)*sin(P.ph*2*PI-u*9),
+        up=u=>P.up*30*Math.pow(clamp(1-u*3.2,0,1),1.6),T=spine(N,u=>[92+ln*(1-u)-u*196,y0+wv(u)+up(u),mix(15.5,9.5,Math.pow(Math.abs(u-.35)/.65,2)),0]),
+        leg=(i,far)=>{const p=T[i>>1],q=T[Math.min(N,(i>>1)+1)],k=i%2*.5,x=mix(p[0],q[0],k),y=mix(p[1],q[1],k);if(up(i/2/N)>7){L.push({w:"leg",l:[[x,y-5],[x+7,y-13],[x+4+3*sin(P.t*9+i),y-20]],r:[2.5,1.1],f:far?"dark":"accent",far});return;}legAt(L,"leg",x+(far?4:0),y-5,P,-i*.11+(far?.5:0),{fx:2,kx:4,ky:-3,step:9,lift:5,r:2.5,f:far?"dark":"accent",far});};
+        for(let i=2*N-3;i>=1;i--)leg(i,1);const e=T[N];L.push({w:"tail",p:[[e[0]+9,e[1]+9],[e[0]-3,e[1]+8],[e[0]-15,e[1]+1],[e[0]-13,e[1]-5],[e[0],e[1]-7],[e[0]+9,e[1]-6]],f:"main"});
+        [1,-1].forEach(k=>L.push({w:"tail",l:[[e[0]-11,e[1]-2],[e[0]-20,e[1]-2+k*3.4]],r:[2.2,.6],f:"accent"}));for(let i=2*N-3;i>=1;i--)leg(i,0);
+        // each ring laps over the one behind it, with a lobe that hangs down over the legs
+        for(let i=N-1;i>=0;i--){const p=T[i],h=p[2],a=p[3]>0?p[3]-PI:p[3]+PI,H=(x,y)=>rot([p[0]+x,p[1]+y],a*(up(i/N)>1?1:.6),p);
+          L.push({w:"ring",p:[H(7,h*.35),H(6,h),H(-1,h+1.6),H(-9,h-.6),H(-10.5,h*.3)],f:"main",seg:1,k:i});L.push({w:"ring",p:[H(7,h*.42),H(-10,h*.36),H(-14,-h*.5,1),H(-8,-h*.62),H(3,-h*.5),H(8,-h*.1)],f:i%2?"main":"alt",seg:1,k:i});
+          L.push({w:"ring",l:[H(-7,h*.72),H(4,h*.78)],r:.8,f:"line",thin:1});L.push({w:"ring",p:oval(H(-3,-h*.08)[0],H(-3,-h*.08)[1],2,1.7),f:"accent",thin:1});}
+        const h=T[0],A=clamp(P.pitch+up(0)*.012,-.3,.5),H=(x,y)=>rot([h[0]+x,h[1]+y],A,h);
+        [1,0].forEach(far=>{const q=[H(15,5)];let a=.25+(far?.4:0)+A;for(let i=0;i<5;i++){a+=.12*sin(P.t*3+i+far)-.06;q.push([q[i][0]+4.6*cos(a),q[i][1]+4.6*sin(a)]);}L.push({w:"plate",l:q,r:[2,1],f:"dark",far});});
+        [1,-1].forEach(k=>L.push({w:"jaw",l:[H(13,-5),H(20,-7+k*(1.5+P.open*2.4)),H(22,-9+k*P.open*1.6)],r:[3.4,1],f:"accent"}));
+        L.push({w:"plate",p:[H(-6,-9),H(-8,6),H(-2,13),H(9,12),H(18,5),H(19,-3),H(11,-10)],f:"main"});L.push({w:"plate",p:[H(-3,7),H(1,11.4),H(9,10),H(13,6),H(5,6)],f:"belly",thin:1,soft:1});
+        const y=H(8,4);eyeOf(L,"plate",y[0],y[1],5,P);if(P.eye!==0)L.push({w:"plate",l:[H(10,-4),H(13,-5.6-(P.eye===2?1:0)),H(17,-3.4)],r:.9,f:"line",thin:1});return L;}},
+
+    // Meganeura: like a dragonfly as big as a hawk. It is always in the air, except when it naps
+    megan:{paint:{c:2,p:1},power:"glide",mouth:[40,48],make(P){const L=[],y0=54-P.low*28+P.bob*1.6,lean=P.pitch*.8+.05,R=(x,y)=>rot([x,y0+y],lean,[0,y0]),N=9,
+        beat=P.eye===0?.02:P.glide?.1*sin(P.t*3):(P.walk?.62:.5)*sin(P.t*(P.walk?26:19)),T=spine(N,u=>{const p=R(-10-u*92,1+5*sin(u*2.6)+2.5*u*sin(P.t*1.8));return[p[0],p[1],mix(5.6,3.6,Math.pow(u,.6))+(u>.9?1:0),0];}),
+        wing=(x,far,hind)=>{const b=R(x,8),a=(hind?2.24:1.72)+(far?-.42:0)+beat*(hind?-1:1)*(far?.8:1)+(P.glide?(hind?.2:-.05):0)+lean,Ln=hind?62:70,w=hind?9.4:7.8,at=(u,v)=>[b[0]+Ln*u*cos(a)-w*v*sin(a),b[1]+Ln*u*sin(a)+w*v*cos(a)];
+          L.push({w:"wing",p:[at(0,.35),at(.2,.9),at(.55,1.16),at(.88,1),at(1.02,.2),at(.93,-.72),at(.6,-1.08),at(.25,-.8),at(0,-.3)],f:"glass",far,soft:.8});
+          [[.55,.5],[.02,.1],[-.5,-.45]].forEach(v=>L.push({w:"wing",l:[at(.03,v[0]*.4),at(.5,v[0]),at(.95,v[1])],r:.75,f:"vein",far,thin:1}));for(let i=2;i<9;i++)L.push({w:"wing",l:[at(i/9.4,.95),at(i/9.4-.035,-.85)],r:.45,f:"vein",far,thin:1});
+          L.push({w:"wing",l:[at(.72,.92),at(.85,.86)],r:1.7,f:"dark",far,thin:1});};
+        wing(-2,1,1);wing(9,1,0);
+        for(let i=0;i<3;i++){[1,0].forEach(far=>{const h=R(14-i*7+(far?2:0),-6),d=P.eye===0?13:9,w=1.4*sin(P.t*5+i);L.push({w:"leg",l:[h,[h[0]+7-i*3,h[1]-d*.55],[h[0]+3-i*4+w,h[1]-d*1.6]],r:[2,.8],f:far?"dark":"accent",far});});}
+        for(let i=N;i>0;i--){const p=T[i],q=T[i-1],z=p[2],A=q[3]+PI,M=(x,y)=>[p[0]+x*cos(A)-y*sin(A),p[1]+x*sin(A)+y*cos(A)];L.push({w:"tail",p:[M(-1.5,z*.8),M(5,z),M(12,z*.92),M(12.4,-z*.92),M(5,-z),M(-1.5,-z*.8)],f:i%2?"main":"alt",seg:1,k:i});}
+        const e=T[N];[.35,-.35].forEach(k=>L.push({w:"tail",l:[[e[0],e[1]],[e[0]-9*cos(k),e[1]+9*sin(k)]],r:[1.9,.8],f:"accent"}));
+        L.push({w:"chest",p:[R(-14,-3),R(-13,7),R(-3,12),R(12,12),R(21,6),R(21,-4),R(12,-9),R(-4,-8)],f:"main",seg:1,k:1});[[-6,9,-2,-5],[4,10.6,7,-6],[13,9.6,15,-4]].forEach(k=>L.push({w:"chest",l:[R(k[0],k[1]),R((k[0]+k[2])/2-2,2),R(k[2],k[3])],r:1.5,f:"accent",thin:1}));
+        wing(-4,0,1);wing(7,0,0);
+        L.push({w:"jaw",p:[R(30,-3),R(35,-3+P.open),R(39,-6),R(35,-10-P.open*3),R(29,-9)],f:"accent"});L.push({w:"jaw",p:oval(R(28,0)[0],R(28,0)[1],8.6,8,lean),f:"main"});
+        const f=R(33,5.4),n=R(27.5,3.6);eyeOf(L,"jaw",f[0],f[1],5.4,P,1);eyeOf(L,"jaw",n[0],n[1],7,P);[0,1].forEach(i=>L.push({w:"jaw",l:[R(33+i*2,9),R(38+i*3,14)],r:[.9,.5],f:"dark"}));return L;}},
+
+    // Pulmonoscorpius: a scorpion as long as a dog, with big eyes, two claws and a tail that curls over its back
+    pulmo:{paint:{c:5,p:0},power:"snip",mouth:[52,16],make(P){const L=[],y0=21-P.low*9+P.bob*.5,R=(x,y)=>rot([x,y0+y],P.pitch,[0,y0]),
+        leg=(i,far)=>{const h=R(21-i*10+(far?3:0),-4);legAt(L,"leg",h[0],h[1],P,i*.27+(far?.5:0),{fx:(1.2-i)*9+2,kx:(1.2-i)*3.4,ky:9-P.low*4,step:12,lift:6,r:3,f:far?"dark":"main",far});},
+        claw=far=>{const o=P.open,h=R(28,far?1:-3),r=P.reach,E=[h[0]+13,h[1]-6+r*9],W=[h[0]+25+r*7,h[1]+(far?5:1)+r*12];L.push({w:"claw",l:[h,E,W],r:[3.6,3.2],f:far?"dark":"main",far});const a=.12+r*.35+(far?.12:0),at=(x,y)=>[W[0]+x*cos(a)-y*sin(a),W[1]+x*sin(a)+y*cos(a)],g=2+o*7;
+          L.push({w:"claw",l:[at(11,-2),at(20,-4-g*.5),at(28,-1-g*.6)],r:[3.4,1],f:far?"dark":"accent",far});L.push({w:"claw",p:[at(-3,-4),at(-1,6),at(9,8.6),at(18,6+g*.4),at(30,1.6+g*.5,1),at(19,1+g*.3),at(13,-4),at(5,-7)],f:far?"dark":"accent",far});};
+        claw(1);for(let i=3;i>=0;i--)leg(i,1);
+        // the tail: five links up and over, then the sting
+        const q=[R(-32,3)];let a=2.75-P.low*.25;for(let i=0;i<5;i++){a-=mix(.52,.62,P.up)*(1-P.low*.45)+.05*sin(P.t*2-i*.6);const z=[12.5,12.5,12.5,13,13][i];q.push([q[i][0]+z*cos(a),q[i][1]+z*sin(a)]);}
+        {const E=q[5];a-=.35;const M=(x,y)=>[E[0]+x*cos(a)-y*sin(a),E[1]+x*sin(a)+y*cos(a)];L.push({w:"sting",l:[M(9,0),M(17,-.5),M(22,-7)],r:[3,.5],f:"ink"});L.push({w:"sting",p:[M(-2,-3.4),M(3,-7),M(11,-6),M(15,-1),M(11,5.4),M(3,6),M(-2,3.4)],f:"accent"});}
+        for(let i=4;i>=0;i--){const b=q[i],d=q[i+1],A=Math.atan2(d[1]-b[1],d[0]-b[0]),Z=Math.hypot(d[0]-b[0],d[1]-b[1]),z=mix(6.6,4.8,i/4),M=(x,y)=>[b[0]+x*cos(A)-y*sin(A),b[1]+x*sin(A)+y*cos(A)];L.push({w:"tail",p:[M(-2.5,-z*.8),M(Z*.5,-z*1.05),M(Z+1,-z*.86),M(Z+1,z*.86),M(Z*.5,z*1.05),M(-2.5,z*.8)],f:i%2?"main":"alt",seg:1,k:i});}
+        for(let i=6;i>=0;i--){const x=13-i*7.4,h=mix(11,8,i/6);L.push({w:"back",p:[R(x+6,-h*.75),R(x+6,h*.8),R(x,h+1),R(x-6,h*.72),R(x-6.5,-h*.7),R(x,-h*.85)],f:i%2?"main":"alt",seg:1,k:i});L.push({w:"back",l:[R(x-4,-h*.5),R(x+3,-h*.55)],r:1.2,f:"belly",thin:1});}
+        for(let i=3;i>=0;i--)leg(i,0);
+        L.push({w:"back",p:[R(9,-8),R(8,9),R(15,14),R(27,12),R(35,4),R(34,-6),R(24,-10)],f:"main"});const f=R(30,11),n=R(23,9.4);eyeOf(L,"back",f[0],f[1],4.6,P,1);eyeOf(L,"back",n[0],n[1],6.2,P);
+        if(P.eye!==0)L.push({w:"back",l:[R(25,-2),R(28.6,-3.6-(P.eye===2?1:0)),R(32.4,-1.6)],r:.9,f:"line",thin:1});[1,-1].forEach(k=>L.push({w:"back",l:[R(33,-5),R(38,-6+k*(1+P.open*1.6))],r:[2,.7],f:"accent"}));claw(0);return L;}}
   };
 
   /* ---------- the painter ---------- */
@@ -104,14 +151,14 @@ const DinoBugs=(()=>{
     const R=typeof r==="number"?[r,r]:r,n=P.length-1,w=i=>mix(R[0],R[1],i/n)+(g||0),A=i=>{const a=P[Math.max(0,i-1)],b=P[Math.min(n,i+1)];return Math.atan2(b[1]-a[1],b[0]-a[0]);};
     for(let i=0;i<=n;i++){const a=A(i)+PI/2,x=P[i][0]+w(i)*cos(a),y=P[i][1]+w(i)*sin(a);i?c.lineTo(x,-y):c.moveTo(x,-y);}c.arc(P[n][0],-P[n][1],w(n),-(A(n)+PI/2),-(A(n)-PI/2));for(let i=n;i>=0;i--){const a=A(i)-PI/2;c.lineTo(P[i][0]+w(i)*cos(a),-P[i][1]-w(i)*sin(a));}c.arc(P[0][0],-P[0][1],w(0),-(A(0)-PI/2),-(A(0)+PI/2)-2*PI,false);c.closePath();}
   const shapeOf=(c,q,g)=>{c.beginPath();if(q.l)tube(c,q.l,q.r,g);else trace(c,q.p);};
-  function colours(id,o){const p=Object.assign({},S[id].paint,o.paint||{}),k=DinoArt.COLORS[p.c]||DinoArt.COLORS[0];return{main:k.main,dark:blend(k.main,k.dark,.62),belly:k.belly,accent:k.accent,line:k.dark,white:"#FFFDF6",ink:INK,mouth:"#8E3B3A",alt:blend(k.main,k.dark,.4),pat:p.p|0};}
-  const STONE={main:"#F1E2BB",dark:"#D8C393",belly:"#FBF1D6",accent:"#E6D2A0",line:"#A48A5C",white:"#D8C393",ink:"#8A7148",mouth:"#8A7148",alt:"#F1E2BB",pat:0};
+  function colours(id,o){const p=Object.assign({},S[id].paint,o.paint||{}),k=DinoArt.COLORS[p.c]||DinoArt.COLORS[0];return{main:k.main,dark:blend(k.main,k.dark,.62),belly:k.belly,accent:k.accent,line:k.dark,white:"#FFFDF6",ink:INK,mouth:"#8E3B3A",alt:blend(k.main,k.dark,.4),glass:"#E6F3F6",vein:blend("#8FB0BC",k.dark,.35),pat:p.p|0};}
+  const STONE={main:"#F1E2BB",dark:"#D8C393",belly:"#FBF1D6",accent:"#E6D2A0",line:"#A48A5C",white:"#D8C393",ink:"#8A7148",mouth:"#8A7148",alt:"#F1E2BB",glass:"#F1E2BB",vein:"#A48A5C",pat:0};
   function paint(c,L,C,lw,mode){// mode: 0 alive, 1 stone, 2 one flat color, 3 a dashed ghost
     c.lineJoin=c.lineCap="round";
     if(mode===2){c.fillStyle=C;L.forEach(q=>{if(q.thin)return;shapeOf(c,q,lw*.5);c.fill();});return;}
     if(mode===3){c.strokeStyle="rgba(236,226,200,.5)";c.lineWidth=lw*.8;if(c.setLineDash)c.setLineDash([lw*3,lw*2.4]);L.forEach(q=>{if(q.thin||q.eye)return;shapeOf(c,q);c.stroke();});if(c.setLineDash)c.setLineDash([]);return;}
     L.forEach(q=>{let f=C[q.f]||q.f;if(!mode&&q.f==="main"&&C.pat&&q.seg&&(C.pat===1&&q.k%2||C.pat===3&&q.k%4<2))f=C.alt;if(!mode&&q.w==="flap"&&C.pat===3&&!q.far&&q.k%4<2)f=C.belly;
-      shapeOf(c,q);if(!q.thin){c.strokeStyle=INK;c.lineWidth=lw*(q.eye?1.3:2);c.stroke();}c.fillStyle=f;if(q.soft)c.globalAlpha*=.4;c.fill();if(q.soft)c.globalAlpha/=.4;
+      shapeOf(c,q);if(!q.thin){c.strokeStyle=INK;c.lineWidth=lw*(q.eye?1.3:2);c.stroke();}c.fillStyle=f;const sf=q.soft?mode?1:q.soft===1?.4:q.soft:1;c.globalAlpha*=sf;c.fill();c.globalAlpha/=sf;
       if(!mode&&C.pat&&(q.body||C.pat===2&&q.seg)){c.save();shapeOf(c,q);c.clip();c.fillStyle=C.alt;const b=q.p||q.l;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;b.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});if(q.l){y0-=6;y1+=6;}
         if(C.pat===2)for(let i=0;i<(q.seg?2:14);i++){c.beginPath();c.arc(x0+(x1-x0)*((i*.381+.2)%1),-(y0+(y1-y0)*(.45+.45*((i*.618+.1)%1))),q.seg?1.7:2.7,0,7);c.fill();}
         else for(let x=x0+4,i=0;x<x1;x+=C.pat===1?11:20,i++){c.beginPath();c.moveTo(x,-y1-2);c.lineTo(x+(C.pat===1?4:9),-y1-2);c.lineTo(x+(C.pat===1?2:9),-mix(y0,y1,C.pat===1?.35:0));c.lineTo(x-(C.pat===1?0:0),-mix(y0,y1,C.pat===1?.35:0));c.closePath();c.fill();}c.restore();
@@ -126,7 +173,7 @@ const DinoBugs=(()=>{
   function draw(c,id,o){o=o||{};let L=make(id,o.pose,o.t,o.speed);at(c,id,o,m=>paint(c,L,flat||colours(id,o),m.lw,flat?2:0));}
   function silhouette(c,id,o){flat=o&&o.color||"#2E2620";try{draw(c,id,o);}finally{flat=null;}}
   function skeleton(c,id,o){o=o||{};const L=make(id,o.pose,o.t,o.speed),hv=o.have,got=q=>!hv||hv.indexOf(q.w)>=0;at(c,id,o,m=>{if(o.ghost)paint(c,L.filter(q=>!got(q)),STONE,m.lw,3);paint(c,L.filter(got),STONE,m.lw,1);});}
-  const one=(id,w)=>memo[id+w]||(memo[id+w]=(()=>{let B=make(id,"idle",.4).filter(q=>q.w===w&&!q.far);if(w==="flap"||w==="leg")B=B.slice(-Math.min(B.length,w==="leg"?3:4));if(w==="spike"&&id==="hallu")B=B.slice(1,5);if(w==="claw"&&id==="hallu")B=B.slice(-2);if(w==="ring")B=B.slice(-9);const b=bounds(B);return{B,x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,z:Math.max(b[2]-b[0],b[3]-b[1])};})());
+  const one=(id,w)=>memo[id+w]||(memo[id+w]=(()=>{let B=make(id,"idle",.4).filter(q=>q.w===w&&!q.far);if(w==="flap"||w==="leg")B=B.slice(-Math.min(B.length,w==="leg"?3:4));if(w==="spike"&&id==="hallu")B=B.slice(1,5);if(w==="claw"&&id==="hallu")B=B.slice(-2);if(w==="ring")B=id==="arthro"?B.slice(-28,-16):B.slice(-9);if(w==="claw"&&id==="pulmo")B=B.slice(-2);const b=bounds(B);return{B,x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,z:Math.max(b[2]-b[0],b[3]-b[1])};})());
   function bone(c,id,w,o){o=o||{};const q=one(id,w),z=o.size||60,k=z*.94/q.z;c.save();if(o.alpha!=null)c.globalAlpha*=o.alpha;c.translate(o.x||0,o.y||0);if(o.rot)c.rotate(o.rot);c.scale((o.dir<0?-1:1)*k,k);c.translate(-q.x,q.y);paint(c,q.B,STONE,clamp(z*.015,.9,3)/k,1);
     if(o.dirt)for(let i=0;i<14;i++){const b=q.B[(i*7)%q.B.length],l=b.p||b.l,p=l[(i*3)%l.length];c.fillStyle=i%2?"rgba(140,98,58,.8)":"rgba(176,128,80,.8)";c.beginPath();c.arc(p[0],-p[1],q.z*.02,0,7);c.fill();}c.restore();}
   function bonePos(id,w,o){const m=place(id,o||{}),q=one(id,w);return{x:m.x+m.d*m.s*(q.x-m.b.x),y:m.y-m.s*(q.y-m.b.y),rot:0,size:q.z*m.s/.94};}

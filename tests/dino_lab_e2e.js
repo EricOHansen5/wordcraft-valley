@@ -59,8 +59,8 @@ const {launch,check,waitFor}=require("./lib");
   // again: straight to the paint, and no second prize
   await enter("trex",true);t.ok(await waitFor(p,()=>DinoLab._S().act==="paint"&&!!document.querySelector(".dnl-go")),"a built dinosaur opens at the paint");
   g0=await S(()=>state.gems);await p.waitForTimeout(700);await p.click(".dnl-go");await waitFor(p,()=>!!document.querySelector(".dnl-card"),{timeout:9000});t.ok(await S(g=>state.gems===g,g0),"no second prize");
-  // the four with no bones: every piece can be read, dragged and put in its place
-  for(const id of["anoma","trilo","opab","hallu"]){await enter(id,true);let ok=await ready();o=await at();
+  // those with no bones, and the little lizard: every piece can be read, dragged and put in its place
+  for(const id of["anoma","trilo","opab","hallu","arthro","megan","pulmo","hylo"]){await enter(id,true);let ok=await ready();o=await at();
     for(let n=1;n<6&&ok;n++){ok=await ready();w=await S(()=>DinoLab._S().open[0]);a=await bone(w);await drag(a.x,a.y,a.px,a.py);ok=ok&&await settle(n);}t.ok(ok,id+": all five pieces fit");}
   t.ok(await S(()=>DinoKit.soft(DinoKit.dino("opab"),"You found a bone!")!=="You found a bone!"&&DinoKit.soft(DinoKit.dino("trex"),"You found a bone!")==="You found a bone!"),"nobody calls their pieces bones");
   // every name is cut into parts that spell it, on a tall screen too
@@ -78,7 +78,7 @@ const {launch,check,waitFor}=require("./lib");
   await p.setViewportSize({width:1024,height:768});
   // a damaged save: a colour that is not there, a bone listed twice
   await S(()=>{const s=DinoS().dinos.tri;s.built=false;s.bones=DinoKit.dino("tri").bones.slice();s.paint={c:99,p:"x"};s.lab=["leg","leg","rib","rib","hip","nope"];Dino.go("lab",{id:"tri"});});
-  t.ok(await waitFor(p,()=>{const s=DinoLab._S();return s.have.length===3&&s.open.length===1;}),"a damaged save still builds");
+  t.ok(await waitFor(p,()=>{const s=DinoLab._S();return !!(s&&s.have&&s.open)&&s.have.length===3&&s.open.length===1;}),"a damaged save still builds");
   await S(()=>{window.__whole=0;const o=DinoKit.say;DinoKit.say=(t,r)=>{if(/All the bones fit/.test(t))window.__whole++;return o(t,r);};});
   for(let n=4;n<6;n++){await ready();w=await S(()=>DinoLab._S().open[0]);a=await bone(w);await drag(a.x,a.y,a.px,a.py);await settle(n);}
   await waitFor(p,()=>!!document.querySelector(".dnl-go"),{timeout:9000});t.ok(await S(()=>window.__whole===1),"it finishes once");

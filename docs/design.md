@@ -916,6 +916,11 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **In the field guide**, these four are measured in crayons next to a child's hand, in inches, and their time machine starts at 540 million years, with three new times on it: Cambrian, Ordovician and Silurian. For the other animals it starts where it did.
 - **What is true and what is made up:** sizes, food and places are real, with a source for each. The colours and the sounds are made up; nobody knows what noises they made, if any.
 
+### v10.32 — Bug Forest, the giant bugs of the coal swamps
+- **A thirteenth dig site, Bug Forest**, at the cliffs of Nova Scotia, Canada, about 315 million years ago: **Arthropleura** (a millipede longer than a grown-up), **Meganeura** (like a dragonfly, as big as a bird), **Pulmonoscorpius** (a scorpion as long as a dog) and **Hylonomus** (a little lizard-like animal whose bones were found inside hollow tree stumps). They did not all live in one place: the field guide's map flies to France for Meganeura and to Scotland for Pulmonoscorpius. It opens after two animals of Strange Sea, or at once for someone who has built all forty-eight. New dig words: sting and chest.
+- **New to play:** a forest of scale trees, giant horsetails and black ponds. The scorpion snips the vines out of the way with its claws. A cockroach, bark like snake skin and a tiny land snail can turn up in the digs.
+- **What is true and what is made up:** sizes, food and places are real, with a source for each. The colours and the sounds are made up. Nobody is sure what Arthropleura ate, and the game says so.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
