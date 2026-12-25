@@ -25,10 +25,11 @@ const {launch,check,waitFor,merge}=require("./lib");
     await E(()=>{["trex","tri"].forEach(id=>{const x=DinoS().dinos[id];x.bones=DinoKit.dino(id).bones.slice();x.built=true;});Dino.go("map");});
     t.ok(await E(()=>Dino.siteOpen(1)&&!Dino.siteOpen(2)),tag+": two built dinosaurs open the second site");
     await p.waitForTimeout(400);if(shots)await p.screenshot({path:shots+"/map2-"+tag+".png"});
-    // two pages, an arrow between them
+    // the pages, an arrow each way between them
     const turn=q=>p.click(".dnturn."+q),n=()=>E(()=>DinoMap._S().page());
     t.ok(await n()===0&&await p.locator(".dnturn.r").isVisible()&&!await p.locator(".dnturn.l").isVisible(),tag+": the map starts on its first page, with one arrow");
-    await turn("r");await p.waitForTimeout(600);t.ok(await n()===1&&await p.locator(".dnturn.l").isVisible()&&!await p.locator(".dnturn.r").isVisible(),tag+": the arrow turns to the second page");
+    await turn("r");await p.waitForTimeout(600);t.ok(await n()===1&&await p.locator(".dnturn.l").isVisible()&&await p.locator(".dnturn.r").isVisible(),tag+": the arrow turns to the second page");
+    await turn("r");await p.waitForTimeout(600);t.ok(await n()===2&&!await p.locator(".dnturn.r").isVisible()&&await E(()=>!!DinoMap._S().at(10)&&!DinoMap._S().at(9)),tag+": and to the third and last");await turn("l");await p.waitForTimeout(600);
     t.ok(await E(()=>document.querySelector(".dnturn.l").classList.contains("now")),tag+": and the way back to his next dig glows");if(shots)await p.screenshot({path:shots+"/page2-"+tag+".png"});
     const far=await E(()=>DinoMap._S().at(7)),bx=await p.locator("#ovDino canvas").boundingBox();await p.mouse.click(bx.x+far[0],bx.y+far[1]);t.ok(await E(()=>!document.querySelector(".dncards")),tag+": a site there is locked too");
     await turn("l");await p.waitForTimeout(600);t.ok(await n()===0,tag+": and back");
@@ -43,6 +44,6 @@ const {launch,check,waitFor,merge}=require("./lib");
   // a save from before Dino Island, and a damaged one, both open
   for(const d of [undefined,null,{dinos:{trex:null},tut:3}]){
     const {errs,close,E}=await launch({seed:{dino:d},settle:0});
-    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===40&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
+    t.ok(await E(()=>{Dino.open();return Dino.cur()==="map"&&Object.keys(DinoS().dinos).length===44&&Array.isArray(DinoS().dinos.trex.bones);})&&!errs.length,"a save with dino "+JSON.stringify(d)+" opens "+errs.join("|"));
     await close();}
   t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});

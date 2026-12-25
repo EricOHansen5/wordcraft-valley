@@ -10,7 +10,8 @@
     {id:"pond",name:"Mud Pond",place:"Oklahoma, USA",period:"Permian",mya:280,dinos:["dime","eryo","boom","coty"]},
     {id:"ohio",name:"Shark Cove",place:"Ohio, USA",period:"Devonian",mya:360,dinos:["dunk","titan","clado","cten"]},
     {id:"china",name:"Feather Lake",place:"Liaoning, China",period:"Cretaceous",mya:125,dinos:["micro","sino","yuty","psit"]},
-    {id:"patag",name:"Giant Land",place:"Patagonia, Argentina",period:"Cretaceous",mya:95,dinos:["argen","giga","carno","amarga"]}],
+    {id:"patag",name:"Giant Land",place:"Patagonia, Argentina",period:"Cretaceous",mya:95,dinos:["argen","giga","carno","amarga"]},
+    {id:"sahara",name:"Big River",place:"the Sahara, North Africa",period:"Cretaceous",mya:112,dinos:["spino","sarco","niger","ouran"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -52,7 +53,11 @@
     {id:"argen",name:"Argentinosaurus",short:"Argentinosaurus",syl:["are","jen","TEEN","oh","SORE","us"],diet:"plants",power:"stomp",bones:["leg","rib","hip","neck","skull"]},
     {id:"giga",name:"Giganotosaurus",short:"Giganotosaurus",syl:["jig","uh","NO","toe","SORE","us"],diet:"meat",power:"roar",bones:["leg","arm","tail","jaw","skull"]},
     {id:"carno",name:"Carnotaurus",short:"Carnotaurus",syl:["car","no","TORE","us"],diet:"meat",power:"dash",bones:["leg","arm","jaw","horn","skull"]},
-    {id:"amarga",name:"Amargasaurus",short:"Amargasaurus",syl:["uh","MARG","uh","SORE","us"],diet:"plants",power:"whip",bones:["rib","tail","neck","spike","skull"]}],
+    {id:"amarga",name:"Amargasaurus",short:"Amargasaurus",syl:["uh","MARG","uh","SORE","us"],diet:"plants",power:"whip",bones:["rib","tail","neck","spike","skull"]},
+    {id:"spino",name:"Spinosaurus",short:"Spinosaurus",syl:["SPINE","oh","SORE","us"],diet:"meat",power:"swim",bones:["leg","tail","jaw","sail","skull"]},
+    {id:"sarco",name:"Sarcosuchus",short:"Sarcosuchus",syl:["SAR","koh","SOO","kus"],kind:"reptile",diet:"meat",power:"crunch",bones:["rib","leg","tail","jaw","skull"]},
+    {id:"niger",name:"Nigersaurus",short:"Nigersaurus",syl:["nee","ZHAIR","SORE","us"],diet:"plants",power:"munch",bones:["leg","rib","neck","jaw","skull"]},
+    {id:"ouran",name:"Ouranosaurus",short:"Ouranosaurus",syl:["oo","RAH","no","SORE","us"],diet:"plants",power:"dash",bones:["leg","tail","sail","beak","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -267,7 +272,27 @@
       tell:"Amargasaurus had two rows of tall spines down its neck. No other long-necked dinosaur had taller ones!",
       more:["Nobody knows what the spines were for. Maybe they were for showing off!","It was small for a dinosaur with a long neck, but it was still about as long as a bus.","It is named after the place it was found, La Amarga. That means bitter in Spanish."],
       alive:"Your Amargasaurus is alive! Look at all those spikes!",lengthM:10,heightM:3.5,weightKg:3000,mya:127,where:"Argentina",name_means:"lizard from La Amarga",food:["fern","bush","leaf"],
-      src:["https://www.nhm.ac.uk/discover/dino-directory/amargasaurus.html","https://en.wikipedia.org/wiki/Amargasaurus"]}},
+      src:["https://www.nhm.ac.uk/discover/dino-directory/amargasaurus.html","https://en.wikipedia.org/wiki/Amargasaurus"]},
+    spino:{read:"It had a big fin on its back, and it ate fish.",
+      tell:"Spinosaurus was longer than T. rex, and it spent a lot of its time in the water!",
+      more:["Its tail was tall and flat, like a paddle.","Its teeth were smooth and pointed, just right for holding slippery fish.","The first bones ever found were lost in a war. Many years later, people found new ones in the desert."],
+      alive:"Your Spinosaurus is alive! Let's go fishing!",lengthM:14,heightM:4,weightKg:7400,mya:97,where:"Egypt and Morocco",name_means:"spine lizard",food:["fish","meat"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html","https://en.wikipedia.org/wiki/Spinosaurus"]},
+    sarco:{read:"It was as long as a bus, with a long, long jaw.",
+      tell:"Sarcosuchus was not a dinosaur. It was a giant cousin of the crocodiles, and some people call it SuperCroc!",
+      more:["It had more than a hundred teeth.","Its bones tell us that it ate fish and big dinosaurs too.","It had rows of bony plates down its back, like a suit of armor."],
+      alive:"Your Sarcosuchus is alive! Snap, snap!",lengthM:9.5,heightM:1.3,weightKg:4000,mya:112,where:"Niger",name_means:"flesh crocodile",food:["fish","meat"],
+      src:["https://en.wikipedia.org/wiki/Sarcosuchus"]},
+    niger:{read:"It had a wide, flat jaw to crop plants.",
+      tell:"Nigersaurus had a mouth as wide as a vacuum cleaner, with more than five hundred teeth!",
+      more:["Its teeth wore out fast. It grew a new set about every two weeks!","It kept its head down low and ate plants close to the ground.","It was small for a dinosaur with a long neck. It weighed about as much as an elephant."],
+      alive:"Your Nigersaurus is alive! It is hungry already!",lengthM:9,heightM:2.6,weightKg:4000,mya:112,where:"Niger",name_means:"Niger lizard",food:["fern","horsetail","leaf"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/nigersaurus.html","https://en.wikipedia.org/wiki/Nigersaurus"]},
+    ouran:{read:"It had a hump or a fin on its back.",
+      tell:"Ouranosaurus had tall bones on its back. They held up a sail, or maybe a hump like a camel's!",
+      more:["It had a flat beak, like a duck, and it ate plants.","It lived by the same rivers as Nigersaurus and the giant croc.","It is named after a brave desert lizard."],
+      alive:"Your Ouranosaurus is alive! What a beautiful sail!",lengthM:7,heightM:3,weightKg:2200,mya:112,where:"Niger",name_means:"brave lizard",food:["leaf","fern","bush"],
+      src:["https://www.nhm.ac.uk/discover/dino-directory/ouranosaurus.html","https://en.wikipedia.org/wiki/Ouranosaurus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -365,7 +390,15 @@
     {id:"egghuge",say:"The biggest dinosaurs laid eggs as big as a car.",ok:false,why:"The eggs of these giants were only about as big as a grapefruit!",dino:"argen",src:"https://en.wikipedia.org/wiki/Titanosauria"},
     {id:"carnoarm",say:"Carnotaurus had long, strong arms.",ok:false,why:"Its arms were tiny! They were even smaller than the arms of T. rex.",dino:"carno",src:"https://www.nhm.ac.uk/discover/dino-directory/carnotaurus.html"},
     {id:"spines",say:"One long-necked dinosaur had spikes on its neck.",ok:true,why:"Yes! Amargasaurus had two rows of them.",dino:"amarga",src:"https://www.nhm.ac.uk/discover/dino-directory/amargasaurus.html"},
-    {id:"gigafern",say:"Giganotosaurus ate plants.",ok:false,why:"It was a hunter! Its long teeth were made to slice meat.",dino:"giga",src:"https://www.nhm.ac.uk/discover/dino-directory/giganotosaurus.html"}],
+    {id:"gigafern",say:"Giganotosaurus ate plants.",ok:false,why:"It was a hunter! Its long teeth were made to slice meat.",dino:"giga",src:"https://www.nhm.ac.uk/discover/dino-directory/giganotosaurus.html"},
+    {id:"spinofish",say:"Spinosaurus ate fish.",ok:true,why:"Yes! Its pointed teeth were just right for holding slippery fish.",dino:"spino",src:"https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html"},
+    {id:"paddle",say:"Spinosaurus had a tail like a paddle.",ok:true,why:"Yes! Its tail was tall and flat.",dino:"spino",src:"https://en.wikipedia.org/wiki/Spinosaurus"},
+    {id:"wetsahara",say:"The Sahara was always a desert.",ok:false,why:"Long ago it had big rivers, full of fish and giant crocodiles!",dino:"sarco",src:"https://en.wikipedia.org/wiki/Spinosaurus"},
+    {id:"supercroc",say:"A crocodile cousin was once as long as a bus.",ok:true,why:"Yes! Sarcosuchus was as long as a bus, and it had more than a hundred teeth.",dino:"sarco",src:"https://en.wikipedia.org/wiki/Sarcosuchus"},
+    {id:"sarcodino",say:"Sarcosuchus was a dinosaur.",ok:false,why:"It was a giant cousin of the crocodiles. It lived beside the dinosaurs.",dino:"sarco",src:"https://en.wikipedia.org/wiki/Sarcosuchus"},
+    {id:"fivehundred",say:"One dinosaur had more than five hundred teeth.",ok:true,why:"It's true! Nigersaurus had them, all in the front of its wide mouth.",dino:"niger",src:"https://en.wikipedia.org/wiki/Nigersaurus"},
+    {id:"nigertree",say:"Nigersaurus ate from the tops of tall trees.",ok:false,why:"It kept its head down low and ate plants close to the ground.",dino:"niger",src:"https://en.wikipedia.org/wiki/Nigersaurus"},
+    {id:"ourandive",say:"Ouranosaurus hunted other dinosaurs.",ok:false,why:"It ate plants! It had a flat beak, like a duck.",dino:"ouran",src:"https://www.nhm.ac.uk/discover/dino-directory/ouranosaurus.html"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -380,5 +413,6 @@
     tell_pond:"These red rocks are in Oklahoma. Before the dinosaurs, they were red mud with ponds and streams!",
     tell_ohio:"This creek is in Ohio. Long ago, a deep, dark sea was here, full of giant fish and sharks!",
     tell_china:"This is Liaoning, in China. Ash from volcanoes fell into lakes here, and it kept even the feathers of dinosaurs!",
-    tell_patag:"This is Patagonia, in Argentina. Some of the biggest dinosaurs lived here, but not all at the same time!"}
+    tell_patag:"This is Patagonia, in Argentina. Some of the biggest dinosaurs lived here, but not all at the same time!",
+    tell_sahara:"This is the Sahara, in Africa. It is a hot desert now, but long ago it had big rivers!"}
 };

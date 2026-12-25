@@ -16,6 +16,7 @@ SAY={"Pachycephalosaurus":"Pakkysefalosaurus","Therizinosaurus":"Therry-zeenosau
   "Parasaurolophus":"Parra-sore-ollofus","Styracosaurus":"Sty-rackosaurus","Struthiomimus":"Strootheeo-meemus","Archelon":"Arkalon","Smilodon":"Smyla-don",
   "Dunkleosteus":"Dunkle-osteeus","Titanichthys":"Tie-tan-ick-theez","Cladoselache":"Klado-sellakee","Ctenacanthus":"Teena-canthus",
   "Sinosauropteryx":"Sigh-no-sore-opterix","Yutyrannus":"Yoo-tie-rannus","Psittacosaurus":"Sittacko-saurus","Liaoning":"Leeau-ning",
+  "Spinosaurus":"Spine-oh-saurus","Sarcosuchus":"Sarko-sookus","Nigersaurus":"Nee-zhair-saurus","Niger":"Nee-zhair","Ouranosaurus":"Ooh-ronno-saurus",
   "Argentinosaurus":"Argen-teenosaurus","Giganotosaurus":"Jigga-noto-saurus","Carnotaurus":"Karno-torus","Amargasaurus":"Uh-marga-saurus",
   "Dimetrodon":"Dye-metroh-don","Eryops":"Airy-ops","Cotylorhynchus":"Kotty-low-rinkus"}
 def spoken(t):
