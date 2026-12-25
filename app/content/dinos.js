@@ -17,7 +17,8 @@
     {id:"ghost",name:"Ghost Ranch",place:"New Mexico, USA",period:"Triassic",mya:212,dinos:["coelo","posto","desma","drepa"]},
     {id:"cerre",name:"Snake Swamp",place:"Colombia, South America",period:"After the dinosaurs",mya:58,ago:"after the dinosaurs",dinos:["boa","carbo","kelen","parac"]},
     // stars: how many of the twelve at the site before open this one
-    {id:"eggmt",name:"Egg Mountain",place:"Montana, USA",period:"Cretaceous",mya:76,stars:8,dinos:["maia","oro","trood","eini"]}],
+    {id:"eggmt",name:"Egg Mountain",place:"Montana, USA",period:"Cretaceous",mya:76,stars:8,dinos:["maia","oro","trood","eini"]},
+    {id:"lyme",name:"Jurassic Coast",place:"Dorset, England",period:"Jurassic",mya:195,stars:8,dinos:["ichthy","plesi","dimor","sceli"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -83,7 +84,11 @@
     {id:"maia",name:"Maiasaura",short:"Maiasaura",syl:["MY","uh","SORE","uh"],diet:"plants",power:"munch",bones:["leg","hip","tail","beak","skull"]},
     {id:"oro",name:"Orodromeus",short:"Orodromeus",syl:["OR","oh","DROH","mee","us"],diet:"plants",power:"dash",bones:["leg","foot","rib","tail","skull"]},
     {id:"trood",name:"Troodon",short:"Troodon",syl:["TROH","oh","don"],diet:"both",power:"leap",bones:["leg","rib","claw","jaw","skull"]},
-    {id:"eini",name:"Einiosaurus",short:"Einiosaurus",syl:["EYE","nee","oh","SORE","us"],diet:"plants",power:"charge",bones:["leg","rib","horn","spike","skull"]}],
+    {id:"eini",name:"Einiosaurus",short:"Einiosaurus",syl:["EYE","nee","oh","SORE","us"],diet:"plants",power:"charge",bones:["leg","rib","horn","spike","skull"]},
+    {id:"ichthy",name:"Ichthyosaurus",short:"Ichthyosaurus",syl:["IK","thee","oh","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"dash",bones:["rib","tail","flipper","jaw","skull"]},
+    {id:"plesi",name:"Plesiosaurus",short:"Plesiosaurus",syl:["PLEE","zee","oh","SORE","us"],kind:"reptile",swim:true,live:true,diet:"meat",power:"reach",bones:["rib","hip","flipper","neck","skull"]},
+    {id:"dimor",name:"Dimorphodon",short:"Dimorphodon",syl:["dy","MOR","foh","don"],kind:"reptile",diet:"meat",power:"glide",bones:["leg","rib","tail","wing","skull"]},
+    {id:"sceli",name:"Scelidosaurus",short:"Scelidosaurus",syl:["SKEL","eye","doh","SORE","us"],diet:"plants",power:"ram",bones:["leg","rib","tail","plate","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -421,7 +426,27 @@
       tell:"Einiosaurus had a horn that curved down, like a can opener! It was a cousin of Triceratops.",
       more:["It had two long spikes on top of its frill.","Many of them were found together, big ones and small ones. They lived in a herd.","Its name means buffalo lizard, in the language of the Blackfeet people and in Greek."],
       alive:"Your Einiosaurus is alive! What a funny horn!",lengthM:4.5,heightM:1.5,weightKg:1300,mya:75,where:"Montana, USA",name_means:"buffalo lizard",food:["fern","cycad","bush"],
-      src:["https://www.smithsonianmag.com/science-nature/lessons-from-einiosaurus-123745552/","https://en.wikipedia.org/wiki/Einiosaurus"]}},
+      src:["https://www.smithsonianmag.com/science-nature/lessons-from-einiosaurus-123745552/","https://en.wikipedia.org/wiki/Einiosaurus"]},
+    ichthy:{read:"It had fins like a fish, and it swam fast.",
+      tell:"Ichthyosaurus means fish lizard. It looked a lot like a dolphin, but it was a reptile!",
+      more:["Its babies were born in the water. Scientists found one with a baby still inside!","When Mary Anning was a girl, she and her brother found a big cousin of it in a cliff.","It had huge eyes, to help it hunt in the dark water."],
+      alive:"Your Ichthyosaurus is alive! Watch it zoom!",lengthM:3,heightM:.8,weightKg:200,mya:195,where:"England",name_means:"fish lizard",food:["fish","squid"],
+      src:["https://www.eurekalert.org/news-releases/673872","https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html","https://en.wikipedia.org/wiki/Ichthyosaurus"]},
+    plesi:{read:"It had a long neck and swam with big fins.",
+      tell:"Plesiosaurus used its four flippers like wings, and it flew through the water!",
+      more:["Mary Anning found the first whole one. It was so strange that some people thought it was a fake!","Its teeth fit together like a trap, so a fish could not get out.","It was named near lizard, because people thought it was closer to lizards than Ichthyosaurus was."],
+      alive:"Your Plesiosaurus is alive! Hello, long neck!",lengthM:3.5,heightM:1.3,weightKg:200,mya:195,where:"England",name_means:"near lizard",food:["fish","squid"],
+      src:["https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html","https://www.nhm.ac.uk/discover/what-is-a-plesiosaur.html","https://en.wikipedia.org/wiki/Plesiosaurus"]},
+    dimor:{read:"Its wings were made of skin.",
+      tell:"Dimorphodon means two kinds of teeth. It had long fangs in front, and tiny teeth in back!",
+      more:["It was a flying reptile, not a dinosaur. Mary Anning found the first one.","Its head was big, but it was light, because it had big holes in the bone.","Its wings were short, so it may have flown in quick little hops."],
+      alive:"Your Dimorphodon is alive! What a big head!",lengthM:1,heightM:.4,weightKg:2,mya:195,where:"England",name_means:"two kinds of teeth",food:["bug","fish"],
+      src:["https://www.amnh.org/explore/news-blogs/dimorphodon-pterosaur","https://en.wikipedia.org/wiki/Dimorphodon"]},
+    sceli:{read:"It had hard plates of bone in its skin.",
+      tell:"Scelidosaurus wore armor! It was one of the first dinosaurs with bony plates in its skin.",
+      more:["It lived on land. After it died, a river may have washed it out to sea.","It was the first dinosaur ever found with almost all of its bones.","Many years later, dinosaurs like Ankylosaurus had even thicker armor."],
+      alive:"Your Scelidosaurus is alive! Nobody can bite that!",lengthM:4,heightM:1.3,weightKg:270,mya:193,where:"England",name_means:"leg lizard",food:["fern","horsetail","cycad"],
+      src:["https://www.cam.ac.uk/stories/scelidosaurus","https://en.wikipedia.org/wiki/Scelidosaurus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -569,7 +594,15 @@
     {id:"troodhen",say:"Some dinosaurs sat on their eggs, like birds do.",ok:true,why:"Yes! A Troodon was found right on top of its eggs.",dino:"trood",src:"https://serc.carleton.edu/research_education/mt_geoheritage/sites/augusta_choteau/paleontology.html"},
     {id:"troodbald",say:"Troodon had no feathers at all.",ok:false,why:"We think it did have feathers. Its close cousins were found with them.",dino:"trood",src:"https://en.wikipedia.org/wiki/Troodontidae"},
     {id:"einiup",say:"The horn of Einiosaurus stood straight up.",ok:false,why:"It curved down in front, like a can opener!",dino:"eini",src:"https://en.wikipedia.org/wiki/Einiosaurus"},
-    {id:"einiherd",say:"Einiosaurus lived in a herd.",ok:true,why:"We think so! Many of them were found together, big ones and small ones.",dino:"eini",src:"https://www.smithsonianmag.com/science-nature/lessons-from-einiosaurus-123745552/"}],
+    {id:"einiherd",say:"Einiosaurus lived in a herd.",ok:true,why:"We think so! Many of them were found together, big ones and small ones.",dino:"eini",src:"https://www.smithsonianmag.com/science-nature/lessons-from-einiosaurus-123745552/"},
+    {id:"ichthyegg",say:"Ichthyosaurus laid its eggs on the beach.",ok:false,why:"Its babies were born in the water. We have fossils with a baby inside!",dino:"ichthy",src:"https://www.eurekalert.org/news-releases/673872"},
+    {id:"ichthyair",say:"Ichthyosaurus had to come up to breathe air.",ok:true,why:"Yes! It was a reptile, so it had lungs, like you.",dino:"ichthy",src:"https://en.wikipedia.org/wiki/Ichthyosauria"},
+    {id:"plesimary",say:"Mary Anning found the first whole Plesiosaurus.",ok:true,why:"Yes! She dug it out of the cliffs on this beach.",dino:"plesi",src:"https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html"},
+    {id:"plesidino",say:"Plesiosaurus was a dinosaur with fins.",ok:false,why:"It was a sea reptile. Dinosaurs were a different family.",dino:"plesi",src:"https://www.nhm.ac.uk/discover/what-is-a-plesiosaur.html"},
+    {id:"dimorteeth",say:"Dimorphodon had two kinds of teeth.",ok:true,why:"Yes! It had fangs in front and tiny teeth in back. That is what its name means.",dino:"dimor",src:"https://www.amnh.org/explore/news-blogs/dimorphodon-pterosaur"},
+    {id:"dimorbird",say:"Dimorphodon was a bird with a long tail.",ok:false,why:"It was a flying reptile called a pterosaur. Its wings were made of skin.",dino:"dimor",src:"https://www.amnh.org/explore/news-blogs/dimorphodon-pterosaur"},
+    {id:"sceliarmor",say:"Scelidosaurus had bones in its skin.",ok:true,why:"Yes! Rows of bony plates kept it safe from sharp teeth.",dino:"sceli",src:"https://www.cam.ac.uk/stories/scelidosaurus"},
+    {id:"scelimeat",say:"Scelidosaurus hunted other dinosaurs.",ok:false,why:"No! It ate plants close to the ground.",dino:"sceli",src:"https://en.wikipedia.org/wiki/Scelidosaurus"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -594,5 +627,7 @@
     tell_ghost:"This is Ghost Ranch, in New Mexico. Some of the first dinosaurs lived here, in the red mud!",
     tell_cerre:"This is Snake Swamp! The dinosaurs were gone, and new giants came to live in the world.",
     nest_locked:"Build all four animals here first. Then you can take care of their eggs!",nest_open:"There are eggs on Egg Mountain! Tap Nests, and keep them warm.",
-    tell_eggmt:"This is Egg Mountain, in Montana! Dinosaurs came here to lay their eggs and raise their babies."}
+    tell_eggmt:"This is Egg Mountain, in Montana! Dinosaurs came here to lay their eggs and raise their babies.",
+    beach_locked:"Build all four animals here first. Then Mary will show you her beach!",beach_open:"Mary Anning has a treasure map! Tap Beach, and help her look for fossils.",
+    tell_lyme:"This is the Jurassic Coast, in England! The sea washes fossils out of the cliffs."}
 };
