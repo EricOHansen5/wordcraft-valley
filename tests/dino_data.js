@@ -17,8 +17,8 @@ ok(/^[\x00-\x7f]*$/.test(src)&&!/<\/script/i.test(src),"plain ASCII, no closing 
 
 // ---------- sites, dinosaurs, bones ----------
 const ids=D.list.map(d=>d.id);
-ok(ids.length===72&&uniq(ids),"72 animals, each id once");
-ok(D.sites.length===18&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"18 sites, every animal at exactly one");
+ok(ids.length===76&&uniq(ids),"76 animals, each id once");
+ok(D.sites.length===19&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"19 sites, every animal at exactly one");
 ok(D.sites.every(s=>str(s.name)&&str(s.place)&&str(s.period)&&s.mya>0),"every site has a name, place, period and age");
 for(const d of D.list){
   ok(str(d.name)&&str(d.short)&&d.syl.length>1&&["meat","plants","both"].includes(d.diet)&&str(d.power),`${d.id}: name, syllables, diet, power`);
@@ -28,7 +28,7 @@ ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche
 ok(["tylo","elasmo","arche","ptera"].every(id=>!/dinosaur/i.test(D.facts[id].read)),"no page of theirs calls them dinosaurs");
 ok(D.list.filter(d=>d.kind==="mammal").map(d=>d.id).join()==="mam,saber,wolf,sloth,parac,woolly,rhino,clion,steppe"&&D.list.every(d=>d.kind===undefined||["reptile","mammal","early","fish","bug","bird"].includes(d.kind)),"eight mammals of the Ice Age, and one from long before it");
 ok(["mam","saber","wolf","sloth"].every(id=>!/dinosaur/i.test([D.facts[id].read,D.facts[id].tell,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");
-ok(D.list.filter(d=>d.kind==="early").map(d=>d.id).join()==="dime,eryo,boom,coty,hylo"&&D.list.filter(d=>d.wet).map(d=>d.id).join()==="eryo,boom","five from before the dinosaurs, two of them amphibians");
+ok(D.list.filter(d=>d.kind==="early").map(d=>d.id).join()==="dime,eryo,boom,coty,hylo,koola"&&D.list.filter(d=>d.wet).map(d=>d.id).join()==="eryo,boom,koola","five from before the dinosaurs and one that lived on beside them, three of them amphibians");
 ok(["dime","eryo","boom","coty"].every(id=>!/(your|this|a) dinosaur[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");
 ok(D.list.filter(d=>d.kind==="fish").map(d=>d.id).join()==="dunk,titan,clado,cten"&&["dunk","titan","clado","cten"].every(id=>!/(your|this|a) dinosaur[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"four of the first big fish, none of them called a dinosaur");
 ok(D.list.filter(d=>d.kind==="bug").map(d=>d.id).join()==="anoma,trilo,opab,hallu,arthro,megan,pulmo"&&["anoma","trilo","opab","hallu","arthro","megan","pulmo"].every(id=>!/(your|this|a) (dinosaur|bone)[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"seven animals with no bones, never called dinosaurs");

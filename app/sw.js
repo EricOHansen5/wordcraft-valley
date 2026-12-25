@@ -1,13 +1,13 @@
 // Wordcraft Valley service worker: offline app shell, cache-only and replaced whole on each VERSION.
 // Bump VERSION (npm run release) whenever anything in app/ changes (index.html, art/, content/) so the iPad picks up the new build.
-const VERSION = "wcv-2026-12-25n";
+const VERSION = "wcv-2026-12-25o";
 // the game voice lives in its own cache so a new build doesn't re-download it. A clip made another way has another
 // name (REV in tools/voice/clips.py); the cache name moves on with it, so the old takes are dropped.
 const VOICE = "wcv-voice-2";
 const SHELL = ["./", "index.html", "manifest.webmanifest",
   // the game's data, loaded by index.html's <script src> tags before its script (tests/version_check.js checks the two agree)
   "art/openmoji.js", "art/fluent.js", "content/words.js", "content/books.js", "content/sentences.js", "content/fluency.js", "content/dungeons.js", "content/dinos.js",
-  "dino/kit.js", "dino/hub.js", "dino/art.js", "dino/bugs.js", "dino/scene.js", "dino/sfx.js", "dino/dig.js", "dino/lab.js", "dino/run.js", "dino/park.js", "dino/book.js", "dino/track.js", "dino/trek.js", "dino/nest.js", "dino/beach.js", "dino/map.js",
+  "dino/kit.js", "dino/hub.js", "dino/art.js", "dino/bugs.js", "dino/scene.js", "dino/sfx.js", "dino/dig.js", "dino/lab.js", "dino/run.js", "dino/park.js", "dino/book.js", "dino/night.js", "dino/track.js", "dino/trek.js", "dino/nest.js", "dino/beach.js", "dino/map.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
 // Every file comes from the server, never from the browser's own HTTP cache: a file kept there for a day (dino/ was)

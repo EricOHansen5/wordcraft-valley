@@ -268,6 +268,24 @@ const DinoArt=(()=>{
       hind:{j:[-2,66],a:33,b:29,m:14,ma:1.8,r:[20,11.5,7.4,8],fx:-1,f:14,k:"pad"},fore:{j:[62,66],a:30,b:30,m:10,ma:1.65,r:[17,11,7.8,8.4],fx:1,f:13,k:"pad"},st:.62,
       h:{up:[[-14,0],[-12,16],[0,25],[14,22],[26,13],[37,6],[44,0],[43,-9,1],[32,-13],[17,-10],[3,-15],[-11,-14]],jaw:[[-4,-8],[10,-11],[26,-13],[39,-13],[35,-20],[22,-24],[6,-24],[-7,-17]],jp:[1,-9],z:1.1,beard:[[-4,-17],[8,-22],[30,-21],[27,-30],[20,-35],[14,-46],[7,-37],[0,-32]],
         lip:[7,9],eye:[17,6,5],nos:[39,-1],snub:1,ears:[[-12,9],[-5,14],[-22,18],2],farhorn:[[10,19],[20,18],[36,42],12],horns:[[[-2,19],[9,22],[6,52],17]],holes:[[29,2,5,3],[2,4,3.4,5]]}},
+    // Polar Night, Australia: a small runner with big eyes and a tail three times its body; a light hunter with long arms and great claws;
+    // a big plant eater with a hollow bump on its nose; and a giant amphibian with a flat skull, the last of its kind
+    leael:{paint:{c:2,p:3},hip:[0,62,15],tail:[[-26,64,10.5],[-60,67,7],[-98,69,4.8],[-138,69,3.2],[-178,67,2],[-214,64,1.2]],fwd:[[19,64,16.5],[36,70,13.5],[47,83,9],[54,95,8.4]],nk:3,ha:0,
+      hind:{j:[0,56],a:29,b:35,m:24,ma:2.0,r:[13.5,7,4.4,4.2],fx:3,f:17,k:"claw"},arm:{j:[37,66],a:12,b:11,r:[4.6,3.6,2.8],a0:-1.9,b0:-.4,n:3,c:3},st:.8,
+      h:{up:[[-9,1],[-7,13],[3,20],[15,19],[24,12],[31,5],[34,-2],[31,-8,1],[22,-7],[12,-4],[2,-10],[-7,-8]],jaw:[[-3,-5],[10,-6],[22,-7],[30,-9],[26,-14],[14,-14],[2,-14],[-5,-11]],jp:[1,-6],
+        lip:[7,9],eye:[12,7,8.6],nos:[27,2],beak:[[25,9],[31,5],[34,-2],[31,-8,1],[25,-7]],holes:[[23,2,3,2.6],[1,4,2.4,3.6]]}},
+    austro:{paint:{c:10,p:1},hip:[0,98,23],tail:[[-34,102,17],[-72,107,11],[-112,112,6.4],[-152,115,2.6]],fwd:[[29,99,24],[56,106,20],[77,123,14],[90,138,13.5]],nk:3,ha:0,
+      hind:{j:[0,90],a:49,b:50,m:33,ma:2.0,r:[18,10,6,5.6],fx:4,f:27,k:"claw"},arm:{j:[60,96],a:29,b:26,r:[9,7,5.2],a0:-1.85,b0:-.3,n:3,c:22},st:.7,
+      h:{up:[[-10,3],[-5,14],[7,17],[18,16],[34,12],[50,9],[62,4],[64,-4,1],[48,-6],[30,-8],[13,-4],[0,-12],[-10,-10]],jaw:[[-4,-6],[12,-6],[30,-4],[46,-3],[59,-3],[58,-8],[44,-12],[22,-15],[2,-16],[-8,-12]],jp:[2,-7],
+        lip:[7,10],eye:[17,8,5.4],nos:[56,3],teeth:[26,59,-5,6,4],holes:[[34,5,7,4],[4,4,4,5],[54,3,3,2]]}},
+    mutta:{paint:{c:6,p:2},hip:[0,104,32],tail:[[-34,106,25],[-72,105,17],[-112,102,10.5],[-154,100,4]],fwd:[[32,102,34],[62,96,28],[85,104,19],[101,119,14.5],[112,134,13]],nk:3,ha:-.12,quad:1,
+      hind:{j:[-2,92],a:48,b:43,m:22,ma:1.85,r:[25,13.5,9,9.5],fx:0,f:21,k:"pad"},fore:{j:[64,82],a:33,b:31,m:13,ma:1.7,r:[11.5,7.5,5.4,6],fx:3,f:12,k:"pad"},st:.62,
+      h:{up:[[-9,3],[-5,14],[5,19],[16,19],[25,18],[33,25],[45,30],[57,26],[66,15],[71,3],[69,-8,1],[50,-5],[32,-6],[15,-4],[2,-11],[-8,-9]],jaw:[[-3,-5],[12,-7],[30,-6],[48,-6],[63,-9],[59,-15],[38,-14],[20,-15],[4,-15],[-6,-10]],jp:[2,-7],
+        z:1.1,lip:[10,12],eye:[13,9,6.4],nos:[55,17],beak:[[62,9],[68,10],[71,3],[69,-8,1],[59,-4]],holes:[[42,14,9,6],[2,4,2.6,4]]}},
+    koola:{paint:{c:7,p:2},quad:1,hip:[0,36,21],tail:[[-28,32,16],[-58,26,11.5],[-88,20,7.5],[-116,16,4.4],[-140,14,2.2]],fwd:[[28,37,25],[56,37,25],[78,38,21],[91,39,18]],nk:3,ha:0,
+      hind:{j:[-2,29],a:17,b:14,m:7,ma:1.8,r:[13,9,7.5,8],fx:-1,f:16,k:"pad"},fore:{j:[58,29],a:16,b:14,m:7,ma:1.65,r:[12,9,7.5,8],fx:2,f:14,k:"pad"},st:.6,
+      h:{up:[[-12,2],[-10,11],[0,14],[9,18],[19,16],[27,11],[46,9],[64,7],[77,2],[77,-5,1],[56,-7],[34,-6],[12,-8],[0,-11],[-11,-10]],jaw:[[-5,-7],[14,-9],[38,-8],[64,-7],[73,-10],[54,-15],[24,-18],[0,-18],[-10,-13]],jp:[0,-8],z:1.2,
+        lip:[9,13],eye:[10,12,5.2],nos:[70,4],teeth:[22,72,-8,8,4.4],holes:[[40,3,5,3],[66,4,3,2.4]]}},
     // before the dinosaurs: sail = skin over tall spines of the back [height, first and last joint, counted from the hip]; H.boom = a head like a boomerang (its frill is two horns)
     dime:{paint:{c:3,p:3},quad:1,sail:[84,-6,17],hip:[0,50,20],tail:[[-26,47,14],[-56,40,9],[-88,31,5.5],[-118,23,3],[-140,18,1.6]],fwd:[[28,52,23],[54,54,22],[74,59,17],[88,65,15]],nk:3,ha:-.02,
       hind:{j:[-2,42],a:26,b:22,m:9,ma:1.8,r:[14,9,7,7.5],fx:-1,f:17,k:"pad"},fore:{j:[56,44],a:24,b:21,m:9,ma:1.65,r:[12.5,8.5,6.8,7.2],fx:2,f:15,k:"pad"},st:.6,
@@ -312,7 +330,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram",ichthy:"dash",plesi:"reach",dimor:"fly",sceli:"ram",woolly:"ram",rhino:"dig",clion:"leap",steppe:"ram"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram",ichthy:"dash",plesi:"reach",dimor:"fly",sceli:"ram",woolly:"ram",rhino:"dig",clion:"leap",steppe:"ram",leael:"dash",austro:"slash",mutta:"roar",koola:"crunch"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};
@@ -776,10 +794,12 @@ const DinoArt=(()=>{
     if(o.dirt)for(let i=0;i<14;i++){const b=s.B[(i*7)%s.B.length].p,p=b[(i*3)%b.length];c.fillStyle=i%2?"rgba(140,98,58,.8)":"rgba(176,128,80,.8)";c.fill(oval(p[0],p[1],s.z*(.02+.012*(i%3)),s.z*.018));}c.restore();}
   function bonePos(id,w,o){id=known(id);setM(id,o||{});const s=single(id,w);return{x:M.x+M.d*M.s*s.x,y:M.y-M.s*s.y,rot:0,size:s.z*M.s/.94};}
   function mouth(id,o){id=known(id);o=o||{};setM(id,o);const R=rig(id,o.pose,o.t||0,o.speed),H=R.s.h,a=headAt(R)(H.up[H.lip[0]]),b=headAt(R,1)(H.jaw[tipOf(H)]);return{x:M.x+M.d*M.s*(a[0]+b[0])/2,y:M.y-M.s*(a[1]+b[1])/2};}
+  // where the near eye is on the screen, and how big: for eyes that shine in the dark
+  function eye(id,o){id=known(id);o=o||{};setM(id,o);const R=rig(id,o.pose,o.t||0,o.speed),E=R.s.h.eye,w=headAt(R)(E);return{x:M.x+M.d*M.s*w[0],y:M.y-M.s*w[1],r:E[2]*(R.s.h.z||1)*M.s};}
   const aspect=id=>{const b=box(known(id));return b.w/b.h;};
   const imgs={},tag=(c,w,h)=>`<img class="dnimg" alt="" draggable="false" width="${Math.round(w)}" height="${Math.round(h)}" src="${c.toDataURL()}">`;
   function img(id,o){id=known(id);o=o||{};const k=JSON.stringify([id,o]);if(imgs[k])return imgs[k];const z=o.size||160,a=aspect(id),W=a>1?z:z*a,H=a>1?z/a:z,c=document.createElement("canvas");c.width=Math.ceil(W*2);c.height=Math.ceil(H*2);const g=c.getContext("2d");g.scale(2,2);
     (o.silhouette?silhouette:o.skeleton?skeleton:draw)(g,id,{live:true,x:W/2,y:H*.975,h:H*.94,t:0,paint:o.paint,color:o.color,dir:o.dir,pose:o.pose});return imgs[k]=tag(c,W,H);}
   function svgBone(id,w,size){const z=size||120,k="b"+id+w+z;if(imgs[k])return imgs[k];const c=document.createElement("canvas");c.width=c.height=z*2;const g=c.getContext("2d");g.scale(2,2);bone(g,id,w,{x:z/2,y:z/2,size:z*.96});return imgs[k]=tag(c,z,z);}
-  return{draw,clear,aspect,COLORS,PATTERNS,mouth,skeleton,bone,bonePos,svgBone,img,silhouette,defaults:id=>Object.assign({},S[known(id)].paint)};
+  return{draw,clear,aspect,COLORS,PATTERNS,mouth,eye,skeleton,bone,bonePos,svgBone,img,silhouette,defaults:id=>Object.assign({},S[known(id)].paint)};
 })();

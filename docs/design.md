@@ -962,6 +962,14 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - **Nothing is ever lost.** A wrong place is only a walk; after two, the word that matters lights up and is said, and the right place glows. The words are not read to him.
 - **What is true and what is made up:** the facts come from the Yukon Beringia Interpretive Centre, the University of Alaska Museum, the Metropolitan Museum and other sources. The painted caves are in France and Spain, not in the Yukon, and the spoken lines say so for most of them. Blowing drifts away with tusks is a good guess by scientists, not a sure thing. The mammoth's bright orange is a game colour.
 
+### v10.39 — The Polar Night, and a lamp in the dark
+- **A nineteenth dig site, the Polar Night**, in Australia: **Leaellynasaura**, **Australovenator**, **Muttaburrasaurus** and **Koolasuchus**. It opens with 8 of the 12 stars of the Frozen North. It is always night there, with the southern lights in the sky.
+- **The lamp.** When all four are alive, *Night* opens on the map. The forest is dark and only eyes shine. He moves a lamp with a finger and reads three clues to find the right animal. The first tap puts the light on an animal and the second one picks it.
+- **The clues get harder, not the words.** First the telling clue comes first ("It is small."). From the fourth night it comes last. From the seventh the clues have a "not" in them and no clue tells alone ("It has no fangs. It is not small. It chomps plants."). From the tenth two are joined ("It is big, and it runs on two legs."). Every word is at reading level 5 or below.
+- **Three right ones end a night.** Then something else glints in the dark, and it goes in the night book: twelve things that really lived or lay in that forest, from ferns and a burrow to a tiny cousin of the platypus. Each night adds to the lights in the sky.
+- **Nothing is ever lost.** A wrong pick is only a shake of the head; after two, the clue that rules that animal out lights up, its word is said, and the right one's eyes glow gold. The clues are not read to him.
+- **What is true and what is made up:** the facts come from the Australian Museum, Museums Victoria, the Queensland Museum and the Western Australian Museum. Only Leaellynasaura and Koolasuchus are from the polar forest of Victoria; Australovenator and Muttaburrasaurus were found further north in Queensland, and the field guide says where. That they all hid in one forest on one night is the game's story.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

@@ -19,7 +19,8 @@
     // stars: how many of the twelve at the site before open this one
     {id:"eggmt",name:"Egg Mountain",place:"Montana, USA",period:"Cretaceous",mya:76,stars:8,dinos:["maia","oro","trood","eini"]},
     {id:"lyme",name:"Jurassic Coast",place:"Dorset, England",period:"Jurassic",mya:195,stars:8,dinos:["ichthy","plesi","dimor","sceli"]},
-    {id:"yukon",name:"Frozen North",place:"Yukon and Siberia",period:"Ice Age",mya:.03,ago:"30,000 years ago",stars:8,dinos:["woolly","rhino","clion","steppe"]}],
+    {id:"yukon",name:"Frozen North",place:"Yukon and Siberia",period:"Ice Age",mya:.03,ago:"30,000 years ago",stars:8,dinos:["woolly","rhino","clion","steppe"]},
+    {id:"polar",name:"Polar Night",place:"Australia",period:"Cretaceous",mya:110,stars:8,dinos:["leael","austro","mutta","koola"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -93,7 +94,11 @@
     {id:"woolly",name:"Woolly mammoth",short:"Woolly mammoth",syl:["WOO","lee","MAM","uth"],kind:"mammal",diet:"plants",power:"charge",bones:["leg","rib","hip","tusk","skull"]},
     {id:"rhino",name:"Woolly rhino",short:"Woolly rhino",syl:["WOO","lee","RYE","noh"],kind:"mammal",diet:"plants",power:"dig",bones:["leg","rib","hip","horn","skull"]},
     {id:"clion",name:"Cave lion",short:"Cave lion",syl:["CAVE","LIE","un"],kind:"mammal",diet:"meat",power:"leap",bones:["leg","rib","tail","jaw","skull"]},
-    {id:"steppe",name:"Steppe bison",short:"Steppe bison",syl:["STEP","BY","sun"],kind:"mammal",diet:"plants",power:"ram",bones:["leg","rib","tail","horn","skull"]}],
+    {id:"steppe",name:"Steppe bison",short:"Steppe bison",syl:["STEP","BY","sun"],kind:"mammal",diet:"plants",power:"ram",bones:["leg","rib","tail","horn","skull"]},
+    {id:"leael",name:"Leaellynasaura",short:"Leaellynasaura",syl:["lee","EL","in","uh","SORE","uh"],diet:"plants",power:"dash",bones:["leg","foot","rib","tail","skull"]},
+    {id:"austro",name:"Australovenator",short:"Australovenator",syl:["oss","TRAH","loh","ven","AY","tor"],diet:"meat",power:"slash",bones:["leg","rib","claw","jaw","skull"]},
+    {id:"mutta",name:"Muttaburrasaurus",short:"Muttaburrasaurus",syl:["MUT","uh","BUR","uh","SORE","us"],diet:"plants",power:"roar",bones:["leg","hip","tail","beak","skull"]},
+    {id:"koola",name:"Koolasuchus",short:"Koolasuchus",syl:["KOOL","uh","SOO","kus"],kind:"early",wet:true,diet:"meat",power:"crunch",bones:["leg","rib","hip","jaw","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -471,7 +476,27 @@
       tell:"One steppe bison was frozen so well that people named it Blue Babe. Its skin had turned blue!",
       more:["Its horns were much bigger than the horns of bison today.","Most of the Ice Age bones in the gold mines of the Yukon come from this bison.","The bison that live in America today came from it."],
       alive:"Your steppe bison is alive! Watch out for those horns!",lengthM:3,heightM:1.8,weightKg:800,mya:.03,where:"North America, Europe and Asia",name_means:"bison of the grassy plains",food:["stem","leaf","flower"],
-      src:["https://www.beringia.com/exhibit/ice-age-animals/steppe-bison","https://www.uaf.edu/museum/press/spotlight/blue-babe/","https://en.wikipedia.org/wiki/Steppe_bison"]}},
+      src:["https://www.beringia.com/exhibit/ice-age-animals/steppe-bison","https://www.uaf.edu/museum/press/spotlight/blue-babe/","https://en.wikipedia.org/wiki/Steppe_bison"]},
+    leael:{read:"It was small, and it ran on long, thin legs.",
+      tell:"It lived near the South Pole, where winter is dark for weeks. Its big eyes helped it see!",
+      more:["Its tail was much longer than the rest of its body.","It is named after a girl called Leaellyn. Her mom and dad found it!","Its bones show that it kept growing all winter. It did not sleep through the cold."],
+      alive:"Your Leaellynasaura is alive! Look at those big eyes!",lengthM:1,heightM:.5,weightKg:8,mya:110,where:"Victoria, Australia",name_means:"Leaellyn's lizard",food:["fern","frond","moss"],
+      src:["https://australian.museum/learn/dinosaurs/fact-sheets/leaellynasaura-amicagraphica/","https://collections.museumsvictoria.com.au/articles/17152","https://en.wikipedia.org/wiki/Leaellynasaura"]},
+    austro:{read:"It had big claws on its hands.",
+      tell:"Australovenator had three big claws on each hand. It could grab with them!",
+      more:["Its nickname is Banjo, after a man who wrote a song that all of Australia sings.","It was found in the same spot as a giant dinosaur with a long neck, called Matilda.","It was light and fast. The man who named it called it the cheetah of its time."],
+      alive:"Your Australovenator is alive! Watch out for those claws!",lengthM:6,heightM:2,weightKg:500,mya:95,where:"Queensland, Australia",name_means:"southern hunter",food:["meat","bone"],
+      src:["https://www.museum.qld.gov.au/learn-and-discover/queenslands-ancient-past/ar-species-group-1/","https://en.wikipedia.org/wiki/Australovenator"]},
+    mutta:{read:"It had a big bump on its nose.",
+      tell:"Muttaburrasaurus had a hollow bump on its nose. It may have used it to call out with a honk!",
+      more:["It is named after Muttaburra, the small town in Australia where it was found.","A man found its bones when he was out with his cattle.","Some of its teeth turned into opal, a stone that shines with every color."],
+      alive:"Your Muttaburrasaurus is alive! Hear it honk!",lengthM:7,heightM:3,weightKg:2800,mya:103,where:"Queensland, Australia",name_means:"lizard from Muttaburra",food:["fern","cone","frond"],
+      src:["https://australian.museum/learn/dinosaurs/fact-sheets/muttaburrasaurus-langdoni/","https://museum.wa.gov.au/explore/dinosaur-discovery/muttaburrasaurus/index.html","https://en.wikipedia.org/wiki/Muttaburrasaurus"]},
+    koola:{read:"It hid in cold ponds to hunt.",
+      tell:"Koolasuchus was an amphibian, almost as long as a small car! It hid under the water and waited.",
+      more:["It lived where it was too cold for crocodiles.","Its name is a joke. Lesley Kool cleaned the bones, and it lived where it was cool!","The people of Victoria, in Australia, voted for it to be the fossil of their state."],
+      alive:"Your Koolasuchus is alive! Look at that wide mouth!",lengthM:3,heightM:.5,weightKg:500,mya:125,where:"Victoria, Australia",name_means:"Kool's crocodile",food:["fish","meat"],
+      src:["https://museumsvictoria.com.au/article/victorias-new-state-fossil-emblem-koolasuchus-cleelandi/","https://en.wikipedia.org/wiki/Koolasuchus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -635,7 +660,15 @@
     {id:"lionmane",say:"A cave lion had a big, fluffy mane.",ok:false,why:"The people who saw them painted them with no mane at all!",dino:"clion",src:"https://www.beringia.com/exhibit/ice-age-animals/beringian-lion"},
     {id:"lioncub",say:"Cave lion cubs were found frozen in the ground.",ok:true,why:"Yes! One is named Sparta. She still has her fur and her whiskers.",dino:"clion",src:"https://www.mdpi.com/2571-550x/4/3/24"},
     {id:"bluebabe",say:"A frozen bison was found with blue skin.",ok:true,why:"Yes! Something in the ground turned it blue. Its name is Blue Babe.",dino:"steppe",src:"https://www.beringia.com/exhibit/ice-age-animals/steppe-bison"},
-    {id:"bisondino",say:"Steppe bison lived with the dinosaurs.",ok:false,why:"The big dinosaurs were gone long, long before the first bison.",dino:"steppe",src:"https://en.wikipedia.org/wiki/Steppe_bison"}],
+    {id:"bisondino",say:"Steppe bison lived with the dinosaurs.",ok:false,why:"The big dinosaurs were gone long, long before the first bison.",dino:"steppe",src:"https://en.wikipedia.org/wiki/Steppe_bison"},
+    {id:"leaeleyes",say:"Leaellynasaura had big eyes.",ok:true,why:"Yes! Big eyes are good for seeing when it is dark.",dino:"leael",src:"https://collections.museumsvictoria.com.au/articles/17152"},
+    {id:"leaelsleep",say:"Leaellynasaura slept all winter long.",ok:false,why:"Its bones show that it kept growing all winter, so it was up and about.",dino:"leael",src:"https://australian.museum/learn/dinosaurs/fact-sheets/leaellynasaura-amicagraphica/"},
+    {id:"austroclaws",say:"Australovenator had big claws on its hands.",ok:true,why:"Yes! It had three on each hand, and they were long and sharp.",dino:"austro",src:"https://www.museum.qld.gov.au/learn-and-discover/queenslands-ancient-past/ar-species-group-1/"},
+    {id:"austroplants",say:"Australovenator ate plants.",ok:false,why:"No! It was a fast hunter with sharp teeth.",dino:"austro",src:"https://en.wikipedia.org/wiki/Australovenator"},
+    {id:"muttabump",say:"Muttaburrasaurus had a bump on its nose.",ok:true,why:"Yes! The bump was hollow. It may have helped it call out.",dino:"mutta",src:"https://museum.wa.gov.au/explore/dinosaur-discovery/muttaburrasaurus/index.html"},
+    {id:"muttausa",say:"Muttaburrasaurus was found in America.",ok:false,why:"It was found in Australia, near a town named Muttaburra.",dino:"mutta",src:"https://australian.museum/learn/dinosaurs/fact-sheets/muttaburrasaurus-langdoni/"},
+    {id:"kooladino",say:"Koolasuchus was a dinosaur.",ok:false,why:"It was an amphibian, like a giant salamander.",dino:"koola",src:"https://museumsvictoria.com.au/article/victorias-new-state-fossil-emblem-koolasuchus-cleelandi/"},
+    {id:"koolacold",say:"Koolasuchus lived in cold water.",ok:true,why:"Yes! It was too cold there for crocodiles, but not for Koolasuchus.",dino:"koola",src:"https://museumsvictoria.com.au/article/victorias-new-state-fossil-emblem-koolasuchus-cleelandi/"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -663,6 +696,8 @@
     tell_eggmt:"This is Egg Mountain, in Montana! Dinosaurs came here to lay their eggs and raise their babies.",
     beach_locked:"Build all four animals here first. Then Mary will show you her beach!",beach_open:"Mary Anning has a treasure map! Tap Beach, and help her look for fossils.",
     trek_locked:"Build all four animals here first. Then you can lead the herd!",trek_open:"The herd is ready to go! Tap Herd, and lead them to the campfires.",
+    night_locked:"Build all four animals here first. Then you can look for them in the dark!",night_open:"It is dark in the forest! Tap Night, and find the animals with your light.",
+    tell_polar:"This is Australia, long ago. The south of it was near the South Pole, and winter was dark for weeks!",
     tell_yukon:"This is the far, far north! The ground here stays frozen all year long.",
     tell_lyme:"This is the Jurassic Coast, in England! The sea washes fossils out of the cliffs."}
 };
