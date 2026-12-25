@@ -15,7 +15,9 @@
     {id:"burgess",name:"Strange Sea",place:"the Rocky Mountains, Canada",period:"Cambrian",mya:508,dinos:["anoma","trilo","opab","hallu"]},
     {id:"joggins",name:"Bug Forest",place:"Nova Scotia, Canada",period:"Carboniferous",mya:315,dinos:["arthro","megan","pulmo","hylo"]},
     {id:"ghost",name:"Ghost Ranch",place:"New Mexico, USA",period:"Triassic",mya:212,dinos:["coelo","posto","desma","drepa"]},
-    {id:"cerre",name:"Snake Swamp",place:"Colombia, South America",period:"After the dinosaurs",mya:58,ago:"after the dinosaurs",dinos:["boa","carbo","kelen","parac"]}],
+    {id:"cerre",name:"Snake Swamp",place:"Colombia, South America",period:"After the dinosaurs",mya:58,ago:"after the dinosaurs",dinos:["boa","carbo","kelen","parac"]},
+    // stars: how many of the twelve at the site before open this one
+    {id:"eggmt",name:"Egg Mountain",place:"Montana, USA",period:"Cretaceous",mya:76,stars:8,dinos:["maia","oro","trood","eini"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -77,7 +79,11 @@
     {id:"boa",name:"Titanoboa",short:"Titanoboa",syl:["tie","TAN","oh","BOH","uh"],kind:"reptile",live:1,diet:"meat",power:"coil",bones:["rib","tail","neck","jaw","skull"]},
     {id:"carbo",name:"Carbonemys",short:"Carbonemys",syl:["car","BON","eh","miss"],kind:"reptile",diet:"meat",power:"crunch",bones:["leg","rib","shell","beak","skull"]},
     {id:"kelen",name:"Kelenken",short:"Kelenken",syl:["KEL","en","ken"],kind:"bird",diet:"meat",power:"dash",bones:["leg","rib","neck","beak","skull"]},
-    {id:"parac",name:"Paraceratherium",short:"Paraceratherium",syl:["PA","ruh","SEH","ruh","THEER","ee","um"],kind:"mammal",diet:"plants",power:"reach",bones:["leg","rib","hip","neck","skull"]}],
+    {id:"parac",name:"Paraceratherium",short:"Paraceratherium",syl:["PA","ruh","SEH","ruh","THEER","ee","um"],kind:"mammal",diet:"plants",power:"reach",bones:["leg","rib","hip","neck","skull"]},
+    {id:"maia",name:"Maiasaura",short:"Maiasaura",syl:["MY","uh","SORE","uh"],diet:"plants",power:"munch",bones:["leg","hip","tail","beak","skull"]},
+    {id:"oro",name:"Orodromeus",short:"Orodromeus",syl:["OR","oh","DROH","mee","us"],diet:"plants",power:"dash",bones:["leg","foot","rib","tail","skull"]},
+    {id:"trood",name:"Troodon",short:"Troodon",syl:["TROH","oh","don"],diet:"both",power:"leap",bones:["leg","rib","claw","jaw","skull"]},
+    {id:"eini",name:"Einiosaurus",short:"Einiosaurus",syl:["EYE","nee","oh","SORE","us"],diet:"plants",power:"charge",bones:["leg","rib","horn","spike","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -395,7 +401,27 @@
       tell:"Paraceratherium was one of the biggest land mammals ever! It was a cousin of rhinos, but it had no horn.",
       more:["It could reach as high as a giraffe!","It weighed as much as three elephants.","Maybe it grabbed leaves with its long top lip, like some rhinos do today."],
       alive:"Your Paraceratherium is alive! It can look over the trees!",lengthM:7.4,heightM:4.8,weightKg:17000,mya:30,where:"Asia, from Pakistan to China",name_means:"near the hornless beast",food:["leaf","bush","berry"],
-      src:["https://en.wikipedia.org/wiki/Paraceratherium"]}},
+      src:["https://en.wikipedia.org/wiki/Paraceratherium"]},
+    maia:{read:"It put plants on top of its eggs.",
+      tell:"Maiasaura means good mother lizard. It fed its babies in the nest!",
+      more:["The plants on its nest got warm as they rotted, and that kept the eggs warm.","A new baby was about as long as your arm. Its mom was longer than two cars!","Many of them made their nests close together, like sea birds do."],
+      alive:"Your Maiasaura is alive! What a good mom!",lengthM:9,heightM:2.4,weightKg:3000,mya:76,where:"Montana, USA",name_means:"good mother lizard",food:["fern","leaf","berry"],
+      src:["https://www.nps.gov/articles/mesozoic-egg-mountain-dawson-2014.htm","https://serc.carleton.edu/research_education/mt_geoheritage/sites/augusta_choteau/paleontology.html","https://en.wikipedia.org/wiki/Maiasaura"]},
+    oro:{read:"It was small, and it ran fast.",
+      tell:"Orodromeus means mountain runner. It is named for Egg Mountain, where it was found!",
+      more:["It was so small that it ate only plants close to the ground.","People once thought the eggs at Egg Mountain were its eggs. They were Troodon eggs!","Some scientists think it dug holes to live in, like a rabbit."],
+      alive:"Your Orodromeus is alive! Look at it run!",lengthM:2.5,heightM:.7,weightKg:10,mya:76,where:"Montana, USA",name_means:"mountain runner",food:["fern","bud","flower"],
+      src:["https://en.wikipedia.org/wiki/Orodromeus","https://serc.carleton.edu/research_education/mt_geoheritage/sites/augusta_choteau/paleontology.html"]},
+    trood:{read:"It sat on its eggs, like a hen.",
+      tell:"Troodon had big eyes and a big brain. It may have been one of the smartest dinosaurs!",
+      more:["It laid its eggs two at a time, and it sat on the nest to keep them warm.","It was named from just one tooth! Scientists still argue about which bones are really Troodon.","It had feathers, and a big claw on each foot like Velociraptor."],
+      alive:"Your Troodon is alive! It is looking right at you!",lengthM:2,heightM:.8,weightKg:35,mya:76,where:"Montana, USA",name_means:"tooth that wounds",food:["meat","egg","berry"],
+      src:["https://serc.carleton.edu/research_education/mt_geoheritage/sites/augusta_choteau/paleontology.html","https://www.nps.gov/articles/mesozoic-egg-mountain-dawson-2014.htm","https://en.wikipedia.org/wiki/Troodon"]},
+    eini:{read:"The horn on its nose bent down.",
+      tell:"Einiosaurus had a horn that curved down, like a can opener! It was a cousin of Triceratops.",
+      more:["It had two long spikes on top of its frill.","Many of them were found together, big ones and small ones. They lived in a herd.","Its name means buffalo lizard, in the language of the Blackfeet people and in Greek."],
+      alive:"Your Einiosaurus is alive! What a funny horn!",lengthM:4.5,heightM:1.5,weightKg:1300,mya:75,where:"Montana, USA",name_means:"buffalo lizard",food:["fern","cycad","bush"],
+      src:["https://www.smithsonianmag.com/science-nature/lessons-from-einiosaurus-123745552/","https://en.wikipedia.org/wiki/Einiosaurus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -535,7 +561,15 @@
     {id:"kelenfly",say:"Kelenken flew high over the trees.",ok:false,why:"It was much too heavy to fly. It ran on its long legs!",dino:"kelen",src:"https://en.wikipedia.org/wiki/Kelenken"},
     {id:"kelenskull",say:"One bird had a skull as long as the skull of a horse.",ok:true,why:"It's true! Kelenken has the biggest skull of any bird we know.",dino:"kelen",src:"https://en.wikipedia.org/wiki/Kelenken"},
     {id:"parahorn",say:"Paraceratherium had a giant horn on its nose.",ok:false,why:"It was a cousin of rhinos, but it had no horn at all.",dino:"parac",src:"https://en.wikipedia.org/wiki/Paraceratherium"},
-    {id:"paraheavy",say:"One animal with a long neck was a cousin of rhinos.",ok:true,why:"Yes! That was Paraceratherium. It could reach the tops of trees.",dino:"parac",src:"https://en.wikipedia.org/wiki/Paraceratherium"}],
+    {id:"paraheavy",say:"One animal with a long neck was a cousin of rhinos.",ok:true,why:"Yes! That was Paraceratherium. It could reach the tops of trees.",dino:"parac",src:"https://en.wikipedia.org/wiki/Paraceratherium"},
+    {id:"maiasit",say:"Maiasaura sat on its eggs to keep them warm.",ok:false,why:"It was much too heavy! It put plants on them, and the plants got warm.",dino:"maia",src:"https://en.wikipedia.org/wiki/Maiasaura"},
+    {id:"maiafed",say:"Maiasaura gave food to its babies in the nest.",ok:true,why:"Yes! The babies had worn teeth, but they were too small to leave the nest.",dino:"maia",src:"https://en.wikipedia.org/wiki/Maiasaura"},
+    {id:"orobig",say:"Orodromeus was as big as a bus.",ok:false,why:"No! Most of it was tail, and it was only as heavy as a small dog.",dino:"oro",src:"https://en.wikipedia.org/wiki/Orodromeus"},
+    {id:"oroname",say:"One dinosaur is named for a mountain full of eggs.",ok:true,why:"It's true! Orodromeus means mountain runner, and the mountain is Egg Mountain.",dino:"oro",src:"https://en.wikipedia.org/wiki/Orodromeus"},
+    {id:"troodhen",say:"Some dinosaurs sat on their eggs, like birds do.",ok:true,why:"Yes! A Troodon was found right on top of its eggs.",dino:"trood",src:"https://serc.carleton.edu/research_education/mt_geoheritage/sites/augusta_choteau/paleontology.html"},
+    {id:"troodbald",say:"Troodon had no feathers at all.",ok:false,why:"We think it did have feathers. Its close cousins were found with them.",dino:"trood",src:"https://en.wikipedia.org/wiki/Troodontidae"},
+    {id:"einiup",say:"The horn of Einiosaurus stood straight up.",ok:false,why:"It curved down in front, like a can opener!",dino:"eini",src:"https://en.wikipedia.org/wiki/Einiosaurus"},
+    {id:"einiherd",say:"Einiosaurus lived in a herd.",ok:true,why:"We think so! Many of them were found together, big ones and small ones.",dino:"eini",src:"https://www.smithsonianmag.com/science-nature/lessons-from-einiosaurus-123745552/"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -558,5 +592,7 @@
     tell_burgess:"This is Canada, high up in the mountains. Long ago, this rock was mud at the bottom of the sea!",
     tell_joggins:"This is Nova Scotia, in Canada. Long ago, a hot, wet forest stood here, full of giant bugs!",
     tell_ghost:"This is Ghost Ranch, in New Mexico. Some of the first dinosaurs lived here, in the red mud!",
-    tell_cerre:"This is Snake Swamp! The dinosaurs were gone, and new giants came to live in the world."}
+    tell_cerre:"This is Snake Swamp! The dinosaurs were gone, and new giants came to live in the world.",
+    nest_locked:"Build all four animals here first. Then you can take care of their eggs!",nest_open:"There are eggs on Egg Mountain! Tap Nests, and keep them warm.",
+    tell_eggmt:"This is Egg Mountain, in Montana! Dinosaurs came here to lay their eggs and raise their babies."}
 };

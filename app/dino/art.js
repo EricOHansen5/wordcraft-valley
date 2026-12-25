@@ -177,6 +177,25 @@ const DinoArt=(()=>{
       hind:{j:[0,100],a:41,b:56,m:40,ma:1.9,r:[19,9,5.4,5.4],fx:6,f:27,k:"claw"},arm:{j:[40,116],a:14,b:16,r:[6,4.4,3],a0:-2.5,b0:-2.3,n:0,c:3},st:.72,
       h:{up:[[-14,3],[-10,17],[4,25],[20,25],[38,25],[56,22],[70,13],[74,0],[70,-15,1],[62,-7],[44,-6],[24,-6],[6,-5],[-2,-14],[-13,-12]],jaw:[[-4,-6],[14,-7],[34,-7],[54,-8],[62,-10],[54,-16],[34,-17],[12,-17],[-6,-13]],jp:[1,-7],
         lip:[8,11],eye:[14,10,6],nos:[36,14],brow:1,beak:[[22,26],[38,25],[56,22],[70,13],[74,0],[70,-15,1],[62,-7],[44,-6],[24,-6],[20,8]],holes:[[30,8,6,4],[4,8,4,5]]}},
+    // the four of Egg Mountain
+    maia:{paint:{c:4,p:1},hip:[0,106,33],tail:[[-34,108,26],[-72,107,17.5],[-112,104,10.5],[-154,102,4]],fwd:[[32,103,35],[62,95,28],[85,102,18.5],[101,117,14],[112,132,12.5]],nk:3,ha:-.12,quad:1,
+      hind:{j:[-2,92],a:48,b:43,m:22,ma:1.85,r:[25,13.5,9,9.5],fx:0,f:21,k:"pad"},fore:{j:[64,82],a:33,b:31,m:13,ma:1.7,r:[11.5,7.5,5.4,6],fx:3,f:12,k:"pad"},st:.62,
+      h:{up:[[-9,3],[-5,14],[5,20],[15,21],[23,25],[28,18],[39,13],[53,11],[65,8],[71,1],[69,-8,1],[50,-5],[32,-6],[15,-4],[2,-11],[-8,-9]],jaw:[[-3,-5],[12,-7],[30,-6],[48,-6],[63,-9],[59,-15],[38,-14],[20,-15],[4,-15],[-6,-10]],jp:[2,-7],
+        z:1.08,lip:[10,12],eye:[13,9,6.4],nos:[50,4],beak:[[57,10],[65,8],[71,1],[69,-8,1],[59,-4]],holes:[[36,3,8,2.8],[2,4,2.6,4]]}},
+    oro:{paint:{c:6,p:2},hip:[0,66,17],tail:[[-26,68,11.5],[-58,71,7],[-92,73,4.6],[-124,72,2.4]],fwd:[[20,68,18.5],[38,74,15],[50,88,9.8],[58,101,8.8]],nk:3,ha:0,
+      hind:{j:[0,60],a:31,b:36,m:25,ma:2.0,r:[14.5,7.6,4.6,4.4],fx:3,f:18,k:"claw"},arm:{j:[39,70],a:14,b:13,r:[5.2,4,3],a0:-1.9,b0:-.4,n:3,c:4},st:.8,
+      h:{up:[[-9,1],[-6,12],[4,18],[15,17],[24,11],[32,5],[35,-2],[32,-8,1],[22,-7],[12,-4],[2,-10],[-7,-8]],jaw:[[-3,-5],[10,-6],[22,-7],[30,-9],[26,-14],[14,-14],[2,-14],[-5,-11]],jp:[1,-6],
+        lip:[7,9],eye:[13,6,6.6],nos:[27,3],beak:[[25,10],[32,5],[35,-2],[32,-8,1],[25,-7]],holes:[[23,2,3,2.6],[1,4,2.4,3.6]]}},
+    trood:{paint:{c:5,p:3},hip:[0,72,16],tail:[[-24,75,10.5],[-54,79,6.4],[-86,82,4.4],[-114,84,2.8]],fwd:[[20,74,17],[37,83,13.5],[47,99,8.6],[54,114,8]],nk:3,ha:0,feather:1,wing:1,frond:"fan",
+      hind:{j:[0,66],a:33,b:39,m:29,ma:2.0,r:[13.5,7,4,3.8],fx:3,f:18,k:"claw",sickle:1},arm:{j:[39,77],a:18,b:18,r:[5.2,4.2,3],a0:-2.0,b0:.0,n:3,c:7},st:.85,
+      h:{up:[[-10,2],[-6,14],[5,19],[16,16],[27,10],[39,6],[46,1],[45,-4,1],[32,-5],[17,-3],[4,-9],[-8,-8]],jaw:[[-3,-4],[10,-5],[24,-4],[42,-4],[40,-8],[26,-11],[8,-12],[-5,-9]],jp:[1,-5],
+        lip:[7,9],eye:[14,7,7.4],nos:[40,3],teeth:[24,43,-4,5,3],holes:[[28,2,4.6,2.8],[1,4,2.6,4]]}},
+    eini:{paint:{c:0,p:1},hip:[0,72,31],tail:[[-31,64,20.5],[-57,51,12],[-78,40,6.4],[-95,33,2.5]],fwd:[[29,74,35],[56,69,33],[78,67,26],[91,69,22]],nk:3,ha:-.1,quad:1,
+      hind:{j:[-2,60],a:33,b:28,m:10,ma:1.75,r:[22,13.5,10.5,11],fx:-2,f:18,k:"pad"},fore:{j:[66,53],a:26,b:24,m:10,ma:1.6,r:[16.5,11.5,9.2,10],fx:2,f:16,k:"pad"},st:.62,
+      h:{frill:[[10,-16],[-10,-10],[-24,6],[-30,24],[-26,42],[-12,50],[6,46],[18,33],[24,18]],fholes:[[-8,26,6,9,-.35]],
+        spikes:[[[-27,34],[-18,49],[-62,80],4],[[-14,46],[-3,50],[-38,92],4]],knobs:[[-25,4,3.8],[-30,16,3.8],[-31,28,3.8],[5,47,3.4]],
+        up:[[-4,8],[4,19],[17,23],[31,18],[43,14],[55,7],[65,-4],[68,-16],[63,-23,1],[53,-17],[38,-20],[21,-14],[4,-20],[-6,-10]],jaw:[[2,-10],[20,-14],[40,-13],[53,-13],[60,-19],[51,-25],[34,-28],[16,-28],[0,-20]],jp:[6,-14],
+        lip:[8,11],eye:[24,7,6],nos:[57,-4],beak:[[52,5],[59,4],[66,-4],[68,-16],[63,-23,1],[54,-15]],horns:[[[33,15],[54,6],[80,16],-10]],holes:[[53,-6,4,3.6]]}},
     parac:{paint:{c:7,p:0},quad:1,hip:[0,122,33],tail:[[-28,116,17],[-44,96,5.4],[-52,74,3.6],[-54,54,4.6]],fwd:[[38,128,38],[78,136,37],[106,156,25],[124,182,18],[138,206,16]],nk:3,ha:-.12,
       hind:{j:[-3,102],a:52,b:46,m:13,ma:1.7,r:[27,16,12.6,13.4],fx:-4,f:19,k:"pad"},fore:{j:[82,112],a:57,b:50,m:13,ma:1.6,r:[22,14.6,12,13],fx:4,f:18,k:"pad"},st:.46,
       h:{up:[[-14,2],[-12,14],[-2,23],[14,24],[30,20],[46,15],[60,12],[70,4],[70,-8,1],[56,-9],[38,-8],[20,-7],[4,-14],[-12,-13]],jaw:[[-6,-7],[12,-9],[32,-10],[50,-10],[62,-11],[60,-17],[44,-19],[22,-21],[2,-22],[-10,-15]],jp:[1,-9],z:1.06,
@@ -259,7 +278,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};

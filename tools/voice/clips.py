@@ -20,6 +20,7 @@ SAY={"Pachycephalosaurus":"Pakkysefalosaurus","Therizinosaurus":"Therry-zeenosau
   "Olenoides":"Olla-noy-deez","Wiwaxia":"Wih-waxia","Cambrian":"Came-brian","Ordovician":"Ordo-vishian","Silurian":"Sigh-loorian",
   "Arthropleura":"Arthro-ploora","Meganeura":"Megga-noora","Pulmonoscorpius":"Pull-mono-scorpius","Hylonomus":"High-lonno-mus","Nova Scotia":"Nova Skosha","East Kirkton":"East Kirkton","Commentry":"Common-tree",
   "Coelophysis":"Seelo-fie-sis","Postosuchus":"Posto-soocus","Desmatosuchus":"Dezmatto-soocus","Drepanosaurus":"Dreppanno-sorus",
+  "Maiasaura":"My-uh-sora","Orodromeus":"Orro-droameeus","Troodon":"Tro-uh-don","Einiosaurus":"Eye-nee-oh-saurus",
   "Titanoboa":"Tie-tanna-boa","Carbonemys":"Car-bonna-miss","Paraceratherium":"Parra-serra-theerium",
   "Spinosaurus":"Spine-oh-saurus","Sarcosuchus":"Sarko-sookus","Nigersaurus":"Nee-zhair-saurus","Niger":"Nee-zhair","Ouranosaurus":"Ooh-ronno-saurus",
   "Argentinosaurus":"Argen-teenosaurus","Giganotosaurus":"Jigga-noto-saurus","Carnotaurus":"Karno-torus","Amargasaurus":"Uh-marga-saurus",

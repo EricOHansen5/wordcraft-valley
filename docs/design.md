@@ -939,6 +939,13 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - **Nothing that was open has closed.** A new site can ask for stars at the one before (`stars:8` in its entry in `dinos.js`); none of the first fifteen does.
 - The marks at the end of a run are medals now, so that they are not mixed up with the stars.
 
+### v10.36 — Egg Mountain, and a game that takes days
+- **A sixteenth dig site, Egg Mountain**, in Montana: **Maiasaura** (the "good mother lizard"), **Orodromeus**, **Troodon** and **Einiosaurus**. It opens with 8 of the 12 stars of Snake Swamp, so the guide pages and runs there count.
+- **The nests.** When all four are alive, *Nests* opens on the map. Each has an egg. He reads three clues of two words ("red leaf", "wet moss") and picks the picture that is both words, then holds a finger on the nest until the egg is warm. **It hatches on another day.** The baby eats what three more clues say, once a day for three days, and then goes to live on his island. A new egg comes the day after. An egg takes about five days on which he plays; the buddy on Home says when the eggs need him.
+- **Nothing is ever lost.** A day without playing only makes the nap longer. A wrong tap costs nothing: the game says the two words he tapped, and after two misses the right picture glows. The clue itself is not read to him.
+- **What is true and what is made up:** Troodon sat on its eggs, and Maiasaura put plants in its nests and fed its babies there. Nobody has found eggs that are surely of Orodromeus or Einiosaurus, and the game says it is guessing. The colours, the sounds and the red leaves are made up.
+- Three new finds can turn up in the digs there: a wasp's cocoon, a piece of Troodon eggshell and a small furry animal's burrow. All three were really found at Egg Mountain.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

@@ -14,24 +14,24 @@ const DinoTrack=(()=>{
      sure, or not easy to see). yes / no are the two sentences, readable at level 6. */
   const list=()=>WCV.dinos.list.filter(d=>!d.kind),all=()=>list().map(d=>d.id),not=s=>all().filter(i=>s.split(" ").indexOf(i)<0).join(" ");
   const CLUE={
-    legs:{y:"trex allo gorgo pachy raptor ovi theri strut micro sino yuty psit giga carno coelo",n:"niger argen amarga tri anky steg brachi diplo proto styra",yes:"It ran on two legs.",no:"It went on four legs."},
-    neck:{y:"brachi diplo theri argen amarga",n:"spino ouran giga carno trex tri anky pachy steg allo raptor proto para styra gorgo micro sino yuty psit",yes:"It had a long, long neck.",no:"It did not have a long neck."},
-    horn:{y:"tri styra",n:"coelo spino niger ouran argen giga amarga trex pachy steg brachi diplo raptor theri ovi para strut micro sino yuty",yes:"It had a big horn.",no:"It had no horns."},
+    legs:{y:"trex allo gorgo pachy raptor ovi theri strut micro sino yuty psit giga carno coelo oro trood",n:"niger argen amarga tri anky steg brachi diplo proto styra eini",yes:"It ran on two legs.",no:"It went on four legs."},
+    neck:{y:"brachi diplo theri argen amarga",n:"spino ouran giga carno trex tri anky pachy steg allo raptor proto para styra gorgo micro sino yuty psit maia oro trood eini",yes:"It had a long, long neck.",no:"It did not have a long neck."},
+    horn:{y:"tri styra eini",n:"maia oro trood coelo spino niger ouran argen giga amarga trex pachy steg brachi diplo raptor theri ovi para strut micro sino yuty",yes:"It had a big horn.",no:"It had no horns."},
     plate:{y:"steg anky",n:()=>not("steg anky"),yes:"It had plates on its back.",no:"It had no plates on its back."},
-    meat:{y:"trex allo raptor gorgo micro sino yuty giga carno spino coelo",n:"niger ouran argen amarga tri anky pachy steg brachi diplo proto theri para styra psit",yes:"It ate meat.",no:"It ate plants."},
-    small:{y:"raptor ovi proto micro sino psit",n:"spino niger ouran argen giga carno trex tri anky steg brachi allo diplo theri para gorgo yuty",yes:"It was not big at all.",no:"It was big, big, big!"},
+    meat:{y:"trex allo raptor gorgo micro sino yuty giga carno spino coelo",n:"maia oro eini niger ouran argen amarga tri anky pachy steg brachi diplo proto theri para styra psit",yes:"It ate meat.",no:"It ate plants."},
+    small:{y:"raptor ovi proto micro sino psit oro trood",n:"maia spino niger ouran argen giga carno trex tri anky steg brachi allo diplo theri para gorgo yuty",yes:"It was not big at all.",no:"It was big, big, big!"},
     club:{y:"anky",n:()=>not("anky"),yes:"It had a club on its tail.",no:"It had no club on its tail."},
     spike:{y:"steg",n:()=>not("steg"),yes:"It had spikes on its tail.",no:"It had no spikes on its tail."},
     dome:{y:"pachy",n:()=>not("pachy"),yes:"It had a dome of bone on top.",no:"It did not have a dome on top."},
-    frill:{y:"tri proto styra",n:()=>not("tri proto styra"),yes:"It had a frill of bone.",no:"It had no frill."},
-    crest:{y:"para",n:"coelo niger argen giga carno trex tri anky pachy steg brachi allo diplo raptor proto theri styra gorgo strut micro sino psit",yes:"It had a long crest.",no:"It had no crest."},
-    beak:{y:"tri anky pachy steg proto ovi para styra strut psit ouran",n:"coelo spino niger argen giga carno amarga trex allo gorgo raptor brachi diplo micro sino yuty",yes:"It had a beak.",no:"It did not have a beak."},
-    toes:{y:"trex allo gorgo ovi strut para sino yuty giga carno ouran coelo",n:"spino niger argen amarga raptor micro brachi diplo theri tri styra",yes:"Its print has three toes.",no:"Its print does not have three toes."},
-    two:{y:"raptor micro",n:"coelo spino niger ouran argen giga carno amarga sino yuty trex allo gorgo ovi strut para brachi diplo theri tri styra",yes:"Its print has just two toes.",no:"Its print has more than two toes."},
-    wing:{y:"micro",n:()=>not("micro raptor ovi strut"),yes:"It had wings on its legs!",no:"It did not have wings."},
-    sail:{y:"spino ouran",n:()=>not("spino ouran steg amarga styra"),yes:"It had a big fin on its back.",no:"It had no fin on its back."},
-    spine:{y:"amarga",n:()=>not("amarga styra"),yes:"It had long spikes on its neck.",no:"It had no spikes on its neck."},
-    ring:{y:"sino",n:"coelo spino niger ouran argen giga carno trex tri anky steg brachi allo diplo pachy yuty psit para styra gorgo",yes:"It had a tail with rings.",no:"It had no rings on its tail."}};
+    frill:{y:"tri proto styra eini",n:()=>not("tri proto styra eini"),yes:"It had a frill of bone.",no:"It had no frill."},
+    crest:{y:"para",n:"oro trood eini coelo niger argen giga carno trex tri anky pachy steg brachi allo diplo raptor proto theri styra gorgo strut micro sino psit",yes:"It had a long crest.",no:"It had no crest."},
+    beak:{y:"tri anky pachy steg proto ovi para styra strut psit ouran maia oro eini",n:"trood coelo spino niger argen giga carno amarga trex allo gorgo raptor brachi diplo micro sino yuty",yes:"It had a beak.",no:"It did not have a beak."},
+    toes:{y:"trex allo gorgo ovi strut para sino yuty giga carno ouran coelo maia",n:"trood eini spino niger argen amarga raptor micro brachi diplo theri tri styra",yes:"Its print has three toes.",no:"Its print does not have three toes."},
+    two:{y:"raptor micro trood",n:"maia oro eini coelo spino niger ouran argen giga carno amarga sino yuty trex allo gorgo ovi strut para brachi diplo theri tri styra",yes:"Its print has just two toes.",no:"Its print has more than two toes."},
+    wing:{y:"micro",n:()=>not("micro raptor ovi strut trood"),yes:"It had wings on its legs!",no:"It did not have wings."},
+    sail:{y:"spino ouran",n:()=>not("spino ouran steg amarga styra eini"),yes:"It had a big fin on its back.",no:"It had no fin on its back."},
+    spine:{y:"amarga",n:()=>not("amarga styra eini"),yes:"It had long spikes on its neck.",no:"It had no spikes on its neck."},
+    ring:{y:"sino",n:"maia oro eini coelo spino niger ouran argen giga carno trex tri anky steg brachi allo diplo pachy yuty psit para styra gorgo",yes:"It had a tail with rings.",no:"It had no rings on its tail."}};
   const val=(k,id)=>{const q=CLUE[k],has=l=>(typeof l==="function"?l():l).split(" ").indexOf(id)>=0;return has(q.y)?1:has(q.n)?0:null;};
   const textOf=(k,id)=>CLUE[k][val(k,id)?"yes":"no"];
   // how many words of a clue are still hard for him: an easy clue is picked before a hard one
@@ -55,8 +55,8 @@ const DinoTrack=(()=>{
     for(const id of order){const c=make(id,p);if(c){recent=c.clues.map(x=>x.k).concat(recent).slice(0,CLUES*2);return c;}}return null;}
 
   /* ---------- footprints, seen from above, toes up, about 100 tall: K the kind, S how big one is on the trail ---------- */
-  const KIND={trex:"claw",allo:"claw",gorgo:"claw",pachy:"claw",ovi:"thin",strut:"thin",raptor:"two",theri:"four",para:"duck",tri:"hoof",styra:"hoof",proto:"hoof",anky:"stub",steg:"stub",brachi:"round",diplo:"round",micro:"two",sino:"thin",yuty:"claw",psit:"four",argen:"round",giga:"claw",carno:"claw",amarga:"round",spino:"four",niger:"round",ouran:"duck",coelo:"thin"};
-  const SIZE={trex:104,allo:92,gorgo:92,theri:92,brachi:118,diplo:108,tri:88,para:90,steg:82,anky:78,styra:78,pachy:66,strut:70,proto:52,ovi:54,raptor:50,micro:44,sino:46,yuty:92,psit:56,argen:122,giga:106,carno:84,amarga:92,spino:104,niger:88,ouran:86,coelo:58};
+  const KIND={trex:"claw",allo:"claw",gorgo:"claw",pachy:"claw",ovi:"thin",strut:"thin",raptor:"two",theri:"four",para:"duck",tri:"hoof",styra:"hoof",proto:"hoof",anky:"stub",steg:"stub",brachi:"round",diplo:"round",micro:"two",sino:"thin",yuty:"claw",psit:"four",argen:"round",giga:"claw",carno:"claw",amarga:"round",spino:"four",niger:"round",ouran:"duck",coelo:"thin",maia:"duck",oro:"four",trood:"two",eini:"hoof"};
+  const SIZE={trex:104,allo:92,gorgo:92,theri:92,brachi:118,diplo:108,tri:88,para:90,steg:82,anky:78,styra:78,pachy:66,strut:70,proto:52,ovi:54,raptor:50,micro:44,sino:46,yuty:92,psit:56,argen:122,giga:106,carno:84,amarga:92,spino:104,niger:88,ouran:86,coelo:58,maia:90,oro:48,trood:50,eini:76};
   const toe=(c,x,y,a,len,w,sharp)=>{c.save();c.translate(x,y);c.rotate(a);c.moveTo(-w*.6,6);c.bezierCurveTo(-w*1.25,-len*.35,-w*.95,-len*.78,sharp?0:-w*.55,-len);if(!sharp)c.quadraticCurveTo(0,-len*1.12,w*.55,-len);c.bezierCurveTo(w*.95,-len*.78,w*1.25,-len*.35,w*.6,6);c.closePath();c.restore();};
   const oval=(c,x,y,a,b)=>{c.moveTo(x+a,y);c.ellipse(x,y,a,b,0,0,6.3);};
   const SHAPE={
