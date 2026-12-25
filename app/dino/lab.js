@@ -26,7 +26,8 @@ const DinoLab=(()=>{
     spino:"Spi no saur us",sarco:"Sar co su chus",niger:"Ni ger saur us",ouran:"Ou ran o saur us",
     anoma:"A nom a lo car is",trilo:"Tri lo bite",opab:"O pa bin i a",hallu:"Hal lu ci gen i a",
     arthro:"Ar thro pleur a",megan:"Meg a neur a",pulmo:"Pul mo no scor pi us",hylo:"Hy lon o mus",
-    coelo:"Coel o phy sis",posto:"Post o such us",desma:"Des mat o such us",drepa:"Dre pan o saur us"};
+    coelo:"Coel o phy sis",posto:"Post o such us",desma:"Des mat o such us",drepa:"Dre pan o saur us",
+    boa:"Ti tan o bo a",carbo:"Car bon e mys",kelen:"Kel en ken",parac:"Par a cer a ther i um"};
   const says=d=>{const a=d.syl.map(s=>s.toLowerCase());if(d.id==="trex"&&a.length===5)a.push("rex");return a;};
   const chunks=d=>{const s=(SPLIT[d.id]||"").split(" ");return s.length===says(d).length?s:says(d);};
   const COLS=[["#5FAE4B","#D9E8A8"],["#3E8ED0","#CFE8F7"],["#E2703A","#FBE0B0"],["#8E5BC0","#E5D3F5"],["#D94F5C","#FAD0C8"],["#E8B33D","#FFF0C0"],["#2FA79B","#CDEFE3"],["#7A6A5C","#DDD0BE"],["#A5673A","#F0D9B4"],["#E9EDF0","#FFFFFF"],["#4B5D75","#A9BCCB"]];
@@ -269,7 +270,7 @@ const DinoLab=(()=>{
     function card(){
       prize();
       s.act="card";s.busy=false;s.pose="idle";view();music("lab");sfx("whoosh","chime");const f=(WCV.dinos.facts||{})[id]||{},site=WCV.dinos.sites.find(x=>x.dinos.indexOf(id)>=0)||{};
-      ui.innerHTML=`<div class="dnl-card"><div class="dnl-in" style="--c:${colour(paint.c)[0]}"><small>${esc(site.period||"")} \u2022 ${esc(site.ago||(site.mya||"")+" million years ago")}</small><h2>${esc(d.name)}</h2>
+      ui.innerHTML=`<div class="dnl-card"><div class="dnl-in" style="--c:${colour(paint.c)[0]}"><small>${esc(site.period||"")} \u2022 ${esc(site.id==="cerre"?WCV.dinos.facts[id].mya+" million years ago":site.ago||(site.mya||"")+" million years ago")}</small><h2>${esc(d.name)}</h2>
         ${f.name_means?`<p>${esc(f.name_means)}</p>`:""}<button class="dnl-run">Run! \u{1F43E}</button><div><button class="dnl-isl">\u{1F3DD}\uFE0F<br>Island</button><button class="dnl-bk">\u{1F4D6}<br>Field guide</button></div></div></div>`;
       const go=(q,a,b)=>ui.querySelector(q).onclick=()=>{sfx("pop","pop");if(!Dino.go(a,b))Dino.go("map");};go(".dnl-run","run",{id});go(".dnl-isl","park",{focus:id});go(".dnl-bk","book",{id});
       if(s.keys)ui.querySelector(".dnl-run").focus();if(f.alive)K().say(f.alive);

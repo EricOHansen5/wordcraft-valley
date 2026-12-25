@@ -29,6 +29,7 @@ const DinoBook=(()=>{
     sahara:"This is the Sahara, in Africa. The wind moves the sand, and old bones come out of the rock.",
     burgess:"This is a mountain in Canada. Its dark rock was once mud at the bottom of the sea.",
     joggins:"These are the cliffs of Nova Scotia, in Canada. The sea washes old tree stumps out of the rock.",
+    cerre:"This is a coal mine in Colombia. Long ago it was a hot, wet jungle full of giants!",kelen_at:"This is Argentina. The wind and rain wash old bones out of the rock here.",parac_at:"This is Pakistan. Bones of the giant came out of its dry hills.",
     ghost:"This is Ghost Ranch, in New Mexico. The red and yellow cliffs are full of very old bones!",
     megan_at:"This is France. People dug for coal here, and they found a giant bug!",pulmo_at:"This is Scotland. An old stone quarry was full of tiny and strange animals.",
     camb:"The Cambrian. Nobody lived on the land yet. The sea was full of strange new animals!",ordo:"The Ordovician. Cousins of the squid lived here, in long, straight shells.",silu:"The Silurian. The first tiny plants with stems stood up on the land.",
@@ -99,10 +100,10 @@ const DinoBook=(()=>{
     s2:svg('<path fill="#fff" d="M12 42C6 24 16 8 38 6 28 14 26 26 26 42z"/><path d="M12 34h14"/>')};
   // ---------- small helpers: another file's part may be missing, so every call falls back to something plain ----------
   const facts=id=>(WCV.dinos.facts||{})[id]||{},rec=id=>DinoS().dinos[id],siteOf=id=>WCV.dinos.sites.find(s=>s.dinos.indexOf(id)>=0);
-  const LEN={trex:12,tri:8.5,anky:7,pachy:4.5,steg:8,brachi:22,allo:9,diplo:26,raptor:2,proto:2,theri:10,ovi:2,para:9,styra:5.5,gorgo:8.6,strut:4,tylo:13,elasmo:10.3,arche:4.6,ptera:2.6,mam:5.6,saber:2.1,wolf:1.5,sloth:3,dime:3.2,eryo:2.2,boom:1,coty:3.6,dunk:4,titan:5,clado:1.8,cten:1.7,micro:.8,sino:1,yuty:8,psit:1.8,argen:33,giga:13,carno:8,amarga:10,spino:14,sarco:9.5,niger:9,ouran:7,anoma:.38,trilo:.09,opab:.07,hallu:.05,arthro:2.3,megan:.45,pulmo:.7,hylo:.22,coelo:3,posto:5,desma:4.8,drepa:.5};
+  const LEN={trex:12,tri:8.5,anky:7,pachy:4.5,steg:8,brachi:22,allo:9,diplo:26,raptor:2,proto:2,theri:10,ovi:2,para:9,styra:5.5,gorgo:8.6,strut:4,tylo:13,elasmo:10.3,arche:4.6,ptera:2.6,mam:5.6,saber:2.1,wolf:1.5,sloth:3,dime:3.2,eryo:2.2,boom:1,coty:3.6,dunk:4,titan:5,clado:1.8,cten:1.7,micro:.8,sino:1,yuty:8,psit:1.8,argen:33,giga:13,carno:8,amarga:10,spino:14,sarco:9.5,niger:9,ouran:7,anoma:.38,trilo:.09,opab:.07,hallu:.05,arthro:2.3,megan:.45,pulmo:.7,hylo:.22,coelo:3,posto:5,desma:4.8,drepa:.5,boa:12.8,carbo:2.4,kelen:2.2,parac:7.4};
   // how tall it stood, in metres, as it is drawn (top of the head, back or plates)
-  const TALL={trex:4.6,tri:3,anky:1.8,pachy:1.8,steg:4,brachi:12,allo:3.4,diplo:5,raptor:.8,proto:.9,theri:4.8,ovi:1.1,para:4,styra:2.4,gorgo:3.4,strut:2.3,tylo:2.9,elasmo:4.2,arche:2.7,ptera:2.6,mam:4,saber:1.1,wolf:1,sloth:1.7,dime:1.6,eryo:.6,boom:.35,coty:1.4,dunk:1.5,titan:1.3,clado:.6,cten:.6,micro:.35,sino:.4,yuty:3,psit:.9,argen:14,giga:4.4,carno:3.2,amarga:4,spino:4.6,sarco:1.5,niger:3,ouran:3.4,anoma:.12,trilo:.03,opab:.025,hallu:.03,arthro:.35,megan:.3,pulmo:.35,hylo:.06,coelo:1.2,posto:2.1,desma:1.5,drepa:.25};
-  const len=id=>+facts(id).lengthM||LEN[id]||6,mya=id=>{const m=+facts(id).mya||siteOf(id).mya;return m<1?2:m<70?68.5:m;};// (the last ones lived 68 to 66 million years ago: a little before the rock; the Ice Age ones stand just before now)
+  const TALL={trex:4.6,tri:3,anky:1.8,pachy:1.8,steg:4,brachi:12,allo:3.4,diplo:5,raptor:.8,proto:.9,theri:4.8,ovi:1.1,para:4,styra:2.4,gorgo:3.4,strut:2.3,tylo:2.9,elasmo:4.2,arche:2.7,ptera:2.6,mam:4,saber:1.1,wolf:1,sloth:1.7,dime:1.6,eryo:.6,boom:.35,coty:1.4,dunk:1.5,titan:1.3,clado:.6,cten:.6,micro:.35,sino:.4,yuty:3,psit:.9,argen:14,giga:4.4,carno:3.2,amarga:4,spino:4.6,sarco:1.5,niger:3,ouran:3.4,anoma:.12,trilo:.03,opab:.025,hallu:.03,arthro:.35,megan:.3,pulmo:.35,hylo:.06,coelo:1.2,posto:2.1,desma:1.5,drepa:.25,boa:2.4,carbo:1.2,kelen:3,parac:5.6};
+  const len=id=>+facts(id).lengthM||LEN[id]||6,mya=id=>{const m=+facts(id).mya||siteOf(id).mya;return m<1?2:m<70&&m>63?68.5:m;};// (the last ones lived 68 to 66 million years ago: a little before the rock; the Ice Age ones stand just before now)
   const asp=id=>{try{return DinoArt.aspect(id)||2;}catch(e){return 2;}};
   const blob=(c,o,id,col)=>{const w=asp(id)*o.h;c.fillStyle=col;c.beginPath();c.ellipse(o.x,o.y-o.h*.5,w*.42,o.h*.42,0,0,6.3);c.fill();};
   const drawD=(c,id,o)=>{c.save();try{DinoArt.draw(c,id,o);}catch(e){c.restore();c.save();blob(c,o,id,"#79b36a");}c.restore();};
@@ -137,7 +138,7 @@ const DinoBook=(()=>{
     [-9,37,-9,43,-1,44,-4,48,3,51,9,54,10,58,5,60,14,68,28,71,45,67,70,73,100,77,135,73,180,70,180,66,163,60,157,51,155,59,140,59,135,54,141,47,130,42,127,35,121,39,122,30,117,23,108,21,109,12,103,10,100,14,104,1,98,9,94,17,88,22,80,15,77,8,73,18,67,25,57,26,50,30,59,23,52,16,43,13,35,29,36,36,27,37,23,37,19,42,17,39,9,44,3,43,-1,37],
     [-6,50,2,51,-1,59,-7,58,-5,54],[114,-22,122,-17,131,-12,137,-15,142,-11,146,-19,153,-27,150,-37,140,-38,131,-32,115,-34],[130,31,140,35,145,44,139,42],[109,1,117,7,118,-3,111,-4],[95,6,106,-5,102,-6],
     [131,-1,141,-2,150,-10,139,-9],[43,-16,50,-14,48,-25,44,-25],[172,-34,179,-38,171,-47,166,-46],[-24,66,-14,66,-15,63,-23,63]];
-  const SPOT={hell:[-107,47],morrison:[-107,39],gobi:[103,43],alberta:[-111,51],kansas:[-100,39],tar:[-118,34],pond:[-97,35],ohio:[-82,41],china:[121,42],patag:[-69,-39],sahara:[9,17],burgess:[-117,52],joggins:[-64,46],ghost:[-106,36]};let cells=null;
+  const SPOT={hell:[-107,47],morrison:[-107,39],gobi:[103,43],alberta:[-111,51],kansas:[-100,39],tar:[-118,34],pond:[-97,35],ohio:[-82,41],china:[121,42],patag:[-69,-39],sahara:[9,17],burgess:[-117,52],joggins:[-64,46],ghost:[-106,36],cerre:[-73,11]};let cells=null;
   const inside=(P,x,y)=>{let r=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){if((P[i+1]>y)!==(P[j+1]>y)&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])r=!r;}return r;};
   function land(){if(!cells){cells=[];for(let r=0;r<35;r++)for(let q=0;q<90;q++){const x=-178+q*4,y=82-r*4;if(LAND.some(P=>inside(P,x,y)))cells.push([q,r,(q*7+r*13)%5]);}}return cells;}
   /* ================= THE BOOK ================= */
@@ -157,7 +158,7 @@ const DinoBook=(()=>{
         x.onclick=()=>{if(b){snd("pop","pop");page(id);}else{x.classList.remove("wig");void x.offsetWidth;x.classList.add("wig");who(id);}};});
       tip("hello");
     }
-    const SKY={hell:["#ffe3ac","#8ccf9c"],morrison:["#c9ecff","#9ed27e"],gobi:["#ffd9b8","#f0a06a"],alberta:["#cdeef0","#7fbf95"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"],joggins:["#dceccb","#7d9a62"],ghost:["#fbe3c2","#c9794f"]};
+    const SKY={hell:["#ffe3ac","#8ccf9c"],morrison:["#c9ecff","#9ed27e"],gobi:["#ffd9b8","#f0a06a"],alberta:["#cdeef0","#7fbf95"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"],joggins:["#dceccb","#7d9a62"],ghost:["#fbe3c2","#c9794f"],cerre:["#d8f0d0","#5d8f58"]};
     function face(cv,id,b){
       const r=cv.getBoundingClientRect(),W=r.width||200,H=r.height||140,c=cv.getContext("2d");cv.width=W*2;cv.height=H*2;c.scale(2,2);
       const s=b?SKY[siteOf(id).id]:["#35635a","#24443e"],g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,s[0]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -380,7 +381,7 @@ const DinoBook=(()=>{
       c.strokeStyle=INK;c.beginPath();c.moveTo(0,-r*.62);c.lineTo(0,-r*.82);c.stroke();c.fillStyle="#ff7a5a";c.beginPath();c.arc(0,-r*.86,r*.1,0,6.3);c.fill();c.restore();}
     // where: the world in blocks, an X on the real dig; a tap flies down to the place as it looks today
     function mapBox(W,H){const s=Math.min((W-16)/90,(H-20)/35);return{s,x:(W-90*s)/2,y:(H-35*s)/2-H*.02};}
-    const AWAY={megan:{at:[3,46],place:"Commentry, France"},pulmo:{at:[-4,56],place:"East Kirkton, Scotland"}};
+    const AWAY={megan:{at:[3,46],place:"Commentry, France"},pulmo:{at:[-4,56],place:"East Kirkton, Scotland"},kelen:{at:[-70,-41],place:"Comallo, Argentina",site:"patag"},parac:{at:[69,29],place:"Dera Bugti, Pakistan",site:"hell"}};
     function place(c,dt,t,W,H,id,site){
       const far=AWAY[id];      S.zoom=K.clamp(S.zoom+dt*1.3*(S.zoomTo?1:-1),0,1);const z=K.ease.inout(S.zoom),m=mapBox(W,H),p=far?far.at:SPOT[site],sx=m.x+(p[0]+180)/4*m.s,sy=m.y+(84-p[1])/4*m.s;
       if(z<1){const k=1+z*13;c.save();c.fillStyle="#3b9cc9";c.fillRect(0,0,W,H);c.translate(K.lerp(sx,W/2,z),K.lerp(sy,H/2,z));c.scale(k,k);c.translate(-sx,-sy);
@@ -389,7 +390,7 @@ const DinoBook=(()=>{
         land().forEach(q1=>{c.fillStyle=q1[1]<3||q1[1]>34?"#eef7fa":["#79c96f","#6fbe66","#83d178","#74c46b","#7dcb72"][q1[2]];c.fillRect(m.x+q1[0]*m.s,m.y+q1[1]*m.s,m.s+.8,m.s+.8);});c.restore();
         if(z<.3){const u=(t*.8)%1;c.strokeStyle=`rgba(226,87,43,${1-u})`;c.lineWidth=6;c.beginPath();c.arc(sx,sy,14+u*44,0,6.3);c.stroke();const b=9+Math.sin(t*5)*2.5;c.lineCap="round";for(const w of[[14,"#fff"],[7,"#d2452f"]]){c.strokeStyle=w[1];c.lineWidth=w[0];c.beginPath();c.moveTo(sx-b,sy-b);c.lineTo(sx+b,sy+b);c.moveTo(sx+b,sy-b);c.lineTo(sx-b,sy+b);c.stroke();}
           const a=asp(id),h=Math.min(H*.2,W*.2/a),dy=sy+H*.12+h;drawD(c,id,{x:K.clamp(sx,h*a*.6,W-h*a*.6),y:dy,h,t,pose:"idle",dir:1,paint:paintOf(id)});}}
-      if(z>.55){c.save();c.globalAlpha=K.clamp((z-.55)/.4,0,1);try{DinoScene.site(c,far?"quarry":site,W,H,{t,cam:0,ground:H*.72});}catch(e){c.fillStyle="#e2b479";c.fillRect(0,0,W,H);}
+      if(z>.55){c.save();c.globalAlpha=K.clamp((z-.55)/.4,0,1);try{DinoScene.site(c,far?far.site||"quarry":site,W,H,{t,cam:0,ground:H*.72});}catch(e){c.fillStyle="#e2b479";c.fillRect(0,0,W,H);}
         const s=far||siteOf(id),h=Math.min(H*.3,W*.5/asp(id)),gx=W*.5,gy=H*.93;c.save();c.globalAlpha*=.95;try{DinoArt.skeleton(c,id,{x:gx,y:gy,h,t:.4,pose:"idle",dir:1,have:K.dino(id).bones,ghost:false});}catch(e){}c.restore();
         prop(c,"tent",W*.14,H*.75,H*.2,t);prop(c,"jeep",W*.86,H*.76,H*.17,t);kid(c,gx-h*asp(id)*.5-24,gy,K.clamp(h*1.2/TALL[id],16,H*.27),t,0);const f=K.clamp(W*.045,20,34);c.font=`900 ${f}px ${F}`;const w=c.measureText(s.place).width+44;box(c,W/2-w/2,H*.05,w,f*1.9,16,"#fffaf0",4);text(c,s.place,W/2,H*.05+f*.98,f,INK);c.restore();}
     }
@@ -445,7 +446,7 @@ const DinoBook=(()=>{
     const cur=()=>S.cards[S.round];
     function paint(){// the card's picture, once a round
       const f=cur(),w=300,h=340;if(art)K.zero(art);art=K.cv(w*2,h*2);const c=art.getContext("2d");c.scale(2,2);
-      box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"],alberta:["#cdeef0","#69b27c"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"],joggins:["#dceccb","#7d9a62"],ghost:["#fbe3c2","#c9794f"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
+      box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"],alberta:["#cdeef0","#69b27c"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"],joggins:["#dceccb","#7d9a62"],ghost:["#fbe3c2","#c9794f"],cerre:["#d8f0d0","#5d8f58"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
       const m=PIC.filter(p=>p[0].test(f.say)).slice(0,2),id=f.dino||["trex","steg","tri","raptor"][S.round%4],a=asp(id),hh=Math.min(h*.5,(w-60)/a);
       if(m[1])prop(c,m[1][1],w*.8,h*.73,h*.36,0);drawD(c,id,{x:w/2,y:h*.76,h:hh,t:.6,pose:"idle",dir:1,paint:rec(id).built?paintOf(id):{c:S.round%10,p:S.round%4}});if(m[0])prop(c,m[0][1],w*.23,h*.88,h*.2,0);
       c.restore();c.fillStyle="#ffc53d";c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.arc(w-46,50,27,0,6.3);c.fill();c.stroke();text(c,"?",w-46,52,38,INK);

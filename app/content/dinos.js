@@ -14,7 +14,8 @@
     {id:"sahara",name:"Big River",place:"the Sahara, North Africa",period:"Cretaceous",mya:112,dinos:["spino","sarco","niger","ouran"]},
     {id:"burgess",name:"Strange Sea",place:"the Rocky Mountains, Canada",period:"Cambrian",mya:508,dinos:["anoma","trilo","opab","hallu"]},
     {id:"joggins",name:"Bug Forest",place:"Nova Scotia, Canada",period:"Carboniferous",mya:315,dinos:["arthro","megan","pulmo","hylo"]},
-    {id:"ghost",name:"Ghost Ranch",place:"New Mexico, USA",period:"Triassic",mya:212,dinos:["coelo","posto","desma","drepa"]}],
+    {id:"ghost",name:"Ghost Ranch",place:"New Mexico, USA",period:"Triassic",mya:212,dinos:["coelo","posto","desma","drepa"]},
+    {id:"cerre",name:"Snake Swamp",place:"Colombia, South America",period:"After the dinosaurs",mya:58,ago:"after the dinosaurs",dinos:["boa","carbo","kelen","parac"]}],
   // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
@@ -72,7 +73,11 @@
     {id:"coelo",name:"Coelophysis",short:"Coelophysis",syl:["SEE","loh","FIE","sis"],diet:"meat",power:"dash",bones:["leg","rib","tail","neck","skull"]},
     {id:"posto",name:"Postosuchus",short:"Postosuchus",syl:["POST","oh","SOO","kus"],kind:"reptile",diet:"meat",power:"roar",bones:["leg","rib","jaw","plate","skull"]},
     {id:"desma",name:"Desmatosuchus",short:"Desmatosuchus",syl:["dez","MAT","oh","SOO","kus"],kind:"reptile",diet:"plants",power:"ram",bones:["leg","rib","tail","plate","spike"]},
-    {id:"drepa",name:"Drepanosaurus",short:"Drepanosaurus",syl:["dreh","PAN","oh","SORE","us"],kind:"reptile",diet:"meat",power:"hook",bones:["leg","rib","tail","beak","hook"]}],
+    {id:"drepa",name:"Drepanosaurus",short:"Drepanosaurus",syl:["dreh","PAN","oh","SORE","us"],kind:"reptile",diet:"meat",power:"hook",bones:["leg","rib","tail","beak","hook"]},
+    {id:"boa",name:"Titanoboa",short:"Titanoboa",syl:["tie","TAN","oh","BOH","uh"],kind:"reptile",live:1,diet:"meat",power:"coil",bones:["rib","tail","neck","jaw","skull"]},
+    {id:"carbo",name:"Carbonemys",short:"Carbonemys",syl:["car","BON","eh","miss"],kind:"reptile",diet:"meat",power:"crunch",bones:["leg","rib","shell","beak","skull"]},
+    {id:"kelen",name:"Kelenken",short:"Kelenken",syl:["KEL","en","ken"],kind:"bird",diet:"meat",power:"dash",bones:["leg","rib","neck","beak","skull"]},
+    {id:"parac",name:"Paraceratherium",short:"Paraceratherium",syl:["PA","ruh","SEH","ruh","THEER","ee","um"],kind:"mammal",diet:"plants",power:"reach",bones:["leg","rib","hip","neck","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -370,7 +375,27 @@
       tell:"Drepanosaurus had a claw on the end of its tail! It may have used it to hang on to branches.",
       more:["It had one giant claw on each hand. Maybe it ripped open bark to find bugs, like an anteater.","Its name means sickle lizard. A sickle is a tool with a curved blade.","It was not a dinosaur. It was a small reptile, about as long as your arm."],
       alive:"Your Drepanosaurus is alive! Look at the hook on its tail!",lengthM:.5,heightM:.2,weightKg:.5,mya:212,where:"Italy and New Mexico, USA",name_means:"sickle lizard",food:["bug","worm"],
-      src:["https://en.wikipedia.org/wiki/Drepanosaurus"]}},
+      src:["https://en.wikipedia.org/wiki/Drepanosaurus"]},
+    boa:{read:"It was a snake as long as a bus.",
+      tell:"Titanoboa is the heaviest snake ever found! It was as long as a bus, and heavier than a horse.",
+      more:["Its bones were found deep in a coal mine.","It may have eaten lots of fish. Its skull and teeth look good for that.","Snakes get their heat from the sun and the air. It had to live somewhere hot to get so big!"],
+      alive:"Your Titanoboa is alive! What a giant snake!",lengthM:12.8,heightM:.5,weightKg:900,mya:58,where:"Colombia",name_means:"titanic boa",food:["fish","meat"],
+      src:["https://en.wikipedia.org/wiki/Titanoboa"]},
+    carbo:{read:"It had a big, thick shell and a big bite.",
+      tell:"Carbonemys was a giant turtle. Its shell was as long as a grown up is tall!",
+      more:["Its name means coal turtle. It was found in a coal mine!","It had strong jaws. It may have snapped up snails, and even small crocodiles!","It lived in the same hot swamp as Titanoboa."],
+      alive:"Your Carbonemys is alive! What a giant shell!",lengthM:2.4,heightM:.7,weightKg:500,mya:58,where:"Colombia",name_means:"coal turtle",food:["clam","fish"],
+      src:["https://en.wikipedia.org/wiki/Carbonemys"]},
+    kelen:{read:"It was a big bird that ran fast on long legs.",
+      tell:"Kelenken was a terror bird! It could not fly, but it was taller than a door.",
+      more:["It had the biggest skull of any bird we know. It was as long as the skull of a horse!","A student who was still in school found its skull.","Birds are part of the dinosaur family. So the dinosaurs never went away!"],
+      alive:"Your Kelenken is alive! What a giant beak!",lengthM:2.2,heightM:1.4,weightKg:120,mya:15,where:"Argentina",name_means:"named for a giant bird spirit in a story of the Tehuelche people",food:["meat"],
+      src:["https://en.wikipedia.org/wiki/Kelenken"]},
+    parac:{read:"It had a long neck to get plants up in the trees.",
+      tell:"Paraceratherium was one of the biggest land mammals ever! It was a cousin of rhinos, but it had no horn.",
+      more:["It could reach as high as a giraffe!","It weighed as much as three elephants.","Maybe it grabbed leaves with its long top lip, like some rhinos do today."],
+      alive:"Your Paraceratherium is alive! It can look over the trees!",lengthM:7.4,heightM:4.8,weightKg:17000,mya:30,where:"Asia, from Pakistan to China",name_means:"near the hornless beast",food:["leaf","bush","berry"],
+      src:["https://en.wikipedia.org/wiki/Paraceratherium"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -502,7 +527,15 @@
     {id:"desmaplant",say:"Some cousins of crocodiles ate only plants.",ok:true,why:"Yes! Desmatosuchus munched plants, and its spikes kept it safe.",dino:"desma",src:"https://en.wikipedia.org/wiki/Desmatosuchus"},
     {id:"desmaspikes",say:"Desmatosuchus had long spikes on its feet.",ok:false,why:"The long spikes were at its shoulders!",dino:"desma",src:"https://en.wikipedia.org/wiki/Desmatosuchus"},
     {id:"tailclaw",say:"One old reptile had a claw on the end of its tail.",ok:true,why:"It's true! That was Drepanosaurus. What a good hook!",dino:"drepa",src:"https://en.wikipedia.org/wiki/Drepanosaurus"},
-    {id:"drepafly",say:"Drepanosaurus had wings and it could fly.",ok:false,why:"It had no wings. It held on to branches with its claws.",dino:"drepa",src:"https://en.wikipedia.org/wiki/Drepanosaurus"}],
+    {id:"drepafly",say:"Drepanosaurus had wings and it could fly.",ok:false,why:"It had no wings. It held on to branches with its claws.",dino:"drepa",src:"https://en.wikipedia.org/wiki/Drepanosaurus"},
+    {id:"boarex",say:"Titanoboa had fights with T. rex.",ok:false,why:"They never met! T. rex was gone long before Titanoboa lived.",dino:"boa",src:"https://en.wikipedia.org/wiki/Titanoboa"},
+    {id:"boahorse",say:"There was once a snake that was heavier than a horse.",ok:true,why:"It's true! That was Titanoboa.",dino:"boa",src:"https://en.wikipedia.org/wiki/Titanoboa"},
+    {id:"turtleshell",say:"A turtle can climb out of its shell.",ok:false,why:"No, never! The shell is part of its bones. It grows with the turtle.",dino:"carbo",src:"https://en.wikipedia.org/wiki/Turtle_shell"},
+    {id:"coalturtle",say:"A giant turtle was found in a coal mine.",ok:true,why:"Yes! That was Carbonemys. Its name means coal turtle.",dino:"carbo",src:"https://en.wikipedia.org/wiki/Carbonemys"},
+    {id:"kelenfly",say:"Kelenken flew high over the trees.",ok:false,why:"It was much too heavy to fly. It ran on its long legs!",dino:"kelen",src:"https://en.wikipedia.org/wiki/Kelenken"},
+    {id:"kelenskull",say:"One bird had a skull as long as the skull of a horse.",ok:true,why:"It's true! Kelenken has the biggest skull of any bird we know.",dino:"kelen",src:"https://en.wikipedia.org/wiki/Kelenken"},
+    {id:"parahorn",say:"Paraceratherium had a giant horn on its nose.",ok:false,why:"It was a cousin of rhinos, but it had no horn at all.",dino:"parac",src:"https://en.wikipedia.org/wiki/Paraceratherium"},
+    {id:"paraheavy",say:"One animal with a long neck was a cousin of rhinos.",ok:true,why:"Yes! That was Paraceratherium. It could reach the tops of trees.",dino:"parac",src:"https://en.wikipedia.org/wiki/Paraceratherium"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -521,5 +554,6 @@
     tell_sahara:"This is the Sahara, in Africa. It is a hot desert now, but long ago it had big rivers!",
     tell_burgess:"This is Canada, high up in the mountains. Long ago, this rock was mud at the bottom of the sea!",
     tell_joggins:"This is Nova Scotia, in Canada. Long ago, a hot, wet forest stood here, full of giant bugs!",
-    tell_ghost:"This is Ghost Ranch, in New Mexico. Some of the first dinosaurs lived here, in the red mud!"}
+    tell_ghost:"This is Ghost Ranch, in New Mexico. Some of the first dinosaurs lived here, in the red mud!",
+    tell_cerre:"This is Snake Swamp! The dinosaurs were gone, and new giants came to live in the world."}
 };

@@ -926,6 +926,11 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **New to play:** a run on red mud between cone trees. Drepanosaurus crosses the wide gaps hanging by its tail hook from a vine. A footprint, stone wood and a piece of armor can turn up in the digs. Coelophysis has joined the Track Detective game.
 - **What is true and what is made up:** sizes, food and places are real, with a source for each. A Coelophysis skull really did ride in a space shuttle. The colours and the sounds are made up, and nobody has seen Drepanosaurus hang by its tail: the game says "may have".
 
+### v10.34 — Snake Swamp, the giants that came after the dinosaurs
+- **A fifteenth dig site, Snake Swamp**, in a coal mine in Colombia: **Titanoboa** (the heaviest snake ever found), **Carbonemys** (a turtle with a shell as long as a grown-up), **Kelenken** (a terror bird taller than a door) and **Paraceratherium** (a rhino cousin as tall as a giraffe). They did not live at one time or in one place: the first two lived 58 million years ago in Colombia, Kelenken 15 million years ago in Argentina and Paraceratherium 30 million years ago in Asia, and the field guide's map and time machine say so. It opens after two animals of Ghost Ranch, or at once for someone who has built all fifty-six. The map now has three full pages.
+- **New to play:** a run through a hot jungle. Titanoboa winds around the boulders and squeezes them until they are gone. A bean pod, a lump of coal and an old crocodile cousin's tooth can turn up in the digs.
+- **What is true and what is made up:** sizes, food and places are real, with a source for each. The colours and the sounds are made up. Nobody knows whether Titanoboa laid eggs; the game says most big boas today have live babies, and that this one may have too.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

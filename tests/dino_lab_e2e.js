@@ -60,7 +60,7 @@ const {launch,check,waitFor}=require("./lib");
   await enter("trex",true);t.ok(await waitFor(p,()=>DinoLab._S().act==="paint"&&!!document.querySelector(".dnl-go")),"a built dinosaur opens at the paint");
   g0=await S(()=>state.gems);await p.waitForTimeout(700);await p.click(".dnl-go");await waitFor(p,()=>!!document.querySelector(".dnl-card"),{timeout:9000});t.ok(await S(g=>state.gems===g,g0),"no second prize");
   // those with no bones, the little lizard, and two with new parts: every piece can be read, dragged and put in its place
-  for(const id of["anoma","trilo","opab","hallu","arthro","megan","pulmo","hylo","desma","drepa"]){await enter(id,true);let ok=await ready();o=await at();
+  for(const id of["anoma","trilo","opab","hallu","arthro","megan","pulmo","hylo","desma","drepa","boa","carbo"]){await enter(id,true);let ok=await ready();o=await at();
     for(let n=1;n<6&&ok;n++){ok=await ready();w=await S(()=>DinoLab._S().open[0]);a=await bone(w);await drag(a.x,a.y,a.px,a.py);ok=ok&&await settle(n);}t.ok(ok,id+": all five pieces fit");}
   t.ok(await S(()=>DinoKit.soft(DinoKit.dino("opab"),"You found a bone!")!=="You found a bone!"&&DinoKit.soft(DinoKit.dino("trex"),"You found a bone!")==="You found a bone!"),"nobody calls their pieces bones");
   // every name is cut into parts that spell it, on a tall screen too (a poke each: with no touch for a minute the pictures rest)
