@@ -24,6 +24,7 @@ SAY={"Pachycephalosaurus":"Pakkysefalosaurus","Therizinosaurus":"Therry-zeenosau
   "Titanoboa":"Tie-tanna-boa","Carbonemys":"Car-bonna-miss","Paraceratherium":"Parra-serra-theerium",
   "Spinosaurus":"Spine-oh-saurus","Sarcosuchus":"Sarko-sookus","Nigersaurus":"Nee-zhair-saurus","Niger":"Nee-zhair","Ouranosaurus":"Ooh-ronno-saurus",
   "Argentinosaurus":"Argen-teenosaurus","Giganotosaurus":"Jigga-noto-saurus","Carnotaurus":"Karno-torus","Amargasaurus":"Uh-marga-saurus",
+  "Leaellynasaura":"Lee-ellin-uh-sora","Leaellyn":"Lee-ellin","Australovenator":"Oss-trallo-venn-ay-tor","Muttaburrasaurus":"Mutta-burra-saurus","Muttaburra":"Mutta-burra","Koolasuchus":"Koola-sookus",
   "Dimetrodon":"Dye-metroh-don","Eryops":"Airy-ops","Cotylorhynchus":"Kotty-low-rinkus"}
 def spoken(t):
     for k in SAY:t=re.sub(r"\b"+k,SAY[k],t)

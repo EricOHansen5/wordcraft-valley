@@ -1,5 +1,5 @@
 // DINO RUN: a run as his dinosaur, with real taps and keys (the first tips, a jump, the power, a word gate got wrong and
-// then right), then a bot plays whole runs as all seventy two, careful and doing nothing, to show nothing can stop him; the
+// then right), then a bot plays whole runs as all seventy six, careful and doing nothing, to show nothing can stop him; the
 // finish (stars, gems, best score, buttons), portrait, and leaving it.
 "use strict";
 const {launch,check,waitFor}=require("./lib");
@@ -79,6 +79,7 @@ function installBot(){window.__bot=(id,seed,style)=>{
   // the sea: swimmers swim where a tap is a stroke that can be made again and again; a flyer flaps the same way over the shore
   const swim=await st(()=>["tylo","ptera","trex"].map(id=>{Dino.go("run",{id,seed:5});const R=DinoRun,S=R._S();DinoS().tut.run=1;S.teach=null;for(let i=0;i<30;i++)R._skip(1/60);const y=[];for(let n=0;n<3;n++){R._in.press();R._skip(.12);R._in.release();R._skip(.1);y.push(S.y);}return{sea:!!S.sea,up:y[2]>y[0]+20,wet:S.items.some(i=>i.k==="mud"||i.k==="river")};}));
   t.ok(await st(()=>["woolly","rhino","clion","steppe"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.pup+" "+S.look+" "+S.world+" "+S.pw.ob;}).join())==="true 19 yukon boulder,true 19 yukon boulder,true 19 yukon wide,true 19 yukon boulder","the four of the Frozen North run in its snow, and find lost babies");
+  t.ok(await st(()=>["leael","austro","mutta","koola"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return S.look+" "+S.world;}).join())==="20 polar,20 polar,20 polar,20 polar","the four of the Polar Night run in its dark forest");
   // mammals lay no eggs: what they find on the way is a lost baby, and the ground is the tar pits; so does an amphibian from before the dinosaurs, while Dimetrodon laid eggs
   t.ok(await st(()=>["ichthy","plesi","dimor","sceli"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return !!S.sea+" "+S.look+" "+S.world;}).join())==="true 17 lyme,true 17 lyme,false 18 isle,false 18 isle","two of the Jurassic Coast swim in its sea, and two go over the islands");
   t.ok(await st(()=>["maia","oro","trood","eini"].map(id=>{Dino.go("run",{id,seed:5});const S=DinoRun._S();return !!S.sea+" "+S.look+" "+S.world;}).join())==="false 16 eggmt,false 16 eggmt,false 16 eggmt,false 16 eggmt","the four of Egg Mountain run past its nests");

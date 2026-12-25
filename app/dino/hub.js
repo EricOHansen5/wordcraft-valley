@@ -1,7 +1,7 @@
 /* ================================================================
    DINO ISLAND: the hub. One overlay (#ovDino, mode "dino"); Dino.go(screen,args) swaps the screen inside it.
    A screen is Dino.screens.<id>={title, mount(body,args)} -> unmount(); body fills the space under the bar.
-   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd.
+   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night.
    The save is state.dino (DinoS() fills it for any save).
    ================================================================ */
 function DinoS(){
