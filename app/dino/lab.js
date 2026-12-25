@@ -27,7 +27,8 @@ const DinoLab=(()=>{
     anoma:"A nom a lo car is",trilo:"Tri lo bite",opab:"O pa bin i a",hallu:"Hal lu ci gen i a",
     arthro:"Ar thro pleur a",megan:"Meg a neur a",pulmo:"Pul mo no scor pi us",hylo:"Hy lon o mus",
     coelo:"Coel o phy sis",posto:"Post o such us",desma:"Des mat o such us",drepa:"Dre pan o saur us",
-    boa:"Ti tan o bo a",carbo:"Car bon e mys",kelen:"Kel en ken",parac:"Par a cer a ther i um"};
+    boa:"Ti tan o bo a",carbo:"Car bon e mys",kelen:"Kel en ken",parac:"Par a cer a ther i um",
+    maia:"Mai a saur a",oro:"Or o dro me us",trood:"Tro o don",eini:"Ein i o saur us"};
   const says=d=>{const a=d.syl.map(s=>s.toLowerCase());if(d.id==="trex"&&a.length===5)a.push("rex");return a;};
   const chunks=d=>{const s=(SPLIT[d.id]||"").split(" ");return s.length===says(d).length?s:says(d);};
   const COLS=[["#5FAE4B","#D9E8A8"],["#3E8ED0","#CFE8F7"],["#E2703A","#FBE0B0"],["#8E5BC0","#E5D3F5"],["#D94F5C","#FAD0C8"],["#E8B33D","#FFF0C0"],["#2FA79B","#CDEFE3"],["#7A6A5C","#DDD0BE"],["#A5673A","#F0D9B4"],["#E9EDF0","#FFFFFF"],["#4B5D75","#A9BCCB"]];

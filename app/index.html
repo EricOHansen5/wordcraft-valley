@@ -2381,10 +2381,11 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="dino/park.js"></script>
 <script src="dino/book.js"></script>
 <script src="dino/track.js"></script>
+<script src="dino/nest.js"></script>
 <script src="dino/map.js"></script>
 <script>
 "use strict";
-const APP_VERSION="wcv-2026-12-25k"; /* stamped by tools/release.js, matches sw.js VERSION */
+const APP_VERSION="wcv-2026-12-25l"; /* stamped by tools/release.js, matches sw.js VERSION */
 // escapes text a grown-up typed before it goes into innerHTML; never used on what Decode/voice read
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
@@ -5816,7 +5817,7 @@ const Home=(()=>{
   let ready=false,backT=null;
   function stackEmpty(){syncBack();if(!ready||inValley)return;clearTimeout(backT);
     backT=setTimeout(()=>{if(!inValley&&!isOn()&&!Modes.stack().length)show();},350);}
-  Games.add({id:"dino",name:"Dino Island",icon:"🦖",order:15,tryLine:"Let's dig up a dinosaur!",open:()=>Dino.open()});
+  Games.add({id:"dino",name:"Dino Island",icon:"🦖",order:15,tryLine:"Let's dig up a dinosaur!",suggest:()=>{try{return DinoNest.ready()?{say:"Your dinosaur eggs need you!"}:null;}catch(e){return null;}},open:()=>Dino.open()});
   Games.add({id:"valley",name:"Valley",icon:"🏡",order:20,tryLine:"Let's visit the valley!",open:()=>valley()});
   // every fixed line Home can say (tools/voice/extract.js adds them to the voice list). "Want to read N more words
   // today?" is spoken from its pieces: the two halves here, the number from its own clip.
