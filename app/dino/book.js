@@ -28,6 +28,8 @@ const DinoBook=(()=>{
     patag:"This is Patagonia, in Argentina. The wind and the rain wash giant bones out of the red rock.",
     sahara:"This is the Sahara, in Africa. The wind moves the sand, and old bones come out of the rock.",
     burgess:"This is a mountain in Canada. Its dark rock was once mud at the bottom of the sea.",
+    joggins:"These are the cliffs of Nova Scotia, in Canada. The sea washes old tree stumps out of the rock.",
+    megan_at:"This is France. People dug for coal here, and they found a giant bug!",pulmo_at:"This is Scotland. An old stone quarry was full of tiny and strange animals.",
     camb:"The Cambrian. Nobody lived on the land yet. The sea was full of strange new animals!",ordo:"The Ordovician. Cousins of the squid lived here, in long, straight shells.",silu:"The Silurian. The first tiny plants with stems stood up on the land.",
     tar:"This is Los Angeles, in California. Sticky tar still bubbles up here today!",
     read:"Your turn to read! Then tap the green button.",open:"You opened the secrets! Tap one.",
@@ -96,9 +98,9 @@ const DinoBook=(()=>{
     s2:svg('<path fill="#fff" d="M12 42C6 24 16 8 38 6 28 14 26 26 26 42z"/><path d="M12 34h14"/>')};
   // ---------- small helpers: another file's part may be missing, so every call falls back to something plain ----------
   const facts=id=>(WCV.dinos.facts||{})[id]||{},rec=id=>DinoS().dinos[id],siteOf=id=>WCV.dinos.sites.find(s=>s.dinos.indexOf(id)>=0);
-  const LEN={trex:12,tri:8.5,anky:7,pachy:4.5,steg:8,brachi:22,allo:9,diplo:26,raptor:2,proto:2,theri:10,ovi:2,para:9,styra:5.5,gorgo:8.6,strut:4,tylo:13,elasmo:10.3,arche:4.6,ptera:2.6,mam:5.6,saber:2.1,wolf:1.5,sloth:3,dime:3.2,eryo:2.2,boom:1,coty:3.6,dunk:4,titan:5,clado:1.8,cten:1.7,micro:.8,sino:1,yuty:8,psit:1.8,argen:33,giga:13,carno:8,amarga:10,spino:14,sarco:9.5,niger:9,ouran:7,anoma:.38,trilo:.09,opab:.07,hallu:.05};
+  const LEN={trex:12,tri:8.5,anky:7,pachy:4.5,steg:8,brachi:22,allo:9,diplo:26,raptor:2,proto:2,theri:10,ovi:2,para:9,styra:5.5,gorgo:8.6,strut:4,tylo:13,elasmo:10.3,arche:4.6,ptera:2.6,mam:5.6,saber:2.1,wolf:1.5,sloth:3,dime:3.2,eryo:2.2,boom:1,coty:3.6,dunk:4,titan:5,clado:1.8,cten:1.7,micro:.8,sino:1,yuty:8,psit:1.8,argen:33,giga:13,carno:8,amarga:10,spino:14,sarco:9.5,niger:9,ouran:7,anoma:.38,trilo:.09,opab:.07,hallu:.05,arthro:2.3,megan:.45,pulmo:.7,hylo:.22};
   // how tall it stood, in metres, as it is drawn (top of the head, back or plates)
-  const TALL={trex:4.6,tri:3,anky:1.8,pachy:1.8,steg:4,brachi:12,allo:3.4,diplo:5,raptor:.8,proto:.9,theri:4.8,ovi:1.1,para:4,styra:2.4,gorgo:3.4,strut:2.3,tylo:2.9,elasmo:4.2,arche:2.7,ptera:2.6,mam:4,saber:1.1,wolf:1,sloth:1.7,dime:1.6,eryo:.6,boom:.35,coty:1.4,dunk:1.5,titan:1.3,clado:.6,cten:.6,micro:.35,sino:.4,yuty:3,psit:.9,argen:14,giga:4.4,carno:3.2,amarga:4,spino:4.6,sarco:1.5,niger:3,ouran:3.4,anoma:.12,trilo:.03,opab:.025,hallu:.03};
+  const TALL={trex:4.6,tri:3,anky:1.8,pachy:1.8,steg:4,brachi:12,allo:3.4,diplo:5,raptor:.8,proto:.9,theri:4.8,ovi:1.1,para:4,styra:2.4,gorgo:3.4,strut:2.3,tylo:2.9,elasmo:4.2,arche:2.7,ptera:2.6,mam:4,saber:1.1,wolf:1,sloth:1.7,dime:1.6,eryo:.6,boom:.35,coty:1.4,dunk:1.5,titan:1.3,clado:.6,cten:.6,micro:.35,sino:.4,yuty:3,psit:.9,argen:14,giga:4.4,carno:3.2,amarga:4,spino:4.6,sarco:1.5,niger:3,ouran:3.4,anoma:.12,trilo:.03,opab:.025,hallu:.03,arthro:.35,megan:.3,pulmo:.35,hylo:.06};
   const len=id=>+facts(id).lengthM||LEN[id]||6,mya=id=>{const m=+facts(id).mya||siteOf(id).mya;return m<1?2:m<70?68.5:m;};// (the last ones lived 68 to 66 million years ago: a little before the rock; the Ice Age ones stand just before now)
   const asp=id=>{try{return DinoArt.aspect(id)||2;}catch(e){return 2;}};
   const blob=(c,o,id,col)=>{const w=asp(id)*o.h;c.fillStyle=col;c.beginPath();c.ellipse(o.x,o.y-o.h*.5,w*.42,o.h*.42,0,0,6.3);c.fill();};
@@ -134,7 +136,7 @@ const DinoBook=(()=>{
     [-9,37,-9,43,-1,44,-4,48,3,51,9,54,10,58,5,60,14,68,28,71,45,67,70,73,100,77,135,73,180,70,180,66,163,60,157,51,155,59,140,59,135,54,141,47,130,42,127,35,121,39,122,30,117,23,108,21,109,12,103,10,100,14,104,1,98,9,94,17,88,22,80,15,77,8,73,18,67,25,57,26,50,30,59,23,52,16,43,13,35,29,36,36,27,37,23,37,19,42,17,39,9,44,3,43,-1,37],
     [-6,50,2,51,-1,59,-7,58,-5,54],[114,-22,122,-17,131,-12,137,-15,142,-11,146,-19,153,-27,150,-37,140,-38,131,-32,115,-34],[130,31,140,35,145,44,139,42],[109,1,117,7,118,-3,111,-4],[95,6,106,-5,102,-6],
     [131,-1,141,-2,150,-10,139,-9],[43,-16,50,-14,48,-25,44,-25],[172,-34,179,-38,171,-47,166,-46],[-24,66,-14,66,-15,63,-23,63]];
-  const SPOT={hell:[-107,47],morrison:[-107,39],gobi:[103,43],alberta:[-111,51],kansas:[-100,39],tar:[-118,34],pond:[-97,35],ohio:[-82,41],china:[121,42],patag:[-69,-39],sahara:[9,17],burgess:[-117,52]};let cells=null;
+  const SPOT={hell:[-107,47],morrison:[-107,39],gobi:[103,43],alberta:[-111,51],kansas:[-100,39],tar:[-118,34],pond:[-97,35],ohio:[-82,41],china:[121,42],patag:[-69,-39],sahara:[9,17],burgess:[-117,52],joggins:[-64,46]};let cells=null;
   const inside=(P,x,y)=>{let r=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){if((P[i+1]>y)!==(P[j+1]>y)&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])r=!r;}return r;};
   function land(){if(!cells){cells=[];for(let r=0;r<35;r++)for(let q=0;q<90;q++){const x=-178+q*4,y=82-r*4;if(LAND.some(P=>inside(P,x,y)))cells.push([q,r,(q*7+r*13)%5]);}}return cells;}
   /* ================= THE BOOK ================= */
@@ -154,7 +156,7 @@ const DinoBook=(()=>{
         x.onclick=()=>{if(b){snd("pop","pop");page(id);}else{x.classList.remove("wig");void x.offsetWidth;x.classList.add("wig");who(id);}};});
       tip("hello");
     }
-    const SKY={hell:["#ffe3ac","#8ccf9c"],morrison:["#c9ecff","#9ed27e"],gobi:["#ffd9b8","#f0a06a"],alberta:["#cdeef0","#7fbf95"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"]};
+    const SKY={hell:["#ffe3ac","#8ccf9c"],morrison:["#c9ecff","#9ed27e"],gobi:["#ffd9b8","#f0a06a"],alberta:["#cdeef0","#7fbf95"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"],joggins:["#dceccb","#7d9a62"]};
     function face(cv,id,b){
       const r=cv.getBoundingClientRect(),W=r.width||200,H=r.height||140,c=cv.getContext("2d");cv.width=W*2;cv.height=H*2;c.scale(2,2);
       const s=b?SKY[siteOf(id).id]:["#35635a","#24443e"],g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,s[0]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -174,7 +176,7 @@ const DinoBook=(()=>{
       if(L){L.stop();L=null;}talkN++;S.talk=false;try{VoicePack.stop();}catch(e){}const d=K.dino(id),f=facts(id),have=built();
       Object.assign(S,{view:"page",id,mode:"live",found:[],syl:0,scan:null,T:old(id)-2,drag:null,kids:0,zoom:0,hit:null,act:null,inT:0,won:false,era:null});
       root.querySelectorAll(".dnbkpage:not(.dnbkleaf),.dnbkgrid,.dnbkwho").forEach(x=>x.remove());
-      const el=document.createElement("div");el.className="dnbkpage";const sea=d.kind==="reptile"||d.kind==="fish"||d.kind==="bug",eat=d.kind?[(f.food||[])[0]||"fish"]:{meat:["meat"],plants:["fern"],both:["fern","egg"]}[d.diet]||["fern"];
+      const el=document.createElement("div");el.className="dnbkpage";const sea=d.kind==="reptile"||d.kind==="fish"||d.kind==="bug"&&d.swim,eat=d.kind?[(f.food||[])[0]||"fish"]:{meat:["meat"],plants:["fern"],both:["fern","egg"]}[d.diet]||["fern"];
       let pics="";eat.forEach(n=>{try{pics+=html(DinoScene.html(n,44));}catch(e){}});
       const read=f.read||"It is big and it can run.";
       el.innerHTML=`<div class="dnbkrail"><button data-grid aria-label="All dinosaurs">${I.grid}</button>${TABS.map(m=>`<button data-m="${m}" aria-label="${NAMES[m]}">${I[m]}</button>`).join("")}</div>
@@ -293,7 +295,7 @@ const DinoBook=(()=>{
     function bone(id,w,o,i){let p=null;try{p=DinoArt.bonePos(id,w,o);}catch(e){}return p&&isFinite(p.x)?p:{x:o.x+(i-2)*o.h*.3,y:o.y-o.h*.5,size:50};}
     // how big: everything at one scale; kids climb up on each other beside it, and a school bus drives in below
     function scale(W,H,id){const a=asp(id),m=len(id),k=K.clamp(TALL[id]/(m/a),.6,1.2),tall=m/a*k,s=Math.min(W*.8/Math.max(m+1.6,11.4),H*.84/(Math.max(tall,2.4)+4.8)),h=m/a*s,w=m*s,x0=(W-Math.max(w+1.6*s,11.2*s))/2;return{s,h,w,x0,y:H*.93-3.9*s,y2:H*.95,kid:1.2*s,n:Math.max(1,Math.round(tall/1.2)),k};}
-    const tiny=id=>len(id)<.6,CRAYON=.09;
+    const tiny=id=>len(id)<.75,CRAYON=.09;
     function crayon(c,x,y,w,col){const h=w*.115;c.lineJoin="round";c.strokeStyle=INK;c.lineWidth=Math.max(2.5,w*.018);c.fillStyle=col;c.beginPath();c.moveTo(x+w*.98,y-h*.22);c.lineTo(x+w*.98,y+h*.22);c.lineTo(x+w*.84,y+h*.5);c.lineTo(x+w*.84,y-h*.5);c.closePath();c.fill();c.stroke();rr(c,x+w*.02,y-h/2,w*.82,h,h*.16);c.fill();c.stroke();c.fillStyle="rgba(255,255,255,.38)";c.fillRect(x+w*.1,y-h*.28,w*.66,h*.18);c.fillStyle=INK;c.globalAlpha*=.55;c.fillRect(x+w*.12,y-h/2,w*.018,h);c.fillRect(x+w*.75,y-h/2,w*.018,h);c.globalAlpha/=.55;}
     // a child's hand, h px from the wrist to the tip of the middle finger, held up
     function palm(c,x,y,h){const u=h/100;c.save();c.translate(x,y);c.scale(u,u);c.lineJoin=c.lineCap="round";const F1=[[-21,-52,-29,-80],[-8,-56,-10,-95],[6,-56,8,-92],[19,-50,25,-78]],go=(w,k)=>{c.strokeStyle=k;c.lineWidth=w;F1.forEach(f=>{c.beginPath();c.moveTo(f[0],f[1]+10);c.lineTo(f[2],f[3]);c.stroke();});c.beginPath();c.moveTo(-22,-22);c.quadraticCurveTo(-38,-34,-44,-52);c.stroke();};
@@ -301,7 +303,7 @@ const DinoBook=(()=>{
     function scaleT(W,H,id){const m=len(id),a=asp(id),n=Math.ceil(m/CRAYON-.15),w0=Math.max(m,n*CRAYON),s=Math.min(W*.86/(w0+.13),H*.42/Math.max(m/a,.13)),x0=(W-(w0+.13)*s)/2;return{s,n,w:m*s,h:m/a*s,x0,xh:x0+(w0+.075)*s,y:H*.6,yc:H*.6+Math.max(26,CRAYON*s*.11),y2:H*.95,bs:s*.0095};}
     function sizeT(c,dt,t,W,H,id){
       const z=scaleT(W,H,id);c.fillStyle="#e9c48f";c.fillRect(0,0,W,H);c.strokeStyle="rgba(150,95,45,.28)";c.lineWidth=3;for(let i=0;i<7;i++){c.beginPath();c.moveTo(0,H*(i+.5)/7);c.bezierCurveTo(W*.3,H*(i+.5)/7+10,W*.6,H*(i+.5)/7-12,W,H*(i+.5)/7+4);c.stroke();}
-      box(c,W*.03,H*.05,W*.94,z.yc+H*.07-H*.05,14,"#fffdf4",4);c.strokeStyle="rgba(47,143,208,.2)";c.lineWidth=1.5;c.beginPath();for(let x=z.x0;x<W*.96;x+=z.s*.01){c.moveTo(x,H*.06);c.lineTo(x,z.yc+H*.06);}for(let y=z.y;y>H*.06;y-=z.s*.01){c.moveTo(W*.04,y);c.lineTo(W*.96,y);}c.stroke();
+      box(c,W*.03,H*.05,W*.94,z.yc+H*.07-H*.05,14,"#fffdf4",4);c.strokeStyle="rgba(47,143,208,.2)";c.lineWidth=1.5;c.beginPath();const gs=z.s*.01*(z.s<700?5:1);for(let x=z.x0-Math.floor((z.x0-W*.04)/gs)*gs;x<W*.96;x+=gs){c.moveTo(x,H*.06);c.lineTo(x,z.yc+H*.06);}for(let y=z.y;y>H*.06;y-=gs){c.moveTo(W*.04,y);c.lineTo(W*.96,y);}c.stroke();
       shadow(c,z.x0+z.w/2,z.y,z.w*.42);drawD(c,id,{x:z.x0+z.w/2,y:z.y,h:z.h,t,pose:S.act?S.act.pose:"idle",dir:1,paint:paintOf(id)});palm(c,z.xh,z.y+6,z.s*.13);
       if(S.kids<z.n){S.kidT-=dt;if(S.kidT<=0){S.kids++;S.kidT=.45;S.pop=1;snd("pop","pop");if(S.kids===z.n)later(()=>snd("sparkle","chime"),150);}}
       S.pop=Math.max(0,(S.pop||0)-dt*5);for(let i=0;i<S.kids;i++)crayon(c,z.x0+i*CRAYON*z.s,z.yc-(i===S.kids-1?S.pop*14:0),CRAYON*z.s,["#e2572b","#2f8fd0","#5fb35b","#d14c8e","#7b5be0"][i%5]);
@@ -377,16 +379,17 @@ const DinoBook=(()=>{
       c.strokeStyle=INK;c.beginPath();c.moveTo(0,-r*.62);c.lineTo(0,-r*.82);c.stroke();c.fillStyle="#ff7a5a";c.beginPath();c.arc(0,-r*.86,r*.1,0,6.3);c.fill();c.restore();}
     // where: the world in blocks, an X on the real dig; a tap flies down to the place as it looks today
     function mapBox(W,H){const s=Math.min((W-16)/90,(H-20)/35);return{s,x:(W-90*s)/2,y:(H-35*s)/2-H*.02};}
+    const AWAY={megan:{at:[3,46],place:"Commentry, France"},pulmo:{at:[-4,56],place:"East Kirkton, Scotland"}};
     function place(c,dt,t,W,H,id,site){
-      S.zoom=K.clamp(S.zoom+dt*1.3*(S.zoomTo?1:-1),0,1);const z=K.ease.inout(S.zoom),m=mapBox(W,H),p=SPOT[site],sx=m.x+(p[0]+180)/4*m.s,sy=m.y+(84-p[1])/4*m.s;
+      const far=AWAY[id];      S.zoom=K.clamp(S.zoom+dt*1.3*(S.zoomTo?1:-1),0,1);const z=K.ease.inout(S.zoom),m=mapBox(W,H),p=far?far.at:SPOT[site],sx=m.x+(p[0]+180)/4*m.s,sy=m.y+(84-p[1])/4*m.s;
       if(z<1){const k=1+z*13;c.save();c.fillStyle="#3b9cc9";c.fillRect(0,0,W,H);c.translate(K.lerp(sx,W/2,z),K.lerp(sy,H/2,z));c.scale(k,k);c.translate(-sx,-sy);
         c.fillStyle="#49abd6";for(let i=0;i<9;i++)c.fillRect(m.x-W,m.y+i*m.s*4,W*3,m.s*2);
         land().forEach(q1=>{c.fillStyle="#2c6e4a";c.fillRect(m.x+q1[0]*m.s,m.y+q1[1]*m.s+m.s*.45,m.s+.4,m.s);});
         land().forEach(q1=>{c.fillStyle=q1[1]<3||q1[1]>34?"#eef7fa":["#79c96f","#6fbe66","#83d178","#74c46b","#7dcb72"][q1[2]];c.fillRect(m.x+q1[0]*m.s,m.y+q1[1]*m.s,m.s+.8,m.s+.8);});c.restore();
         if(z<.3){const u=(t*.8)%1;c.strokeStyle=`rgba(226,87,43,${1-u})`;c.lineWidth=6;c.beginPath();c.arc(sx,sy,14+u*44,0,6.3);c.stroke();const b=9+Math.sin(t*5)*2.5;c.lineCap="round";for(const w of[[14,"#fff"],[7,"#d2452f"]]){c.strokeStyle=w[1];c.lineWidth=w[0];c.beginPath();c.moveTo(sx-b,sy-b);c.lineTo(sx+b,sy+b);c.moveTo(sx+b,sy-b);c.lineTo(sx-b,sy+b);c.stroke();}
           const a=asp(id),h=Math.min(H*.2,W*.2/a),dy=sy+H*.12+h;drawD(c,id,{x:K.clamp(sx,h*a*.6,W-h*a*.6),y:dy,h,t,pose:"idle",dir:1,paint:paintOf(id)});}}
-      if(z>.55){c.save();c.globalAlpha=K.clamp((z-.55)/.4,0,1);try{DinoScene.site(c,site,W,H,{t,cam:0,ground:H*.72});}catch(e){c.fillStyle="#e2b479";c.fillRect(0,0,W,H);}
-        const s=siteOf(id),h=Math.min(H*.3,W*.5/asp(id)),gx=W*.5,gy=H*.93;c.save();c.globalAlpha*=.95;try{DinoArt.skeleton(c,id,{x:gx,y:gy,h,t:.4,pose:"idle",dir:1,have:K.dino(id).bones,ghost:false});}catch(e){}c.restore();
+      if(z>.55){c.save();c.globalAlpha=K.clamp((z-.55)/.4,0,1);try{DinoScene.site(c,far?"quarry":site,W,H,{t,cam:0,ground:H*.72});}catch(e){c.fillStyle="#e2b479";c.fillRect(0,0,W,H);}
+        const s=far||siteOf(id),h=Math.min(H*.3,W*.5/asp(id)),gx=W*.5,gy=H*.93;c.save();c.globalAlpha*=.95;try{DinoArt.skeleton(c,id,{x:gx,y:gy,h,t:.4,pose:"idle",dir:1,have:K.dino(id).bones,ghost:false});}catch(e){}c.restore();
         prop(c,"tent",W*.14,H*.75,H*.2,t);prop(c,"jeep",W*.86,H*.76,H*.17,t);kid(c,gx-h*asp(id)*.5-24,gy,K.clamp(h*1.2/TALL[id],16,H*.27),t,0);const f=K.clamp(W*.045,20,34);c.font=`900 ${f}px ${F}`;const w=c.measureText(s.place).width+44;box(c,W/2-w/2,H*.05,w,f*1.9,16,"#fffaf0",4);text(c,s.place,W/2,H*.05+f*.98,f,INK);c.restore();}
     }
     function hand(c,x,y,a){c.save();c.globalAlpha=K.clamp(a,0,1);c.translate(x,y);c.fillStyle="#fff";c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(-5,2);c.lineTo(-5,-4);c.quadraticCurveTo(0,-10,5,-4);c.lineTo(5,14);c.lineTo(17,17);c.quadraticCurveTo(22,20,20,28);c.lineTo(16,40);c.lineTo(-4,40);c.lineTo(-14,24);c.quadraticCurveTo(-13,17,-5,21);c.closePath();c.fill();c.stroke();c.restore();}
@@ -404,7 +407,7 @@ const DinoBook=(()=>{
         if(best&&bd<Math.max(56,(best.p.size||60)*.5))pickBone(best.w);}
       else if(S.mode==="size"){const z=(tiny(id)?scaleT:scale)(W,H,id);if(y>z.y2-3.4*(z.bs||z.s)&&S.bus.go===0){S.bus.go=2;S.bus.x=.1;try{Sound.sfx.veh("honk");}catch(e){}}else if(y<z.y+20){S.kids=0;S.kidT=.3;act("happy",1);voice(id,"happy");}}
       else if(S.mode==="time"){if(y<H*.62&&Math.abs(S.T-mya(id))<6)voice(id);}
-      else if(S.mode==="place"){S.zoomTo=S.zoomTo?0:1;snd("whoosh","pop");if(S.zoomTo){const s=siteOf(id).id;later(()=>{if(S.mode==="place"&&S.zoomTo)K.say(V[s]);},900);}}
+      else if(S.mode==="place"){S.zoomTo=S.zoomTo?0:1;snd("whoosh","pop");if(S.zoomTo){const s=siteOf(id).id;later(()=>{if(S.mode==="place"&&S.zoomTo)K.say(V[id+"_at"]||V[s]);},900);}}
     }
     function pickBone(w){
       S.hit={w,t:0};const nw=S.found.indexOf(w)<0;if(nw)S.found.push(w);bonesRow(w);snd("bonefound","pop");const p=Promise.resolve(K.sayWord(w)),id=S.id;
@@ -441,7 +444,7 @@ const DinoBook=(()=>{
     const cur=()=>S.cards[S.round];
     function paint(){// the card's picture, once a round
       const f=cur(),w=300,h=340;if(art)K.zero(art);art=K.cv(w*2,h*2);const c=art.getContext("2d");c.scale(2,2);
-      box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"],alberta:["#cdeef0","#69b27c"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
+      box(c,6,6,w-12,h-12,30,"#fffaf0",7);c.save();rr(c,22,22,w-44,h-44,20);c.clip();const st=f.dino?siteOf(f.dino).id:"hell",g=c.createLinearGradient(0,20,0,h);const s={hell:["#ffe3ac","#79b36a"],morrison:["#bfe8ff","#86c46a"],gobi:["#ffd2a8","#e08a4a"],alberta:["#cdeef0","#69b27c"],kansas:["#a9e4f0","#4aa9c8"],tar:["#dcebf2","#c9b566"],pond:["#f6dcb8","#c4714e"],ohio:["#a9e6de","#3f8f9c"],china:["#d6e9ee","#8fae76"],patag:["#ffe2b8","#c9854f"],sahara:["#ffe9bf","#dba95e"],burgess:["#a6dcea","#4d8ea6"],joggins:["#dceccb","#7d9a62"]}[st];g.addColorStop(0,s[0]);g.addColorStop(.72,"#fff6dc");g.addColorStop(.72,s[1]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
       const m=PIC.filter(p=>p[0].test(f.say)).slice(0,2),id=f.dino||["trex","steg","tri","raptor"][S.round%4],a=asp(id),hh=Math.min(h*.5,(w-60)/a);
       if(m[1])prop(c,m[1][1],w*.8,h*.73,h*.36,0);drawD(c,id,{x:w/2,y:h*.76,h:hh,t:.6,pose:"idle",dir:1,paint:rec(id).built?paintOf(id):{c:S.round%10,p:S.round%4}});if(m[0])prop(c,m[0][1],w*.23,h*.88,h*.2,0);
       c.restore();c.fillStyle="#ffc53d";c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.arc(w-46,50,27,0,6.3);c.fill();c.stroke();text(c,"?",w-46,52,38,INK);

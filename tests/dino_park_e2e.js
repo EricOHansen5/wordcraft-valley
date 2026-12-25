@@ -26,9 +26,9 @@ const SHOTS=process.env.DINO_SHOTS;
   // what the bags ask, dealt many times for every dinosaur and level
   const deals=await E(()=>{const S=DinoPark._S(),bad=[],was=state.settings.tierOverride,F=WCV.dinos.foods,no={steg:/nut|bud/,diplo:/nut|bud/,brachi:/nut|bud|moss/,raptor:/fish/,ovi:/bone/},twin=/fern,frond|frond,leaf|fern,leaf|bud,leaf|bud,stem|leaf,stem|bone,meat/;
     [1,3,6,9].forEach(tier=>{state.settings.tierOverride=tier;WCV.dinos.list.forEach(d=>{S.ate=[];const fit=new Set();let last="";for(let i=0;i<40;i++){const q=DinoPark._deal(d.id),w=q.want,b=q.bags.map(x=>x.w);fit.add(w.w);
-      if(b.length!==3||new Set(b).size!==3||b.indexOf(w.w)<0)bad.push(d.id+" bags "+b);if(d.diet!=="both"&&w.kind!==d.diet)bad.push(d.id+" eats "+w.w);if((d.kind==="bug")!==/^(bug|worm)$/.test(w.w)&&!(d.kind==="bug"&&w.w==="shrimp"))bad.push(d.id+" and "+w.w);if(w.w==="egg"||(no[d.id]&&no[d.id].test(w.w)))bad.push(d.id+" wants "+w.w);
+      if(b.length!==3||new Set(b).size!==3||b.indexOf(w.w)<0)bad.push(d.id+" bags "+b);if(d.diet!=="both"&&w.kind!==d.diet)bad.push(d.id+" eats "+w.w);if((d.kind==="bug"&&d.diet==="meat"||d.id==="hylo")!==/^(bug|worm)$/.test(w.w)&&!(d.swim&&w.w==="shrimp"))bad.push(d.id+" and "+w.w);if(w.w==="egg"||(no[d.id]&&no[d.id].test(w.w)))bad.push(d.id+" wants "+w.w);
       if(b.some(x=>x!==w.w&&twin.test([x,w.w].sort().join())))bad.push("two answers "+b);if(w.w===last)bad.push(d.id+" twice "+w.w);last=w.w;
-      if(w.t>tier+1&&F.filter(f=>f.kind===w.kind&&f.t<w.t&&(d.kind==="reptile"||!/clam|squid/.test(f.w))&&!/^(bug|worm)$/.test(f.w)).length>4&&d.kind!=="bug")bad.push(d.id+" too hard "+w.w+" at "+tier);}if(fit.size<2)bad.push(d.id+" always the same");});});
+      if(w.t>tier+1&&F.filter(f=>f.kind===w.kind&&f.t<w.t&&(d.kind==="reptile"||!/clam|squid/.test(f.w))&&!/^(bug|worm)$/.test(f.w)).length>4&&d.kind!=="bug"&&d.id!=="hylo")bad.push(d.id+" too hard "+w.w+" at "+tier);}if(fit.size<2)bad.push(d.id+" always the same");});});
     state.settings.tierOverride=was;S.ate=[];return bad.slice(0,6);});
   t.ok(!deals.length,"the bags: food it could eat, one right answer, near his level, never the same twice running"+(deals.length?": "+deals.join(" | "):""));
   t.ok(await E(()=>DinoPark.voiceLines().every(s=>!/\d/.test(s)&&s.split(" ").length<=20)),"every spoken line is short, numbers in words");

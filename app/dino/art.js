@@ -189,6 +189,10 @@ const DinoArt=(()=>{
       hind:{j:[-2,35],a:21,b:18,m:8,ma:1.8,r:[14,9.5,8,8.5],fx:-1,f:17,k:"pad"},fore:{j:[56,35],a:20,b:18,m:8,ma:1.65,r:[13,9.5,8,8.5],fx:2,f:15,k:"pad"},st:.6,
       h:{up:[[-12,2],[-10,13],[0,18],[8,24],[18,22],[25,14],[42,12],[58,8],[67,1],[66,-6,1],[48,-8],[30,-7],[12,-9],[0,-12],[-11,-11]],jaw:[[-5,-7],[14,-10],[36,-9],[58,-8],[63,-13],[46,-19],[20,-22],[0,-21],[-10,-15]],jp:[0,-9],z:1.15,
         lip:[9,13],eye:[11,15,6.2],nos:[60,5],teeth:[24,62,-9,9,4.4],holes:[[38,4,5,3],[56,5,3,2.4]]}},
+    hylo:{paint:{c:0,p:1},quad:1,hip:[0,30,11.5],tail:[[-22,30,8.4],[-50,26,5.8],[-84,21,3.8],[-116,20,2.2],[-140,22,1.2]],fwd:[[22,31,12.5],[42,32,12],[58,37,9.6],[68,44,9]],nk:3,ha:.02,
+      hind:{j:[-3,25],a:16,b:14,m:6,ma:1.85,r:[8.6,5.6,4,4.4],fx:-3,f:14,k:"pad"},fore:{j:[42,26],a:14,b:13,m:6,ma:1.65,r:[7.4,5,3.8,4.2],fx:3,f:12,k:"pad"},st:.8,
+      h:{up:[[-9,2],[-8,12],[0,17],[9,19],[19,17],[31,12],[41,6],[44,0],[42,-5,1],[29,-6],[13,-6],[0,-9],[-8,-9]],jaw:[[-4,-6],[11,-7],[27,-6],[41,-6],[40,-11],[27,-15],[12,-17],[-2,-16],[-7,-11]],jp:[0,-7],
+        lip:[7,10],eye:[15,9,6.4],nos:[39,3],teeth:[17,38,-6,7,2.6],holes:[[29,3,3.6,3]]}},
     boom:{paint:{c:2,p:1},quad:1,hip:[0,24,14],tail:[[-22,22,10.5],[-46,19,7.5],[-72,15,5],[-98,11,3],[-118,9,1.6]],fwd:[[24,25,17],[44,27,16],[58,31,13],[68,36,11]],nk:3,ha:.06,
       hind:{j:[-4,19],a:11,b:9,m:5,ma:1.8,r:[7.5,5,4,4.4],fx:-1,f:11,k:"pad"},fore:{j:[42,20],a:11,b:9,m:5,ma:1.65,r:[7.5,5,4,4.4],fx:2,f:10,k:"pad"},st:.75,
       h:{boom:1,frill:[[14,16],[0,28],[-20,42],[-42,50],[-40,38],[-24,20],[-17,5],[-24,-3],[-42,-9],[-52,-18],[-36,-22],[-14,-20],[12,-12]],fholes:[],
@@ -220,7 +224,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};

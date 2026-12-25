@@ -5,8 +5,8 @@ const {launch,check,waitFor}=require("./lib");
   const S=f=>p.evaluate(f),PG=".dnbkpage:not(.dnbkleaf) ",near=(a,b,n)=>Math.abs(a-b)<=n;
   await S(()=>{["trex","tri","diplo"].forEach(k=>{DinoS().dinos[k].built=true;});const say=Sound.speak;Sound.speak=function(x){window._said=x;return say.apply(this,arguments);};Dino.open();Dino.go("book");});
   // ---- the grid ----
-  t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===48),"the grid shows all forty eight");
-  t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===45&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
+  t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===52),"the grid shows all fifty two");
+  t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===49&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
   t.ok(await S(()=>[...document.querySelectorAll(".dnbkcard")].every(b=>b.getBoundingClientRect().height>=56)),"cards are big enough to tap");
   await p.click('.dnbkcard[data-d="anky"]');
   t.ok(await waitFor(p,".dnbkwho [data-dig]"),"a dark card offers its dig");await p.click(".dnbkwho [data-x]");
@@ -82,6 +82,12 @@ const {launch,check,waitFor}=require("./lib");
   await p.click(PG+'[data-m="time"]');t.ok(await S(()=>{const S=DinoBook._S();return S.T>530&&S.trackX(540)<S.trackX(508)&&S.trackX(508)<S.trackX(400);}),"its time machine starts before the fish");
   await S(()=>{const S=DinoBook._S();S.moved=true;S.goal=S.T=508;});t.ok(await waitFor(p,()=>DinoBook._S().won&&DinoBook._S().era==="camb"),"and finds it in the Cambrian");
   await S(()=>Dino.go("book",{id:"dunk"}));await waitFor(p,()=>DinoBook._S().id==="dunk");await p.waitForTimeout(500);await p.click(PG+'[data-m="time"]');t.ok(await S(()=>DinoBook._S().T<=400),"the others still start at 400");
+  // ---- two of the giant bugs were dug up far from the others: their own place and words ----
+  await S(()=>{["megan","pulmo","hylo"].forEach(id=>{DinoS().dinos[id].built=true;});Dino.go("book",{id:"megan"});});await waitFor(p,()=>DinoBook._S().id==="megan");await p.waitForTimeout(500);
+  await S(()=>{window.__heard=[];const say=DinoKit.say;window.__say=say;DinoKit.say=function(x){__heard.push(String(x));return say.apply(this,arguments);};});
+  await p.click(PG+'[data-m="place"]');await p.waitForTimeout(500);await p.click(PG+"canvas");t.ok(await waitFor(p,()=>__heard.some(x=>/France/.test(x)),{timeout:5000}),"Meganeura was found in France");
+  await S(()=>Dino.go("book",{id:"hylo"}));await waitFor(p,()=>DinoBook._S().id==="hylo");await p.waitForTimeout(500);await p.click(PG+'[data-m="place"]');await p.waitForTimeout(500);await p.click(PG+"canvas");t.ok(await waitFor(p,()=>__heard.some(x=>/Nova Scotia/.test(x)),{timeout:5000}),"and Hylonomus in Nova Scotia");
+  await S(()=>{DinoKit.say=__say;});
   t.ok(await S(()=>DinoBook.css.length>500&&DinoBook.voiceLines.every(x=>typeof x==="string"&&x)),"css and voice lines are exported");
   t.ok(!errs.length,"no page errors: "+errs.join(" | "));
   await close();t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});
