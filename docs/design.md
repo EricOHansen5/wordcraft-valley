@@ -921,6 +921,11 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **New to play:** a forest of scale trees, giant horsetails and black ponds. The scorpion snips the vines out of the way with its claws. A cockroach, bark like snake skin and a tiny land snail can turn up in the digs.
 - **What is true and what is made up:** sizes, food and places are real, with a source for each. The colours and the sounds are made up. Nobody is sure what Arthropleura ate, and the game says so.
 
+### v10.33 — Ghost Ranch, some of the first dinosaurs
+- **A fourteenth dig site, Ghost Ranch**, in New Mexico, about 212 million years ago: **Coelophysis** (one of the first dinosaurs, thin and quick), **Postosuchus** (it looks like a dinosaur but is a cousin of crocodiles), **Desmatosuchus** (an armored plant eater with giant shoulder spikes) and **Drepanosaurus** (a small climber with a claw on the end of its tail). It opens after two animals of Bug Forest, or at once for someone who has built all fifty-two. New dig word: hook.
+- **New to play:** a run on red mud between cone trees. Drepanosaurus crosses the wide gaps hanging by its tail hook from a vine. A footprint, stone wood and a piece of armor can turn up in the digs. Coelophysis has joined the Track Detective game.
+- **What is true and what is made up:** sizes, food and places are real, with a source for each. A Coelophysis skull really did ride in a space shuttle. The colours and the sounds are made up, and nobody has seen Drepanosaurus hang by its tail: the game says "may have".
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
