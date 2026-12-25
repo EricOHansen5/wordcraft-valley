@@ -73,9 +73,9 @@ const COUNT_READS=()=>{
   await E(()=>{window.__pa=0;});
   let maxShown=0,fresh=true;
   for(let i=0;i<4;i++){await drive("v1",i%2?2:-2);await wait(200);maxShown=Math.max(maxShown,await shown());
-    // a puff in use plays its animation from the start, as a new one did
+    // a puff in use plays its animation from the start, as a new one did (one that has just ended it is there, unseen, for a moment more)
     fresh=fresh&&await E(()=>[...document.querySelectorAll("#tiles .puff")].filter(x=>getComputedStyle(x).display!=="none")
-      .every(x=>{const a=x.getAnimations()[0];return a&&/^puff2b?$/.test(a.animationName)&&a.playState==="running"&&a.currentTime<1400;}));
+      .every(x=>{const a=x.getAnimations()[0];return a&&/^puff2b?$/.test(a.animationName)&&(a.playState==="running"?a.currentTime<1400:a.playState==="finished"&&document.timeline.currentTime-a.startTime<1600);}));
     await wait(1300);}
   const added=await E(()=>window.__pa),inDom=await E(()=>document.querySelectorAll("#tiles .puff").length);
   ok(maxShown>0&&added===0,"four drives reuse the puffs: "+added+" new puff elements ("+maxShown+" showing at once)");
