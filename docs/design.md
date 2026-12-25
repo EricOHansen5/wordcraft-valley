@@ -931,6 +931,14 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **New to play:** a run through a hot jungle. Titanoboa winds around the boulders and squeezes them until they are gone. A bean pod, a lump of coal and an old crocodile cousin's tooth can turn up in the digs.
 - **What is true and what is made up:** sizes, food and places are real, with a source for each. The colours and the sounds are made up. Nobody knows whether Titanoboa laid eggs; the game says most big boas today have live babies, and that this one may have too.
 
+### v10.35 — Stars on Dino Island
+He built 47 of the 60 animals on his first day and skipped nearly everything else: after the third site he read none of the guide pages, and 54% of his answers were right first time.
+- **Three stars for each animal**: build it, run with it, read its page. They are read from the save, so everything he had already done counts. The map shows each site's stars, a site's card has a button for each star, and the end of a run offers the page when it is still unread.
+- **A site with all twelve stars turns gold**, and a shiny gold baby of its first animal comes to live on his island.
+- **In the lab, a wrong bone brings a short pause** (about two seconds, longer for a longer word) while the word is sounded out. Nothing is lost; listening is now quicker than trying one bone after another.
+- **Nothing that was open has closed.** A new site can ask for stars at the one before (`stars:8` in its entry in `dinos.js`); none of the first fifteen does.
+- The marks at the end of a run are medals now, so that they are not mixed up with the stars.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

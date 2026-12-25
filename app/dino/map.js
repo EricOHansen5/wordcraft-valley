@@ -26,7 +26,15 @@ const DinoMap=(()=>{
 .dncard:active{transform:translateY(3px)}.dncard img{width:100%;height:96px;object-fit:contain}
 .dncard.done{background:#cfeaff}.dncard.next{animation:dnglow 1.1s ease-in-out infinite alternate}@keyframes dnglow{to{box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 7px #ffc53d}}
 .dncard .st{background:#2e2620;color:#fff;border-radius:12px;padding:5px 12px;font-size:16px}.dncard.next .st{background:#e2572b}
-.dndots{display:flex;gap:5px}.dndots i{width:12px;height:12px;border-radius:50%;border:2px solid #2e2620;background:#fff}.dndots i.on{background:#ffc53d}`;
+.dndots{display:flex;gap:5px}.dndots i{width:12px;height:12px;border-radius:50%;border:2px solid #2e2620;background:#fff}.dndots i.on{background:#ffc53d}
+.dncell{display:flex;flex-direction:column;gap:6px;min-width:0}.dncell .dncard{flex:1;width:100%}
+.dnthree{display:flex;gap:5px}.dnthree button{flex:1;min-width:0;min-height:54px;padding:2px 0;border:3px solid #2e2620;border-radius:14px;background:#fffaf0;color:#cdc3b0;font-size:19px;line-height:1.1;font-weight:900;touch-action:manipulation}
+.dnthree b{display:block;font-size:20px;-webkit-text-stroke:1px #2e2620}.dnthree .on{background:#fff0bd}.dnthree .on b{color:#ffb400}
+.dnbtn.now{animation:dnglow 1.1s ease-in-out infinite alternate}
+.dnstar{position:absolute;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;align-items:center;gap:8px;padding:6px 18px;border-radius:26px;border:4px solid #2e2620;background:#fffaf0;color:#2e2620;animation:dnstin 2.9s both}
+.dnstar.gold{background:#ffd95e}.dnstar span{position:relative;display:block;text-align:center}.dnstar b{display:block;font-size:46px;line-height:1;color:#ddd3c0;-webkit-text-stroke:2px #2e2620}.dnstar .on b{color:#ffb400}.dnstar i{font-style:normal;font-size:18px}.dnstar em{font-style:normal;font-weight:900;font-size:24px;white-space:nowrap}
+.dnstar .new b{animation:dnstnew .7s .45s cubic-bezier(.2,1.6,.5,1) both}@keyframes dnstnew{from{transform:scale(3.4) rotate(-70deg);opacity:0}}
+@keyframes dnstin{0%{opacity:0;margin-top:-50px}10%,86%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-20px}}@media(prefers-reduced-motion:reduce){.dnstar .new b{animation:none}}`;
   let st=null;
   // inset came with Safari 14.1: an older iPad gets the four sides written out, in every screen's styles
   const long=s=>s.replace(/([;{\s])inset:([^;}]+)/g,(m,a,v)=>{const p=v.trim().split(/\s+/);return`${a}top:${p[0]};right:${p[1]||p[0]};bottom:${p[2]||p[0]};left:${p[3]||p[1]||p[0]}`;});
@@ -35,11 +43,14 @@ const DinoMap=(()=>{
     el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
     document.head.appendChild(el);
   }
-  const doing=d=>{const s=S()[d.id];return s.built?"run":s.bones.length>=d.bones.length?"lab":"dig";};
+  const doing=d=>{const s=S()[d.id];return s.built?(s.runs>0&&!s.book?"book":"run"):s.bones.length>=d.bones.length?"lab":"dig";};
   // the next thing to do: a dinosaur he has begun, else the first not built in an open site
   function next(){const open=[];WCV.dinos.sites.forEach((x,i)=>{if(Dino.siteOpen(i))x.dinos.forEach(id=>{if(!S()[id].built)open.push(id);});});
     const fresh=WCV.dinos.sites.find((x,i)=>i&&Dino.siteOpen(i)&&!x.dinos.some(id=>S()[id].built));  // a site that has just opened comes first
     return open.find(id=>S()[id].bones.length)||(fresh?fresh.dinos[0]:open[0])||null;}
+  // when there is nothing left to dig: the first animal that still has a star to win
+  function want(){for(let i=0;i<WCV.dinos.sites.length;i++)if(Dino.siteOpen(i)){const id=WCV.dinos.sites[i].dinos.find(id=>S()[id].built&&Dino.starsOf(id).indexOf(false)>=0);if(id)return id;}return null;}
+  const aim=()=>next()||want();
   // where the sites sit, as shares of the picture (landscape, portrait)
   // five sites to a page, an arrow between the pages; how many stand on a page picks its picture
   const PER=5,AT={1:{land:[[.5,.5]],port:[[.5,.46]]},2:{land:[[.3,.6],[.7,.38]],port:[[.34,.64],[.66,.32]]},3:{land:[[.2,.62],[.5,.35],[.8,.62]],port:[[.3,.73],[.7,.48],[.3,.23]]},
@@ -59,10 +70,13 @@ const DinoMap=(()=>{
       `<button class="dnbtn" data-go="book">\u{1F4D6} Field guide</button><button class="dnbtn" data-go="fib">\u2753 Fact or Fib</button>`;
     foot.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{Sound.sfx.pop();Dino.go(x.dataset.go,{});});
     const here=()=>WCV.dinos.sites.slice(pg*PER,pg*PER+PER),pos=(W,H)=>{const a=AT[here().length];return(W>H?a.land:a.port).map(p=>[p[0]*W,p[1]*H]);};
-    {const i=WCV.dinos.sites.findIndex(x=>x.dinos.indexOf(next())>=0);pg=K.clamp(i>=0?pageOf(i):pg,0,pages()-1);}
+    // a site that has all its stars turns gold, once, and a gold baby sets off for his island
+    const G=DinoS().gold,won=[];WCV.dinos.sites.forEach((s,i)=>{if(Dino.gold(i)&&!G[s.id]){G[s.id]=1;won.push(i);}});if(won.length)save();
+    if(Object.keys(G).some(k=>G[k]===1)){const q=foot.querySelector('[data-go="park"]');if(q)q.classList.add("now");}
+    {const i=won.length?won[0]:WCV.dinos.sites.findIndex(x=>x.dinos.indexOf(aim())>=0);pg=K.clamp(i>=0?pageOf(i):pg,0,pages()-1);}
     // the other page slides in from the arrow's side
     let slide=null;const turns=b.querySelectorAll(".dnturn");
-    function arrows(){const i=WCV.dinos.sites.findIndex(x=>x.dinos.indexOf(next())>=0),to=i>=0?pageOf(i):pg;turns[0].style.display=pg>0?"":"none";turns[1].style.display=pg<pages()-1?"":"none";turns[0].classList.toggle("now",to<pg);turns[1].classList.toggle("now",to>pg);}
+    function arrows(){const i=WCV.dinos.sites.findIndex(x=>x.dinos.indexOf(aim())>=0),to=i>=0?pageOf(i):pg;turns[0].style.display=pg>0?"":"none";turns[1].style.display=pg<pages()-1?"":"none";turns[0].classList.toggle("now",to<pg);turns[1].classList.toggle("now",to>pg);}
     function turnTo(n){n=K.clamp(n,0,pages()-1);if(n===pg)return;const d=n>pg?1:-1;if(slide&&slide.old)K.zero(slide.old);slide=K.calm()?null:{d,k:0,old:back};if(slide)back=null;pg=n;shake=null;paint(L.W,L.H);arrows();}
     turns.forEach((x,i)=>x.onclick=()=>{Sound.sfx.pop();try{DinoSfx.play("whoosh");}catch(e){}turnTo(pg+(i?1:-1));});arrows();
     // the sea, the lands and the path: drawn once per size
@@ -73,7 +87,7 @@ const DinoMap=(()=>{
       const blob=(x,y,r,col,sq,seed)=>{const q=mul(seed);c.fillStyle=col;c.beginPath();const pts=[];for(let i=0;i<14;i++){const a=i/14*6.283,z=r*(.88+q()*.24);pts.push([x+Math.cos(a)*z*1.25,y+Math.sin(a)*z*sq]);}
         for(let i=0;i<14;i++){const p=pts[i],n=pts[(i+1)%14],m=[(p[0]+n[0])/2,(p[1]+n[1])/2];if(!i){const l=pts[13];c.moveTo((l[0]+p[0])/2,(l[1]+p[1])/2);}c.quadraticCurveTo(p[0],p[1],m[0],m[1]);}c.closePath();c.fill();};
       for(let i=0;i<70;i++){c.strokeStyle="rgba(255,255,255,.22)";c.lineWidth=2.5;const x=rn()*W,y=rn()*H,w=10+rn()*18;c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x-w/2,y-6,x,y);c.quadraticCurveTo(x+w/2,y-6,x+w,y);c.stroke();}
-      P.forEach((p,i)=>{blob(p[0],p[1]+R*.1,R*1.16,"rgba(255,255,255,.35)",.7,i+3);blob(p[0],p[1]+R*.1,R*1.07,"#3b3024",.7,i+3);blob(p[0],p[1]+R*.06,R*1.03,LAND[a0+i][1],.7,i+3);blob(p[0],p[1],R*1.0,LAND[a0+i][0],.66,i+3);});
+      P.forEach((p,i)=>{blob(p[0],p[1]+R*.1,R*1.16,"rgba(255,255,255,.35)",.7,i+3);if(Dino.gold(a0+i)){blob(p[0],p[1]+R*.1,R*1.19,"#fff0a8",.7,i+3);blob(p[0],p[1]+R*.1,R*1.14,"#f2b01e",.7,i+3);}blob(p[0],p[1]+R*.1,R*1.07,"#3b3024",.7,i+3);blob(p[0],p[1]+R*.06,R*1.03,LAND[a0+i][1],.7,i+3);blob(p[0],p[1],R*1.0,LAND[a0+i][0],.66,i+3);});
       // footprints from site to site
       for(let i=0;i<P.length-1;i++){const a=P[i],z=P[i+1];for(let j=0;j<6;j++){const q=.3+j*.08,x=K.lerp(a[0],z[0],q),y=K.lerp(a[1],z[1],q)+Math.sin(q*3.14)*-R*.35,an=Math.atan2(z[1]-a[1],z[0]-a[0]);
         c.save();c.translate(x,y);c.rotate(an+1.57);c.translate(j%2?8:-8,0);c.fillStyle="rgba(255,250,240,.8)";for(const t of[-.5,0,.5]){c.save();c.rotate(t);c.beginPath();c.ellipse(0,-7,3.2,8,0,0,6.3);c.fill();c.restore();}c.beginPath();c.arc(0,2,5,0,6.3);c.fill();c.restore();}}
@@ -87,17 +101,20 @@ const DinoMap=(()=>{
     function repaint(t){turn.sort((a,b)=>a[1].at-b[1].at);turn.slice(0,3).forEach(x=>{const p=x[1],c=p.cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,p.cv.width,p.cv.height);c.setTransform(2,0,0,2,0,0);DinoArt.draw(c,x[0],{x:p.w/2,y:p.H-p.h*.2,h:p.h,t:t+p.n,pose:"idle",dir:x[2],paint:S()[x[0]].paint});p.at=t;});}
     const L=K.loop(cv,(c,dt,t,W,H)=>{
       c.save();if(slide){slide.k+=dt/.38;const u=K.ease.out(Math.min(1,slide.k));if(slide.k>=1){K.zero(slide.old);slide=null;}else{c.drawImage(slide.old,-slide.d*u*W,0,W,H);c.translate(slide.d*(1-u)*W,0);}}
-      c.drawImage(back,0,0,W,H);const a0=pg*PER,P=pos(W,H),R=RAD(W,H),nx=next();try{repaint(t);}catch(e){}turn=[];
-      here().forEach((s,i)=>{const [x,y]=P[i],o=Dino.siteOpen(a0+i),done=s.dinos.filter(id=>S()[id].built);
+      c.drawImage(back,0,0,W,H);const a0=pg*PER,P=pos(W,H),R=RAD(W,H),nx=aim();try{repaint(t);}catch(e){}turn=[];
+      here().forEach((s,i)=>{const [x,y]=P[i],o=Dino.siteOpen(a0+i),won=Dino.siteStars(a0+i),all=Dino.siteAll(a0+i),au=won>=all;
         s.dinos.forEach((id,j)=>{const px=x+[-.66,-.24,.26,.7][j]*R,py=y+R*(j%2?.5:.16),hh=R*.42,asp=(()=>{try{return DinoArt.aspect(id);}catch(e){return 2;}})(),h=Math.min(hh,R*.72/asp);
           try{if(S()[id].built){const p=pic(id,h),dir=j<2?1:-1;turn.push([id,p,dir]);if(p.at>=0)c.drawImage(p.cv,px-p.w/2,py-p.H+p.h*.2,p.w,p.H);}
             else if(o)DinoArt.silhouette(c,id,{x:px,y:py,h:h*.9,dir:j<2?1:-1,color:"rgba(59,48,36,.28)"});}catch(e){}});
         const by=y-R*.62+(o&&nx&&s.dinos.includes(nx)?Math.sin(t*4)*5:0),sk=shake&&shake.i===a0+i?Math.sin(t*50)*6*Math.max(0,shake.t-=dt*2.5):0;
         // the site's sign
         c.font=`900 ${Math.round(K.clamp(R*.15,17,26))}px ui-rounded,system-ui,sans-serif`;c.textAlign="center";c.textBaseline="middle";
-        const label=o?s.name:"\u{1F512} "+s.name,w=c.measureText(label).width+30,h=K.clamp(R*.28,38,54);
+        const label=(o?au?"\u{1F3C6} ":"":"\u{1F512} ")+s.name,w=c.measureText(label).width+30,h=K.clamp(R*.28,38,54);
         c.fillStyle="#3b3024";rr(c,x-w/2-3+sk,by-h/2-3,w+6,h+9,16);c.fill();c.fillStyle=o?"#ffc53d":"#b9b2a4";rr(c,x-w/2+sk,by-h/2,w,h,14);c.fill();c.fillStyle="#2e2620";c.fillText(label,x+sk,by+1);
-        for(let k=0;k<4;k++){c.beginPath();c.arc(x+(k-1.5)*20+sk,by+h/2+16,7,0,6.3);c.fillStyle="#3b3024";c.fill();c.beginPath();c.arc(x+(k-1.5)*20+sk,by+h/2+16,4.6,0,6.3);c.fillStyle=k<done.length?"#ffc53d":"#fffaf0";c.fill();}
+        // its stars: a bar that fills up
+        if(o){const bw=104,bh=24,bx=x-bw/2+sk,yy=by+h/2+6;c.fillStyle="#3b3024";rr(c,bx-3,yy-3,bw+6,bh+6,15);c.fill();c.fillStyle="#fffaf0";rr(c,bx,yy,bw,bh,12);c.fill();if(won){c.fillStyle="#ffc53d";rr(c,bx,yy,Math.max(bh,bw*won/all),bh,12);c.fill();}
+          c.fillStyle="#2e2620";c.font="900 17px ui-rounded,system-ui,sans-serif";c.fillText("\u2605 "+won+" / "+all,x+sk,yy+bh/2+1);}
+        if(au&&Math.random()<dt*2.2)fx.add({x:x+(Math.random()-.5)*R*2.2,y:y+(Math.random()-.5)*R*1.1,vy:-14,life:1.1,size:9,shape:"star",color:"#fff3b0"});
         if(o&&nx&&s.dinos.includes(nx)&&!cards){const ay=by-h/2-26+Math.sin(t*6)*8;c.fillStyle="#e2572b";c.strokeStyle="#3b3024";c.lineWidth=4;c.beginPath();c.moveTo(x-17,ay-16);c.lineTo(x+17,ay-16);c.lineTo(x,ay+10);c.closePath();c.stroke();c.fill();}
       });c.restore();fx.draw(c,dt);
     },{onSize:paint});
@@ -106,23 +123,27 @@ const DinoMap=(()=>{
       if(best>R*1.05){fx.add({x,y,shape:"ring",size:22,color:"#fff",life:.6});try{DinoSfx.play("splash");}catch(e){}return;}site(pg*PER+i);}});
     function site(i){
       const s=WCV.dinos.sites[i];if(cards){cards.remove();cards=null;}if(pageOf(i)!==pg)turnTo(pageOf(i));
-      if(!Dino.siteOpen(i)){shake={i,t:1};Sound.sfx.soft();line("site_locked");return;}
-      Sound.sfx.pop();const nx=next();cards=document.createElement("div");cards.className="dncards";
+      if(!Dino.siteOpen(i)){shake={i,t:1};Sound.sfx.soft();line(s.stars?"site_stars":"site_locked");return;}
+      Sound.sfx.pop();const nx=aim();cards=document.createElement("div");cards.className="dncards";
       cards.innerHTML=`<div class="in"><h2>${s.name}</h2><p class="pl">${s.place} \u00B7 ${s.ago||s.mya+" million years ago"}</p><div class="dngrid">${s.dinos.map(id=>{const d=K.dino(id),x=S()[id],w=doing(d);
         let img="";try{img=DinoArt.img(id,x.built?{paint:x.paint,size:220}:{silhouette:true,size:220});}catch(e){}
-        return`<button class="dncard${x.built?" done":""}${id===nx?" next":""}" data-d="${id}" aria-label="${d.name}">${String(img).charAt(0)==="<"?img:`<img alt="" src="${img}">`}<span>${d.short}</span>
-          <span class="dndots">${d.bones.map((_,k)=>`<i class="${k<x.bones.length?"on":""}"></i>`).join("")}</span><span class="st">${{dig:"\u26CF Dig!",lab:"\u{1F9B4} Build!",run:d.swim?"\u{1F30A} Swim!":"\u{1F3C3} Run!"}[w]}</span></button>`;}).join("")}</div>
+        return`<div class="dncell"><button class="dncard${x.built?" done":""}${id===nx?" next":""}" data-d="${id}" aria-label="${d.name}">${String(img).charAt(0)==="<"?img:`<img alt="" src="${img}">`}<span>${d.short}</span>
+          ${x.built?"":`<span class="dndots">${d.bones.map((_,k)=>`<i class="${k<x.bones.length?"on":""}"></i>`).join("")}</span>`}<span class="st">${{dig:"\u26CF Dig!",lab:"\u{1F9B4} Build!",run:d.swim?"\u{1F30A} Swim!":"\u{1F3C3} Run!",book:"\u{1F4D6} Read!"}[w]}</span></button>${x.built?`<div class="dnthree">${Dino.starsOf(id).map((on,k)=>`<button class="${on?"on":""}" data-star="${["lab","run","book"][k]}" data-id="${id}" aria-label="${["Paint","Run","Read"][k]} ${d.short}${on?", star won":""}"><b>\u2605</b>${["\u{1F3A8}",d.swim?"\u{1F30A}":"\u{1F3C3}","\u{1F4D6}"][k]}</button>`).join("")}</div>`:""}</div>`;}).join("")}</div>
         <button class="dnbtn" data-x style="margin-top:14px">\u2715 Close</button></div>`;
       b.appendChild(cards);line("tell_"+s.id);
       const shut=()=>{if(cards){cards.remove();cards=null;}};
       cards.onclick=e=>{if(e.target===cards)shut();};cards.querySelector("[data-x]").onclick=()=>{Sound.sfx.soft();shut();};
       cards.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{Sound.sfx.pop();Dino.go(doing(K.dino(x.dataset.d)),{id:x.dataset.d});});
+      cards.querySelectorAll("[data-star]").forEach(x=>x.onclick=()=>{Sound.sfx.pop();Dino.go(x.dataset.star,{id:x.dataset.id});});
     }
     const T=DinoS().tut;if(!T.map){T.map=1;save();line("map_hello");}
+    // how the stars work, the first time there is one to win
+    if(has&&!T.stars){T.stars=1;save();if(!won.length)line("stars_hello");}
     // a site that has just opened says so, once
     WCV.dinos.sites.forEach((s,i)=>{if(i&&Dino.siteOpen(i)&&!T["site_"+s.id]){T["site_"+s.id]=1;save();line("new_site");try{confetti();}catch(e){}}});
     // and the day the last one is built
     if(has===WCV.dinos.list.length&&T.all!==has){T.all=has;save();line("all_done");try{confetti();}catch(e){}}
+    if(won.length){line("gold_site");try{confetti();DinoSfx.play("fanfare");}catch(e){}}
     try{DinoSfx.music("map");}catch(e){}
     st={site,next,page:()=>pg,turn:turnTo,at:i=>{const p=pos(L.W,L.H)[i-pg*PER];return p||null;},close:()=>{if(cards){cards.remove();cards=null;return true;}return false;}};
     return()=>{L.stop();st=null;back=slide=null;try{DinoSfx.stop();}catch(e){}};
@@ -138,5 +159,5 @@ const DinoMap=(()=>{
     [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
     return out;
   }
-  return{styles,css,voiceLines,next,_S:()=>st};
+  return{styles,css,voiceLines,next,want,_S:()=>st};
 })();

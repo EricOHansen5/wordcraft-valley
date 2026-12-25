@@ -226,7 +226,7 @@ const DinoBook=(()=>{
       if(fresh&&!done){const id=S.id;later(()=>{if(S.view==="page"&&S.id===id&&S.mode==="live"&&!rec(id).book)tip("read");},1500);};
     }
     function didRead(){
-      const id=S.id,x=rec(id);if(x.book)return;x.book=true;K.readOne(true,2);snd("levelup","fanfare");row();sparkle();act("happy",1.8);
+      const id=S.id,x=rec(id);if(x.book)return;x.book=true;K.readOne(true,2);if(x.built)Dino.star(id,2);snd("levelup","fanfare");row();sparkle();act("happy",1.8);
       const m=S.mode,t=facts(id).tell;(t?tell(t):Promise.resolve()).then(()=>{if(!dead&&S.id===id&&!S.said&&S.mode===m)K.say(V.open);});S.said=false;
     }
     let talkN=0;

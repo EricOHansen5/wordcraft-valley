@@ -522,12 +522,12 @@ const DinoRun=(()=>{
     function arrive(){
       try{DinoSfx.voice(id,"happy");}catch(e){}snd("splash");
       const x=dn.dinos[id],score=S.food+S.eggs*5+S.first*10,best=score>x.best&&x.runs>0,st=[S.food>=S.foodAll*.6,S.eggs>=3,S.first>=3],n=Math.max(1,st.filter(Boolean).length);
-      x.runs++;x.best=Math.max(x.best,score);dn.last=id;owed=3;S.stars=n;S.score=score;try{save();}catch(e){}
-      later(()=>{if(!S||S.over)return;S.over=true;pow.classList.add("off");root.querySelector(".dnrhud").style.display="none";
+      const first1=!x.runs;x.runs++;x.best=Math.max(x.best,score);dn.last=id;owed=3;S.stars=n;S.score=score;try{save();}catch(e){}
+      later(()=>{if(!S||S.over)return;S.over=true;if(first1)Dino.star(id,1);pow.classList.add("off");root.querySelector(".dnrhud").style.display="none";
         card=document.createElement("div");card.className="dnrend";const pill=(h,v,o)=>`<span class="dnrpill${o?" on":""}">${h}<b>${v}</b></span>`;
-        card.innerHTML=`<div class="dnrst">${[0,1,2].map(i=>`<span class="${i<n?"on":""}" style="animation-delay:${.25+i*.35}s">\u2B50</span>`).join("")}</div>
+        card.innerHTML=`<div class="dnrst">${[0,1,2].map(i=>`<span class="${i<n?"on":""}" style="animation-delay:${.25+i*.35}s">\u{1F3C5}</span>`).join("")}</div>
           <div class="dnrrow">${pill(htm(S.good[0],"\u{1F33F}"),S.food,st[0])}${pill(EGGS(),S.eggs,st[1])}${pill("\u{1F4D6}",S.first,st[2])}</div>
-          <div>${(()=>{const dig=!!DinoMap.next();return `<button class="dnbtn${dig?"":" go"}" data-a="again">\u{1F501} Again</button><button class="dnbtn${dig?" go":""}" data-a="map">${dig?"\u26CF Dig":"\u{1F5FA} Map"}</button>`;})()}<button class="dnbtn" data-a="park">\u{1F334} Island</button></div>`;
+          <div>${(()=>{const dig=!!DinoMap.next(),rd=!x.book;return `${rd?`<button class="dnbtn go" data-a="book">\u{1F4D6} Read</button>`:""}<button class="dnbtn${dig||rd?"":" go"}" data-a="again">\u{1F501} Again</button><button class="dnbtn${dig&&!rd?" go":""}" data-a="map">${dig?"\u26CF Dig":"\u{1F5FA} Map"}</button>`;})()}<button class="dnbtn" data-a="park">\u{1F334} Island</button></div>`;
         root.appendChild(card);for(let i=0;i<n;i++)later(()=>{snd("ping");try{Sound.sfx.chime();}catch(e){}},300+i*350);prize();if(keys)card.querySelector("[data-a]").focus();
         card.querySelectorAll("[data-a]").forEach(q=>q.onclick=()=>{try{Sound.sfx.pop();}catch(e){}const a=q.dataset.a;if(a==="again")Dino.go("run",{id});else if(!Dino.go(a,{id}))Dino.go("map");});
         const f=(WCV.dinos.facts[id]||{}).more||[],line=f.length?f[(x.runs-1)%f.length]:null;

@@ -38,7 +38,7 @@ const DinoPark=(()=>{
     feed:"Look at the picture in the bubble. Which bag has it?",drag:"Read the bags. Drag the right one to its mouth!",
     yum:"Yum! Just right!",yum2:"Munch, munch! Thank you!",yum3:"You read it! So yummy!",
     nope:"Sniff, sniff. Not that one. Try a different bag!",plants:"I eat plants! My mouth is made for leaves, not meat.",meat:"I eat meat! My sharp teeth are not made for leaves.",
-    trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",hatch2:"Crack! A baby!",born:"Look! A baby! It was born right in the water!",born2:"Look! A baby! Mammals do not lay eggs. Their babies drink milk!",born7:"Look! A baby! Most big boas today have live babies and not eggs. Maybe this one did too.",born3:"Look! A baby! We think these animals laid soft eggs in the water, like frogs do.",born4:"Look! A baby fish! Nobody has found out yet how these fish had their babies.",born5:"Look! A tiny baby! Animals like this came out of very small eggs in the sea.",born6:"Look! A tiny baby bug! It is just like the big one.",
+    shiny:"Look! A shiny gold baby! You won it with all your stars!",trick:"Look! It learned a new trick!",egg:"Look! An egg! Feed your dinosaur two more times.",crack:"The egg is wiggling! One more time!",hatch:"Crack! A baby dinosaur!",hatch2:"Crack! A baby!",born:"Look! A baby! It was born right in the water!",born2:"Look! A baby! Mammals do not lay eggs. Their babies drink milk!",born7:"Look! A baby! Most big boas today have live babies and not eggs. Maybe this one did too.",born3:"Look! A baby! We think these animals laid soft eggs in the water, like frogs do.",born4:"Look! A baby fish! Nobody has found out yet how these fish had their babies.",born5:"Look! A tiny baby! Animals like this came out of very small eggs in the sea.",born6:"Look! A tiny baby bug! It is just like the big one.",
     size:"This is about how big they really were! Tap one to hear about it.",bus:"A big school bus is about forty feet long.",kid:"This is about how big you are!",rain:"Rain! The ferns love rain.",
     night:"Shh! Night time. The dinosaurs are sleepy.",friends:"They just wanted to play!"};
   const NAMES={trex:"T. rex!",tri:"Triceratops!",anky:"Ankylosaurus!",pachy:"Pachycephalosaurus!",steg:"Stegosaurus!",brachi:"Brachiosaurus!",allo:"Allosaurus!",diplo:"Diplodocus!",raptor:"Velociraptor!",proto:"Protoceratops!",theri:"Therizinosaurus!",ovi:"Oviraptor!",para:"Parasaurolophus!",styra:"Styracosaurus!",gorgo:"Gorgosaurus!",strut:"Struthiomimus!",tylo:"Tylosaurus!",elasmo:"Elasmosaurus!",arche:"Archelon!",ptera:"Pteranodon!",mam:"Columbian mammoth!",saber:"Smilodon!",wolf:"Dire wolf!",sloth:"Harlan's ground sloth!",dime:"Dimetrodon!",eryo:"Eryops!",boom:"Diplocaulus!",coty:"Cotylorhynchus!",dunk:"Dunkleosteus!",titan:"Titanichthys!",clado:"Cladoselache!",cten:"Ctenacanthus!",micro:"Microraptor!",sino:"Sinosauropteryx!",yuty:"Yutyrannus!",psit:"Psittacosaurus!",argen:"Argentinosaurus!",giga:"Giganotosaurus!",carno:"Carnotaurus!",amarga:"Amargasaurus!",spino:"Spinosaurus!",sarco:"Sarcosuchus!",niger:"Nigersaurus!",ouran:"Ouranosaurus!",anoma:"Anomalocaris!",trilo:"Trilobite!",opab:"Opabinia!",hallu:"Hallucigenia!",arthro:"Arthropleura!",megan:"Meganeura!",pulmo:"Pulmonoscorpius!",hylo:"Hylonomus!",coelo:"Coelophysis!",posto:"Postosuchus!",desma:"Desmatosuchus!",drepa:"Drepanosaurus!",boa:"Titanoboa!",carbo:"Carbonemys!",kelen:"Kelenken!",parac:"Paraceratherium!"};
@@ -205,7 +205,7 @@ const DinoPark=(()=>{
   const box=a=>({x:a.x-S.cam,y:yAt(a.d)-alt(a),h:sizeOf(a)});
   function headOf(a,pose){const b=box(a);try{const m=DinoArt.mouth(a.id,{x:b.x,y:b.y,h:b.h,t:S.t+a.t0,pose:pose||poseOf(a),dir:a.dir,paint:paintOf(a)});if(m&&isFinite(m.x)&&isFinite(m.y))return m;}catch(e){}
     return{x:b.x+a.dir*b.h*asp(a.id)*.42,y:b.y-b.h*.72};}
-  const paintId=(id,k)=>{const q=mine(id).paint||{};return{c:(((q.c|0)+(k||0))%10+10)%10,p:((q.p|0)%4+4)%4};},paintOf=a=>paintId(a.id,a.baby?3:0);
+  const paintId=(id,k)=>{const q=mine(id).paint||{};return{c:(((q.c|0)+(k||0))%10+10)%10,p:((q.p|0)%4+4)%4};},paintOf=a=>a.shiny?{c:11,p:0}:paintId(a.id,a.baby?3:0);
   const poseOf=a=>a.hold==="pet"?"happy":a.spin>0?"happy":(a.alt||0)>.02?"power":a.st&&a.st.k==="go"?(a.v?(a.st.run?"run":"walk"):"idle"):a.st?a.st.pose:"idle";
 
   // ---------- drawing ----------
@@ -235,6 +235,7 @@ const DinoPark=(()=>{
     if(!wet_)body();else{// the water line: what is above it is clear, what is under it shows through
       const y=b.y-b.h*(a.id==="arche"?.42:.46),X=b.x-w*1.1,Z=w*2.2;c.save();c.globalAlpha=.34;c.beginPath();c.rect(X,y,Z,b.h);c.clip();body();c.restore();c.save();c.beginPath();c.rect(X,y-b.h*2.5,Z,b.h*2.5);c.clip();body();c.restore();
       if(up<b.h*.3){c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=2.5;c.beginPath();c.ellipse(b.x,y+2,w*(.36+.02*Math.sin(S.t*2+a.t0)),b.h*.05+3,0,.1,3.04);c.stroke();}}
+    if(a.shiny&&(a.gl=(a.gl||0)+S.dt)>.35){a.gl=0;S.fx.add({x:b.x+rnd(-.5,.5)*w,y:b.y-rnd(.1,1.1)*b.h,vy:-12,life:.9,size:rnd(6,11),shape:"star",color:pick(["#fff3b0","#ffd23f","#fff"])});}
     if(a.buf.pose==="sleep"&&(a.z=(a.z||0)+S.dt)>1.6){a.z=0;const p=headOf(a);S.fx.add({x:p.x,y:p.y-12,vx:14,vy:-26,life:2,size:20,shape:"text",text:"z",color:"#dfe9ff"});}
   }
   function drawPond(c){
@@ -299,7 +300,7 @@ const DinoPark=(()=>{
   }
   // the chosen one's name and hearts, over its head
   function drawTag(c){const a=S.sel,b=box(a);if((a.sel-=S.dt)<=0||S.feed){S.sel=null;card();return;}
-    const y=Math.max(40,b.y-b.h*1.06-14),t=(a.baby?"Baby ":"")+K.dino(a.id).short;c.font="900 24px ui-rounded,system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";const w=c.measureText(t).width+34,x=clamp(b.x,w/2+6,S.W-w/2-6);
+    const y=Math.max(40,b.y-b.h*1.06-14),t=(a.shiny?"Gold baby ":a.baby?"Baby ":"")+K.dino(a.id).short;c.font="900 24px ui-rounded,system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";const w=c.measureText(t).width+34,x=clamp(b.x,w/2+6,S.W-w/2-6);
     c.fillStyle="#2e2620";rr(c,x-w/2-3,y-23,w+6,47,18);c.fill();c.fillStyle="#fffaf0";rr(c,x-w/2,y-20,w,40,15);c.fill();c.fillStyle="#2e2620";c.fillText(t,x,y+1);c.textBaseline="alphabetic";}
   const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
   // the showing hand: from one place to another, over and over, till he does it himself
@@ -502,7 +503,14 @@ const DinoPark=(()=>{
   // the eggs and babies his feeding has earned
   function family(from){
     S.eggs=[];S.as.filter(a=>!a.baby).forEach((a,i)=>{const n=mine(a.id).fed;if(n>=EGG&&n<HATCH&&!live_(a))S.eggs.push({egg:1,of:a,x:swims(a)?.965:[.86,.13,.7,.28,.94,.05,.62,.36,.79,.2,.66,.46][i%12],d:.52+(i%3)*.08,wob:0});
-      if(n>=HATCH&&!S.as.find(b=>b.baby&&b.of===a)){const b=actor(a.id,i,12,true);b.of=a;b.x=a.x-a.dir*hOf(a);b.d=clamp(a.d+.08,0,1);if(from&&!from.sea){b.x=from.x*S.WW;b.d=from.d;}else if(from&&from.a!==a)from=0;if(!(from&&swims(b)&&!from.sea)){const q=dry(b,b.x,b.d);b.x=q[0];b.d=q[1];}if(from){b.pop=.05;doing(b,"happy",2.5);const X=b.x-S.cam;S.fx.burst(X,yAt(b.d)-20,24,{size:9,speed:220,colors:["#fff4d8","#ffe08a","#ff8fa3"]});after(1,()=>{hearts(b,6);voice(b.id,"happy");});}S.as.push(b);}});
+      if(n>=HATCH&&!S.as.find(b=>b.baby&&!b.shiny&&b.of===a)){const b=actor(a.id,i,12,true);b.of=a;b.x=a.x-a.dir*hOf(a);b.d=clamp(a.d+.08,0,1);if(from&&!from.sea){b.x=from.x*S.WW;b.d=from.d;}else if(from&&from.a!==a)from=0;if(!(from&&swims(b)&&!from.sea)){const q=dry(b,b.x,b.d);b.x=q[0];b.d=q[1];}if(from){b.pop=.05;doing(b,"happy",2.5);const X=b.x-S.cam;S.fx.burst(X,yAt(b.d)-20,24,{size:9,speed:220,colors:["#fff4d8","#ffe08a","#ff8fa3"]});after(1,()=>{hearts(b,6);voice(b.id,"happy");});}S.as.push(b);}});
+  }
+  // a gold site's baby, all gold: it comes the first time he visits after winning the last star, and stays
+  function shinies(){
+    const G=DinoS().gold;let first=null;WCV.dinos.sites.forEach((s,i)=>{if(!G[s.id])return;const a=S.as.find(x=>!x.baby&&s.dinos.indexOf(x.id)>=0);if(!a)return;
+      const b=actor(a.id,i,15,true);b.of=a;b.shiny=1;b.x=a.x+a.dir*hOf(a)*.9;b.d=clamp(a.d+.12,0,1);const q=dry(b,b.x,b.d);b.x=q[0];b.d=q[1];S.as.push(b);
+      if(G[s.id]===1){G[s.id]=2;first=first||b;}});
+    if(first)save();return first;
   }
   function toast_(t){const e=S.ui.cheer;e.textContent=t;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");}
   function endFeed(){S.jobs=S.jobs.filter(j=>!j.feed);family();if(S.feed){doing(S.feed.a,"happy",1.2);S.feed=null;}S.ghost=null;S.look=null;S.fly=null;S.ui.tray.classList.remove("on");S.mode="live";ui();}
@@ -597,11 +605,13 @@ const DinoPark=(()=>{
       land.concat(sea).forEach(id=>{const v=K.dino(id).swim?sea:land,i=v.indexOf(id),a=actor(id,i,v.length);if(v===sea){a.x=S.WW+(i+.7)/(sea.length+.4)*(S.TW-S.WW);a.x=dry(a,a.x,a.d)[0];}S.as.push(a);});
       // few dinosaurs live close together, so the first view always has one
       if(land.length<4)S.as.forEach((a,i)=>{if(swims(a))return;a.x=S.WW/2+(i-(land.length-1)/2)*S.U*.62;const q=dry(a,a.x,a.d);a.x=q[0];a.d=q[1];});
-      family();S.items.push({k:"ball",x:S.WW*.5+S.U*.1,d:.86,z:0,vx:0,vd:0,vz:0,r:S.U*.036,rot:0});
+      family();const gb=shinies();S.items.push({k:"ball",x:S.WW*.5+S.U*.1,d:.86,z:0,vx:0,vd:0,vz:0,r:S.U*.036,rot:0});
       const f=S.as.find(a=>a.id===args.focus)||S.as.slice().sort((a,b)=>Math.abs(a.x-S.WW/2)-Math.abs(b.x-S.WW/2))[0];S.cam=clamp(f.x-S.W/2,0,S.TW-S.W);
       if(args.focus===f.id){f.d=.7;doing(f,"happy",2.5);after(.4,()=>{hearts(f,6);voice(f.id,"happy");choose(f);});}
+      if(gb){gb.d=.94;const q=dry(gb,clamp(gb.x,S.W*.4,S.TW-S.W*.4),gb.d);gb.x=q[0];gb.d=q[1];S.cam=clamp(gb.x-S.W/2,0,S.TW-S.W);gb.pop=.05;doing(gb,"happy",7);K.say(LINES.shiny);
+        after(.3,()=>{const m=box(gb);S.fx.burst(m.x,m.y-20,26,{size:11,speed:240,shape:"star",colors:["#ffd23f","#fff3b0","#ffb400"]});sfx("levelup");hearts(gb,6);voice(gb.id,"happy");choose(gb);});}
       ui();K.ptr(cv,{down,move,up});S.ui.x.onclick=()=>{Sound.sfx.pop();endFeed();};
-      if(!DinoS().tut.park){K.say(LINES.hello);doing(f,"idle",7);S.ghost={t:0,pet:1,at:()=>{if(S.mode!=="live")return null;const q=box(f);return[q.x-q.h*.3,q.y-q.h*.55,q.x+q.h*.3,q.y-q.h*.55];}};}
+      if(!DinoS().tut.park&&!gb){K.say(LINES.hello);doing(f,"idle",7);S.ghost={t:0,pet:1,at:()=>{if(S.mode!=="live")return null;const q=box(f);return[q.x-q.h*.3,q.y-q.h*.55,q.x+q.h*.3,q.y-q.h*.55];}};}
     }
     const key=e=>{if(!S)return;const dn=e.type==="keydown",k=(e.key||"").toLowerCase(),lr=/^(arrowleft|a)$/.test(k)?-1:/^(arrowright|d)$/.test(k)?1:0;
       if(!dn&&lr===S.keys)S.keys=0; // let go counts even when something opened over the island
