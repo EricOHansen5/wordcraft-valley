@@ -49,8 +49,8 @@ const DinoMap=(()=>{
   // what stands on each land: [prop, right, down, height], in shares of its size
   const DECO={hell:[["fern",-1.08,.16,.24],["jeep",.72,-.2,.32],["tent",-.8,-.2,.34]],morrison:[["conifer",-.95,.1,.75],["conifer",-.68,-.12,.6],["cycad",.92,.2,.4],["tent",.62,-.15,.38]],gobi:[["boulder",-.9,.22,.34],["nest",.85,.3,.28],["tent",.6,-.12,.38]],
     alberta:[["conifer",-.95,.12,.62],["palm",.98,.16,.55],["horsetail",.72,.4,.26],["tent",-.66,-.14,.38]],kansas:[["sage",-1.02,.2,.22],["clam",-.3,.58,.16],["sage",.7,.46,.16],["tent",-.68,-.12,.38]],tar:[["conifer",-.98,.1,.62],["mud",.72,.42,.13],["bush",1.02,.12,.26],["tent",.66,-.14,.36]],
-    pond:[["horsetail",-1,.16,.5],["horsetail",-.78,-.06,.36],["puddle",.66,.44,.15],["treefern",1,.14,.62],["tent",.58,-.18,.36]],ohio:[["broad",-.98,.08,.6],["broad",.98,.1,.5],["coil",-.32,.58,.17],["puddle",.6,.46,.15],["tent",.62,-.16,.36]],sahara:[["palm",-.96,.06,.6],["palm",.96,.1,.5],["puddle",-.34,.5,.17],["puddle",.6,.44,.15],["horsetail",-.7,-.06,.3],["tent",.56,-.18,.36]],patag:[["arau",-.96,.04,.66],["arau",.96,.1,.52],["cycad",-.7,-.1,.26],["tent",.56,-.18,.36]],china:[["ginkgo",-.98,.06,.66],["conifer",-.72,-.12,.6],["conifer",.98,.1,.6],["tent",.56,-.18,.36]]};
-  const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"],["#c9bd72","#94864a"],["#c4714e","#8f452e"],["#8f9a8c","#5f6660"],["#a3b57c","#72824f"],["#d08c5c","#a05f3a"],["#e8c07a","#b98a4a"]];
+    pond:[["horsetail",-1,.16,.5],["horsetail",-.78,-.06,.36],["puddle",.66,.44,.15],["treefern",1,.14,.62],["tent",.58,-.18,.36]],ohio:[["broad",-.98,.08,.6],["broad",.98,.1,.5],["coil",-.32,.58,.17],["puddle",.6,.46,.15],["tent",.62,-.16,.36]],burgess:[["conifer",-.98,.06,.62],["conifer",-.72,-.12,.5],["conifer",.98,.1,.56],["puddle",.5,.46,.15],["wiwax",-.3,.56,.17],["tent",.56,-.18,.36]],sahara:[["palm",-.96,.06,.6],["palm",.96,.1,.5],["puddle",-.34,.5,.17],["puddle",.6,.44,.15],["horsetail",-.7,-.06,.3],["tent",.56,-.18,.36]],patag:[["arau",-.96,.04,.66],["arau",.96,.1,.52],["cycad",-.7,-.1,.26],["tent",.56,-.18,.36]],china:[["ginkgo",-.98,.06,.66],["conifer",-.72,-.12,.6],["conifer",.98,.1,.6],["tent",.56,-.18,.36]]};
+  const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"],["#c9bd72","#94864a"],["#c4714e","#8f452e"],["#8f9a8c","#5f6660"],["#a3b57c","#72824f"],["#d08c5c","#a05f3a"],["#e8c07a","#b98a4a"],["#7f8f9a","#525f6b"]];
   function mount(b){
     b.innerHTML=`<canvas class="dnfill"></canvas><button class="dnbtn dnturn l" aria-label="Back to the first islands">\u25C0</button><button class="dnbtn dnturn r" aria-label="More islands">\u25B6</button><div class="dnmapfoot"></div>`;
     const cv=b.querySelector("canvas"),foot=b.querySelector(".dnmapfoot"),fx=K.parts(60);let back=null,cards=null,shake=null;
@@ -131,7 +131,7 @@ const DinoMap=(()=>{
   Dino.screens.map={title:"Dino Island",mount};
   // every fixed line Dino Island speaks (tools/voice/extract.js): the data's, then each screen's own
   function voiceLines(){
-    const out=[K.TAG],D=WCV.dinos,add=x=>{if(typeof x==="string"&&x.trim()&&out.indexOf(x)<0)out.push(x);};
+    const out=[K.TAG].concat(Object.keys(K.SOFT).map(k=>K.SOFT[k])),D=WCV.dinos,add=x=>{if(typeof x==="string"&&x.trim()&&out.indexOf(x)<0)out.push(x);};
     Object.keys(D.lines).forEach(k=>add(D.lines[k]));Object.keys(D.facts).forEach(k=>{const f=D.facts[k];add(f.read);add(f.tell);(f.more||[]).forEach(add);add(f.alive);});
     D.fibs.forEach(f=>{add(f.say);add(f.why);});D.list.forEach(d=>add(d.name));Object.keys(D.words).forEach(w=>{add(w);D.words[w].look.forEach(add);});
     D.foods.forEach(f=>{add(f.w);(f.look||[]).forEach(add);});

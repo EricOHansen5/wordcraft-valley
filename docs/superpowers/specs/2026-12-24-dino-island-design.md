@@ -28,6 +28,7 @@
 |---|---|---|
 | `content/dinos.js` | facts, foods, fibs, lines (content agent) | see below |
 | `dino/art.js` | dinosaurs and their bones (art agent) | `DinoArt` |
+| `dino/bugs.js` | the animals with no bones; it wraps `DinoArt`, so the screens need not know | `DinoBugs` |
 | `dino/scene.js` | backgrounds, plants, props, food, eggs, tools (scene agent) | `DinoScene` |
 | `dino/sfx.js` | roars, steps, tools, music (sound agent) | `DinoSfx` |
 | `dino/dig.js` | screen `dig` | `DinoDig` |
@@ -39,7 +40,7 @@
 | `dino/track.js` | screen `track`, Track Detective (v10.22) | `DinoTrack` |
 Tests: each screen has `tests/dino_<screen>_e2e.js` written with `tests/lib.js`.
 
-Since v10.30 there are 44 animals and 11 sites; the four of Shell Bay have `kind:"reptile"` in `list`, the four of the Tar Pits `kind:"mammal"` and the four of Mud Pond `kind:"early"`, the four of Shark Cove `kind:"fish"` (never call any of them dinosaurs; Track Detective leaves them all out; mammals lay no eggs, and `wet` marks the two amphibians, whose soft eggs would have been in the water), a site younger than a million years says its age in words in `ago`, and `swim` (the sea run, the lagoon) or `live` (no egg) where it is so. To add a dinosaur or a site, give it an entry in every table keyed by id (`tests/dino_data.js` and the screen suites catch a missing one): `content/dinos.js`; `S`, `POWER` in art.js; `CALL`, `BODY` in sfx.js; `MOVE` in run.js; `SPLIT` in lab.js; `ME`, `SIZE`, `NAMES`, `BIG` in park.js; `LEN`, `TALL` in book.js; `CLUE`, `KIND`, `SIZE` in track.js. The map shows five sites a page (`PER`, `AT` in map.js; `DECO` and `LAND` are each site's own). A site also needs `WORLD`, `SITE` and the ground tables in scene.js, `PAL`, `FINDS` in dig.js, the colours in run.js, `SPOT`, `SKY` in book.js, and `AT`, `LAND` in map.js.
+Since v10.31 there are 48 animals and 12 sites; the four of Shell Bay have `kind:"reptile"` in `list`, the four of the Tar Pits `kind:"mammal"` and the four of Mud Pond `kind:"early"`, the four of Shark Cove `kind:"fish"`, the four of the Strange Sea `kind:"bug"` (no bones: drawn by `dino/bugs.js`, and `DinoKit.soft(d,line)` swaps a line about bones for one about pieces) (never call any of them dinosaurs; Track Detective leaves them all out; mammals lay no eggs, and `wet` marks the two amphibians, whose soft eggs would have been in the water), a site younger than a million years says its age in words in `ago`, and `swim` (the sea run, the lagoon) or `live` (no egg) where it is so. To add a dinosaur or a site, give it an entry in every table keyed by id (`tests/dino_data.js` and the screen suites catch a missing one): `content/dinos.js`; `S`, `POWER` in art.js; `CALL`, `BODY` in sfx.js; `MOVE` in run.js; `SPLIT` in lab.js; `ME`, `SIZE`, `NAMES`, `BIG` in park.js; `LEN`, `TALL` in book.js; `CLUE`, `KIND`, `SIZE` in track.js. The map shows five sites a page (`PER`, `AT` in map.js; `DECO` and `LAND` are each site's own). A site also needs `WORLD`, `SITE` and the ground tables in scene.js, `PAL`, `FINDS` in dig.js, the colours in run.js, `SPOT`, `SKY` in book.js, and `AT`, `LAND` in map.js.
 
 ## Interfaces (fixed; the stubs in other files fill in as their owners work, so guard: if a function isn't there yet draw a plain placeholder)
 **DinoArt**

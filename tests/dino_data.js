@@ -12,25 +12,26 @@ if(!D)done();
 
 const str=s=>typeof s==="string"&&s.trim()===s&&s.length>0,url=s=>/^https:\/\/\S+$/.test(s),count=s=>s.split(/\s+/).length;
 const uniq=a=>new Set(a).size===a.length;
-const PROPS="fern cycad conifer ginkgo horsetail log rock boulder egg eggcrack nest meat fish leaf berry flower bush puddle mud volcano bone crate tent jeep flag sign cone nut moss bud stem frond weed sponge clam squid bubble shrimp coil lily".split(" ");
+const PROPS="tulip tube wiwax bug worm fern cycad conifer ginkgo horsetail log rock boulder egg eggcrack nest meat fish leaf berry flower bush puddle mud volcano bone crate tent jeep flag sign cone nut moss bud stem frond weed sponge clam squid bubble shrimp coil lily".split(" ");
 ok(/^[\x00-\x7f]*$/.test(src)&&!/<\/script/i.test(src),"plain ASCII, no closing script tag");
 
 // ---------- sites, dinosaurs, bones ----------
 const ids=D.list.map(d=>d.id);
-ok(ids.length===44&&uniq(ids),"44 animals, each id once");
-ok(D.sites.length===11&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"11 sites, every animal at exactly one");
+ok(ids.length===48&&uniq(ids),"48 animals, each id once");
+ok(D.sites.length===12&&uniq(D.sites.map(s=>s.id))&&D.sites.map(s=>s.dinos).flat().sort().join()===ids.slice().sort().join(),"12 sites, every animal at exactly one");
 ok(D.sites.every(s=>str(s.name)&&str(s.place)&&str(s.period)&&s.mya>0),"every site has a name, place, period and age");
 for(const d of D.list){
   ok(str(d.name)&&str(d.short)&&d.syl.length>1&&["meat","plants","both"].includes(d.diet)&&str(d.power),`${d.id}: name, syllables, diet, power`);
   ok(d.bones.length===5&&uniq(d.bones)&&d.bones.every(b=>D.words[b]),`${d.id}: five different bones, each a known word`);
 }
-ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche,ptera,sarco"&&D.list.filter(d=>d.swim).map(d=>d.id).join()==="tylo,elasmo,arche,dunk,titan,clado,cten"&&D.list.filter(d=>d.live).map(d=>d.id).join()==="tylo,elasmo","five reptiles that are not dinosaurs: three swim, two have live babies");
+ok(D.list.filter(d=>d.kind==="reptile").map(d=>d.id).join()==="tylo,elasmo,arche,ptera,sarco"&&D.list.filter(d=>d.swim).map(d=>d.id).join()==="tylo,elasmo,arche,dunk,titan,clado,cten,anoma,trilo,opab,hallu"&&D.list.filter(d=>d.live).map(d=>d.id).join()==="tylo,elasmo","five reptiles that are not dinosaurs: three swim, two have live babies");
 ok(["tylo","elasmo","arche","ptera"].every(id=>!/dinosaur/i.test(D.facts[id].read)),"no page of theirs calls them dinosaurs");
-ok(D.list.filter(d=>d.kind==="mammal").map(d=>d.id).join()==="mam,saber,wolf,sloth"&&D.list.every(d=>d.kind===undefined||["reptile","mammal","early","fish"].includes(d.kind)),"four mammals of the Ice Age");
+ok(D.list.filter(d=>d.kind==="mammal").map(d=>d.id).join()==="mam,saber,wolf,sloth"&&D.list.every(d=>d.kind===undefined||["reptile","mammal","early","fish","bug"].includes(d.kind)),"four mammals of the Ice Age");
 ok(["mam","saber","wolf","sloth"].every(id=>!/dinosaur/i.test([D.facts[id].read,D.facts[id].tell,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");
 ok(D.list.filter(d=>d.kind==="early").map(d=>d.id).join()==="dime,eryo,boom,coty"&&D.list.filter(d=>d.wet).map(d=>d.id).join()==="eryo,boom","four from before the dinosaurs, two of them amphibians");
 ok(["dime","eryo","boom","coty"].every(id=>!/(your|this|a) dinosaur[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"nothing said about them calls them dinosaurs");
 ok(D.list.filter(d=>d.kind==="fish").map(d=>d.id).join()==="dunk,titan,clado,cten"&&["dunk","titan","clado","cten"].every(id=>!/(your|this|a) dinosaur[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"four of the first big fish, none of them called a dinosaur");
+ok(D.list.filter(d=>d.kind==="bug").map(d=>d.id).join()==="anoma,trilo,opab,hallu"&&["anoma","trilo","opab","hallu"].every(id=>!/(your|this|a) (dinosaur|bone)[.!]/i.test([D.facts[id].read,D.facts[id].alive].concat(D.facts[id].more).join())),"four animals of the oldest sea, with no bones and never called dinosaurs");
 ok(D.sites.every(s=>s.mya>=1||str(s.ago)),"a site younger than a million years says how old it is in words");
 // ---------- words and foods ----------
 const spell=p=>{let end="";const s=p.map(x=>{if(/^[a-z]_e$/.test(x)){end="e";return x[0];}return x;}).join("");return s+end;};

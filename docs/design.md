@@ -910,6 +910,12 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **New to play:** Spinosaurus swims. Its river is wide and full of fish, and its new move is a fast swim under the water. Nigersaurus munches a thicket of ferns out of the way, and Sarcosuchus crunches a fallen tree. A Spinosaurus tooth can turn up in the digs. The three dinosaurs are in Track Detective, with one new clue (a big fin on its back).
 - **What is true and what is made up:** sizes, food and places are real, with a source for each. Scientists still argue about how well Spinosaurus could swim, and whether Ouranosaurus had a sail or a hump, and the game says the second one out loud. Spinosaurus lived about fifteen million years after the other three. The colours and the calls are made up.
 
+### v10.31 — Strange Sea, the oldest animals on Dino Island
+- **A twelfth dig site, Strange Sea**, high in the Rocky Mountains of Canada, where the dark rock was once mud at the bottom of the sea, 508 million years ago: **Anomalocaris** (one of the first big hunters, as long as your arm), a **trilobite** (a kind called Olenoides), **Opabinia** (five eyes, and a bendy trunk with a claw) and **Hallucigenia** (long spikes; scientists first drew it upside down). They are much older than the dinosaurs and have no bones, so he digs up and builds the pieces of a fossil: a flap, a fan, a trunk. It opens after two animals of Big River, or at once for someone who has built all forty-four. New dig words: flap, fan, ring, trunk and back. New food words: bug and worm. Eight new Fact or Fib statements.
+- **New to play:** a sea floor of sponges and animals that look like tulips, with no fish yet. The trilobite rolls up like a pill bug and bowls the boulders out of the way. A jellyfish, a spiky Wiwaxia and one of the first fish can turn up in the digs.
+- **In the field guide**, these four are measured in crayons next to a child's hand, in inches, and their time machine starts at 540 million years, with three new times on it: Cambrian, Ordovician and Silurian. For the other animals it starts where it did.
+- **What is true and what is made up:** sizes, food and places are real, with a source for each. The colours and the sounds are made up; nobody knows what noises they made, if any.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

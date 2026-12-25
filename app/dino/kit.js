@@ -77,6 +77,13 @@ const DinoKit=(()=>{
         else if(p.shape==="text"){c.font=`900 ${s}px ui-rounded,system-ui,sans-serif`;c.textAlign="center";c.lineWidth=5;c.strokeStyle="#2E2620";c.strokeText(p.text,0,0);c.fillText(p.text,0,0);}
         c.restore();}}};
   }
+  // the animals with no bones inside: what the other screens say about bones, said of their pieces
+  const SOFT={"Let's dig! Old bones are hiding in the rock.":"Let's dig! Strange old fossils are hiding in the rock.","You found a bone!":"You found a piece of it!","You found every bone! Now let's build it!":"You found every piece! Now let's build it!",
+    "Tap the radar. It can find bones.":"Tap the radar. It can find fossils.","Careful! Bones are delicate. Use the brush.":"Careful! Fossils are delicate. Use the brush.","No bones here. Try another spot.":"Nothing here. Try another spot.",
+    "Read the word. Then drag that bone to its place!":"Read the word. Then drag that piece to its place!","We need more bones first. Let's go dig!":"We need more pieces first. Let's go dig!","You did it! All the bones fit!":"You did it! All the pieces fit!","You read this one! Which bone is it?":"You read this one! Which piece is it?",
+    "Who is this? Dig up its bones to find out!":"Who is this? Dig up its fossil to find out!","X-ray time! Slide the window, and tap the bones.":"X-ray time! Slide the window, and tap each piece.","You found all the bones! Great work!":"You found all the pieces! Great work!","Tap the X to see where its bones were found.":"Tap the X to see where its fossils were found.",
+    "How big was it? Count the kids!":"How big was it? Look at the hand, and count the crayons!"};
+  const soft=(d,t)=>d&&d.kind==="bug"&&SOFT[t]||t;
   const say=(t,rate)=>{try{return Sound.speak(t,rate||.95);}catch(e){return Promise.resolve();}};
   const sayWord=w=>{try{return Sound.say("word:"+w,w,.85);}catch(e){return Promise.resolve();}};
   // a word he read: his goal and quests count it; gems when it was right first time
@@ -115,5 +122,5 @@ const DinoKit=(()=>{
   }
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{TAG,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{TAG,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();

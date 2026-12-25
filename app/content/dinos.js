@@ -11,8 +11,9 @@
     {id:"ohio",name:"Shark Cove",place:"Ohio, USA",period:"Devonian",mya:360,dinos:["dunk","titan","clado","cten"]},
     {id:"china",name:"Feather Lake",place:"Liaoning, China",period:"Cretaceous",mya:125,dinos:["micro","sino","yuty","psit"]},
     {id:"patag",name:"Giant Land",place:"Patagonia, Argentina",period:"Cretaceous",mya:95,dinos:["argen","giga","carno","amarga"]},
-    {id:"sahara",name:"Big River",place:"the Sahara, North Africa",period:"Cretaceous",mya:112,dinos:["spino","sarco","niger","ouran"]}],
-  // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
+    {id:"sahara",name:"Big River",place:"the Sahara, North Africa",period:"Cretaceous",mya:112,dinos:["spino","sarco","niger","ouran"]},
+    {id:"burgess",name:"Strange Sea",place:"the Rocky Mountains, Canada",period:"Cambrian",mya:508,dinos:["anoma","trilo","opab","hallu"]}],
+  // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish", "early" (from before the dinosaurs) or "bug" (no bones inside: drawn by dino/bugs.js, and its "bones" are the pieces of its fossil) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
     {id:"tri",name:"Triceratops",short:"Triceratops",syl:["try","SAIR","uh","tops"],diet:"plants",power:"charge",bones:["leg","rib","hip","horn","skull"]},
@@ -57,7 +58,11 @@
     {id:"spino",name:"Spinosaurus",short:"Spinosaurus",syl:["SPINE","oh","SORE","us"],diet:"meat",power:"swim",bones:["leg","tail","jaw","sail","skull"]},
     {id:"sarco",name:"Sarcosuchus",short:"Sarcosuchus",syl:["SAR","koh","SOO","kus"],kind:"reptile",diet:"meat",power:"crunch",bones:["rib","leg","tail","jaw","skull"]},
     {id:"niger",name:"Nigersaurus",short:"Nigersaurus",syl:["nee","ZHAIR","SORE","us"],diet:"plants",power:"munch",bones:["leg","rib","neck","jaw","skull"]},
-    {id:"ouran",name:"Ouranosaurus",short:"Ouranosaurus",syl:["oo","RAH","no","SORE","us"],diet:"plants",power:"dash",bones:["leg","tail","sail","beak","skull"]}],
+    {id:"ouran",name:"Ouranosaurus",short:"Ouranosaurus",syl:["oo","RAH","no","SORE","us"],diet:"plants",power:"dash",bones:["leg","tail","sail","beak","skull"]},
+    {id:"anoma",name:"Anomalocaris",short:"Anomalocaris",syl:["uh","NOM","uh","low","CARE","iss"],kind:"bug",swim:true,diet:"meat",power:"slash",bones:["fan","flap","gill","plate","claw"]},
+    {id:"trilo",name:"Trilobite",short:"Trilobite",syl:["TRY","low","bite"],kind:"bug",swim:true,diet:"meat",power:"roll",bones:["leg","gill","ring","spike","shell"]},
+    {id:"opab",name:"Opabinia",short:"Opabinia",syl:["oh","puh","BIN","ee","uh"],kind:"bug",swim:true,diet:"meat",power:"gulp",bones:["fan","flap","gill","claw","trunk"]},
+    {id:"hallu",name:"Hallucigenia",short:"Hallucigenia",syl:["huh","LOO","sih","JEN","ee","uh"],kind:"bug",swim:true,diet:"meat",power:"spike",bones:["leg","claw","back","neck","spike"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -69,6 +74,7 @@
     flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]},
     tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]},
     sail:{p:["s","ai","l"],t:7,look:["snail","sand"]},
+    flap:{p:["f","l","a","p"],t:4,look:["flip","flag"]},fan:{p:["f","a","n"],t:2,look:["fin","pan"]},ring:{p:["r","i","ng"],t:3,look:["king","rang"]},trunk:{p:["t","r","u","n","k"],t:4,look:["truck","trick"]},back:{p:["b","a","ck"],t:3,look:["pack","bank"]},
     fin:{p:["f","i","n"],t:2,look:["fan","pin"]},gill:{p:["g","i","ll"],t:3,look:["hill","gull"]},quill:{p:["qu","i","ll"],t:4,look:["quit","pill"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
   // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri), or how deep the body is for a swimmer; src = where it was checked
@@ -292,7 +298,27 @@
       tell:"Ouranosaurus had tall bones on its back. They held up a sail, or maybe a hump like a camel's!",
       more:["It had a flat beak, like a duck, and it ate plants.","It lived by the same rivers as Nigersaurus and the giant croc.","It is named after a brave desert lizard."],
       alive:"Your Ouranosaurus is alive! What a beautiful sail!",lengthM:7,heightM:3,weightKg:2200,mya:112,where:"Niger",name_means:"brave lizard",food:["leaf","fern","bush"],
-      src:["https://www.nhm.ac.uk/discover/dino-directory/ouranosaurus.html","https://en.wikipedia.org/wiki/Ouranosaurus"]}},
+      src:["https://www.nhm.ac.uk/discover/dino-directory/ouranosaurus.html","https://en.wikipedia.org/wiki/Ouranosaurus"]},
+    anoma:{read:"It had two long claws to grab its lunch.",
+      tell:"Anomalocaris was one of the first big hunters! It was as long as your arm, and most animals were tiny.",
+      more:["People first found only a claw, and they thought it was a shrimp! Its name means not like other shrimp.","Its big eyes were on stalks. Each eye was made of thousands of tiny lenses, like a dragonfly's.","It had no bones at all. It swam by waving the flaps along its sides."],
+      alive:"Your Anomalocaris is alive! Watch it wave its flaps!",lengthM:.38,heightM:.1,weightKg:1,mya:508,where:"Canada",name_means:"unlike other shrimp",food:["shrimp","worm"],
+      src:["https://en.wikipedia.org/wiki/Anomalocaris"]},
+    trilo:{read:"It had a hard shell and lots and lots of legs.",
+      tell:"Trilobites lived in the sea long, long before the dinosaurs. This one is a kind called Olenoides.",
+      more:["There were more than twenty thousand kinds! Some were tiny, and some were longer than your arm.","Many trilobites could roll up into a ball, like a pill bug!","Trilobites were around for more than two hundred million years. They were gone before the first dinosaurs."],
+      alive:"Your trilobite is alive! Look at all those legs go!",lengthM:.09,heightM:.02,weightKg:.05,mya:508,where:"Canada and the USA",name_means:"three-part body",food:["worm","bug"],
+      src:["https://en.wikipedia.org/wiki/Olenoides","https://en.wikipedia.org/wiki/Trilobite"]},
+    opab:{read:"It had a long trunk with a claw at the end.",
+      tell:"Opabinia had five eyes, and a bendy trunk like a vacuum cleaner hose! It was smaller than your hand.",
+      more:["When a scientist first showed a picture of it, everybody laughed! They had never seen anything so strange.","Its mouth was under its head, and it pointed backward!","It may have used its trunk to pick up food and pass it to its mouth."],
+      alive:"Your Opabinia is alive! Hello to all five of your eyes!",lengthM:.07,heightM:.02,weightKg:.02,mya:508,where:"Canada",name_means:"named after Opabin Pass, in the mountains where it was found",food:["bug","worm"],
+      src:["https://en.wikipedia.org/wiki/Opabinia"]},
+    hallu:{read:"It had long, thin legs and long spikes on its back.",
+      tell:"Hallucigenia was so strange that scientists first drew it upside down! They thought its spikes were legs.",
+      more:["They mixed up its front and its back, too! It took years to find its eyes.","It was only about as long as your finger.","Its name comes from a word for seeing things that are not there, like in a dream."],
+      alive:"Your Hallucigenia is alive, and it is the right way up!",lengthM:.05,heightM:.02,weightKg:.01,mya:508,where:"Canada and China",name_means:"like something in a strange dream",food:["shrimp","bug"],
+      src:["https://en.wikipedia.org/wiki/Hallucigenia"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -309,7 +335,9 @@
     {w:"bone",art:"bone",kind:"meat",p:["b","o_e","n"],t:5,look:["cone","born"]},
     {w:"clam",art:"clam",kind:"meat",p:["c","l","a","m"],t:4,look:["clap","slam"]},
     {w:"squid",art:"squid",kind:"meat",p:["s","qu","i","d"],t:4,look:["quit","skid"]},
-    {w:"shrimp",art:"shrimp",kind:"meat",p:["sh","r","i","m","p"],t:4,look:["shrub","shrink"]}],
+    {w:"shrimp",art:"shrimp",kind:"meat",p:["sh","r","i","m","p"],t:4,look:["shrub","shrink"]},
+    {w:"bug",art:"bug",kind:"meat",p:["b","u","g"],t:2,look:["bag","hug"]},
+    {w:"worm",art:"worm",kind:"meat",p:["w","or","m"],t:7,look:["warm","work"]}],
   fibs:[
     {id:"birds",say:"Birds are living dinosaurs.",ok:true,why:"It's true! Birds come from small dinosaurs with feathers. A robin is a tiny dinosaur!",dino:null,src:"https://ucmp.berkeley.edu/diapsids/avians.html"},
     {id:"people",say:"People and T. rex lived at the same time.",ok:false,why:"T. rex was gone sixty six million years ago, long before the first people.",dino:"trex",src:"https://pubs.usgs.gov/gip/dinosaurs/people.html"},
@@ -398,7 +426,15 @@
     {id:"sarcodino",say:"Sarcosuchus was a dinosaur.",ok:false,why:"It was a giant cousin of the crocodiles. It lived beside the dinosaurs.",dino:"sarco",src:"https://en.wikipedia.org/wiki/Sarcosuchus"},
     {id:"fivehundred",say:"One dinosaur had more than five hundred teeth.",ok:true,why:"It's true! Nigersaurus had them, all in the front of its wide mouth.",dino:"niger",src:"https://en.wikipedia.org/wiki/Nigersaurus"},
     {id:"nigertree",say:"Nigersaurus ate from the tops of tall trees.",ok:false,why:"It kept its head down low and ate plants close to the ground.",dino:"niger",src:"https://en.wikipedia.org/wiki/Nigersaurus"},
-    {id:"ourandive",say:"Ouranosaurus hunted other dinosaurs.",ok:false,why:"It ate plants! It had a flat beak, like a duck.",dino:"ouran",src:"https://www.nhm.ac.uk/discover/dino-directory/ouranosaurus.html"}],
+    {id:"ourandive",say:"Ouranosaurus hunted other dinosaurs.",ok:false,why:"It ate plants! It had a flat beak, like a duck.",dino:"ouran",src:"https://www.nhm.ac.uk/discover/dino-directory/ouranosaurus.html"},
+    {id:"seafirst",say:"There were big hunters in the sea long before the dinosaurs.",ok:true,why:"Yes! Anomalocaris hunted there long, long before the first dinosaur.",dino:"anoma",src:"https://en.wikipedia.org/wiki/Anomalocaris"},
+    {id:"notshrimp",say:"Anomalocaris was a kind of shrimp.",ok:false,why:"People found just its claw, and they thought it was a shrimp. It was something else!",dino:"anoma",src:"https://en.wikipedia.org/wiki/Anomalocaris"},
+    {id:"trilodino",say:"Trilobites were very small dinosaurs.",ok:false,why:"They were more like crabs and bugs, and they were gone before the first dinosaurs.",dino:"trilo",src:"https://en.wikipedia.org/wiki/Trilobite"},
+    {id:"triloroll",say:"Some trilobites could roll up into a ball.",ok:true,why:"Yes! Then their hard shell was all around them, like a pill bug's.",dino:"trilo",src:"https://en.wikipedia.org/wiki/Trilobite"},
+    {id:"fiveeyes",say:"One animal of the old sea had five eyes.",ok:true,why:"It's true! That was Opabinia. It had a long trunk with a claw, too.",dino:"opab",src:"https://en.wikipedia.org/wiki/Opabinia"},
+    {id:"onlybones",say:"Only animals with bones can turn into fossils.",ok:false,why:"Soft animals can too, when mud covers them very fast. Opabinia had no bones at all!",dino:"opab",src:"https://en.wikipedia.org/wiki/Burgess_Shale"},
+    {id:"upsidedown",say:"Scientists once drew an animal upside down.",ok:true,why:"It's true! They thought the spikes of Hallucigenia were its legs.",dino:"hallu",src:"https://en.wikipedia.org/wiki/Hallucigenia"},
+    {id:"halluhorse",say:"Hallucigenia was as big as a horse.",ok:false,why:"It was only about as long as your finger!",dino:"hallu",src:"https://en.wikipedia.org/wiki/Hallucigenia"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -414,5 +450,6 @@
     tell_ohio:"This creek is in Ohio. Long ago, a deep, dark sea was here, full of giant fish and sharks!",
     tell_china:"This is Liaoning, in China. Ash from volcanoes fell into lakes here, and it kept even the feathers of dinosaurs!",
     tell_patag:"This is Patagonia, in Argentina. Some of the biggest dinosaurs lived here, but not all at the same time!",
-    tell_sahara:"This is the Sahara, in Africa. It is a hot desert now, but long ago it had big rivers!"}
+    tell_sahara:"This is the Sahara, in Africa. It is a hot desert now, but long ago it had big rivers!",
+    tell_burgess:"This is Canada, high up in the mountains. Long ago, this rock was mud at the bottom of the sea!"}
 };

@@ -23,7 +23,8 @@ const DinoLab=(()=>{
     dunk:"Dunk le os te us",titan:"Ti tan ich thys",clado:"Clad o sel a che",cten:"Cten a can thus",
     micro:"Mi cro rap tor",sino:"Si no saur op ter yx",yuty:"Yu ty rann us",psit:"Psitt a co saur us",
     argen:"Ar gen ti no saur us",giga:"Gi ga no to saur us",carno:"Car no taur us",amarga:"A mar ga saur us",
-    spino:"Spi no saur us",sarco:"Sar co su chus",niger:"Ni ger saur us",ouran:"Ou ran o saur us"};
+    spino:"Spi no saur us",sarco:"Sar co su chus",niger:"Ni ger saur us",ouran:"Ou ran o saur us",
+    anoma:"A nom a lo car is",trilo:"Tri lo bite",opab:"O pa bin i a",hallu:"Hal lu ci gen i a"};
   const says=d=>{const a=d.syl.map(s=>s.toLowerCase());if(d.id==="trex"&&a.length===5)a.push("rex");return a;};
   const chunks=d=>{const s=(SPLIT[d.id]||"").split(" ");return s.length===says(d).length?s:says(d);};
   const COLS=[["#5FAE4B","#D9E8A8"],["#3E8ED0","#CFE8F7"],["#E2703A","#FBE0B0"],["#8E5BC0","#E5D3F5"],["#D94F5C","#FAD0C8"],["#E8B33D","#FFF0C0"],["#2FA79B","#CDEFE3"],["#7A6A5C","#DDD0BE"],["#A5673A","#F0D9B4"],["#E9EDF0","#FFFFFF"],["#4B5D75","#A9BCCB"]];
@@ -62,7 +63,7 @@ const DinoLab=(()=>{
     const save_=DinoS(),d=K().dino(args.id)||WCV.dinos.list[0],id=d.id,me=save_.dinos[id];
     const root=document.createElement("div");root.className="dnl";body.appendChild(root);
     if(!me.built&&d.bones.some(w=>me.bones.indexOf(w)<0)){
-      root.innerHTML='<div class="dnl-wait">\u{1F9B4}</div>';K().say(LINE.dig);
+      root.innerHTML='<div class="dnl-wait">\u{1F9B4}</div>';K().say(K().soft(K().dino(id),LINE.dig));
       const h=setTimeout(()=>{if(!Dino.go("dig",{id}))Dino.go("map");},900);return()=>clearTimeout(h);
     }
     root.innerHTML=`<canvas class="dnl-cv"></canvas><div class="dnl-ui"></div>`;
@@ -153,7 +154,7 @@ const DinoLab=(()=>{
     async function tapTag(w){
       if(s.open[0]!==w)return;if(s.sel){const b=s.sel;drop(b,w);return;}
       const b=tag[w];if(!b)return;b.classList.remove("wig");void b.offsetWidth;b.classList.add("wig");
-      if(!word.querySelector(".dnl-snds")){sfx("ping","soft");K().say(LINE.read);return;}
+      if(!word.querySelector(".dnl-snds")){sfx("ping","soft");K().say(K().soft(d,LINE.read));return;}
       talk++;if(await sounds(w)&&s.miss[w]>=2)K().sayWord(w);
     }
     const bone=w=>s.bones.find(b=>b.w===w);
@@ -187,7 +188,7 @@ const DinoLab=(()=>{
     }
     // once: two last bones placed quickly both come here
     function whole(){
-      if(s.busy||s.act!=="build")return;s.busy=true;save_.tut.lab=true;save();sfx("levelup","win");K().say(LINE.whole);thud=1.6;jolt(12);
+      if(s.busy||s.act!=="build")return;s.busy=true;save_.tut.lab=true;save();sfx("levelup","win");K().say(K().soft(d,LINE.whole));thud=1.6;jolt(12);
       d.bones.forEach((w,i)=>at(i*.09,()=>{const p=bone(w).p;P.burst(p.x,p.y,7,{speed:150,shape:"star",size:7,colors:[GOLD,"#fff",CYAN]});}));
       at(1.5,()=>toPaint(true));
     }
@@ -404,7 +405,7 @@ const DinoLab=(()=>{
     music("lab");
     if(me.built)toPaint(false);
     else if(s.have.length>=5)at(.4,whole);
-    else at(.45,()=>{more();if(!save_.tut.lab&&!s.have.length){hand={t:s.t+.2};K().say(LINE.start);}else if(!s.have.length)K().say(LINE.start);});
+    else at(.45,()=>{more();if(!save_.tut.lab&&!s.have.length){hand={t:s.t+.2};K().say(K().soft(d,LINE.start));}else if(!s.have.length)K().say(K().soft(d,LINE.start));});
     return()=>{prize();s.dead=true;talk++;timers=[];L.stop();window.removeEventListener("keydown",key);music(null);if(S===s)S=null;};
   }
   Dino.screens.lab={title:a=>{const d=DinoKit.dino(a.id);return d?d.short:"Dino Lab";},mount};

@@ -5,8 +5,8 @@ const {launch,check,waitFor}=require("./lib");
   const S=f=>p.evaluate(f),PG=".dnbkpage:not(.dnbkleaf) ",near=(a,b,n)=>Math.abs(a-b)<=n;
   await S(()=>{["trex","tri","diplo"].forEach(k=>{DinoS().dinos[k].built=true;});const say=Sound.speak;Sound.speak=function(x){window._said=x;return say.apply(this,arguments);};Dino.open();Dino.go("book");});
   // ---- the grid ----
-  t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===44),"the grid shows all forty four");
-  t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===41&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
+  t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===48),"the grid shows all forty eight");
+  t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===45&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
   t.ok(await S(()=>[...document.querySelectorAll(".dnbkcard")].every(b=>b.getBoundingClientRect().height>=56)),"cards are big enough to tap");
   await p.click('.dnbkcard[data-d="anky"]');
   t.ok(await waitFor(p,".dnbkwho [data-dig]"),"a dark card offers its dig");await p.click(".dnbkwho [data-x]");
@@ -74,6 +74,14 @@ const {launch,check,waitFor}=require("./lib");
   // ---- portrait ----
   await p.setViewportSize({width:768,height:1024});await S(()=>Dino.go("book",{id:"diplo"}));await p.waitForTimeout(400);
   t.ok(await S(()=>[...document.querySelectorAll(".dnbkpage button")].every(b=>{const r=b.getBoundingClientRect();return r.width>=55&&r.height>=55&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;})),"portrait: every button fits");
+  // ---- one from before the fish: X-ray of its pieces, a hand and crayons, and a time machine that goes back further ----
+  await S(()=>{DinoS().dinos.opab.built=true;DinoS().dinos.dunk.built=true;Dino.go("book",{id:"opab"});});await waitFor(p,()=>DinoBook._S().id==="opab"&&DinoBook._S().boneAt);await p.waitForTimeout(600);
+  await p.click(PG+'[data-m="xray"]');await p.waitForTimeout(400);const o2=await S(()=>{const r=document.querySelector(".dnbkpage:not(.dnbkleaf) canvas").getBoundingClientRect();return[r.left,r.top];});
+  for(const w of["fan","flap","gill","claw","trunk"]){const b=await p.evaluate(w=>DinoBook._S().boneAt(w),w);await p.mouse.click(o2[0]+b.x,o2[1]+b.y);t.ok(await waitFor(p,w=>DinoBook._S().found.indexOf(w)>=0,{arg:w,timeout:2500}),"Opabinia, tapping the "+w);}
+  await p.click(PG+'[data-m="size"]');t.ok(await waitFor(p,()=>DinoBook._S().kids===1,{timeout:5000}),"Opabinia is one crayon long");
+  await p.click(PG+'[data-m="time"]');t.ok(await S(()=>{const S=DinoBook._S();return S.T>530&&S.trackX(540)<S.trackX(508)&&S.trackX(508)<S.trackX(400);}),"its time machine starts before the fish");
+  await S(()=>{const S=DinoBook._S();S.moved=true;S.goal=S.T=508;});t.ok(await waitFor(p,()=>DinoBook._S().won&&DinoBook._S().era==="camb"),"and finds it in the Cambrian");
+  await S(()=>Dino.go("book",{id:"dunk"}));await waitFor(p,()=>DinoBook._S().id==="dunk");await p.waitForTimeout(500);await p.click(PG+'[data-m="time"]');t.ok(await S(()=>DinoBook._S().T<=400),"the others still start at 400");
   t.ok(await S(()=>DinoBook.css.length>500&&DinoBook.voiceLines.every(x=>typeof x==="string"&&x)),"css and voice lines are exported");
   t.ok(!errs.length,"no page errors: "+errs.join(" | "));
   await close();t.done();})().catch(e=>{console.log("FAIL crashed: "+(e&&e.stack||e));process.exit(1);});
