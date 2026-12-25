@@ -5,8 +5,8 @@ const {launch,check,waitFor}=require("./lib");
   const S=f=>p.evaluate(f),PG=".dnbkpage:not(.dnbkleaf) ",near=(a,b,n)=>Math.abs(a-b)<=n;
   await S(()=>{["trex","tri","diplo"].forEach(k=>{DinoS().dinos[k].built=true;});const say=Sound.speak;Sound.speak=function(x){window._said=x;return say.apply(this,arguments);};Dino.open();Dino.go("book");});
   // ---- the grid ----
-  t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===28),"the grid shows all twenty eight");
-  t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===25&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
+  t.ok(await waitFor(p,()=>document.querySelectorAll(".dnbkcard").length===32),"the grid shows all thirty two");
+  t.ok(await S(()=>document.querySelectorAll(".dnbkcard.dark").length===29&&!/Anky/.test(document.querySelector(".dnbkcards").textContent)),"the ones he has not built are dark, with no name");
   t.ok(await S(()=>[...document.querySelectorAll(".dnbkcard")].every(b=>b.getBoundingClientRect().height>=56)),"cards are big enough to tap");
   await p.click('.dnbkcard[data-d="anky"]');
   t.ok(await waitFor(p,".dnbkwho [data-dig]"),"a dark card offers its dig");await p.click(".dnbkwho [data-x]");
@@ -33,8 +33,9 @@ const {launch,check,waitFor}=require("./lib");
   // ---- when ----
   await p.click(PG+'[data-m="time"]');const at=async T=>cv.x+await p.evaluate(T=>DinoBook._S().trackX(T),T),ty=cv.y+cv.height*.86;
   const drag=async(a,b)=>{await p.mouse.move(await at(a),ty);await p.mouse.down();await p.mouse.move(await at(b),ty,{steps:12});await p.mouse.up();};
-  await drag(250,275);t.ok(await waitFor(p,()=>Math.abs(DinoBook._S().T-275)<3&&DinoBook._S().era==="perm"),"the time machine goes back to before the dinosaurs");
-  await drag(250,170);t.ok(await waitFor(p,()=>Math.abs(DinoBook._S().T-170)<3&&DinoBook._S().era==="jura"),"the time machine goes to the Jurassic");
+  await drag(250,360);t.ok(await waitFor(p,()=>Math.abs(DinoBook._S().T-360)<3&&DinoBook._S().era==="devo"),"the time machine goes back to the first big fish");
+  await drag(360,275);t.ok(await waitFor(p,()=>Math.abs(DinoBook._S().T-275)<3&&DinoBook._S().era==="perm"),"the time machine goes back to before the dinosaurs");
+  await drag(275,170);t.ok(await waitFor(p,()=>Math.abs(DinoBook._S().T-170)<3&&DinoBook._S().era==="jura"),"the time machine goes to the Jurassic");
   await drag(170,72);t.ok(await waitFor(p,()=>DinoBook._S().won),"let go near its own time: found it");
   await drag(68,65);t.ok(await waitFor(p,()=>DinoBook._S().era==="rock"),"then the space rock");
   await drag(65,0);t.ok(await waitFor(p,()=>DinoBook._S().era==="now"),"and on to now");

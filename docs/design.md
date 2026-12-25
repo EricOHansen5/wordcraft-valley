@@ -887,6 +887,13 @@ The spec is `docs/superpowers/specs/2026-10-19-guessing-design.md`. Eric saw Ash
 - **🔄 Refresh** (Grown-up menu → Settings) clears the saved copy of the game and gets the newest one. His progress, recordings and the voice stay. Without the home server it says so and changes nothing.
 - **This also changes `server/`** (Dino Island's files are no longer kept for a day). The home-screen app doesn't need it; a plain `http://` address does. On the NAS: Container Manager → the project → Action → Build.
 
+### v10.27 — Shark Cove, the first big fish, and a map with two pages
+- **An eighth dig site, Shark Cove**, in the dark shale of Ohio, USA, as it was about 360 million years ago under a deep sea: **Dunkleosteus** (armor on its head, blades of bone in place of teeth, Ohio's state fossil fish), **Titanichthys** (a giant that only gulped tiny food), **Cladoselache** (a very early kind of shark) and **Ctenacanthus** (a shark with a spine in front of each back fin). The game says they are not dinosaurs. It opens after two animals of Mud Pond, or at once for someone who has built all twenty-eight. New dig words: fin and gill. New food word: shrimp. Eight new Fact or Fib statements.
+- **They swim** in a sea of their own, with sea lilies, sponges and curly shells. Dunkleosteus crunches the big shells out of the way, and Titanichthys gulps up whole clouds of shrimp. On the island they live in the lagoon.
+- **The map has two pages** with a big arrow between them, so every place is larger and easier to tap. It opens on the page with the next thing to do, and the arrow glows when that is on the other page.
+- **The time machine** goes back to the Carboniferous and the Devonian.
+- **What is true and what is made up:** sizes, food and where they were found are real, with a source for each. Only the front half of the two armored fish is ever found, so their tails are a best guess, and the game says so. The colours and the sounds are not known. Nobody knows how these fish had their babies, and the game says that too.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

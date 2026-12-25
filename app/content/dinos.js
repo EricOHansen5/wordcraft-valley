@@ -7,8 +7,9 @@
     {id:"alberta",name:"River Bend",place:"Alberta, Canada",period:"Cretaceous",mya:75,dinos:["para","styra","gorgo","strut"]},
     {id:"kansas",name:"Shell Bay",place:"Kansas, USA",period:"Cretaceous",mya:82,dinos:["tylo","elasmo","arche","ptera"]},
     {id:"tar",name:"Tar Pits",place:"Los Angeles, USA",period:"Ice Age",mya:.02,ago:"20,000 years ago",dinos:["mam","saber","wolf","sloth"]},
-    {id:"pond",name:"Mud Pond",place:"Oklahoma, USA",period:"Permian",mya:280,dinos:["dime","eryo","boom","coty"]}],
-  // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
+    {id:"pond",name:"Mud Pond",place:"Oklahoma, USA",period:"Permian",mya:280,dinos:["dime","eryo","boom","coty"]},
+    {id:"ohio",name:"Shark Cove",place:"Ohio, USA",period:"Devonian",mya:360,dinos:["dunk","titan","clado","cten"]}],
+  // bones: the word on each bone's tag, in the order he digs them; kind "reptile", "mammal", "fish" or "early" (from before the dinosaurs) = not a dinosaur (mammals have their babies alive); wet = laid soft eggs in water, like a frog; swim = lives in the sea; live = had its babies in the sea, no eggs
   list:[
     {id:"trex",name:"Tyrannosaurus rex",short:"T. rex",syl:["tie","RAN","oh","SORE","us"],diet:"meat",power:"roar",bones:["leg","rib","jaw","tail","skull"]},
     {id:"tri",name:"Triceratops",short:"Triceratops",syl:["try","SAIR","uh","tops"],diet:"plants",power:"charge",bones:["leg","rib","hip","horn","skull"]},
@@ -37,7 +38,11 @@
     {id:"dime",name:"Dimetrodon",short:"Dimetrodon",syl:["dy","MET","roh","don"],kind:"early",diet:"meat",power:"crunch",bones:["leg","rib","fang","sail","skull"]},
     {id:"eryo",name:"Eryops",short:"Eryops",syl:["AIR","ee","ops"],kind:"early",wet:true,diet:"meat",power:"leap",bones:["leg","rib","hip","jaw","skull"]},
     {id:"boom",name:"Diplocaulus",short:"Diplocaulus",syl:["dip","loh","KAW","lus"],kind:"early",wet:true,diet:"meat",power:"dash",bones:["leg","rib","tail","horn","skull"]},
-    {id:"coty",name:"Cotylorhynchus",short:"Cotylorhynchus",syl:["COT","uh","low","RINK","us"],kind:"early",diet:"plants",power:"dig",bones:["leg","rib","hip","claw","skull"]}],
+    {id:"coty",name:"Cotylorhynchus",short:"Cotylorhynchus",syl:["COT","uh","low","RINK","us"],kind:"early",diet:"plants",power:"dig",bones:["leg","rib","hip","claw","skull"]},
+    {id:"dunk",name:"Dunkleosteus",short:"Dunkleosteus",syl:["DUNK","ul","OSS","tee","us"],kind:"fish",swim:true,diet:"meat",power:"crunch",bones:["plate","fin","fang","jaw","skull"]},
+    {id:"titan",name:"Titanichthys",short:"Titanichthys",syl:["tie","TAN","ick","theez"],kind:"fish",swim:true,diet:"meat",power:"gulp",bones:["plate","fin","tail","jaw","skull"]},
+    {id:"clado",name:"Cladoselache",short:"Cladoselache",syl:["klad","oh","SELL","uh","kee"],kind:"fish",swim:true,diet:"meat",power:"dash",bones:["fin","gill","tail","jaw","skull"]},
+    {id:"cten",name:"Ctenacanthus",short:"Ctenacanthus",syl:["teen","uh","CAN","thuss"],kind:"fish",swim:true,diet:"meat",power:"ram",bones:["fin","spike","tail","jaw","skull"]}],
   // the words: p sound tiles, t level, look two look-alikes
   words:{
     leg:{p:["l","e","g"],t:2,look:["log","peg"]},rib:{p:["r","i","b"],t:2,look:["rub","rip"]},hip:{p:["h","i","p"],t:2,look:["hop","lip"]},
@@ -48,7 +53,8 @@
     crest:{p:["c","r","e","s","t"],t:4,look:["crust","chest"]},
     flipper:{p:["f","l","i","pp","er"],t:6,look:["slipper","flapper"]},shell:{p:["sh","e","ll"],t:3,look:["shelf","bell"]},wing:{p:["w","i","ng"],t:3,look:["king","wig"]},
     tusk:{p:["t","u","s","k"],t:4,look:["dusk","task"]},fang:{p:["f","a","ng"],t:3,look:["bang","fan"]},
-    sail:{p:["s","ai","l"],t:7,look:["snail","sand"]}},
+    sail:{p:["s","ai","l"],t:7,look:["snail","sand"]},
+    fin:{p:["f","i","n"],t:2,look:["fan","pin"]},gill:{p:["g","i","ll"],t:3,look:["hill","gull"]}},
   // facts: read = he reads it himself (level 6 or lower); tell, more, alive = spoken; food = prop names;
   // heightM = to the hips, or the top of the head for the long-necked ones (brachi, theri), or how deep the body is for a swimmer; src = where it was checked
   facts:{
@@ -191,7 +197,27 @@
       tell:"Cotylorhynchus had a body as round as a barrel, and a tiny head!",
       more:["It was one of the first really big animals that ate plants.","It had to eat lots and lots of tough plants. That is why its belly was so big!","About forty of them were found near one town in Oklahoma."],
       alive:"Your Cotylorhynchus is alive! Look at that round belly!",lengthM:3.6,heightM:1.4,weightKg:330,mya:279,where:"North America",name_means:"cup snout",food:["fern","stem"],
-      src:["https://en.wikipedia.org/wiki/Cotylorhynchus","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.847560/full"]}},
+      src:["https://en.wikipedia.org/wiki/Cotylorhynchus","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.847560/full"]},
+    dunk:{read:"It had a strong skull and a big, big snap!",
+      tell:"Dunkleosteus did not have teeth like yours. It had sharp blades of bone that cut like giant scissors!",
+      more:["It is the official fossil fish of the state of Ohio!","Its head and shoulders had armor made of bone, like a knight.","We only find its head and its front. Nobody knows just what its tail looked like!"],
+      alive:"Your Dunkleosteus is alive! Snap go those big jaws!",lengthM:4,heightM:1.2,weightKg:1200,mya:360,where:"North America, Europe and Africa",name_means:"Dunkle's bone",food:["fish"],
+      src:["https://en.wikipedia.org/wiki/Dunkleosteus","https://codes.ohio.gov/ohio-revised-code/section-5.078","https://www.discovermagazine.com/dunkleosteus-may-have-been-short-but-it-was-stocky-and-powerful-48306"]},
+    titan:{read:"It was as big as a truck, but it did not bite.",
+      tell:"Titanichthys was a giant fish with no teeth and no sharp blades. It just opened wide and gulped!",
+      more:["Scientists think it swam with its mouth open to catch tiny animals, like some whales and sharks do today.","Its lower jaw was about as long as a baseball bat!","Its name means giant fish."],
+      alive:"Your Titanichthys is alive! Open wide, big fish!",lengthM:5,heightM:1,weightKg:1200,mya:360,where:"North America, Europe and Africa",name_means:"giant fish",food:["shrimp","fish"],
+      src:["https://www.bristol.ac.uk/news/2020/may/titanichthys-feeding.html","https://en.wikipedia.org/wiki/Titanichthys"]},
+    clado:{read:"It swam fast and had fish for lunch.",
+      tell:"Cladoselache was a very early kind of shark. It lived long, long before the first dinosaur!",
+      more:["A shark has no bones! Its skeleton is made of cartilage, like the tip of your nose.","Some fossils still have a last meal inside. The fish went down tail first!","Its mouth was at the very front of its head. Most sharks today have it underneath."],
+      alive:"Your Cladoselache is alive! Look at it zoom!",lengthM:1.8,heightM:.35,weightKg:40,mya:360,where:"Ohio, in the USA",name_means:"branch shark",food:["fish","shrimp"],
+      src:["https://en.wikipedia.org/wiki/Cladoselache"]},
+    cten:{read:"It had two fins on top, and a spike in front of them.",
+      tell:"Ctenacanthus was a shark with a big, sharp spine in front of each fin on its back!",
+      more:["Its name starts with a C that you do not say. It means comb spine!","The spines may have helped keep hungry animals away. Some sharks today still have them.","Most of the time, we find only its spines. The rest of a shark is too soft to last."],
+      alive:"Your Ctenacanthus is alive! Mind those sharp spines!",lengthM:1.7,heightM:.4,weightKg:45,mya:360,where:"North America and Europe",name_means:"comb spine",food:["fish","shrimp"],
+      src:["https://www.uky.edu/KGS/fossils/fossil-month-cten.php","https://en.wikipedia.org/wiki/Ctenacanthus"]}},
   // foods: art = a DinoScene prop; no grass (it was rare or missing for most dinosaurs)
   foods:[
     {w:"fern",art:"fern",kind:"plants",p:["f","er","n"],t:6,look:["farm","fan"]},
@@ -207,7 +233,8 @@
     {w:"egg",art:"egg",kind:"meat",p:["e","gg"],t:2,look:["leg","beg"]},
     {w:"bone",art:"bone",kind:"meat",p:["b","o_e","n"],t:5,look:["cone","born"]},
     {w:"clam",art:"clam",kind:"meat",p:["c","l","a","m"],t:4,look:["clap","slam"]},
-    {w:"squid",art:"squid",kind:"meat",p:["s","qu","i","d"],t:4,look:["quit","skid"]}],
+    {w:"squid",art:"squid",kind:"meat",p:["s","qu","i","d"],t:4,look:["quit","skid"]},
+    {w:"shrimp",art:"shrimp",kind:"meat",p:["sh","r","i","m","p"],t:4,look:["shrub","shrink"]}],
   fibs:[
     {id:"birds",say:"Birds are living dinosaurs.",ok:true,why:"It's true! Birds come from small dinosaurs with feathers. A robin is a tiny dinosaur!",dino:null,src:"https://ucmp.berkeley.edu/diapsids/avians.html"},
     {id:"people",say:"People and T. rex lived at the same time.",ok:false,why:"T. rex was gone sixty six million years ago, long before the first people.",dino:"trex",src:"https://pubs.usgs.gov/gip/dinosaurs/people.html"},
@@ -264,7 +291,15 @@
     {id:"frogkin",say:"Eryops was an amphibian, like a frog.",ok:true,why:"Yes! It lived on land and in the water.",dino:"eryo",src:"https://en.wikipedia.org/wiki/Eryops"},
     {id:"boomthrow",say:"Diplocaulus could throw its head like a boomerang.",ok:false,why:"Silly! Its head only had that shape. It stayed on its neck!",dino:"boom",src:"https://en.wikipedia.org/wiki/Diplocaulus"},
     {id:"bighead",say:"Cotylorhynchus had a very big head.",ok:false,why:"Its head was tiny! It was the belly that was big.",dino:"coty",src:"https://en.wikipedia.org/wiki/Cotylorhynchus"},
-    {id:"firstbig",say:"There were big animals before the dinosaurs.",ok:true,why:"Yes! Cotylorhynchus was as long as a small car.",dino:"coty",src:"https://en.wikipedia.org/wiki/Cotylorhynchus"}],
+    {id:"firstbig",say:"There were big animals before the dinosaurs.",ok:true,why:"Yes! Cotylorhynchus was as long as a small car.",dino:"coty",src:"https://en.wikipedia.org/wiki/Cotylorhynchus"},
+    {id:"sharkold",say:"There were sharks before there were dinosaurs.",ok:true,why:"Yes! Sharks swam in the sea long, long before the first dinosaur.",dino:"clado",src:"https://en.wikipedia.org/wiki/Cladoselache"},
+    {id:"blades",say:"Dunkleosteus had blades of bone in place of teeth.",ok:true,why:"Yes! They kept sharp by rubbing together, like scissors.",dino:"dunk",src:"https://en.wikipedia.org/wiki/Dunkleosteus"},
+    {id:"ohiosea",say:"Ohio was once under the sea.",ok:true,why:"Yes! Fossils of giant fish and sharks are found there, in dark rock that was once mud.",dino:null,src:"https://en.wikipedia.org/wiki/Cleveland_Shale"},
+    {id:"noseshark",say:"A shark has no bones.",ok:true,why:"It's true! Its skeleton is made of cartilage. You have some too, in your nose and ears.",dino:"cten",src:"https://www.uky.edu/KGS/fossils/fossil-month-cten.php"},
+    {id:"dunkdino",say:"Dunkleosteus ate baby dinosaurs.",ok:false,why:"There were no dinosaurs yet! It ate other fish.",dino:"dunk",src:"https://en.wikipedia.org/wiki/Dunkleosteus"},
+    {id:"titanbig",say:"Titanichthys was big, so it hunted big animals.",ok:false,why:"It was big, but its food was tiny! It gulped its food as it swam.",dino:"titan",src:"https://www.bristol.ac.uk/news/2020/may/titanichthys-feeding.html"},
+    {id:"sealily",say:"A sea lily is a flower.",ok:false,why:"It looks like one, but it is an animal! It is a cousin of the starfish.",dino:null,src:"https://en.wikipedia.org/wiki/Crinoid"},
+    {id:"fishwalk",say:"Dunkleosteus could walk on land.",ok:false,why:"Silly! It was a fish. It had fins, and it lived in the sea.",dino:"dunk",src:"https://en.wikipedia.org/wiki/Dunkleosteus"}],
   lines:{
     map_hello:"Welcome to Dino Island! Pick a place to dig.",
     site_locked:"Build two dinosaurs at the last place first. Then this one opens!",
@@ -276,5 +311,6 @@
     tell_alberta:"This is a real park in Canada, called Dinosaur Provincial Park. So many dinosaurs were found here!",
     tell_kansas:"Long ago, a warm sea covered Kansas! These white cliffs are full of sea fossils.",
     tell_tar:"This is a real place in Los Angeles, California. Animals got stuck here in sticky tar during the Ice Age!",
-    tell_pond:"These red rocks are in Oklahoma. Before the dinosaurs, they were red mud with ponds and streams!"}
+    tell_pond:"These red rocks are in Oklahoma. Before the dinosaurs, they were red mud with ponds and streams!",
+    tell_ohio:"This creek is in Ohio. Long ago, a deep, dark sea was here, full of giant fish and sharks!"}
 };

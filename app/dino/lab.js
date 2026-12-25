@@ -19,7 +19,8 @@ const DinoLab=(()=>{
     allo:"Al lo saur us",diplo:"Dip lod o cus",raptor:"Ve loc i rap tor",proto:"Pro to cer a tops",theri:"Ther i zin o saur us",ovi:"O vi rap tor",
     para:"Par a saur ol o phus",styra:"Sty rac o saur us",gorgo:"Gor go saur us",strut:"Struth i o mim us",tylo:"Ty lo saur us",elasmo:"E las mo saur us",arche:"Arch e lon",ptera:"Pter an o don",
     mam:"Co lum bi an mam moth",saber:"Smi lo don",wolf:"Dire wolf",sloth:"Har lan's ground sloth",
-    dime:"Di met ro don",eryo:"Er y ops",boom:"Dip lo cau lus",coty:"Cot y lo rhynch us"};
+    dime:"Di met ro don",eryo:"Er y ops",boom:"Dip lo cau lus",coty:"Cot y lo rhynch us",
+    dunk:"Dunk le os te us",titan:"Ti tan ich thys",clado:"Clad o sel a che",cten:"Cten a can thus"};
   const says=d=>{const a=d.syl.map(s=>s.toLowerCase());if(d.id==="trex"&&a.length===5)a.push("rex");return a;};
   const chunks=d=>{const s=(SPLIT[d.id]||"").split(" ");return s.length===says(d).length?s:says(d);};
   const COLS=[["#5FAE4B","#D9E8A8"],["#3E8ED0","#CFE8F7"],["#E2703A","#FBE0B0"],["#8E5BC0","#E5D3F5"],["#D94F5C","#FAD0C8"],["#E8B33D","#FFF0C0"],["#2FA79B","#CDEFE3"],["#7A6A5C","#DDD0BE"],["#A5673A","#F0D9B4"],["#E9EDF0","#FFFFFF"]];
@@ -28,7 +29,7 @@ const DinoLab=(()=>{
 
   // ---- the other files, guarded: a missing drawing is a plain shape, a missing sound is one of the valley's ----
   const has=n=>typeof DinoArt!=="undefined"&&typeof DinoArt[n]==="function";
-  const PLACE={crest:[.2,1],skull:[.42,.86],jaw:[.44,.72],horn:[.5,.95],beak:[.5,.75],neck:[.3,.75],arm:[.2,.45],claw:[.26,.3],rib:[.08,.6],hip:[-.12,.6],plate:[-.02,.92],leg:[-.06,.25],tail:[-.4,.6],spike:[-.46,.66],club:[-.48,.5],flipper:[.1,.25],shell:[-.05,.7],wing:[-.1,.6],tusk:[.55,.5],fang:[.5,.7],sail:[-.02,.95]};
+  const PLACE={crest:[.2,1],skull:[.42,.86],jaw:[.44,.72],horn:[.5,.95],beak:[.5,.75],neck:[.3,.75],arm:[.2,.45],claw:[.26,.3],rib:[.08,.6],hip:[-.12,.6],plate:[-.02,.92],leg:[-.06,.25],tail:[-.4,.6],spike:[-.46,.66],club:[-.48,.5],flipper:[.1,.25],shell:[-.05,.7],wing:[-.1,.6],tusk:[.55,.5],fang:[.5,.7],sail:[-.02,.95],fin:[.12,.25],gill:[.34,.6]};
   function aspect(id){const a=has("aspect")?+DinoArt.aspect(id):0;return a>0?a:1.6;}
   function animal(c,id,o){if(has("draw"))return DinoArt.draw(c,id,o);c.save();c.translate(o.x,o.y);c.fillStyle=o.fill||colour(o.paint?o.paint.c:0)[0];c.beginPath();c.ellipse(0,-o.h*.5,o.h*.6,o.h*.34,0,0,TAU);c.ellipse(o.dir*o.h*.6,-o.h*.8,o.h*.2,o.h*.15,0,0,TAU);c.fill();c.fillRect(-o.h*.2,-o.h*.4,o.h*.14,o.h*.4);c.fillRect(o.h*.1,-o.h*.4,o.h*.14,o.h*.4);c.restore();}
   function shape(c,id,o){if(has("silhouette"))DinoArt.silhouette(c,id,o);else animal(c,id,Object.assign({fill:o.color,t:0,pose:"idle"},o));}

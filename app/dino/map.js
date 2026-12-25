@@ -16,6 +16,7 @@ const DinoMap=(()=>{
 .dnbtn{border:3px solid #2e2620;border-radius:20px;background:#fffaf0;color:#2e2620;font-weight:900;font-size:22px;min-height:60px;min-width:60px;padding:8px 18px;box-shadow:0 5px 0 rgba(0,0,0,.35);touch-action:manipulation}
 .dnbtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}.dnbtn.go{background:#ffc53d}
 .dnmapfoot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:10px 12px max(14px,env(safe-area-inset-bottom));z-index:2}
+.dnturn{position:absolute;z-index:2;top:21%;width:84px;height:84px;font-size:40px;padding:0;border-radius:50%}.dnturn.r{right:14px}.dnturn.l{left:14px}.dnturn.now{background:#ffc53d;animation:dnglow 1.1s ease-in-out infinite alternate}@media(orientation:portrait){.dnturn.r{top:3%}.dnturn.l{top:44%}}
 .dncards{position:absolute;inset:0;z-index:3;background:rgba(16,30,28,.62);display:flex;align-items:center;justify-content:center;padding:12px}
 .dncards .in{background:#fbf6ec;border:4px solid #2e2620;border-radius:28px;padding:14px 16px;max-width:760px;width:100%;max-height:100%;overflow:auto;text-align:center;animation:dnpop .28s cubic-bezier(.2,1.5,.5,1)}
 @keyframes dnpop{from{transform:scale(.8);opacity:0}}
@@ -40,33 +41,44 @@ const DinoMap=(()=>{
     const fresh=WCV.dinos.sites.find((x,i)=>i&&Dino.siteOpen(i)&&!x.dinos.some(id=>S()[id].built));  // a site that has just opened comes first
     return open.find(id=>S()[id].bones.length)||(fresh?fresh.dinos[0]:open[0])||null;}
   // where the sites sit, as shares of the picture (landscape, portrait)
-  const AT={land:[[.135,.66],[.135,.29],[.378,.29],[.378,.66],[.622,.66],[.622,.29],[.865,.47]],port:[[.27,.745],[.73,.745],[.73,.535],[.27,.535],[.27,.325],[.73,.325],[.5,.115]]},RAD=(W,H)=>Math.min(W*.95,H*1.35)*(W>H?.1:.12);
-  const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"],["#c9bd72","#94864a"],["#c4714e","#8f452e"]];
+  // five sites to a page, an arrow between the pages; how many stand on a page picks its picture
+  const PER=5,AT={1:{land:[[.5,.5]],port:[[.5,.46]]},2:{land:[[.3,.6],[.7,.38]],port:[[.34,.64],[.66,.32]]},3:{land:[[.2,.62],[.5,.35],[.8,.62]],port:[[.3,.73],[.7,.48],[.3,.23]]},
+    4:{land:[[.18,.64],[.4,.31],[.62,.64],[.83,.31]],port:[[.28,.735],[.72,.56],[.28,.38],[.72,.19]]},5:{land:[[.17,.65],[.335,.29],[.5,.65],[.665,.29],[.83,.65]],port:[[.28,.735],[.72,.6],[.28,.45],[.72,.305],[.3,.155]]}},
+    RAD=(W,H)=>W>H?Math.min(W*.135,H*.215):Math.min(W*.165,H*.135);
+  const pages=()=>Math.ceil(WCV.dinos.sites.length/PER),pageOf=i=>Math.floor(i/PER);let pg=0;
+  // what stands on each land: [prop, right, down, height], in shares of its size
+  const DECO={hell:[["fern",-1.08,.16,.24],["jeep",.72,-.2,.32],["tent",-.8,-.2,.34]],morrison:[["conifer",-.95,.1,.75],["conifer",-.68,-.12,.6],["cycad",.92,.2,.4],["tent",.62,-.15,.38]],gobi:[["boulder",-.9,.22,.34],["nest",.85,.3,.28],["tent",.6,-.12,.38]],
+    alberta:[["conifer",-.95,.12,.62],["palm",.98,.16,.55],["horsetail",.72,.4,.26],["tent",-.66,-.14,.38]],kansas:[["sage",-1.02,.2,.22],["clam",-.3,.58,.16],["sage",.7,.46,.16],["tent",-.68,-.12,.38]],tar:[["conifer",-.98,.1,.62],["mud",.72,.42,.13],["bush",1.02,.12,.26],["tent",.66,-.14,.36]],
+    pond:[["horsetail",-1,.16,.5],["horsetail",-.78,-.06,.36],["puddle",.66,.44,.15],["treefern",1,.14,.62],["tent",.58,-.18,.36]],ohio:[["broad",-.98,.08,.6],["broad",.98,.1,.5],["coil",-.32,.58,.17],["puddle",.6,.46,.15],["tent",.62,-.16,.36]]};
+  const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"],["#c9bd72","#94864a"],["#c4714e","#8f452e"],["#8f9a8c","#5f6660"]];
   function mount(b){
-    b.innerHTML=`<canvas class="dnfill"></canvas><div class="dnmapfoot"></div>`;
+    b.innerHTML=`<canvas class="dnfill"></canvas><button class="dnbtn dnturn l" aria-label="Back to the first islands">\u25C0</button><button class="dnbtn dnturn r" aria-label="More islands">\u25B6</button><div class="dnmapfoot"></div>`;
     const cv=b.querySelector("canvas"),foot=b.querySelector(".dnmapfoot"),fx=K.parts(60);let back=null,cards=null,shake=null;
     const has=Dino.built().length;
     foot.innerHTML=(has?`<button class="dnbtn" data-go="park">\u{1F334} Island</button><button class="dnbtn" data-go="run">\u{1F3C3} Run</button>`:"")+(has>1?`<button class="dnbtn" data-go="track">\u{1F50E} Tracks</button>`:"")+
       `<button class="dnbtn" data-go="book">\u{1F4D6} Field guide</button><button class="dnbtn" data-go="fib">\u2753 Fact or Fib</button>`;
     foot.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{Sound.sfx.pop();Dino.go(x.dataset.go,{});});
-    const pos=(W,H)=>(W>H?AT.land:AT.port).map(p=>[p[0]*W,p[1]*H]);
+    const here=()=>WCV.dinos.sites.slice(pg*PER,pg*PER+PER),pos=(W,H)=>{const a=AT[here().length];return(W>H?a.land:a.port).map(p=>[p[0]*W,p[1]*H]);};
+    {const i=WCV.dinos.sites.findIndex(x=>x.dinos.indexOf(next())>=0);pg=K.clamp(i>=0?pageOf(i):pg,0,pages()-1);}
+    // the other page slides in from the arrow's side
+    let slide=null;const turns=b.querySelectorAll(".dnturn");
+    function arrows(){const i=WCV.dinos.sites.findIndex(x=>x.dinos.indexOf(next())>=0),to=i>=0?pageOf(i):pg;turns[0].style.display=pg>0?"":"none";turns[1].style.display=pg<pages()-1?"":"none";turns[0].classList.toggle("now",to<pg);turns[1].classList.toggle("now",to>pg);}
+    function turnTo(n){n=K.clamp(n,0,pages()-1);if(n===pg)return;const d=n>pg?1:-1;if(slide&&slide.old)K.zero(slide.old);slide=K.calm()?null:{d,k:0,old:back};if(slide)back=null;pg=n;shake=null;paint(L.W,L.H);arrows();}
+    turns.forEach((x,i)=>x.onclick=()=>{Sound.sfx.pop();try{DinoSfx.play("whoosh");}catch(e){}turnTo(pg+(i?1:-1));});arrows();
     // the sea, the lands and the path: drawn once per size
     function paint(W,H){
       if(back)K.zero(back);const k=1.5;back=K.cv(W*k,H*k);const c=back.getContext("2d");c.scale(k,k);
       const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#5cc4d8");g.addColorStop(1,"#1f7f9c");c.fillStyle=g;c.fillRect(0,0,W,H);
-      const P=pos(W,H),R=RAD(W,H),rn=mul(7);
+      const P=pos(W,H),R=RAD(W,H),rn=mul(7+pg*30),a0=pg*PER;
       const blob=(x,y,r,col,sq,seed)=>{const q=mul(seed);c.fillStyle=col;c.beginPath();const pts=[];for(let i=0;i<14;i++){const a=i/14*6.283,z=r*(.88+q()*.24);pts.push([x+Math.cos(a)*z*1.25,y+Math.sin(a)*z*sq]);}
         for(let i=0;i<14;i++){const p=pts[i],n=pts[(i+1)%14],m=[(p[0]+n[0])/2,(p[1]+n[1])/2];if(!i){const l=pts[13];c.moveTo((l[0]+p[0])/2,(l[1]+p[1])/2);}c.quadraticCurveTo(p[0],p[1],m[0],m[1]);}c.closePath();c.fill();};
       for(let i=0;i<70;i++){c.strokeStyle="rgba(255,255,255,.22)";c.lineWidth=2.5;const x=rn()*W,y=rn()*H,w=10+rn()*18;c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x-w/2,y-6,x,y);c.quadraticCurveTo(x+w/2,y-6,x+w,y);c.stroke();}
-      P.forEach((p,i)=>{blob(p[0],p[1]+R*.1,R*1.16,"rgba(255,255,255,.35)",.7,i+3);blob(p[0],p[1]+R*.1,R*1.07,"#3b3024",.7,i+3);blob(p[0],p[1]+R*.06,R*1.03,LAND[i][1],.7,i+3);blob(p[0],p[1],R*1.0,LAND[i][0],.66,i+3);});
+      P.forEach((p,i)=>{blob(p[0],p[1]+R*.1,R*1.16,"rgba(255,255,255,.35)",.7,i+3);blob(p[0],p[1]+R*.1,R*1.07,"#3b3024",.7,i+3);blob(p[0],p[1]+R*.06,R*1.03,LAND[a0+i][1],.7,i+3);blob(p[0],p[1],R*1.0,LAND[a0+i][0],.66,i+3);});
       // footprints from site to site
       for(let i=0;i<P.length-1;i++){const a=P[i],z=P[i+1];for(let j=0;j<6;j++){const q=.3+j*.08,x=K.lerp(a[0],z[0],q),y=K.lerp(a[1],z[1],q)+Math.sin(q*3.14)*-R*.35,an=Math.atan2(z[1]-a[1],z[0]-a[0]);
         c.save();c.translate(x,y);c.rotate(an+1.57);c.translate(j%2?8:-8,0);c.fillStyle="rgba(255,250,240,.8)";for(const t of[-.5,0,.5]){c.save();c.rotate(t);c.beginPath();c.ellipse(0,-7,3.2,8,0,0,6.3);c.fill();c.restore();}c.beginPath();c.arc(0,2,5,0,6.3);c.fill();c.restore();}}
       const pr=(n,x,y,h)=>{try{DinoScene.prop(c,n,{x,y,h,t:0});}catch(e){}};
-      const [A,B,C,E,M,I,Q]=P;pr("horsetail",Q[0]-R*1.0,Q[1]+R*.16,R*.5);pr("horsetail",Q[0]-R*.78,Q[1]-R*.06,R*.36);pr("puddle",Q[0]+R*.66,Q[1]+R*.44,R*.15);pr("treefern",Q[0]+R*1.0,Q[1]+R*.14,R*.62);pr("tent",Q[0]+R*.58,Q[1]-R*.18,R*.36);pr("conifer",I[0]-R*.98,I[1]+R*.1,R*.62);pr("mud",I[0]+R*.72,I[1]+R*.42,R*.13);pr("bush",I[0]+R*1.02,I[1]+R*.12,R*.26);pr("tent",I[0]+R*.66,I[1]-R*.14,R*.36);pr("sage",M[0]-R*1.02,M[1]+R*.2,R*.22);pr("clam",M[0]-R*.3,M[1]+R*.58,R*.16);pr("sage",M[0]+R*.7,M[1]+R*.46,R*.16);pr("tent",M[0]-R*.68,M[1]-R*.12,R*.38);pr("fern",A[0]-R*1.08,A[1]+R*.16,R*.24);pr("jeep",A[0]+R*.72,A[1]-R*.2,R*.32);pr("tent",A[0]-R*.8,A[1]-R*.2,R*.34);
-      pr("conifer",B[0]-R*.95,B[1]+R*.1,R*.75);pr("conifer",B[0]-R*.68,B[1]-R*.12,R*.6);pr("cycad",B[0]+R*.92,B[1]+R*.2,R*.4);pr("tent",B[0]+R*.62,B[1]-R*.15,R*.38);
-      pr("boulder",C[0]-R*.9,C[1]+R*.22,R*.34);pr("nest",C[0]+R*.85,C[1]+R*.3,R*.28);pr("tent",C[0]+R*.6,C[1]-R*.12,R*.38);
-      pr("conifer",E[0]-R*.95,E[1]+R*.12,R*.62);pr("palm",E[0]+R*.98,E[1]+R*.16,R*.55);pr("horsetail",E[0]+R*.72,E[1]+R*.4,R*.26);pr("tent",E[0]-R*.66,E[1]-R*.14,R*.38);
+      P.forEach((p,i)=>(DECO[WCV.dinos.sites[a0+i].id]||[]).forEach(d=>pr(d[0],p[0]+d[1]*R,p[1]+d[2]*R,d[3]*R)));
     }
     const mul=s=>{let a=s;return()=>{a=(a*16807)%2147483647;return a/2147483647;};};
     // each finished animal has a small canvas, painted again in turn, three a frame: two dozen drawn every frame is too much for an old iPad
@@ -74,25 +86,26 @@ const DinoMap=(()=>{
     function pic(id,h){let p=pics[id];if(!p||Math.abs(p.h-h)>.5){const w=h*DinoArt.aspect(id)*1.5+20,H=h*1.9;if(p)K.zero(p.cv);p=pics[id]={h,w,H,cv:K.cv(w*2,H*2),n:turn.length*1.3,at:-1};}return p;}
     function repaint(t){turn.sort((a,b)=>a[1].at-b[1].at);turn.slice(0,3).forEach(x=>{const p=x[1],c=p.cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,p.cv.width,p.cv.height);c.setTransform(2,0,0,2,0,0);DinoArt.draw(c,x[0],{x:p.w/2,y:p.H-p.h*.2,h:p.h,t:t+p.n,pose:"idle",dir:x[2],paint:S()[x[0]].paint});p.at=t;});}
     const L=K.loop(cv,(c,dt,t,W,H)=>{
-      c.drawImage(back,0,0,W,H);const P=pos(W,H),R=RAD(W,H),nx=next();try{repaint(t);}catch(e){}turn=[];
-      WCV.dinos.sites.forEach((s,i)=>{const [x,y]=P[i],o=Dino.siteOpen(i),done=s.dinos.filter(id=>S()[id].built);
+      c.save();if(slide){slide.k+=dt/.38;const u=K.ease.out(Math.min(1,slide.k));if(slide.k>=1){K.zero(slide.old);slide=null;}else{c.drawImage(slide.old,-slide.d*u*W,0,W,H);c.translate(slide.d*(1-u)*W,0);}}
+      c.drawImage(back,0,0,W,H);const a0=pg*PER,P=pos(W,H),R=RAD(W,H),nx=next();try{repaint(t);}catch(e){}turn=[];
+      here().forEach((s,i)=>{const [x,y]=P[i],o=Dino.siteOpen(a0+i),done=s.dinos.filter(id=>S()[id].built);
         s.dinos.forEach((id,j)=>{const px=x+[-.66,-.24,.26,.7][j]*R,py=y+R*(j%2?.5:.16),hh=R*.42,asp=(()=>{try{return DinoArt.aspect(id);}catch(e){return 2;}})(),h=Math.min(hh,R*.72/asp);
           try{if(S()[id].built){const p=pic(id,h),dir=j<2?1:-1;turn.push([id,p,dir]);if(p.at>=0)c.drawImage(p.cv,px-p.w/2,py-p.H+p.h*.2,p.w,p.H);}
             else if(o)DinoArt.silhouette(c,id,{x:px,y:py,h:h*.9,dir:j<2?1:-1,color:"rgba(59,48,36,.28)"});}catch(e){}});
-        const by=y-R*.62+(o&&nx&&s.dinos.includes(nx)?Math.sin(t*4)*5:0),sk=shake&&shake.i===i?Math.sin(t*50)*6*Math.max(0,shake.t-=dt*2.5):0;
+        const by=y-R*.62+(o&&nx&&s.dinos.includes(nx)?Math.sin(t*4)*5:0),sk=shake&&shake.i===a0+i?Math.sin(t*50)*6*Math.max(0,shake.t-=dt*2.5):0;
         // the site's sign
         c.font=`900 ${Math.round(K.clamp(R*.15,17,26))}px ui-rounded,system-ui,sans-serif`;c.textAlign="center";c.textBaseline="middle";
         const label=o?s.name:"\u{1F512} "+s.name,w=c.measureText(label).width+30,h=K.clamp(R*.28,38,54);
         c.fillStyle="#3b3024";rr(c,x-w/2-3+sk,by-h/2-3,w+6,h+9,16);c.fill();c.fillStyle=o?"#ffc53d":"#b9b2a4";rr(c,x-w/2+sk,by-h/2,w,h,14);c.fill();c.fillStyle="#2e2620";c.fillText(label,x+sk,by+1);
         for(let k=0;k<4;k++){c.beginPath();c.arc(x+(k-1.5)*20+sk,by+h/2+16,7,0,6.3);c.fillStyle="#3b3024";c.fill();c.beginPath();c.arc(x+(k-1.5)*20+sk,by+h/2+16,4.6,0,6.3);c.fillStyle=k<done.length?"#ffc53d":"#fffaf0";c.fill();}
         if(o&&nx&&s.dinos.includes(nx)&&!cards){const ay=by-h/2-26+Math.sin(t*6)*8;c.fillStyle="#e2572b";c.strokeStyle="#3b3024";c.lineWidth=4;c.beginPath();c.moveTo(x-17,ay-16);c.lineTo(x+17,ay-16);c.lineTo(x,ay+10);c.closePath();c.stroke();c.fill();}
-      });fx.draw(c,dt);
+      });c.restore();fx.draw(c,dt);
     },{onSize:paint});
     const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
     K.ptr(cv,{down(x,y){const P=pos(L.W,L.H),R=RAD(L.W,L.H);let i=0,best=1e9;P.forEach((p,j)=>{const d=Math.hypot((x-p[0])/1.25,(y-p[1])/.95);if(d<best){best=d;i=j;}});
-      if(best>R*1.05){fx.add({x,y,shape:"ring",size:22,color:"#fff",life:.6});try{DinoSfx.play("splash");}catch(e){}return;}site(i);}});
+      if(best>R*1.05){fx.add({x,y,shape:"ring",size:22,color:"#fff",life:.6});try{DinoSfx.play("splash");}catch(e){}return;}site(pg*PER+i);}});
     function site(i){
-      const s=WCV.dinos.sites[i];
+      const s=WCV.dinos.sites[i];if(cards){cards.remove();cards=null;}if(pageOf(i)!==pg)turnTo(pageOf(i));
       if(!Dino.siteOpen(i)){shake={i,t:1};Sound.sfx.soft();line("site_locked");return;}
       Sound.sfx.pop();const nx=next();cards=document.createElement("div");cards.className="dncards";
       cards.innerHTML=`<div class="in"><h2>${s.name}</h2><p class="pl">${s.place} \u00B7 ${s.ago||s.mya+" million years ago"}</p><div class="dngrid">${s.dinos.map(id=>{const d=K.dino(id),x=S()[id],w=doing(d);
@@ -111,8 +124,8 @@ const DinoMap=(()=>{
     // and the day the last one is built
     if(has===WCV.dinos.list.length&&T.all!==has){T.all=has;save();line("all_done");try{confetti();}catch(e){}}
     try{DinoSfx.music("map");}catch(e){}
-    st={site,next,close:()=>{if(cards){cards.remove();cards=null;return true;}return false;}};
-    return()=>{L.stop();st=null;back=null;try{DinoSfx.stop();}catch(e){}};
+    st={site,next,page:()=>pg,turn:turnTo,at:i=>{const p=pos(L.W,L.H)[i-pg*PER];return p||null;},close:()=>{if(cards){cards.remove();cards=null;return true;}return false;}};
+    return()=>{L.stop();st=null;back=slide=null;try{DinoSfx.stop();}catch(e){}};
   }
   const line=k=>{const t=(WCV.dinos.lines||{})[k];if(t)K.say(t);};
   Dino.screens.map={title:"Dino Island",mount};
