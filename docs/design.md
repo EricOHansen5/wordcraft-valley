@@ -993,6 +993,12 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - **The five change with how he does.** A word spelled right at the first try three times running leaves, and a new one takes its place: one that practises his shakiest pattern when the valley knows of one, else one at his level (three to six sounds, no tricky words). A word he misses starts again from nothing and comes up more often than the ones he knows. His valley words count in Parent mode's skills as they do in the valley; the bone words still keep no score there.
 - The old row of sound buttons under the question is gone: the tiles say their sounds now.
 
+### v10.43 — Dino Island: the games hut, and Who is it?
+- **A Games button on the map** (top right; under the Museum button when the iPad is upright) opens the games hut, a page with a tile for each small game. It shows once he has built three animals. More games are coming to it.
+- **Who is it?** A riddle game. A notebook shows two short clues he reads himself ("It ate plants." "It was as long as a bus."), and three of his animals stand under it. He taps the one the clues fit. After five riddles there are four animals, and after fifteen there are three clues.
+- The clues come from each animal's own facts: what it ate, how long it was, whether it swam, and its bones (horns, plates, spikes, claws, wings, a long neck, a shell, tusks, fins, a crest). The clues fit one animal there and no other, and where it can be done no clue is enough alone, so he has to read them all.
+- A wrong tap costs nothing. After two, the clues light up and are read to him, and the right animal glows. Right at the first try pays a gem. Five riddles close a case, with a paw print for each.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
