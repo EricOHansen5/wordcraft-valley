@@ -640,5 +640,6 @@ const DinoScene=(()=>{
   function clear(){SC.forEach(s=>s.L.forEach(drop));SC.length=0;scPx=0;SP.forEach(s=>free(s.cv));SP.clear();spPx=0;DT.forEach(d=>free(d.cv));DT.length=0;CL.forEach(free);CL.length=0;
     Object.keys(soft).forEach(k=>{free(soft[k]);delete soft[k];});skyKey="";skyNow=skyCtx=null;}
 
-  return{clear,site:(c,id,W,H,o)=>paint("site",c,id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id,W,H,o),prop,tool,dirt,dirtReady,html};
+  // Whale Valley borrows its places: the desert it is dug from looks like the Sahara, and its warm sea like the Jurassic Coast's
+  return{clear,site:(c,id,W,H,o)=>paint("site",c,id==="whale"?"sahara":id,W,H,o),world:(c,id,W,H,o)=>paint("world",c,id==="whale"?"lyme":id,W,H,o),prop,tool,dirt,dirtReady,html};
 })();

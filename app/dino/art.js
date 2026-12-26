@@ -286,6 +286,24 @@ const DinoArt=(()=>{
       hind:{j:[-2,29],a:17,b:14,m:7,ma:1.8,r:[13,9,7.5,8],fx:-1,f:16,k:"pad"},fore:{j:[58,29],a:16,b:14,m:7,ma:1.65,r:[12,9,7.5,8],fx:2,f:14,k:"pad"},st:.6,
       h:{up:[[-12,2],[-10,11],[0,14],[9,18],[19,16],[27,11],[46,9],[64,7],[77,2],[77,-5,1],[56,-7],[34,-6],[12,-8],[0,-11],[-11,-10]],jaw:[[-5,-7],[14,-9],[38,-8],[64,-7],[73,-10],[54,-15],[24,-18],[0,-18],[-10,-13]],jp:[0,-8],z:1.2,
         lip:[9,13],eye:[10,12,5.2],nos:[70,4],teeth:[22,72,-8,8,4.4],holes:[[40,3,5,3],[66,4,3,2.4]]}},
+    // Whale Valley, Pakistan and Egypt: how whales went into the sea. A wolf-sized runner with a whale's ear; a "walking whale" like a furry
+    // crocodile; a small whale with a fluke and tiny back legs; and a snake-long whale. fluke 4 = a whale's flat one, seen a little from above
+    paki:{paint:{c:8,p:0},quad:1,fur:.5,hip:[0,62,15],tail:[[-20,60,8],[-44,52,5.5],[-70,44,4],[-96,38,2.6],[-118,34,1.6]],fwd:[[24,63,17],[46,65,19],[60,74,14],[72,84,11.5]],nk:3,ha:-.02,
+      hind:{j:[-2,54],a:27,b:26,m:17,ma:1.95,r:[13.5,7.4,4.6,5.2],fx:-1,f:13,k:"pad"},fore:{j:[48,52],a:24,b:25,m:9,ma:1.65,r:[11,6.8,5,5.6],fx:2,f:12,k:"pad"},st:.75,
+      h:{up:[[-11,0],[-8,13],[2,18],[14,16],[24,10],[40,7],[58,4],[64,-1],[61,-7,1],[42,-8],[22,-7],[4,-12],[-9,-11]],jaw:[[-4,-7],[14,-9],[34,-9],[56,-9],[52,-13],[30,-16],[8,-17],[-6,-13]],jp:[1,-7],z:1.1,
+        lip:[8,11],eye:[14,9,5],nos:[60,3],snub:1,ears:[[-8,12],[3,18],[-5,30],1.5],teeth:[24,58,-7,6,3.6],holes:[[38,1,5,2.6],[2,3,3,5]]}},
+    ambulo:{paint:{c:7,p:0},quad:1,fur:.3,hip:[0,44,22],tail:[[-28,42,16],[-58,37,11],[-90,31,7],[-120,27,4],[-144,25,2.2]],fwd:[[30,45,26],[60,46,26],[86,47,21],[102,48,17]],nk:3,ha:0,
+      hind:{j:[-2,36],a:21,b:19,m:9,ma:1.8,r:[15,10,7.5,9],fx:-1,f:24,k:"pad"},fore:{j:[70,36],a:20,b:18,m:9,ma:1.65,r:[12.5,8.5,7,8],fx:2,f:18,k:"pad"},st:.6,
+      h:{up:[[-12,2],[-9,13],[1,18],[10,21],[19,19],[26,13],[42,10],[60,8],[74,6],[80,0],[78,-7,1],[60,-7],[40,-7],[22,-5],[4,-12],[-11,-11]],jaw:[[-5,-7],[14,-9],[36,-9],[58,-9],[74,-10],[70,-15],[44,-17],[16,-20],[0,-20],[-9,-15]],jp:[1,-9],z:1.1,
+        lip:[10,14],eye:[12,14,5.4],nos:[76,3],ears:[[-9,12],[0,17],[-8,26],1.5],teeth:[24,76,-7,10,4.4],holes:[[34,5,6,2.6],[3,5,4,4]]}},
+    doru:{paint:{c:4,p:0},swim:1,quad:1,fluke:4,hip:[0,60,19],tail:[[-28,60,14],[-54,59,10],[-80,58,6.5],[-104,57,4.4]],fwd:[[28,61,24.5],[58,62,26],[84,62,21],[100,62,17]],nk:3,ha:0,
+      hind:{j:[-10,46],a:4,b:4,r:[3,3,2.4,1.6],f:6,an:-2.6,k:"fin"},fore:{j:[66,46],a:13,b:12,r:[9,11,9.5,2.5],f:22,an:-2.35,k:"fin"},st:.6,
+      h:{up:[[-12,6],[-4,16],[10,19],[26,15],[46,9],[62,5],[71,0],[68,-5,1],[50,-6],[30,-7],[12,-4],[0,-12],[-11,-11]],jaw:[[-4,-6],[14,-6],[32,-5],[50,-4],[63,-5],[59,-10],[40,-15],[20,-17],[2,-17],[-8,-13]],jp:[2,-7],
+        lip:[7,10],eye:[17,8,5.8],nos:[36,12],teeth:[26,62,-5,9,4.4],holes:[[36,6,6,3],[4,4,4,6]]}},
+    basilo:{paint:{c:10,p:0},swim:1,quad:1,fluke:4,hip:[0,56,19],tail:[[-30,56,17.5],[-64,56,16],[-100,56,14.5],[-138,56,13],[-176,56,11],[-212,56,9],[-246,56,7],[-276,56,5.4],[-300,55,4]],fwd:[[32,57,21],[64,58,21],[92,59,18],[110,60,15]],nk:3,ha:0,
+      hind:{j:[-8,44],a:5,b:5,r:[3.4,3,2.4,1.6],f:7,an:-2.6,k:"fin"},fore:{j:[80,48],a:13,b:12,r:[9,10,9,2.5],f:22,an:-2.15,k:"fin"},st:.6,
+      h:{up:[[-12,6],[-4,16],[10,19],[26,15],[46,9],[62,5],[71,0],[68,-5,1],[50,-6],[30,-7],[12,-4],[0,-12],[-11,-11]],jaw:[[-4,-6],[14,-6],[32,-5],[50,-4],[63,-5],[59,-10],[40,-15],[20,-17],[2,-17],[-8,-13]],jp:[2,-7],z:1.05,
+        lip:[7,10],eye:[17,9,5.4],nos:[38,12],teeth:[26,62,-5,9,4.8],holes:[[36,6,7,3.4],[4,4,4,6]]}},
     // before the dinosaurs: sail = skin over tall spines of the back [height, first and last joint, counted from the hip]; H.boom = a head like a boomerang (its frill is two horns)
     dime:{paint:{c:3,p:3},quad:1,sail:[84,-6,17],hip:[0,50,20],tail:[[-26,47,14],[-56,40,9],[-88,31,5.5],[-118,23,3],[-140,18,1.6]],fwd:[[28,52,23],[54,54,22],[74,59,17],[88,65,15]],nk:3,ha:-.02,
       hind:{j:[-2,42],a:26,b:22,m:9,ma:1.8,r:[14,9,7,7.5],fx:-1,f:17,k:"pad"},fore:{j:[56,44],a:24,b:21,m:9,ma:1.65,r:[12.5,8.5,6.8,7.2],fx:2,f:15,k:"pad"},st:.6,
@@ -330,7 +348,7 @@ const DinoArt=(()=>{
   };
 
   /* ---------- the pose: a handful of numbers ---------- */
-  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram",ichthy:"dash",plesi:"reach",dimor:"fly",sceli:"ram",woolly:"ram",rhino:"dig",clion:"leap",steppe:"ram",leael:"dash",austro:"slash",mutta:"roar",koola:"crunch"};
+  const POWER={trex:"roar",allo:"roar",tri:"ram",pachy:"ram",anky:"swing",steg:"swing",diplo:"swing",brachi:"reach",raptor:"leap",proto:"dig",theri:"slash",ovi:"dash",para:"roar",styra:"ram",gorgo:"roar",strut:"dash",tylo:"ram",elasmo:"reach",arche:"crunch",ptera:"fly",mam:"ram",saber:"leap",wolf:"roar",sloth:"dig",dime:"crunch",eryo:"leap",boom:"ram",coty:"dig",dunk:"crunch",titan:"gulp",clado:"dash",cten:"ram",micro:"glide",sino:"dash",yuty:"roar",psit:"crunch",argen:"stomp",giga:"roar",carno:"dash",amarga:"swing",spino:"swim",sarco:"crunch",niger:"munch",ouran:"dash",hylo:"dash",coelo:"dash",posto:"roar",desma:"ram",drepa:"hook",boa:"coil",carbo:"crunch",kelen:"dash",parac:"reach",maia:"munch",oro:"dash",trood:"leap",eini:"ram",ichthy:"dash",plesi:"reach",dimor:"fly",sceli:"ram",woolly:"ram",rhino:"dig",clion:"leap",steppe:"ram",leael:"dash",austro:"slash",mutta:"roar",koola:"crunch",paki:"dash",ambulo:"leap",doru:"dash",basilo:"crunch"};
   const blink=(id,t)=>{const b=(t+id.length*.7)%3.7;return b<.14?Math.abs(b-.07)/.07:1;},beat=(id,pose)=>S[id].swim?(pose==="walk"?.6:1.25):S[id].quad?(pose==="walk"?.75:1.7):pose==="walk"?.95:2.1;
   function poseOf(id,pose,t,sp){
     const s=S[id],q=s.quad,P={bob:0,pitch:0,neck:0,head:0,jaw:0,tail:0,amp:.045,tf:1.7,drop:0,eye:1,arm:0,fore:0,gait:0,st:0,lift:0,ph:0,flat:0,tuck:0,air:0,fly:0,sw:t*1.7,fa:.17,br:1+.014*sin(t*2.1)};
@@ -482,11 +500,11 @@ const DinoArt=(()=>{
   const footPts=g=>{const L=g.L,f=L.f,c=cos(g.fa),q=sin(g.fa),r=L.r[3],x=g.foot[0],y=g.foot[1]-5,m=p=>[x+p[0]*c-p[1]*q,y+p[0]*q+p[1]*c,p[2]];
     return{m,o:(L.k==="pad"?[[-r*1.02,r*1.1],[-r*1.12,2],[-r*.8,0],[f-r*.6,0],[f-r*.25,4],[f-r*.55,r*.85],[r*.8,r*1.5]]:[[-r*1.1,r*1.1],[-r*1.2,1.5],[-r*.6,0],[f*.8,0],[f,2],[f*.93,r*.9],[f*.5,r*1.35],[r*.6,r*2.1]]).map(m)};};
   const FLUKE=[[-18,-4],[2,-15],[20,-29,1],[13,-9],[16,6],[36,28,1],[12,21],[-8,8]];
-  const MOON=[[-16,-5],[0,-8],[14,-26],[36,-50,1],[29,-24],[21,0],[27,22],[32,44,1],[12,23],[0,8],[-16,5]],TOPPED=[[-18,-5],[2,-10],[24,-28],[54,-52,1],[46,-32,1],[38,-26],[22,-3],[24,10],[29,29,1],[10,18],[-2,7],[-18,5]];
+  const MOON=[[-16,-5],[0,-8],[14,-26],[36,-50,1],[29,-24],[21,0],[27,22],[32,44,1],[12,23],[0,8],[-16,5]],WHALE=[[-16,-4],[6,-9],[30,-17],[48,-15,1],[39,-2],[48,13,1],[28,13],[6,7],[-16,4]],TOPPED=[[-18,-5],[2,-10],[24,-28],[54,-52,1],[46,-32,1],[38,-26],[22,-3],[24,10],[29,29,1],[10,18],[-2,7],[-18,5]];
   // a fin on a fish's back, with the spine that holds up its front
   const dorAt=(T,hip,d)=>{const[u,h,w,k]=d,p=T.mid[clamp(hip+u,1,T.mid.length-2)],f=(l,z,e)=>[p[0]+p[3]*(p[2]*.8+z)+l*p[4],p[1]+p[4]*(p[2]*.8+z)-l*p[3],e];
     return{f,fin:[f(w*.5,-4),f(w*.24,h*.56),f(-w*.2,h*.95),f(-w*.52,h,1),f(-w*.36,h*.5),f(-w*.66,h*.1,1),f(-w*.5,-4)],spine:k?horn(f(w*.5+5,-6),f(w*.5-3,-6),f(w*.5-k*.62,k*.92),k*.16):null};};
-  const flukeAt=(T,s)=>{const e=T.mid[0],an=Math.atan2(-e[3],e[4])+PI,c=cos(an),q=sin(an);return(s.fluke===2?MOON:s.fluke===3?TOPPED:FLUKE).map(p=>[e[0]+p[0]*c-p[1]*q,e[1]+p[0]*q+p[1]*c,p[2]]);};
+  const flukeAt=(T,s)=>{const e=T.mid[0],an=Math.atan2(-e[3],e[4])+PI,c=cos(an),q=sin(an);return(s.fluke===2?MOON:s.fluke===3?TOPPED:s.fluke===4?WHALE:FLUKE).map(p=>[e[0]+p[0]*c-p[1]*q,e[1]+p[0]*q+p[1]*c,p[2]]);};
   // the turtle's shell rides on the spine: a dome from tail to neck; k draws it smaller, for its ridges
   const shellAt=(T,hip,k)=>{const a=hip-8,b=hip+15,o=[],q=[];for(let i=a;i<=b;i++){const u=(i-a)/(b-a),w=Math.pow(sin(PI*clamp(u,.02,.98)),.55);o.push(off(T,i,-.12+w*1.42*(k||1)));q.push(off(T,i,-.12-w*.16));}return{all:o.concat(q.slice().reverse()),top:o};};
   // the sail: a tall fan of spines from the back, with skin between them; its edge dips a little from spine to spine
@@ -795,11 +813,11 @@ const DinoArt=(()=>{
   function bonePos(id,w,o){id=known(id);setM(id,o||{});const s=single(id,w);return{x:M.x+M.d*M.s*s.x,y:M.y-M.s*s.y,rot:0,size:s.z*M.s/.94};}
   function mouth(id,o){id=known(id);o=o||{};setM(id,o);const R=rig(id,o.pose,o.t||0,o.speed),H=R.s.h,a=headAt(R)(H.up[H.lip[0]]),b=headAt(R,1)(H.jaw[tipOf(H)]);return{x:M.x+M.d*M.s*(a[0]+b[0])/2,y:M.y-M.s*(a[1]+b[1])/2};}
   // where the near eye is on the screen, and how big: for eyes that shine in the dark
-  function eye(id,o){id=known(id);o=o||{};setM(id,o);const R=rig(id,o.pose,o.t||0,o.speed),E=R.s.h.eye,w=headAt(R)(E);return{x:M.x+M.d*M.s*w[0],y:M.y-M.s*w[1],r:E[2]*(R.s.h.z||1)*M.s};}
+  function eyeAt(id,o){id=known(id);o=o||{};setM(id,o);const R=rig(id,o.pose,o.t||0,o.speed),E=R.s.h.eye,w=headAt(R)(E);return{x:M.x+M.d*M.s*w[0],y:M.y-M.s*w[1],r:E[2]*(R.s.h.z||1)*M.s};}
   const aspect=id=>{const b=box(known(id));return b.w/b.h;};
   const imgs={},tag=(c,w,h)=>`<img class="dnimg" alt="" draggable="false" width="${Math.round(w)}" height="${Math.round(h)}" src="${c.toDataURL()}">`;
   function img(id,o){id=known(id);o=o||{};const k=JSON.stringify([id,o]);if(imgs[k])return imgs[k];const z=o.size||160,a=aspect(id),W=a>1?z:z*a,H=a>1?z/a:z,c=document.createElement("canvas");c.width=Math.ceil(W*2);c.height=Math.ceil(H*2);const g=c.getContext("2d");g.scale(2,2);
     (o.silhouette?silhouette:o.skeleton?skeleton:draw)(g,id,{live:true,x:W/2,y:H*.975,h:H*.94,t:0,paint:o.paint,color:o.color,dir:o.dir,pose:o.pose});return imgs[k]=tag(c,W,H);}
   function svgBone(id,w,size){const z=size||120,k="b"+id+w+z;if(imgs[k])return imgs[k];const c=document.createElement("canvas");c.width=c.height=z*2;const g=c.getContext("2d");g.scale(2,2);bone(g,id,w,{x:z/2,y:z/2,size:z*.96});return imgs[k]=tag(c,z,z);}
-  return{draw,clear,aspect,COLORS,PATTERNS,mouth,eye,skeleton,bone,bonePos,svgBone,img,silhouette,defaults:id=>Object.assign({},S[known(id)].paint)};
+  return{draw,clear,aspect,COLORS,PATTERNS,mouth,eye:eyeAt,skeleton,bone,bonePos,svgBone,img,silhouette,defaults:id=>Object.assign({},S[known(id)].paint)};
 })();
