@@ -63,8 +63,9 @@ const DinoDig=(()=>{
     eggmt:["#C9BFA0","#A39A80","#9C7F70","#6E6258","#8A7A6A","#B8AE98"],
     lyme:["#CFC2A0","#A2977F","#7F8790","#4C545E","#6A727C","#A3ABB2"],
     yukon:["#E3EBF0","#9AA7B2","#8D7F72","#54483F","#8FC3E0","#D8F0FB"],
-    polar:["#C9CDB8","#9AA08A","#7B8478","#4A534C","#6A746C","#A9B2A4"]};
-  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"],ohio:["tooth","lily","coil"],china:["plume","bloom","minnow"],patag:["egg","skin","wood"],sahara:["fang","wood","shell"],burgess:["jelly","wiwax","minifish"],joggins:["roach","bark","snail"],ghost:["print","wood","armor"],cerre:["pod","coal","croc"],eggmt:["coon","curl","den"],lyme:["snake","finger","vert"],yukon:["hair","seed","squir"],polar:["gink","tjaw","wood"]};
+    polar:["#C9CDB8","#9AA08A","#7B8478","#4A534C","#6A746C","#A9B2A4"],
+    whale:["#F0CF94","#D9A760","#C98C4C","#A5683A","#B99A72","#EBD3A4"]};
+  const FINDS={hell:["leaf","amber","shell"],morrison:["leaf","shell","wood"],gobi:["egg","egg","wood"],alberta:["shell","leaf","amber"],kansas:["tooth","clam","ammo"],tar:["beetle","cone","mouse"],pond:["wing","spine","twist"],ohio:["tooth","lily","coil"],china:["plume","bloom","minnow"],patag:["egg","skin","wood"],sahara:["fang","wood","shell"],burgess:["jelly","wiwax","minifish"],joggins:["roach","bark","snail"],ghost:["print","wood","armor"],cerre:["pod","coal","croc"],eggmt:["coon","curl","den"],lyme:["snake","finger","vert"],yukon:["hair","seed","squir"],polar:["gink","tjaw","wood"],whale:["tooth","shell","wood"]};
   let S=null;
   const mk=(w,h)=>K().cv(w,h);      // the kit frees them all when he leaves
   const sfx=n=>{try{if(typeof DinoSfx!=="undefined"&&DinoSfx.play)DinoSfx.play(n);}catch(e){}};
