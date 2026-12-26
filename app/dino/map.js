@@ -43,7 +43,7 @@ const DinoMap=(()=>{
   const long=s=>s.replace(/([;{\s])inset:([^;}]+)/g,(m,a,v)=>{const p=v.trim().split(/\s+/);return`${a}top:${p[0]};right:${p[1]||p[0]};bottom:${p[2]||p[0]};left:${p[3]||p[1]||p[0]}`;});
   function styles(){
     if(document.getElementById("dnCss"))return;const el=document.createElement("style");el.id="dnCss";
-    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
+    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
     document.head.appendChild(el);
   }
   const doing=d=>{const s=S()[d.id];return s.built?(s.runs>0&&!s.book?"book":"run"):s.bones.length>=d.bones.length?"lab":"dig";};
@@ -66,8 +66,8 @@ const DinoMap=(()=>{
     pond:[["horsetail",-1,.16,.5],["horsetail",-.78,-.06,.36],["puddle",.66,.44,.15],["treefern",1,.14,.62],["tent",.58,-.18,.36]],ohio:[["broad",-.98,.08,.6],["broad",.98,.1,.5],["coil",-.32,.58,.17],["puddle",.6,.46,.15],["tent",.62,-.16,.36]],cerre:[["palm",-.98,.04,.62],["broad",-.72,-.14,.56],["palm",.98,.12,.54],["puddle",.4,.5,.18],["fern",-.42,.5,.2],["tent",.56,-.18,.36]],ghost:[["butte",-.98,-.02,.36],["conifer",-.7,-.14,.5],["conifer",.98,.12,.5],["cycad",.3,.52,.2],["horsetail",-.42,.5,.22],["tent",.56,-.18,.36]],joggins:[["scaletree",-.98,.08,.8],["scaletree",-.7,-.14,.66],["treefern",.96,.12,.42],["stump",.3,.5,.16],["horsetail",-.42,.5,.24],["tent",.56,-.18,.36]],burgess:[["conifer",-.98,.06,.62],["conifer",-.72,-.12,.5],["conifer",.98,.1,.56],["puddle",.5,.46,.15],["wiwax",-.3,.56,.17],["tent",.56,-.18,.36]],sahara:[["palm",-.96,.06,.6],["palm",.96,.1,.5],["puddle",-.34,.5,.17],["puddle",.6,.44,.15],["horsetail",-.7,-.06,.3],["tent",.56,-.18,.36]],patag:[["arau",-.96,.04,.66],["arau",.96,.1,.52],["cycad",-.7,-.1,.26],["tent",.56,-.18,.36]],china:[["ginkgo",-.98,.06,.66],["conifer",-.72,-.12,.6],["conifer",.98,.1,.6],["tent",.56,-.18,.36]]};
   const LAND=[["#c9b48a","#a08a63"],["#7fae5e","#5b8747"],["#e08a4a","#b9622e"],["#b9bf9c","#86906f"],["#ece2c4","#c2b184"],["#c9bd72","#94864a"],["#c4714e","#8f452e"],["#8f9a8c","#5f6660"],["#a3b57c","#72824f"],["#d08c5c","#a05f3a"],["#e8c07a","#b98a4a"],["#7f8f9a","#525f6b"],["#6f8f4e","#4c5b3a"],["#cc7a55","#93492f"],["#5f9a55","#3f6b3e"],["#b5b276","#837d4c"],["#d9c79a","#8b8f8c"],["#eef4f8","#9fb6c6"],["#6f9a86","#3c6266"],["#e3c98f","#b98f52"]];
   function mount(b){
-    b.innerHTML=`<canvas class="dnfill"></canvas><button class="dnbtn dnturn l" aria-label="Back to the first islands">\u25C0</button><button class="dnbtn dnturn r" aria-label="More islands">\u25B6</button>${DinoHall.open()?`<button class="dnbtn dnmus" data-hall>\u{1F3DB}\uFE0F Museum</button>`:""}<div class="dnmapfoot"></div>`;
-    {const m=b.querySelector("[data-hall]");if(m)m.onclick=()=>{Sound.sfx.pop();Dino.go("hall",{});};}
+    b.innerHTML=`<canvas class="dnfill"></canvas><button class="dnbtn dnturn l" aria-label="Back to the first islands">\u25C0</button><button class="dnbtn dnturn r" aria-label="More islands">\u25B6</button>${DinoHall.open()?`<button class="dnbtn dnmus" data-hall>\u{1F3DB}\uFE0F Museum</button>`:""}${DinoGames.open()?`<button class="dnbtn dngam${DinoHall.open()?"":" solo"}" data-games>\u{1F3B2} Games</button>`:""}<div class="dnmapfoot"></div>`;
+    {const m=b.querySelector("[data-hall]");if(m)m.onclick=()=>{Sound.sfx.pop();Dino.go("hall",{});};const g=b.querySelector("[data-games]");if(g)g.onclick=()=>{Sound.sfx.pop();Dino.go("games",{});};}
     const cv=b.querySelector("canvas"),foot=b.querySelector(".dnmapfoot"),fx=K.parts(60);let back=null,cards=null,shake=null;
     const has=Dino.built().length;
     foot.innerHTML=(has?`<button class="dnbtn" data-go="park">\u{1F334} Island</button><button class="dnbtn" data-go="run">\u{1F3C3} Run</button>`:"")+(has>1?`<button class="dnbtn" data-go="track">\u{1F50E} Tracks</button>`:"")+(DinoNest.open()?`<button class="dnbtn${DinoNest.ready()?" now":""}" data-go="nest">\u{1F95A} Nests</button>`:"")+(DinoBeach.open()?`<button class="dnbtn" data-go="beach">\u{1F41A} Beach</button>`:"")+(DinoTrek.open()?`<button class="dnbtn" data-go="trek">\u{1F525} Herd</button>`:"")+(DinoNight.open()?`<button class="dnbtn" data-go="night">\u{1F526} Night</button>`:"")+(DinoSwim.open()?`<button class="dnbtn" data-go="swim">\u{1F433} Swim</button>`:"")+
@@ -178,7 +178,7 @@ const DinoMap=(()=>{
     Object.keys(D.lines).forEach(k=>add(D.lines[k]));Object.keys(D.facts).forEach(k=>{const f=D.facts[k];add(f.read);add(f.tell);(f.more||[]).forEach(add);add(f.alive);});
     D.fibs.forEach(f=>{add(f.say);add(f.why);});D.list.forEach(d=>add(d.name));Object.keys(D.words).forEach(w=>{add(w);D.words[w].look.forEach(add);});
     D.foods.forEach(f=>{add(f.w);(f.look||[]).forEach(add);});
-    [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
+    [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
     return out;
   }
   return{styles,css,voiceLines,next,want,_S:()=>st};

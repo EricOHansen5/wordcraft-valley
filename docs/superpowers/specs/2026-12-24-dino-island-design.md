@@ -42,6 +42,8 @@
 | `dino/trek.js` | screen `trek`, the mammoth herd (v10.38): save `DinoS().trek` `{n, c}` | `DinoTrek` |
 | `dino/night.js` | screen `night`, the lamp in the polar night (v10.39): save `DinoS().night` `{n, c}` | `DinoNight` |
 | `dino/kit.js` spelling | `ask({kind:"tag"})` is spelled from sound tiles since v10.42; save `DinoS().spell` `{b, mix, done, last}`: the bone words' streaks and five of his valley words that change out | `DinoKit.wordFor`, `spelled`, `spellSave` |
+| `dino/games.js` | screen `games`, the games hut (v10.43): `DinoGames.add({id,name,icon,sub,order,open,screen})`; a screen with `up:"games"` goes back to it | `DinoGames` |
+| `dino/clue.js` | screen `clue`, Who is it? (v10.43): riddles made from the data; save `DinoS().clue` `{n, c}` | `DinoClue` |
 | `dino/hall.js` | screen `hall`, his museum (v10.41): save `DinoS().hall` `{on, v}` | `DinoHall` |
 | `dino/swim.js` | screen `swim`, the warm sea of the whales (v10.40): save `DinoS().sea` `{n, c}` | `DinoSwim` |
 | `dino/beach.js` | screen `beach`, Mary Anning's treasure map (v10.37): save `DinoS().beach` `{n, c}` | `DinoBeach` |

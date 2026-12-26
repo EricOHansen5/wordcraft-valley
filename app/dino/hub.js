@@ -1,7 +1,7 @@
 /* ================================================================
    DINO ISLAND: the hub. One overlay (#ovDino, mode "dino"); Dino.go(screen,args) swaps the screen inside it.
    A screen is Dino.screens.<id>={title, mount(body,args)} -> unmount(); body fills the space under the bar.
-   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night. swim {}: the warm sea of the whales. hall {}: his museum.
+   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night. swim {}: the warm sea of the whales. hall {}: his museum. games {}: the games hut (a screen with up:"games" goes back to it); clue {}: Who is it?
    The save is state.dino (DinoS() fills it for any save).
    ================================================================ */
 function DinoS(){
@@ -45,7 +45,7 @@ const Dino=(()=>{
     ov.querySelector(".dntitle").textContent=typeof s.title==="function"?s.title(args||{}):s.title;bar();
     un=s.mount(b,args||{})||null;return true;
   }
-  function back(){Sound.sfx.soft();if(cur==="map")close();else go("map");}
+  function back(){Sound.sfx.soft();if(cur==="map")close();else go(screens[cur]&&screens[cur].up&&screens[screens[cur].up]?screens[cur].up:"map");}
   function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}try{DinoArt.clear();}catch(e){}try{DinoScene.clear();}catch(e){}}
   return{screens,open,go,back,close,bar,built,siteOpen,starsOf,siteStars,siteAll,gold,star,cur:()=>cur};
 })();
