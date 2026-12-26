@@ -174,7 +174,7 @@ const DinoMap=(()=>{
   Dino.screens.map={title:"Dino Island",mount};
   // every fixed line Dino Island speaks (tools/voice/extract.js): the data's, then each screen's own
   function voiceLines(){
-    const out=[K.TAG].concat(Object.keys(K.SOFT).map(k=>K.SOFT[k])),D=WCV.dinos,add=x=>{if(typeof x==="string"&&x.trim()&&out.indexOf(x)<0)out.push(x);};
+    const out=[K.TAG,K.MIX].concat(Object.keys(K.SOFT).map(k=>K.SOFT[k])),D=WCV.dinos,add=x=>{if(typeof x==="string"&&x.trim()&&out.indexOf(x)<0)out.push(x);};
     Object.keys(D.lines).forEach(k=>add(D.lines[k]));Object.keys(D.facts).forEach(k=>{const f=D.facts[k];add(f.read);add(f.tell);(f.more||[]).forEach(add);add(f.alive);});
     D.fibs.forEach(f=>{add(f.say);add(f.why);});D.list.forEach(d=>add(d.name));Object.keys(D.words).forEach(w=>{add(w);D.words[w].look.forEach(add);});
     D.foods.forEach(f=>{add(f.w);(f.look||[]).forEach(add);});

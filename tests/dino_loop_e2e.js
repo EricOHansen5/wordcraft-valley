@@ -10,8 +10,8 @@ const {launch,check,waitFor,reload}=require("./lib");
   // digs what is left: the pit is opened through the dig's own test hook, the tag is read and tapped
   const dig=async id=>{for(let i=0;i<5;i++){
       await waitFor(p,()=>DinoDig._S()&&DinoDig._S().phase==="dig");await E(()=>{const S=DinoDig._S();DinoDig._reveal(S.bones.find(b=>!b.found).w);});
-      if(!await waitFor(p,"#ovDinoAsk .wwopt",{timeout:8000}))return false;
-      const a=await E(()=>document.querySelector("#ovDinoAsk .dnq").dataset.ans);await tap(`#ovDinoAsk [data-w="${a}"]`);
+      if(!await waitFor(p,"#ovDinoAsk .wbank .lt",{timeout:8000}))return false;
+      await E(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),a=h.dataset.ans;JSON.parse(h.dataset.tiles).forEach(ph=>[...h.querySelectorAll(".wbank .lt:not(.used)")].find(b=>b.dataset.ph===ph).click());return a;});
       await waitFor(p,()=>!document.querySelector("#ovDinoAsk")&&/^(dig|done)$/.test(DinoDig._S().phase),{timeout:9000});}
     return E(id=>DinoS().dinos[id].bones.length===5,id);};
   const lab=async()=>{for(let k=0;k<5;k++){

@@ -315,22 +315,10 @@ const DinoDig=(()=>{
   function askTag(){
     const b=S.cur,me=S;S.phase="ask";let art="";try{if(typeof DinoArt!=="undefined"&&DinoArt.svgBone)art=DinoArt.svgBone(S.id,b.w);}catch(e){}
     if(!art){art=`<img alt="" style="width:100%;height:100%" src="${b.big.toDataURL()}">`;}
-    const asked=K().ask({kind:"tag",word:b.w,art});helpSounds(b.w);
+    const asked=K().ask({kind:"tag",word:b.w,art});
     asked.then(r=>{if(S!==me||S.dead)return;const b=S.cur;if(!b)return;  // S.cur, not the old bone: turning the iPad during the question builds the pit again
       if(!r||!r.ok){b.up=false;b.found=false;S.cur=null;S.phase="dig";paintUnder();compose(0,0,S.L.p.w,S.L.p.h);b.hold=2;return;}
       if(S.save.bones.indexOf(b.w)<0)S.save.bones.push(b.w);save();b.found=true;S.phase="jacket";S.pt=0;sfx("plaster");});
-  }
-  // help with the tag's word that never says it: a button for each sound, no letters on them. After a wrong tap they play in
-  // order, and he puts them together and finds the word. For a word above his level they are there from the start, silent.
-  function helpSounds(w){
-    const h=document.querySelector("#ovDinoAsk .dnq"),W=K().D().words[w];if(!h||!W)return;let row=null,run=0;
-    const one=i=>{const b=row.children[i];b.classList.add("on");const off=()=>b.classList.remove("on");let q=null;try{q=Sound.say("sound:"+W.p[i],W.p[i]);}catch(e){}return Promise.resolve(q).then(off,off);};
-    const show=()=>{if(row)return;row=document.createElement("div");row.className="dnd-snds";row.innerHTML=W.p.map((x,i)=>`<button aria-label="Sound ${i+1}">\u25CF</button>`).join("");
-      [...row.children].forEach((b,i)=>b.onclick=()=>{run++;one(i);});h.insertBefore(row,h.querySelector(".wopts"));};
-    const all=()=>{const me=++run,t0=Date.now(),on=()=>me===run&&h.isConnected,go=i=>{if(on()&&i<W.p.length)one(i).then(()=>setTimeout(()=>go(i+1),180));};
-      const wait=()=>{if(!on())return;let busy=false;try{busy=Sound.busy();}catch(e){}if(busy&&Date.now()-t0<3000)setTimeout(wait,150);else go(0);};setTimeout(wait,900);};  // after the word he tapped has been said
-    if(W.t>currentTier())show();
-    h.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;if(b.dataset.w===w){run++;return;}show();all();});
   }
   function land(){const b=S.cur,s=slot(S.dino.bones.indexOf(b.w));S.cur=null;S.check=true;b.inTray=true;b.bounce=1;tray();sfx("snap");
     S.fx.burst(s.x,s.y,16,{speed:190,size:9,shape:"chip",life:.6,colors:["#fff","#EFE9DC","#DDD3C0"]});S.fx.burst(s.x,s.y,8,{speed:150,size:8,shape:"star",life:.7,color:"#FFE066"});

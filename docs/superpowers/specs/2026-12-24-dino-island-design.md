@@ -41,6 +41,7 @@
 | `dino/nest.js` | screen `nest`, the nests of Egg Mountain (v10.36): save `DinoS().nest` | `DinoNest` |
 | `dino/trek.js` | screen `trek`, the mammoth herd (v10.38): save `DinoS().trek` `{n, c}` | `DinoTrek` |
 | `dino/night.js` | screen `night`, the lamp in the polar night (v10.39): save `DinoS().night` `{n, c}` | `DinoNight` |
+| `dino/kit.js` spelling | `ask({kind:"tag"})` is spelled from sound tiles since v10.42; save `DinoS().spell` `{b, mix, done, last}`: the bone words' streaks and five of his valley words that change out | `DinoKit.wordFor`, `spelled`, `spellSave` |
 | `dino/hall.js` | screen `hall`, his museum (v10.41): save `DinoS().hall` `{on, v}` | `DinoHall` |
 | `dino/swim.js` | screen `swim`, the warm sea of the whales (v10.40): save `DinoS().sea` `{n, c}` | `DinoSwim` |
 | `dino/beach.js` | screen `beach`, Mary Anning's treasure map (v10.37): save `DinoS().beach` `{n, c}` | `DinoBeach` |

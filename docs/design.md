@@ -987,6 +987,12 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - **A wrong tap costs nothing**: "read it again". After two, the question is read to him and the skeletons that fit glow. A right answer shows that animal's label, in his words, before the next visitor.
 - **What is true and what is made up:** "ate plants" counts the three animals that ate both; "as long as a bus" means 9 to 15 metres and "as small as a cat" one metre or less, by the lengths already shown in the Field guide. The visitors are made up.
 
+### v10.42 — Dino Island: he spells the bone's word, and a mix of his own words
+- **Spelling, not picking.** When a bone comes up in the dig, he no longer picks its word from three. He spells it: the bone's picture, the word said aloud (and a *Hear it* button), a box for each sound, and the sounds to tap in order, with two that do not belong. A wrong sound says itself and costs nothing; after two wrong for the same box the right one glows. Right at the first try still pays a gem.
+- **His own words are mixed in.** The bone's own word is asked until he has spelled it right, first try, twice running. After that it comes back one time in four, and the other times the bone asks for one of **five of his valley words**, shown with its picture.
+- **The five change with how he does.** A word spelled right at the first try three times running leaves, and a new one takes its place: one that practises his shakiest pattern when the valley knows of one, else one at his level (three to six sounds, no tricky words). A word he misses starts again from nothing and comes up more often than the ones he knows. His valley words count in Parent mode's skills as they do in the valley; the bone words still keep no score there.
+- The old row of sound buttons under the question is gone: the tiles say their sounds now.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

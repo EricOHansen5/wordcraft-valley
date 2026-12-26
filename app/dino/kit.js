@@ -93,8 +93,8 @@ const DinoKit=(()=>{
   function rec(w,ok,miss,o){try{const x=allWords().find(y=>y.w===w);if(x)Skills.result(x,Object.assign({ok:ok&&!miss,help:miss>0},o||{}));}catch(e){}}
   const wordObj=w=>allWords().find(x=>x.w===w)||(D().words[w]?Object.assign({w},D().words[w]):null);
   /* ask(opts): a reading question over the game; resolves {ok:true,first} when he gets it (it never fails: a miss gives
-     its kind help and he tries again). opts: kind "tag" (needs word: a bone's word among look-alikes, picture as html in
-     opts.art), "pic" "wordPick" "build" "sentence" (the shared Read engines, his level), or "any"; title: a short line. */
+     its kind help and he tries again). opts: kind "tag" (needs word: a bone's word, or one of his own in its place, spelled from its sounds; the bone's
+     picture as html in opts.art; mix:false keeps it to the bone's word), "pic" "wordPick" "build" "sentence" (the shared Read engines, his level), or "any"; title: a short line. */
   function ask(o){
     o=o||{};return new Promise(res=>{
       const b=document.querySelector("#ovDino .dnbody");if(!b){res({ok:false});return;}
@@ -104,23 +104,61 @@ const DinoKit=(()=>{
       let over=false;const done=Read.once(first=>{if(over)return;asking=null;Modes.shut(el);el.remove();readOne(!!first,o.gems==null?1:o.gems);res({ok:true,first:!!first});});
       asking=()=>{over=true;asking=null;Modes.shut(el);el.remove();res({ok:false});};
       let k=o.kind||"any";if(k==="any")k=["pic","wordPick","build"].concat(currentTier()>=2?["sentence"]:[])[Math.floor(Math.random()*(currentTier()>=2?4:3))];
-      if(k==="tag")tag(host,done,o.word,o.art);else Read[k](host,done);
+      if(k==="tag")spell(host,done,o.mix===false?{w:o.word,bone:true}:wordFor(o.word),o.art);else Read[k](host,done);
     });
   }
-  const TAG="Which word goes on this bone?";
+  const TAG="Spell the word for this bone!",MIX="Spell this word, and the bone is yours!";
   let asking=null;const cancelAsk=()=>{if(asking)asking();};
-  // the bone's picture, and its word among two look-alikes. A wrong tap says that word and he tries again.
-  function tag(host,done,w,art){
-    const W=D().words[w],opts=Read.shuffle([w].concat(W.look));let miss=0,fin=false;const t0=performance.now();
-    host.innerHTML=`<p class="wp">${TAG}</p><div class="wbig dnart">${art||""}</div>
-      <div class="wopts">${opts.map(x=>`<button class="wwopt" data-w="${x}">${x}</button>`).join("")}</div>`;host.dataset.ans=w;
-    const T=DinoS().tut;if(!(T.tag>=3)){T.tag=(+T.tag||0)+1;save();say(TAG);}  // asked aloud the first few times: he can't read the question yet
-    host.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{if(fin)return;const ok=b.dataset.w===w;
-      if(ok){fin=true;rec(w,true,miss,{ms:performance.now()-t0});b.classList.add("right");Sound.sfx.win();sayWord(w);setTimeout(()=>done(!miss),900);}
-      else{miss++;rec(w,false,miss,{confused:b.dataset.w});b.classList.add("wrong");Sound.sfx.nope();sayWord(b.dataset.w);setTimeout(()=>b.classList.remove("wrong"),500);
-        if(miss>=2)host.querySelector(`[data-w="${w}"]`).classList.add("hint");}});
+  /* THE WORDS HE SPELLS. Each bone asks for one word, spelled from its sounds. It is the bone's own word until he has spelled that
+     one right, first try, twice running. After that the bone's word comes back one time in four, and the other times the word is one
+     of five of his own words from the valley (DinoS().spell.mix). One of those leaves when he has spelled it right, first try, three
+     times running, and a new one takes its place: one that practises his shakiest pattern when there is one. A word he gets wrong
+     starts again from nothing, and comes up more often than the ones he knows.
+     The save: spell {b: {bone word: times right running}, mix: [{w, s}], done: {word: 1}, last}. */
+  const MIXN=5,OUT=3,BONE=2;
+  function sp(){const S=DinoS();if(!S.spell||typeof S.spell!=="object"||Array.isArray(S.spell))S.spell={};const x=S.spell,ok=w=>typeof w==="string"&&!!mine(w);
+    if(!x.b||typeof x.b!=="object"||Array.isArray(x.b))x.b={};if(!x.done||typeof x.done!=="object"||Array.isArray(x.done))x.done={};const seen={};
+    x.mix=(Array.isArray(x.mix)?x.mix:[]).filter(m=>m&&ok(m.w)&&!seen[m.w]&&(seen[m.w]=1)).slice(0,MIXN).map(m=>({w:m.w,s:m.s>=0&&m.s<OUT?Math.floor(m.s):0}));if(typeof x.last!=="string")x.last="";return x;}
+  // one of his own words that can be spelled here: a picture to show, not a tricky word, three to six sounds, at his level
+  const fitsMix=(x,tier)=>!x.tricky&&!x.contr&&WORD_ART[x.w]&&x.p&&x.p.length>=3&&x.p.length<=6&&x.t<=tier&&!D().words[x.w];
+  const mine=w=>{const x=allWords().find(y=>y.w===w);return x&&fitsMix(x,99)?x:null;};
+  function fill(){const x=sp(),tier=currentTier(),has=w=>x.mix.some(m=>m.w===w);
+    for(let n=0;n<40&&x.mix.length<MIXN;n++){let w=null;
+      if(Math.random()<.6){try{const t=Skills.target(tier);if(t&&fitsMix(t.w,tier)&&!has(t.w.w)&&!x.done[t.w.w])w=t.w.w;}catch(e){}}
+      if(!w){let pool=allWords().filter(y=>fitsMix(y,tier)&&y.t>=Math.max(1,tier-2)&&!has(y.w)&&!x.done[y.w]);if(!pool.length){x.done={};pool=allWords().filter(y=>fitsMix(y,tier)&&!has(y.w));}if(!pool.length)break;w=pick(pool).w;}
+      x.mix.push({w,s:0});}
+    return x;}
+  // the word for this bone's question: {w: the word, bone: is it the bone's own}
+  function wordFor(bone){
+    const x=fill(),own=D().words[bone]?bone:null;if(own&&((x.b[own]|0)<BONE||!x.mix.length||Math.random()<.25))return{w:own,bone:true};
+    if(!x.mix.length)return{w:bone,bone:true};
+    // the less he knows a word, the more often it comes; not the same one twice running when there is another
+    const c=x.mix.filter(m=>m.w!==x.last),from=c.length?c:x.mix,bag=[];from.forEach(m=>{for(let i=0;i<OUT-m.s;i++)bag.push(m.w);});return{w:pick(bag),bone:false};}
+  // what he did with it: first is right at the first try
+  function spelled(q,first){const x=sp();x.last=q.w;
+    if(q.bone)x.b[q.w]=first?Math.min(OUT,(x.b[q.w]|0)+1):0;
+    else{const m=x.mix.find(v=>v.w===q.w);if(m){m.s=first?m.s+1:0;if(m.s>=OUT){x.mix.splice(x.mix.indexOf(m),1);x.done[q.w]=1;fill();}}}
+    save();}
+  // the picture, a box for each sound, and the sounds to tap in order, with two that do not belong. A wrong one says its sound and
+  // costs nothing; after two wrong for the same box the right one glows.
+  function spell(host,done,q,art){
+    const w=wordObj(q.w),p=w.p,own=!!mine(q.w),t0=performance.now();let at=0,miss=0,lock=false;const sm={};
+    let extra=[];try{const d=distractors(p).filter((v,i,a)=>a.indexOf(v)===i);for(let n=0;n<60&&extra.length<2&&d.length;n++){const e=pick(d);if(extra.every(v=>tileText(v)!==tileText(e)))extra.push(e);}}catch(e){}
+    const bank=Read.shuffle(p.concat(extra)),line=q.bone?TAG:MIX,hear=()=>sayWord(q.w);
+    host.innerHTML='<p class="wp">'+line+'</p><div class="wbig dnart">'+(q.bone?art||"":drawWord(q.w,"q"))+'</div><div class="wslots">'+p.map(()=>'<div class="wslot"></div>').join("")+'</div>'+
+      '<div class="wbank">'+bank.map((ph,i)=>'<button class="lt bank" data-i="'+i+'" data-ph="'+ph+'">'+tileText(ph)+'</button>').join("")+'</div><div class="mrow" style="justify-content:center;margin-top:8px"><button class="btn soft qhear">\u{1F442} Hear it</button></div>';
+    host.dataset.ans=q.w;host.dataset.tiles=JSON.stringify(p);host.dataset.kind=q.bone?"bone":"mix";host.querySelector(".qhear").onclick=hear;
+    const T=DinoS().tut,k=q.bone?"spellb":"spellm";if(!(T[k]>=3)){T[k]=(+T[k]||0)+1;save();Promise.resolve(say(line)).then(()=>{if(host.isConnected&&!at&&!miss)hear();});}else setTimeout(()=>{if(host.isConnected)hear();},300);
+    const sl=[].slice.call(host.querySelectorAll(".wslot")),tiles=()=>[].slice.call(host.querySelectorAll(".wbank .lt")),next=()=>{sl.forEach((x,i)=>x.classList.toggle("next",i===at));};next();
+    tiles().forEach(t=>t.onclick=()=>{
+      if(lock||t.classList.contains("used"))return;const ph=bank[+t.dataset.i];
+      if(!sameTile(ph,p[at])){miss++;Sound.sfx.nope();t.classList.remove("bad");void t.offsetWidth;t.classList.add("bad");setTimeout(()=>t.classList.remove("bad"),500);try{Sound.say("sound:"+ph,ph);}catch(e){}
+        if(own)try{Skills.result(w,{ok:false,wrongIdx:[at],placed:[ph]});}catch(e){}
+        if((sm[at]=(sm[at]||0)+1)>=2){const f=tiles().find(b=>!b.classList.contains("used")&&sameTile(bank[+b.dataset.i],p[at]));if(f)f.classList.add("glow");}return;}
+      t.classList.add("used");sl[at].textContent=tileText(ph);sl[at].classList.add("filled");try{Sound.say("sound:"+ph,ph);}catch(e){}tiles().forEach(b=>b.classList.remove("glow"));at++;next();if(at<p.length)return;
+      lock=true;sl.forEach(x=>x.classList.add("good"));if(own)try{Skills.result(w,{ok:!miss,help:miss>0,ms:performance.now()-t0});}catch(e){}spelled(q,!miss);Sound.sfx.chime();setTimeout(hear,250);setTimeout(()=>done(!miss),1100);});
   }
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{TAG,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{TAG,MIX,spellSave:sp,wordFor,spelled,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();
