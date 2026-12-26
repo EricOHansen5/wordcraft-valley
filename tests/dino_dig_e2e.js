@@ -7,8 +7,9 @@ const {launch,check,waitFor}=require("./lib");
   const look=()=>p.evaluate(()=>{const S=DinoDig._S();if(!S)return null;const r=S.body.getBoundingClientRect(),l=S.L.p,g=S.target;
     let rock=null,cell=null;if(g){for(const k of g.cells){const i=S.rockAt[k];if(i>=0&&!rock)rock={x:S.rocks[i].x,y:S.rocks[i].y,hp:S.rocks[i].hp};if(!cell&&i<0&&(S.clay[k]>.32||S.sand[k]>.4))cell=k;}}
     return{ox:r.left+l.x,oy:r.top+l.y,w:l.w,h:l.h,tool:S.tool,phase:S.phase,rock,cell:cell==null?null:{x:(cell%S.gw+.5)*10,y:(Math.floor(cell/S.gw)+.5)*10},t:g&&{w:g.w,x:g.x,y:g.y,size:g.size,share:g.share},known:S.bones.filter(b=>b.known).length,found:S.bones.filter(b=>b.found).map(b=>b.w)};});
-  const right=async()=>{if(!await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wwopt"),{timeout:8000}))return false;
-    return p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),a=h.dataset.ans;h.querySelector(`[data-w="${a}"]`).click();return a;});};
+  // he spells the word: its sounds, tapped in order
+  const right=async()=>{if(!await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wbank .lt"),{timeout:8000}))return false;
+    return p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),a=h.dataset.ans;JSON.parse(h.dataset.tiles).forEach(ph=>[...h.querySelectorAll(".wbank .lt:not(.used)")].find(b=>b.dataset.ph===ph).click());return a;});};
   const settled=()=>waitFor(p,()=>{const S=DinoDig._S();return S&&(S.phase==="dig"||S.phase==="done")&&!document.querySelector("#ovDinoAsk");},{timeout:9000});
   // breaks every rock over the bone he is after, with real taps
   const crack=async()=>{let n=0;for(;n<60;n++){const s=await look();if(!s.rock||s.phase!=="dig")break;if(s.tool!=="pick")await p.click('.dnd-tool[data-tool="pick"]');await p.mouse.click(s.ox+s.rock.x,s.oy+s.rock.y);await p.waitForTimeout(40);}return n;};
@@ -51,7 +52,7 @@ const {launch,check,waitFor}=require("./lib");
   await waitFor(p,w=>DinoDig._S().bones.find(b=>b.w===w).share>=.45,{arg:kept});await p.setViewportSize({width:1024,height:768});await p.waitForTimeout(400);
   const ks=await p.evaluate(w=>DinoDig._S().bones.find(b=>b.w===w).share,kept);t.ok(ks>=.4&&ks<.85,"turning it keeps what he has brushed: "+ks.toFixed(2));
   // turned while the tag's question is up, with an arrow key held down: the bone still counts, once
-  await p.keyboard.down("ArrowLeft");await p.evaluate(w=>DinoDig._reveal(w),kept);await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wwopt"),{timeout:8000});
+  await p.keyboard.down("ArrowLeft");await p.evaluate(w=>DinoDig._reveal(w),kept);await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wbank .lt"),{timeout:8000});
   await p.keyboard.up("ArrowLeft");await p.setViewportSize({width:768,height:1024});await p.waitForTimeout(400);const g2=await p.evaluate(()=>[state.gems,state.wordsRead]);await right();await settled();
   t.ok(await p.evaluate(([w,g])=>{const S=DinoDig._S(),b=S.bones.find(b=>b.w===w);return b.found&&b.inTray&&DinoS().dinos.trex.bones.join().split(w).length===2&&state.gems===g[0]+1&&state.wordsRead===g[1]+1;},[kept,g2]),"turned during the question: the bone is in the tray, paid and counted once");
   t.ok(await p.evaluate(()=>!DinoDig._S().keys.l),"a key let go under the question is let go");
@@ -63,10 +64,11 @@ const {launch,check,waitFor}=require("./lib");
   await p.evaluate(()=>{DinoDig._S().idle=12.1;});t.ok(await waitFor(p,()=>DinoDig._S().hint>=1&&!!document.querySelector(".dnd-tool.glow")),"after 12 s without luck the ring and a glowing tool help");
   // a wrong word costs nothing
   await p.evaluate(()=>{const S=DinoDig._S();DinoDig._reveal(S.bones.find(b=>!b.found).w);});
-  await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wwopt"),{timeout:8000});
-  await p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq");[...h.querySelectorAll("[data-w]")].find(b=>b.dataset.w!==h.dataset.ans).click();});
-  t.ok(await p.evaluate(()=>!!document.querySelector("#ovDinoAsk")&&DinoS().dinos.trex.bones.length===2),"a wrong word: he tries again");
-  t.ok(await p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),b=[...h.querySelectorAll(".dnd-snds button")];return b.length===WCV.dinos.words[h.dataset.ans].p.length&&b.every(x=>!/[a-z]/i.test(x.textContent));}),"and gets a button for each sound, with no letters on it");
+  await waitFor(p,()=>!!document.querySelector("#ovDinoAsk .wbank .lt"),{timeout:8000});
+  t.ok(await p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),n=JSON.parse(h.dataset.tiles).length;return !h.querySelector(".wwopt")&&h.querySelectorAll(".wslot").length===n&&h.querySelectorAll(".wbank .lt").length===n+2&&!!h.querySelector(".dnart").firstElementChild;}),"the word is spelled: a box for each sound, and two sounds too many to pick from");
+  const wrongSnd=()=>p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),t=JSON.parse(h.dataset.tiles);[...h.querySelectorAll(".wbank .lt")].find(b=>b.dataset.ph!==t[0]&&t.indexOf(b.dataset.ph)<0).click();});
+  await wrongSnd();t.ok(await p.evaluate(()=>!!document.querySelector("#ovDinoAsk")&&DinoS().dinos.trex.bones.length===2&&!document.querySelector("#ovDinoAsk .wslot.filled")&&!document.querySelector("#ovDinoAsk .lt.glow")),"a wrong sound: nothing is lost, and he tries again");
+  await wrongSnd();t.ok(await p.evaluate(()=>{const h=document.querySelector("#ovDinoAsk .dnq"),g=h.querySelectorAll(".lt.glow");return g.length===1&&g[0].dataset.ph===JSON.parse(h.dataset.tiles)[0];}),"after two, the right sound glows");
   const g3=await p.evaluate(()=>state.gems);await right();await settled();t.ok(await p.evaluate(()=>state.gems)===g3,"found after a miss: no gem, but the bone is his");
   // two bones clean at once: the second comes up by itself
   await p.evaluate(()=>{const S=DinoDig._S(),l=S.bones.filter(b=>!b.found);l.forEach(b=>DinoDig._reveal(b.w));});
