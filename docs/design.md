@@ -999,6 +999,12 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - The clues come from each animal's own facts: what it ate, how long it was, whether it swam, and its bones (horns, plates, spikes, claws, wings, a long neck, a shell, tusks, fins, a crest). The clues fit one animal there and no other, and where it can be done no clue is enough alone, so he has to read them all.
 - A wrong tap costs nothing. After two, the clues light up and are read to him, and the right animal glows. Right at the first try pays a gem. Five riddles close a case, with a paw print for each.
 
+### v10.44 — Dino Island: Say the big name
+- The second game in the games hut, for long words. One of his animals stands in shadow. Its name is said, and the name's chunks lie mixed up under it, written the way they sound (tie RAN oh SORE us, the loud chunk in capitals). He taps them in order, and each chunk says itself. When the name is whole it is said again, the animal steps out of the shadow in colour, and its real spelling shows.
+- A wrong chunk says itself and costs nothing; after two wrong for the same place the right one glows. An ear button says the name again. Right at the first try pays a gem.
+- Short names come first (two or three chunks), then four, then five, then any; the names he has made least often come before the others. After ten names, one chunk that does not belong lies among them.
+- The chunks and their sounds are the ones the field guide already uses, so there is nothing new to record but the game's two lines.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
