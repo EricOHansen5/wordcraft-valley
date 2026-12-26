@@ -729,6 +729,7 @@
     tell_eggmt:"This is Egg Mountain, in Montana! Dinosaurs came here to lay their eggs and raise their babies.",
     beach_locked:"Build all four animals here first. Then Mary will show you her beach!",beach_open:"Mary Anning has a treasure map! Tap Beach, and help her look for fossils.",
     trek_locked:"Build all four animals here first. Then you can lead the herd!",trek_open:"The herd is ready to go! Tap Herd, and lead them to the campfires.",
+    hall_open:"Your museum is open! Tap Museum, and put your skeletons on show.",
     swim_locked:"Build all four whales here first. Then you can swim in the warm sea!",swim_open:"The sea is warm! Tap Swim, and swim like a whale.",
     tell_whale:"This is the Valley of the Whales. Long ago this desert was a warm sea, full of whales!",
     night_locked:"Build all four animals here first. Then you can look for them in the dark!",night_open:"It is dark in the forest! Tap Night, and find the animals with your light.",
