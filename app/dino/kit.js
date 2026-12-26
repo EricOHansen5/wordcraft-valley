@@ -142,13 +142,13 @@ const DinoKit=(()=>{
   // the picture, a box for each sound, and the sounds to tap in order, with two that do not belong. A wrong one says its sound and
   // costs nothing; after two wrong for the same box the right one glows.
   function spell(host,done,q,art){
-    const w=wordObj(q.w),p=w.p,own=!!mine(q.w),t0=performance.now();let at=0,miss=0,lock=false;const sm={};
+    const w=q.obj||wordObj(q.w),p=w.p,own=!q.obj&&!!mine(q.w),t0=performance.now();let at=0,miss=0,lock=false;const sm={};
     let extra=[];try{const d=distractors(p).filter((v,i,a)=>a.indexOf(v)===i);for(let n=0;n<60&&extra.length<2&&d.length;n++){const e=pick(d);if(extra.every(v=>tileText(v)!==tileText(e)))extra.push(e);}}catch(e){}
-    const bank=Read.shuffle(p.concat(extra)),line=q.bone?TAG:MIX,hear=()=>sayWord(q.w);
-    host.innerHTML='<p class="wp">'+line+'</p><div class="wbig dnart">'+(q.bone?art||"":drawWord(q.w,"q"))+'</div><div class="wslots">'+p.map(()=>'<div class="wslot"></div>').join("")+'</div>'+
+    const bank=Read.shuffle(p.concat(extra)),line=q.line||(q.bone?TAG:MIX),hear=()=>sayWord(q.w);
+    host.innerHTML='<p class="wp">'+line+'</p><div class="wbig dnart">'+(q.bone||q.obj?art||"":drawWord(q.w,"q"))+'</div><div class="wslots">'+p.map(()=>'<div class="wslot"></div>').join("")+'</div>'+
       '<div class="wbank">'+bank.map((ph,i)=>'<button class="lt bank" data-i="'+i+'" data-ph="'+ph+'">'+tileText(ph)+'</button>').join("")+'</div><div class="mrow" style="justify-content:center;margin-top:8px"><button class="btn soft qhear">\u{1F442} Hear it</button></div>';
-    host.dataset.ans=q.w;host.dataset.tiles=JSON.stringify(p);host.dataset.kind=q.bone?"bone":"mix";host.querySelector(".qhear").onclick=hear;
-    const T=DinoS().tut,k=q.bone?"spellb":"spellm";if(!(T[k]>=3)){T[k]=(+T[k]||0)+1;save();Promise.resolve(say(line)).then(()=>{if(host.isConnected&&!at&&!miss)hear();});}else setTimeout(()=>{if(host.isConnected)hear();},300);
+    host.dataset.ans=q.w;host.dataset.tiles=JSON.stringify(p);host.dataset.kind=q.obj?"word":q.bone?"bone":"mix";host.querySelector(".qhear").onclick=hear;
+    const T=DinoS().tut,k=q.obj?"spell"+(q.key||"w"):q.bone?"spellb":"spellm";if(!(T[k]>=3)){T[k]=(+T[k]||0)+1;save();Promise.resolve(say(line)).then(()=>{if(host.isConnected&&!at&&!miss)hear();});}else setTimeout(()=>{if(host.isConnected)hear();},300);
     const sl=[].slice.call(host.querySelectorAll(".wslot")),tiles=()=>[].slice.call(host.querySelectorAll(".wbank .lt")),next=()=>{sl.forEach((x,i)=>x.classList.toggle("next",i===at));};next();
     tiles().forEach(t=>t.onclick=()=>{
       if(lock||t.classList.contains("used"))return;const ph=bank[+t.dataset.i];
@@ -156,9 +156,11 @@ const DinoKit=(()=>{
         if(own)try{Skills.result(w,{ok:false,wrongIdx:[at],placed:[ph]});}catch(e){}
         if((sm[at]=(sm[at]||0)+1)>=2){const f=tiles().find(b=>!b.classList.contains("used")&&sameTile(bank[+b.dataset.i],p[at]));if(f)f.classList.add("glow");}return;}
       t.classList.add("used");sl[at].textContent=tileText(ph);sl[at].classList.add("filled");try{Sound.say("sound:"+ph,ph);}catch(e){}tiles().forEach(b=>b.classList.remove("glow"));at++;next();if(at<p.length)return;
-      lock=true;sl.forEach(x=>x.classList.add("good"));if(own)try{Skills.result(w,{ok:!miss,help:miss>0,ms:performance.now()-t0});}catch(e){}spelled(q,!miss);Sound.sfx.chime();setTimeout(hear,250);setTimeout(()=>done(!miss),1100);});
+      lock=true;sl.forEach(x=>x.classList.add("good"));if(own)try{Skills.result(w,{ok:!miss,help:miss>0,ms:performance.now()-t0});}catch(e){}if(!q.obj)spelled(q,!miss);Sound.sfx.chime();setTimeout(hear,250);setTimeout(()=>done(!miss),1100);});
   }
+  // a word of a game's own (a food), spelled the same way: obj {w, p: its sounds}, its picture as html, the line over it
+  const spellWord=(host,done,obj,art,line,key)=>spell(host,done,{w:obj.w,obj,line,key},art);
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{TAG,MIX,spellSave:sp,wordFor,spelled,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{TAG,MIX,spellSave:sp,wordFor,spelled,spellWord,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();

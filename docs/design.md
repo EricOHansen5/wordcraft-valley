@@ -1005,6 +1005,12 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - Short names come first (two or three chunks), then four, then five, then any; the names he has made least often come before the others. After ten names, one chunk that does not belong lies among them.
 - The chunks and their sounds are the ones the field guide already uses, so there is nothing new to record but the game's two lines.
 
+### v10.45 — Dino Island: Dino Diner
+- The third game in the games hut. One of his animals walks up to the counter, hungry. Three dishes stand there with pictures and no words: one food this animal ate, and two it never would (a plant eater is shown meat and fish, a meat eater plants). He taps the dish that fits.
+- Then he **writes the order**: he spells the food's word from its sounds, the same way he spells a bone's word in the dig (a wrong sound says itself, and after two the right one glows). The dish comes, the animal eats, and the next guest walks in. Five guests make a shift.
+- A wrong dish costs nothing: the animal shakes its head, and after two the right dish glows and he is told what it eats. Right at the first try, dish and spelling both, pays a gem.
+- The food comes from each animal's own page where it names one; the food he has spelled least often comes first. The three animals that ate both plants and meat stay home, since no dish would be wrong for them.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
