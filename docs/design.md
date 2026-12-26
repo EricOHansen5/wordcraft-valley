@@ -1011,6 +1011,12 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - A wrong dish costs nothing: the animal shakes its head, and after two the right dish glows and he is told what it eats. Right at the first try, dish and spelling both, pays a gem.
 - The food comes from each animal's own page where it names one; the food he has spelled least often comes first. The three animals that ate both plants and meat stay home, since no dish would be wrong for them.
 
+### v10.46 — Dino Island: Line them up
+- The fourth game in the games hut. Three of his animals stand mixed up under a sign he reads: **Small to big!**, **Big to small!** or, for when they lived, **First to last!** He taps them in that order and each walks into the line.
+- When the line is whole, each animal shows how long it was (drawn as big as it was beside the others) or how long ago it lived. Then one more line to read asks for one of them: "Tap the big one." / "Tap the last one." He taps it in the line.
+- A wrong tap costs nothing; after two the sign lights up and the right animal glows. All right at the first try pays a gem.
+- It grows with him: only small to big at first, then big to small, then first to last; four animals after twelve lines and five after twenty-five. The animals in one line are never close: each is at least a third longer than the one before, or lived at least ten million years apart.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

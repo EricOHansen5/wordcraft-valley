@@ -43,7 +43,7 @@ const DinoMap=(()=>{
   const long=s=>s.replace(/([;{\s])inset:([^;}]+)/g,(m,a,v)=>{const p=v.trim().split(/\s+/);return`${a}top:${p[0]};right:${p[1]||p[0]};bottom:${p[2]||p[0]};left:${p[3]||p[1]||p[0]}`;});
   function styles(){
     if(document.getElementById("dnCss"))return;const el=document.createElement("style");el.id="dnCss";
-    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
+    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner,()=>DinoLine].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
     document.head.appendChild(el);
   }
   const doing=d=>{const s=S()[d.id];return s.built?(s.runs>0&&!s.book?"book":"run"):s.bones.length>=d.bones.length?"lab":"dig";};
@@ -178,7 +178,7 @@ const DinoMap=(()=>{
     Object.keys(D.lines).forEach(k=>add(D.lines[k]));Object.keys(D.facts).forEach(k=>{const f=D.facts[k];add(f.read);add(f.tell);(f.more||[]).forEach(add);add(f.alive);});
     D.fibs.forEach(f=>{add(f.say);add(f.why);});D.list.forEach(d=>add(d.name));Object.keys(D.words).forEach(w=>{add(w);D.words[w].look.forEach(add);});
     D.foods.forEach(f=>{add(f.w);(f.look||[]).forEach(add);});
-    [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
+    [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner,()=>DinoLine].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
     return out;
   }
   return{styles,css,voiceLines,next,want,_S:()=>st};
