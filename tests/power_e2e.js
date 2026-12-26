@@ -151,7 +151,10 @@ const AUDIO_STUB=()=>{
   await E(()=>{Adv._in.jx=1;});      // a held joystick sends no events: only the walking says he is there
   await goIdle(600);await wait(300);await E(()=>Rest.check());
   ok(!(await resting()),"no rest while Ash walks, with no input events");
-  await E(()=>{Adv._in.jx=0;});await goIdle(600);
+  await E(()=>{Adv._in.jx=0;});
+  // a line spoken while he walked holds a rest off to its last word (Rest.stay): wait for the voice before the idle time starts
+  for(let i=0;i<40&&await E(()=>{try{return !!Sound.busy();}catch(e){return false;}});i++)await wait(200);
+  await goIdle(600);
   ok(await resting(),"rest once he stops");
   const c0=await E(()=>Adv._P.c);await wait(300);
   ok(await E(c=>Adv._P.c===c,c0),"resting: Adventure's frame loop is parked");
