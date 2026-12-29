@@ -43,7 +43,7 @@ const DinoMap=(()=>{
   const long=s=>s.replace(/([;{\s])inset:([^;}]+)/g,(m,a,v)=>{const p=v.trim().split(/\s+/);return`${a}top:${p[0]};right:${p[1]||p[0]};bottom:${p[2]||p[0]};left:${p[3]||p[1]||p[0]}`;});
   function styles(){
     if(document.getElementById("dnCss"))return;const el=document.createElement("style");el.id="dnCss";
-    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner,()=>DinoLine].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
+    el.textContent=long([css].concat([()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner,()=>DinoLine,()=>DinoDeep].map(f=>{try{return f().css||"";}catch(e){return"";}})).join("\n"));
     document.head.appendChild(el);
   }
   const doing=d=>{const s=S()[d.id];return s.built?(s.runs>0&&!s.book?"book":"run"):s.bones.length>=d.bones.length?"lab":"dig";};
@@ -53,7 +53,8 @@ const DinoMap=(()=>{
     return open.find(id=>S()[id].bones.length)||(fresh?fresh.dinos[0]:open[0])||null;}
   // when there is nothing left to dig: the first animal that still has a star to win
   function want(){for(let i=0;i<WCV.dinos.sites.length;i++)if(Dino.siteOpen(i)){const id=WCV.dinos.sites[i].dinos.find(id=>S()[id].built&&Dino.starsOf(id).indexOf(false)>=0);if(id)return id;}return null;}
-  const aim=()=>next()||want();
+  // and when every star is won too: an island with a Deep Dig ready
+  const aim=()=>next()||want()||DinoDeep.aim();
   // where the sites sit, as shares of the picture (landscape, portrait)
   // five sites to a page, an arrow between the pages; how many stand on a page picks its picture
   const PER=5,AT={1:{land:[[.5,.5]],port:[[.5,.46]]},2:{land:[[.3,.6],[.7,.38]],port:[[.34,.64],[.66,.32]]},3:{land:[[.2,.62],[.5,.35],[.8,.62]],port:[[.3,.73],[.7,.48],[.3,.23]]},
@@ -129,15 +130,16 @@ const DinoMap=(()=>{
     function site(i){
       const s=WCV.dinos.sites[i];if(cards){cards.remove();cards=null;}if(pageOf(i)!==pg)turnTo(pageOf(i));
       if(!Dino.siteOpen(i)){shake={i,t:1};Sound.sfx.soft();line(s.stars?"site_stars":"site_locked");return;}
-      Sound.sfx.pop();const nx=aim();cards=document.createElement("div");cards.className="dncards";
+      Sound.sfx.pop();const nx=next()||want(),dp=DinoDeep.todo(s.id),dm=DinoDeep.sv(s.id).m;cards=document.createElement("div");cards.className="dncards";
       cards.innerHTML=`<div class="in"><h2>${s.name}</h2><p class="pl">${s.place} \u00B7 ${s.ago||s.mya+" million years ago"}</p><div class="dngrid">${s.dinos.map(id=>{const d=K.dino(id),x=S()[id],w=doing(d);
         let img="";try{img=DinoArt.img(id,x.built?{paint:x.paint,size:220}:{silhouette:true,size:220});}catch(e){}
         return`<div class="dncell"><button class="dncard${x.built?" done":""}${id===nx?" next":""}" data-d="${id}" aria-label="${d.name}">${String(img).charAt(0)==="<"?img:`<img alt="" src="${img}">`}<span>${d.short}</span>
           ${x.built?"":`<span class="dndots">${d.bones.map((_,k)=>`<i class="${k<x.bones.length?"on":""}"></i>`).join("")}</span>`}<span class="st">${{dig:"\u26CF Dig!",lab:"\u{1F9B4} Build!",run:d.swim?"\u{1F30A} Swim!":"\u{1F3C3} Run!",book:"\u{1F4D6} Read!"}[w]}</span></button>${x.built?`<div class="dnthree">${Dino.starsOf(id).map((on,k)=>`<button class="${on?"on":""}" data-star="${["lab","run","book"][k]}" data-id="${id}" aria-label="${["Paint","Run","Read"][k]} ${d.short}${on?", star won":""}"><b>\u2605</b>${["\u{1F3A8}",d.swim?"\u{1F30A}":"\u{1F3C3}","\u{1F4D6}"][k]}</button>`).join("")}</div>`:""}</div>`;}).join("")}</div>
-        ${s.id==="eggmt"?`<button class="dnbtn${DinoNest.open()?" go":""}" data-nest style="margin:14px 10px 0 0">${DinoNest.open()?"":"\u{1F512} "}\u{1F95A} Nests</button>`:""}${s.id==="lyme"?`<button class="dnbtn${DinoBeach.open()?" go":""}" data-beach style="margin:14px 10px 0 0">${DinoBeach.open()?"":"\u{1F512} "}\u{1F41A} Beach</button>`:""}${s.id==="yukon"?`<button class="dnbtn${DinoTrek.open()?" go":""}" data-trek style="margin:14px 10px 0 0">${DinoTrek.open()?"":"\u{1F512} "}\u{1F525} Herd</button>`:""}${s.id==="polar"?`<button class="dnbtn${DinoNight.open()?" go":""}" data-night style="margin:14px 10px 0 0">${DinoNight.open()?"":"\u{1F512} "}\u{1F526} Night</button>`:""}${s.id==="whale"?`<button class="dnbtn${DinoSwim.open()?" go":""}" data-swim style="margin:14px 10px 0 0">${DinoSwim.open()?"":"\u{1F512} "}\u{1F433} Swim</button>`:""}<button class="dnbtn" data-x style="margin-top:14px">\u2715 Close</button></div>`;
+        <button class="dnbtn${dp==="dig"?nx?" go":" go now":""}" data-deep style="margin:14px 10px 0 0">${dp==="locked"?"\u{1F512} ":dp==="wait"?"\u{1F319} ":""}\u26CF\uFE0F Deep Dig${dm?" "+["\u{1F949}","\u{1F948}","\u{1F947}"].slice(0,dm).join(""):""}</button>${s.id==="eggmt"?`<button class="dnbtn${DinoNest.open()?" go":""}" data-nest style="margin:14px 10px 0 0">${DinoNest.open()?"":"\u{1F512} "}\u{1F95A} Nests</button>`:""}${s.id==="lyme"?`<button class="dnbtn${DinoBeach.open()?" go":""}" data-beach style="margin:14px 10px 0 0">${DinoBeach.open()?"":"\u{1F512} "}\u{1F41A} Beach</button>`:""}${s.id==="yukon"?`<button class="dnbtn${DinoTrek.open()?" go":""}" data-trek style="margin:14px 10px 0 0">${DinoTrek.open()?"":"\u{1F512} "}\u{1F525} Herd</button>`:""}${s.id==="polar"?`<button class="dnbtn${DinoNight.open()?" go":""}" data-night style="margin:14px 10px 0 0">${DinoNight.open()?"":"\u{1F512} "}\u{1F526} Night</button>`:""}${s.id==="whale"?`<button class="dnbtn${DinoSwim.open()?" go":""}" data-swim style="margin:14px 10px 0 0">${DinoSwim.open()?"":"\u{1F512} "}\u{1F433} Swim</button>`:""}<button class="dnbtn" data-x style="margin-top:14px">\u2715 Close</button></div>`;
       b.appendChild(cards);line("tell_"+s.id);
       const shut=()=>{if(cards){cards.remove();cards=null;}};
       cards.onclick=e=>{if(e.target===cards)shut();};cards.querySelector("[data-x]").onclick=()=>{Sound.sfx.soft();shut();};
+      cards.querySelector("[data-deep]").onclick=()=>{if(dp==="locked"){Sound.sfx.soft();K.say(DinoDeep.LINES.locked);}else{Sound.sfx.pop();Dino.go("deep",{site:s.id});}};
       const ne=cards.querySelector("[data-nest]");if(ne)ne.onclick=()=>{if(DinoNest.open()){Sound.sfx.pop();Dino.go("nest",{});}else{Sound.sfx.soft();line("nest_locked");}};
       const sw=cards.querySelector("[data-swim]");if(sw)sw.onclick=()=>{if(DinoSwim.open()){Sound.sfx.pop();Dino.go("swim",{});}else{Sound.sfx.soft();line("swim_locked");}};
       const ni=cards.querySelector("[data-night]");if(ni)ni.onclick=()=>{if(DinoNight.open()){Sound.sfx.pop();Dino.go("night",{});}else{Sound.sfx.soft();line("night_locked");}};
@@ -165,6 +167,8 @@ const DinoMap=(()=>{
     else if(DinoSwim.open()&&!T.swims){T.swims=1;save();line("swim_open");try{confetti();}catch(e){}}
     // eight stars in Whale Valley: his own museum
     else if(DinoHall.open()&&!T.halls){T.halls=1;save();line("hall_open");try{confetti();}catch(e){}}
+    // the first island whose four are all alive: there is more under it
+    else if(DinoDeep.open()&&!T.deeps){T.deeps=1;save();K.say(DinoDeep.LINES.open);}
     if(won.length){line("gold_site");try{confetti();DinoSfx.play("fanfare");}catch(e){}}
     try{DinoSfx.music("map");}catch(e){}
     st={site,next,page:()=>pg,turn:turnTo,at:i=>{const p=pos(L.W,L.H)[i-pg*PER];return p||null;},close:()=>{if(cards){cards.remove();cards=null;return true;}return false;}};
@@ -178,7 +182,7 @@ const DinoMap=(()=>{
     Object.keys(D.lines).forEach(k=>add(D.lines[k]));Object.keys(D.facts).forEach(k=>{const f=D.facts[k];add(f.read);add(f.tell);(f.more||[]).forEach(add);add(f.alive);});
     D.fibs.forEach(f=>{add(f.say);add(f.why);});D.list.forEach(d=>add(d.name));Object.keys(D.words).forEach(w=>{add(w);D.words[w].look.forEach(add);});
     D.foods.forEach(f=>{add(f.w);(f.look||[]).forEach(add);});
-    [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner,()=>DinoLine].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
+    [()=>DinoDig,()=>DinoLab,()=>DinoRun,()=>DinoPark,()=>DinoBook,()=>DinoTrack,()=>DinoNest,()=>DinoBeach,()=>DinoTrek,()=>DinoNight,()=>DinoSwim,()=>DinoHall,()=>DinoGames,()=>DinoClue,()=>DinoName,()=>DinoDiner,()=>DinoLine,()=>DinoDeep].forEach(g=>{let v=[];try{v=g().voiceLines||[];}catch(e){}(typeof v==="function"?v():v).forEach(add);});
     return out;
   }
   return{styles,css,voiceLines,next,want,_S:()=>st};

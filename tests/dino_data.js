@@ -1,5 +1,5 @@
 // Dino Island data (app/content/dinos.js): every shape is complete, ids are unique, every sentence he reads himself
-// decodes at level 6 or lower, look-alikes differ, plain ASCII. Node + the page in jsdom (for Decode).
+// decodes at level 11 or lower, look-alikes differ, plain ASCII. Node + the page in jsdom (for Decode).
 "use strict";
 const fs=require("fs"),path=require("path"),{JSDOM}=require("jsdom"),fdb=require("fake-indexeddb");
 let pass=0,fail=0;
@@ -72,7 +72,9 @@ const errors=[],dom=new JSDOM(require("./page").html(),{runScripts:"dangerously"
   w.HTMLCanvasElement.prototype.getContext=()=>({drawImage(){}});
   w.onerror=(m,s,l,c,e)=>errors.push(e?e.stack.split("\n").slice(0,2).join(" | "):m);}});
 setTimeout(()=>{
-  const hard=t=>{try{return dom.window.eval(`Decode.check(${JSON.stringify(t)},6)`).filter(x=>!x.ok).map(x=>x.w+" "+x.t);}catch(e){return["(Decode failed: "+e.message+") "+errors.join(" / ")];}};
-  for(const id of ids){const t=(D.facts[id]||{}).read||"",bad=hard(t);ok(t&&!bad.length,`${id}: readable at level 6: "${t}"${bad.length?" (not yet: "+bad.join(", ")+")":""}`);}
+  const hard=t=>{try{return dom.window.eval(`Decode.check(${JSON.stringify(t)},11)`).filter(x=>!x.ok).map(x=>x.w+" "+x.t);}catch(e){return["(Decode failed: "+e.message+") "+errors.join(" / ")];}};
+  for(const id of ids){const t=(D.facts[id]||{}).read||"",bad=hard(t);ok(t&&!bad.length,`${id}: readable at level 11: "${t}"${bad.length?" (not yet: "+bad.join(", ")+")":""}`);}
+  const top={};ids.forEach(id=>{const m=dom.window.eval(`Math.max(...Decode.check(${JSON.stringify(D.facts[id].read)},11).map(x=>x.t))`);top[id]=m;});const l=ids.map(id=>top[id]);
+  ok(l.filter(t=>t>=8).length>=60&&l.filter(t=>t>9).length<=24,`the lines are for a reader getting ready for 2nd grade (level 8 or more: ${l.filter(t=>t>=8).length}, above 9: ${l.filter(t=>t>9).length})`);
   done();
 },1500);

@@ -1,5 +1,5 @@
 /* ================================================================
-   DINO DIG: the dig you feel (screen "dig", args {id})
+   DINO DIG: the dig you feel (screen "dig", args {id}; {id, deep: 0-2, site} is the Deep Dig of deep.js: metal bones in a dark cave)
    One canvas: the real site on top, the dig pit, the bone tray. The pit is layers over the bones: rock (pick), loose sand
    and packed clay (brush). Each layer is a canvas that is really rubbed out under his finger; a coarse grid beside it (G px)
    knows how much is gone, so nothing reads pixels back. `comp` is the layers put together, redrawn only where he dug.
@@ -89,7 +89,9 @@ const DinoDig=(()=>{
   }
   // a soft solid-colour copy of a drawing (the radar's x-ray glow, the tray's empty shape)
   function tint(src,color){const c=mk(src.width,src.height),x=c.getContext("2d");x.drawImage(src,0,0);x.globalCompositeOperation="source-in";x.fillStyle=color;x.fillRect(0,0,c.width,c.height);return c;}
-  function sprite(id,w,size,q,dirt){const c=mk(size*q,size*q),x=c.getContext("2d");x.scale(q,q);bone(x,id,w,{x:size/2,y:size/2,size:size*.94,rot:0,alpha:1,dirt:dirt||0});return c;}
+  function sprite(id,w,size,q,dirt){const c=mk(size*q,size*q),x=c.getContext("2d");x.scale(q,q);bone(x,id,w,{x:size/2,y:size/2,size:size*.94,rot:0,alpha:1,dirt:dirt||0});if(S&&S.dlv>=0)DinoDeep.metal(c,S.dlv);return c;}
+  // deep under the ground everything is darker
+  const dark=h=>"#"+[1,3,5].map((i,k)=>("0"+Math.round(parseInt(h.substr(i,2),16)*[.56,.52,.66][k]).toString(16)).slice(-2)).join("");
 
   // --- building the pit ---
   function layout(W,H){
@@ -107,6 +109,7 @@ const DinoDig=(()=>{
     else if(own){x.fillStyle=layer?P[3]:P[0];x.fillRect(0,0,w,h);}
     if(own){for(let i=0;i<w*h/900;i++){x.globalAlpha=.05+R()*.09;x.fillStyle=R()<.5?"#fff":"#3A2413";x.beginPath();x.ellipse(R()*w,R()*h,4+R()*26,2+R()*8,0,0,TAU);x.fill();}
       for(let i=0;i<w*h/260;i++){x.globalAlpha=.12+R()*.22;x.fillStyle=R()<.45?"#fff":"#3A2413";const s=1+R()*2.4;x.fillRect(R()*w,R()*h,s,s);}x.globalAlpha=1;}
+    if(S&&S.dlv>=0){x.globalAlpha=1;x.fillStyle="rgba(28,14,48,.42)";x.fillRect(0,0,w,h);}
     x.globalCompositeOperation="source-over";
   }
   // a rubbing-out stamp: gritty, so the edge of the hole looks like sand and not like a spray can
@@ -134,8 +137,8 @@ const DinoDig=(()=>{
   }
   function build(W,H,old){
     ["cSand","cClay","deep","cWall","under","comp","trayC","banner"].forEach(k=>{if(S[k])K().zero(S[k]);S[k]=null;});(S.st||[]).concat(...[S.bones,S.rocks].map(l=>(l||[]).map(b=>b.spr)),(S.bones||[]).map(b=>b.glow),(S.bones||[]).map(b=>b.tray)).forEach(c=>{if(c)K().zero(c);});
-    const L=S.L=layout(W,H),p=L.p,q=S.q=Math.min(1.5,S.loop?S.loop.k||1:window.devicePixelRatio||1),P=S.P=PAL[S.site.id]||PAL.hell;
-    let seed=7;for(let i=0;i<S.id.length;i++)seed=seed*31+S.id.charCodeAt(i);const R=rng(seed);
+    const L=S.L=layout(W,H),p=L.p,q=S.q=Math.min(1.5,S.loop?S.loop.k||1:window.devicePixelRatio||1),P=S.P=S.dlv>=0?(PAL[S.site.id]||PAL.hell).map(dark):PAL[S.site.id]||PAL.hell;
+    let seed=7+(S.dlv+1)*101;for(let i=0;i<S.id.length;i++)seed=seed*31+S.id.charCodeAt(i);const R=rng(seed);
     S.gw=Math.ceil(p.w/G);S.gh=Math.ceil(p.h/G);const n=S.gw*S.gh;S.sand=new Float32Array(n).fill(1);S.clay=new Float32Array(n).fill(1);S.rockAt=new Int16Array(n).fill(-1);
     S.cSand=flat(p.w,p.h,q,P[0]);S.cClay=flat(p.w,p.h,q,P[2]);S.deep=flat(p.w,p.h,q,P[3]);
     const lay=(n,l,cv)=>()=>{try{if(DinoScene.dirtReady&&!DinoScene.dirtReady(S.site.id,n===1?2:n,22))return false;}catch(e){}texture(cv,S.site.id,p.w,p.h,q,n,seed+l);if(n===2)paintUnder();compose(0,0,p.w,p.h);return true;};
@@ -313,9 +316,10 @@ const DinoDig=(()=>{
     b.cells.forEach((k,i)=>{if(i%4===0)dab((k%S.gw+.5)*G,(Math.floor(k/S.gw)+.5)*G,20,1,1);});
     paintUnder();const p=S.L.p;S.fx.burst(p.x+b.x,p.y+b.y,22,{speed:260,size:9,life:.8,colors:[S.P[0],S.P[2],"#fff"]});sfx("bonefound");K().say(K().soft(S.dino,LN.found));progress();}
   function askTag(){
-    const b=S.cur,me=S;S.phase="ask";let art="";try{if(typeof DinoArt!=="undefined"&&DinoArt.svgBone)art=DinoArt.svgBone(S.id,b.w);}catch(e){}
+    const b=S.cur,me=S;S.phase="ask";let art="";try{if(typeof DinoArt!=="undefined"&&DinoArt.svgBone)art=S.dlv>=0?"":DinoArt.svgBone(S.id,b.w);}catch(e){}
     if(!art){art=`<img alt="" style="width:100%;height:100%" src="${b.big.toDataURL()}">`;}
-    const asked=K().ask({kind:"tag",word:b.w,art});
+    const q=S.dlv>=0?DinoDeep.word(S.dlv,S.save.bones.length,b.w,S.asked):null;if(q)S.asked.push(q.w);
+    const asked=K().ask({kind:"tag",word:b.w,art,q});
     asked.then(r=>{if(S!==me||S.dead)return;const b=S.cur;if(!b)return;  // S.cur, not the old bone: turning the iPad during the question builds the pit again
       if(!r||!r.ok){b.up=false;b.found=false;S.cur=null;S.phase="dig";paintUnder();compose(0,0,S.L.p.w,S.L.p.h);b.hold=2;return;}
       if(S.save.bones.indexOf(b.w)<0)S.save.bones.push(b.w);save();b.found=true;S.phase="jacket";S.pt=0;sfx("plaster");});
@@ -324,8 +328,12 @@ const DinoDig=(()=>{
     S.fx.burst(s.x,s.y,16,{speed:190,size:9,shape:"chip",life:.6,colors:["#fff","#EFE9DC","#DDD3C0"]});S.fx.burst(s.x,s.y,8,{speed:150,size:8,shape:"star",life:.7,color:"#FFE066"});
     retarget(b.x,b.y);if(!S.st0.tut.dig&&S.save.bones.length){S.st0.tut.dig=true;save();}
     if(!left().length)finish(true);else{S.phase="dig";setTool(need(),true);S.idle=0;}}
-  function finish(fresh){S.phase="done";S.doneT=0;if(fresh){sfx("levelup");try{confetti();}catch(e){}K().say(K().soft(S.dino,S.dino.kind?LN.done2:LN.done));}
+  function finish(fresh){S.phase="done";S.doneT=0;if(S.dlv>=0){deepDone();return;}if(fresh){sfx("levelup");try{confetti();}catch(e){}K().say(K().soft(S.dino,S.dino.kind?LN.done2:LN.done));}
     const b=document.createElement("button");b.className="dnd-go";b.innerHTML="Build it!";b.setAttribute("aria-label","Build it");b.onclick=()=>{sfx("pop");Dino.go("lab",{id:S.id});};S.body.appendChild(b);}
+
+  // the last bone of a Deep Dig: the fossil is saved first, then the button leads to the cave where it stands
+  function deepDone(){DinoDeep.finish(S.site.id,S.dlv);sfx("levelup");try{confetti();}catch(e){}const a={site:S.site.id,won:S.dlv};
+    const b=document.createElement("button");b.className="dnd-go";b.innerHTML="See it!";b.setAttribute("aria-label","See the fossil");b.onclick=()=>{sfx("pop");Dino.go("deep",a);};S.body.appendChild(b);}
 
   // --- the tray ---
   function slot(i){const L=S.L,n=S.dino.bones.length,in0=L.small&&L.land?L.bar+10:0,w=Math.min(150,(L.W-in0-24)/n),x0=in0+(L.W-in0-w*n)/2;return{x:x0+w*(i+.5),y:L.ty+(L.tray-24)/2+2,w,s:Math.min(w-10,L.tray-34)};}
@@ -390,9 +398,15 @@ const DinoDig=(()=>{
       try{if(typeof DinoScene!=="undefined"&&DinoScene.site){S.banOk=DinoScene.site(x,S.site.id,L.W,h,{t,cam:0,ground:h-16})!==false;ok=true;}}catch(e){}
       if(!ok){x.fillStyle="#BFE3F2";x.fillRect(0,0,L.W,h);x.fillStyle=S.P[2];for(let i=0;i<7;i++){const w=L.W/6,a=i*w-w*.3;x.beginPath();x.moveTo(a,h);x.lineTo(a+w*.3,h*.35+(i%3)*12);x.lineTo(a+w*.75,h*.4+(i%2)*14);x.lineTo(a+w*1.1,h);x.fill();}x.fillStyle=S.P[0];x.fillRect(0,h-18,L.W,18);}
       try{if(DinoScene.prop){const s=h*.44;if(S.banN>2)DinoScene.prop(x,"tent",{x:L.W*.13,y:h-8,h:s*1.15,t});if(S.banN>3)DinoScene.prop(x,"jeep",{x:L.W*.84,y:h-6,h:s,t});if(S.banN>4)DinoScene.prop(x,"crate",{x:L.W*.71,y:h-6,h:s*.5,t});}}catch(e){}
+      if(S.dlv>=0)cave(x,L.W,h);
     }
     c.drawImage(S.banner,0,0,L.W,h);
   }
+  // a Deep Dig is under the ground: the daylight is far up a shaft, with the ladder he came down and a lamp on each side
+  function cave(x,W,h){x.globalAlpha=1;x.fillStyle=S.P[3];x.fillRect(0,0,W,h);x.lineWidth=Math.max(5,h*.07);[.28,.55,.82].forEach((y,i)=>{x.strokeStyle=S.P[[2,4,1][i]];x.beginPath();for(let k=0;k<=12;k++)x[k?"lineTo":"moveTo"](W*k/12,h*y+Math.sin(k*1.7+i*2)*h*.05);x.stroke();});
+    const m=W/2,r=h*.42;let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#CFEFFF");g.addColorStop(1,"rgba(207,239,255,0)");x.fillStyle=g;x.beginPath();x.moveTo(m-r*.6,0);x.lineTo(m+r*.6,0);x.lineTo(m+r*1.3,h);x.lineTo(m-r*1.3,h);x.closePath();x.fill();
+    [[INK,9],["#C58B4E",5]].forEach(p=>{x.strokeStyle=p[0];x.lineWidth=p[1];x.beginPath();x.moveTo(m-16,-4);x.lineTo(m-16,h-8);x.moveTo(m+16,-4);x.lineTo(m+16,h-8);for(let y=10;y<h-10;y+=18){x.moveTo(m-16,y);x.lineTo(m+16,y);}x.stroke();});
+    [W*.2,W*.8].forEach(q=>{g=x.createRadialGradient(q,h*.5,4,q,h*.5,h*.75);g.addColorStop(0,"rgba(255,214,120,.85)");g.addColorStop(1,"rgba(255,190,80,0)");x.fillStyle=g;x.fillRect(q-h,0,h*2,h);x.fillStyle="#FFE58A";x.strokeStyle=INK;x.lineWidth=4;rr(x,q-11,h*.5-15,22,30,7);x.fill();x.stroke();x.beginPath();x.arc(q,h*.5-17,8,Math.PI,0);x.stroke();});}
   function draw(c,dt,t,W,H){
     update(dt);const L=S.L,p=L.p,calm=K().calm();
     c.fillStyle=S.P[1];c.fillRect(0,0,W,H);banner(c,t);
@@ -466,11 +480,11 @@ const DinoDig=(()=>{
   function choose(n){if(!S||S.phase!=="dig")return;sfx("pop");setTool(n,false);S.upT=S.t;if(n==="radar"){const p=S.L.p,b=nearestLeft(S.mx,S.my).b;if(b){const d=Math.hypot(b.x-p.w/2,b.y-p.h/2)||1,k=Math.max(0,1-110/d);ping(K().lerp(p.w/2,b.x,k),K().lerp(p.h/2,b.y,k));}}}
 
   function mount(body,args){
-    const st0=DinoS(),id=st0.dinos[args.id]?args.id:K().D().list[0].id,sv=st0.dinos[id];if(!Array.isArray(sv.finds))sv.finds=[];
+    const st0=DinoS(),id=st0.dinos[args.id]?args.id:K().D().list[0].id,deep=args.deep>=0&&args.deep<=2?args.deep:-1,sv=deep>=0?DinoDeep.start(args.site):st0.dinos[id];if(!Array.isArray(sv.finds))sv.finds=[];
     body.innerHTML=`<canvas class="dnd-c" aria-label="Dig pit"></canvas><div class="dnd-tools">${["radar","pick","brush"].map(n=>`<button class="dnd-tool" data-tool="${n}" aria-label="${n}"><canvas width="144" height="144"></canvas><b>${n==="pick"&&siteOf(id).id==="yukon"?"water":n}</b></button>`).join("")}</div>
       <svg class="dnd-hand" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 6c5 0 7 3 7 7v17l17 4c6 1 9 5 8 11l-3 13c-1 6-5 9-11 9H29c-5 0-8-2-11-6L6 45c-3-5 2-9 6-6l4 4V13c0-4 2-7 6-7z" fill="#fff" stroke="#2E2620" stroke-width="4" stroke-linejoin="round"/></svg>`;
     const cv=body.querySelector(".dnd-c");
-    const me=S={body,id,st0,save:sv,dino:K().dino(id),site:siteOf(id),t:0,phase:"dig",tool:"",tools:[...body.querySelectorAll(".dnd-tool")],hand:body.querySelector(".dnd-hand"),handOn:false,glow:"",
+    const me=S={body,id,dlv:deep,asked:[],st0,save:sv,dino:K().dino(id),site:siteOf(id),t:0,phase:"dig",tool:"",tools:[...body.querySelectorAll(".dnd-tool")],hand:body.querySelector(".dnd-hand"),handOn:false,glow:"",
       fx:K().parts(150),rings:[],fly:[],dirt:{on:false},keys:{},told:{},sti:0,shake:0,swing:0,again:0,brT:-9,upT:-9,combo:0,sup:0,supShow:0,waste:0,rub:0,swapT:0,idle:0,hint:0,mx:0,my:0,pt:0,doneT:0,target:null,cur:null};
     S.tools.forEach(b=>{b.onclick=()=>choose(b.dataset.tool);});
     const r=cv.getBoundingClientRect();build(Math.round(r.width),Math.round(r.height));S.mx=S.L.p.w/2;S.my=S.L.p.h/2;place();
@@ -479,10 +493,10 @@ const DinoDig=(()=>{
     S.loop=K().loop(cv,draw,{onSize(W,H){if(!S||S!==me||!S.L||(W===S.L.W&&Math.abs(H-S.L.H)<3))return;const b=S.bones;S.cur=S.cur;const cur=S.cur&&S.cur.w;build(W,H,b);if(cur){S.cur=S.bones.find(o=>o.w===cur);S.cur.up=true;S.cur.big=sprite(S.id,cur,340,S.q,.15);paintUnder();tray();}S.rings.length=0;S.arrow=null;S.down=false;S.mx=K().clamp(S.mx,1,S.L.p.w-2);S.my=K().clamp(S.my,1,S.L.p.h-2);place();}});
     K().ptr(cv,{down,move,up});window.addEventListener("keydown",onKey);window.addEventListener("keyup",onKey);
     try{if(typeof DinoSfx!=="undefined"&&DinoSfx.music)DinoSfx.music("dig");}catch(e){}
-    if(!left().length)finish(false);else{setTool(need());K().say(K().soft(S.dino,S.site.id==="tar"?LN.start3:icy()?LN.start4:S.dino.kind?LN.start2:LN.start));}
+    if(!left().length)finish(false);else{setTool(need());K().say(deep>=0?DinoDeep.LINES.start:K().soft(S.dino,S.site.id==="tar"?LN.start3:icy()?LN.start4:S.dino.kind?LN.start2:LN.start));}
     return()=>{me.dead=true;me.loop.stop();window.removeEventListener("keydown",onKey);window.removeEventListener("keyup",onKey);try{if(typeof DinoSfx!=="undefined"&&DinoSfx.stop)DinoSfx.stop();}catch(e){}try{VoicePack.stop();}catch(e){}if(S===me)S=null;};
   }
-  Dino.screens.dig={title:a=>{const d=K().dino(a.id);return"Dig: "+(d?d.short:"");},mount};
+  Dino.screens.dig={title:a=>{const d=K().dino(a.id);return a.deep>=0?"Deep Dig: "+DinoDeep.NAMES[a.deep]:"Dig: "+(d?d.short:"");},up:a=>a.deep>=0?["deep",{site:a.site}]:"map",mount};
 
   const css=`
 .dn-dig{position:relative;overflow:hidden;padding:0}
