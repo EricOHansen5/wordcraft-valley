@@ -1041,6 +1041,13 @@ The third of the three new modes for every island.
 - **First place wins the medal**, a medal a day on each island. He needs four boosts of six. After a race he does not win he needs one less, down to two, and he can race again at once. Between medals he can race for fun.
 - A log lies in his lane between the questions, and a tap jumps it. That is only for fun and changes nothing.
 
+### v10.50 — More 2nd grade words
+- 160 new words with a picture and a voice clip, so every level from 5 to 12 has about thirty (28 to 37). Before this the levels above 8 had seven to ten each, and he would have seen the same few again and again.
+- They follow what each level teaches: silent e (grapes, flute), r-controlled vowels (scarf, nurse), vowel teams (tooth, crown), two-part words (hammer, spider), -ing endings (juggling, hatching), soft c and g and y (bridge, giraffe, monkey), compound words (lighthouse, jellyfish) and silent letters (ghost, scissors, microphone).
+- They turn up wherever the game picks words: crates, races, the mine, and the word mix on Dino Island. Moving up a level still takes half of its words mastered (a quarter when he reads quickly and cleanly), so each level lasts longer.
+- The lists of words whose pictures could be mixed up (lemon and lime, horse and donkey) were in six places and are now one, `WCV.words.LOOKS`. The new pictures are OpenMoji's, in the group `OMY`.
+- The skills report counts the new spellings under the right skill: dge as soft g, gh and gn as silent letters, ey as y.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
