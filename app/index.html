@@ -2335,6 +2335,9 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
         <option value="6">6 · bossy r (ar, or, er)</option><option value="7">7 · vowel teams (ee, oa, igh…)</option>
         <option value="8">8 · two-part words</option><option value="9">9 · endings -ing, -ed</option>
         <option value="10">10 · soft c/g, y</option><option value="11">11 · compound words</option><option value="12">12 · silent letters, contractions</option></select></div>
+    <div class="row"><div class="grow"><div class="lbl">Lowest level</div>
+      <div class="meta">With the tier on Auto, words start here and move up. New words from the easier levels still come along.</div></div>
+      <select id="optFloor"><option value="0">1 · from the start</option><option value="4">4 · blends</option><option value="5">5 · magic e</option><option value="6">6 · bossy r</option><option value="7">7 · vowel teams</option><option value="8">8 · two-part words (getting ready for 2nd grade)</option><option value="9">9 · endings</option><option value="10">10 · soft c/g, y (2nd grade)</option></select></div>
     <div class="row"><div class="grow"><div class="lbl">Play timer</div>
       <div class="meta">The buddy yawns; nothing is taken away.</div></div>
       <select id="optTimer"><option value="0">Off</option><option value="10">10 min</option>
@@ -2392,10 +2395,11 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="dino/name.js"></script>
 <script src="dino/diner.js"></script>
 <script src="dino/line.js"></script>
+<script src="dino/deep.js"></script>
 <script src="dino/map.js"></script>
 <script>
 "use strict";
-const APP_VERSION="wcv-2026-12-26h"; /* stamped by tools/release.js, matches sw.js VERSION */
+const APP_VERSION="wcv-2026-12-28a"; /* stamped by tools/release.js, matches sw.js VERSION */
 // escapes text a grown-up typed before it goes into innerHTML; never used on what Decode/voice read
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
@@ -4423,7 +4427,7 @@ const MW=50, SKY=6, MDEPTH=120, MH=SKY+MDEPTH, TOWN=19, SPAWN_X=20.2;
    first used; loading fills in whatever an older save is missing (defaults() in BOOT).
    SAVE_V is how many one-time conversions a save has had (MIGRATIONS in BOOT); a new
    save needs none. Saves from before this count carry v:5 or no v at all. */
-const SAVE_V=6;
+const SAVE_V=7;
 const def=()=>({v:SAVE_V,wordsRead:0,gems:0,crateCount:0,rows:ROWS_START,biome:0,phase:0,best:0,cam:null,
   grid:{},inventory:{},selected:null,stats:{},review:[],critters:[],creatures:[],
   blueprints:[],fed:0,timers:{},quests:null,tour:0,buddy:{c:10,r:ROWS_MAX-1},
@@ -4435,7 +4439,7 @@ const def=()=>({v:SAVE_V,wordsRead:0,gems:0,crateCount:0,rows:ROWS_START,biome:0
   // STORYBOOKS adds together, how "Read together" is played: "turns", "echo", or "" (ask the first time)
   // TALK adds talk ("Talk to me" is on) and eyesFree (its car mode)
   // PARTY adds birthday, his birthday as "MM-DD" ("" when not set)
-  settings:{pics:true,tts:true,ambient:true,nature:true,speech:false,tierOverride:0,timer:0,spell:.6,fastTrack:true,
+  settings:{pics:true,tts:true,ambient:true,nature:true,speech:false,tierOverride:0,floor:0,timer:0,spell:.6,fastTrack:true,
     voice:null,voicePack:true,voiceRate:1,goal:12,together:"",
     birthday:"",
     talk:false,eyesFree:false,
@@ -4576,8 +4580,10 @@ const heroLegacy=t=>heroName().toLowerCase()===HERO.toLowerCase()&&/\basher\b/i.
 
 function currentTier(){
   if(state.settings.tierOverride)return state.settings.tierOverride;
-  let tier=1;
-  for(let t=1;t<=MAX_TIER;t++){
+  // a grown-up can say where Auto starts (settings.floor): it climbs from there and never falls below it
+  const from=Math.min(MAX_TIER,Math.max(1,+state.settings.floor||1));
+  let tier=from;
+  for(let t=from;t<=MAX_TIER;t++){
     // levels open on sounding-out skill; tricky (heart) words are practised alongside, not gatekeepers
     const pool=allWords().filter(w=>w.t===t&&!w.tricky);
     if(!pool.length)continue;
@@ -20832,6 +20838,7 @@ function renderSettings(){
   document.getElementById("optSpeech").checked=!!state.settings.speech;
   document.getElementById("optFast").checked=state.settings.fastTrack!==false;
   document.getElementById("optTier").value=state.settings.tierOverride;
+  document.getElementById("optFloor").value=String(state.settings.floor||0);
   document.getElementById("optTimer").value=state.settings.timer;
   document.getElementById("optGoal").value=String(Goal.target());
   document.getElementById("optHero").value=heroName();
@@ -20847,6 +20854,7 @@ document.getElementById("optAmbient").onchange=e=>{state.settings.ambient=e.targ
   if(!e.target.checked){document.getElementById("weather").innerHTML="";}
   seedParticles();applyNight();renderHUD();save();};
 document.getElementById("optTier").onchange=e=>{state.settings.tierOverride=+e.target.value;save();};
+document.getElementById("optFloor").onchange=e=>{state.settings.floor=+e.target.value;save();};
 document.getElementById("optSpell").onchange=e=>{state.settings.spell=+e.target.value;save();};
 function renderVoicePicker(){
   const sel=document.getElementById("optVoice");
@@ -21059,7 +21067,11 @@ function withDefaults(saved){
    from a backup), the step runs once, in order, and state.v moves past it for good.
    A future conversion is added as step 7, 8, … with SAVE_V raised to match, and a step
    is never edited once released: saves that already ran it will not run it again. */
-const MIGRATIONS={6:legacyBlockEra};
+const MIGRATIONS={6:legacyBlockEra,7:raiseLevel};
+/* Step 7 (Dec 2026). His parent asked for everything at a higher level, to get ready for 2nd grade: a first grader who had
+   reached level 4 or more starts from level 8 now (two-part words). The words of the levels between that he has not met
+   come along with it. Grown-up > Settings > Lowest level changes it back. */
+function raiseLevel(s){if(s.fluency&&s.fluency.grade==="1"&&(+s.tierReached||0)>=4&&!s.settings.floor)s.settings.floor=8;}
 /* Step 6. Saves from the block-building version carry items that no longer do
    anything: convert them to gems rather than leaving dead buttons in the dock, and
    clear scenery blocks out of the grid. Saves from before "one of each" (v3.7) carry

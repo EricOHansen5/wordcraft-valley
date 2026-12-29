@@ -1,7 +1,7 @@
 /* ================================================================
    DINO ISLAND: the hub. One overlay (#ovDino, mode "dino"); Dino.go(screen,args) swaps the screen inside it.
    A screen is Dino.screens.<id>={title, mount(body,args)} -> unmount(); body fills the space under the bar.
-   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night. swim {}: the warm sea of the whales. hall {}: his museum. games {}: the games hut (a screen with up:"games" goes back to it); clue {}: Who is it? name {}: Say the big name. diner {}: Dino Diner. line {}: Line them up.
+   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night. swim {}: the warm sea of the whales. hall {}: his museum. games {}: the games hut (a screen with up:"games" goes back to it); clue {}: Who is it? name {}: Say the big name. diner {}: Dino Diner. line {}: Line them up. deep {site}: Deep Dig, the fossils under an island.
    The save is state.dino (DinoS() fills it for any save).
    ================================================================ */
 function DinoS(){
@@ -14,7 +14,7 @@ function DinoS(){
   return s;
 }
 const Dino=(()=>{
-  const screens={};let ov=null,cur=null,un=null;
+  const screens={};let ov=null,cur=null,un=null,arg={};
   const list=()=>WCV.dinos.list,built=()=>list().filter(d=>DinoS().dinos[d.id].built).map(d=>d.id);
   // three stars for each animal: he built it, ran with it and read its page. They are read from the save, so old saves have theirs
   const starsOf=id=>{const x=DinoS().dinos[id];return[!!x.built,!!x.built&&x.runs>0,!!x.built&&!!x.book];};
@@ -41,11 +41,13 @@ const Dino=(()=>{
     // the canvases of the screen he leaves go back at once: an old iPad closes the page when they pile up
     if(ov)ov.querySelectorAll(".dnbody canvas").forEach(DinoKit.zero);DinoKit.freeCv();}
   function go(id,args){
-    const s=screens[id];if(!s)return false;leave();cur=id;const b=ov.querySelector(".dnbody");b.innerHTML="";b.className="dnbody dn-"+id;
+    const s=screens[id];if(!s)return false;leave();cur=id;arg=args||{};const b=ov.querySelector(".dnbody");b.innerHTML="";b.className="dnbody dn-"+id;
     ov.querySelector(".dntitle").textContent=typeof s.title==="function"?s.title(args||{}):s.title;bar();
     un=s.mount(b,args||{})||null;return true;
   }
-  function back(){Sound.sfx.soft();if(cur==="map")close();else go(screens[cur]&&screens[cur].up&&screens[screens[cur].up]?screens[cur].up:"map");}
+  function back(){Sound.sfx.soft();if(cur==="map")close();else{
+    // a screen's `up` is the screen that Back goes to, or up(args) that says it: a name, or [name, args]
+    const s=screens[cur],u=s&&(typeof s.up==="function"?s.up(arg):s.up),to=Array.isArray(u)?u:[u];if(to[0]&&screens[to[0]])go(to[0],to[1]);else go("map");}}
   function close(){leave();cur=null;if(ov){ov.querySelector(".dnbody").innerHTML="";Modes.shut(ov);}try{DinoArt.clear();}catch(e){}try{DinoScene.clear();}catch(e){}}
   return{screens,open,go,back,close,bar,built,siteOpen,starsOf,siteStars,siteAll,gold,star,cur:()=>cur};
 })();

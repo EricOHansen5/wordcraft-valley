@@ -1017,6 +1017,15 @@ He built 47 of the 60 animals on his first day and skipped nearly everything els
 - A wrong tap costs nothing; after two the sign lights up and the right animal glows. All right at the first try pays a gem.
 - It grows with him: only small to big at first, then big to small, then first to last; four animals after twelve lines and five after twenty-five. The animals in one line are never close: each is at least a third longer than the one before, or lived at least ten million years apart.
 
+### v10.47 — Dino Island: Deep Dig, and a higher reading level
+He had built all eighty animals, won every star and finished digging before the dig asked for spelling. This is the first of three new modes for every island (Photo Safari and Big Race come next; `docs/superpowers/specs/2026-12-28-island-modes-design.md`).
+- **Deep Dig on all twenty islands.** When an island's four animals are alive, its card has a *Deep Dig* button. Down a ladder, in the dark, lie three fossils: bronze, silver and gold. He digs up five metal bones for each, and the finished skeleton stands in a cave under the island. A tap on it tells a fact.
+- **He spells a word for every bone.** Bronze: two of the five are from his changing mix. Silver: three are from his level, with four sounds too many instead of two. Gold: four are from one level above his. The others are the bones' own words.
+- **One fossil a day on each island.** The silver one waits until the day after the bronze one, and the gold one a day more. A dig he leaves half way keeps its bones. When there is nothing else left to do, the map's arrow points to an island with a Deep Dig ready.
+- **Everything starts from level 8 for him now** (two-part words such as *rabbit* and *sunset*), at his parent's request, to get ready for 2nd grade. He was at level 4. Crates, jobs, dungeons, signs, stories and Dino Island's words all follow his level, so all of them go up, and games that open at a level open. He had not met any word of levels 5 to 7 yet; those come along with the new ones. **Grown-up → Settings → Lowest level** changes it.
+- **The eighty animal lines are longer and harder**: the field guide's page and the museum's labels. They were at levels 3 to 6; most are at 8 or 9 now, and a few reach 11 ("It was sitting on its nest, keeping its own eggs safe.").
+- **Not raised:** the clues of the beach, the herd, the night, the whales' sea and the riddles have their own fixed words at levels 5 and 6.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

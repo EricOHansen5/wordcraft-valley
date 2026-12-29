@@ -94,7 +94,7 @@ const DinoKit=(()=>{
   const wordObj=w=>allWords().find(x=>x.w===w)||(D().words[w]?Object.assign({w},D().words[w]):null);
   /* ask(opts): a reading question over the game; resolves {ok:true,first} when he gets it (it never fails: a miss gives
      its kind help and he tries again). opts: kind "tag" (needs word: a bone's word, or one of his own in its place, spelled from its sounds; the bone's
-     picture as html in opts.art; mix:false keeps it to the bone's word), "pic" "wordPick" "build" "sentence" (the shared Read engines, his level), or "any"; title: a short line. */
+     picture as html in opts.art; mix:false keeps it to the bone's word; q {w,bone,more} is the word itself, chosen by a game), "pic" "wordPick" "build" "sentence" (the shared Read engines, his level), or "any"; title: a short line. */
   function ask(o){
     o=o||{};return new Promise(res=>{
       const b=document.querySelector("#ovDino .dnbody");if(!b){res({ok:false});return;}
@@ -104,7 +104,7 @@ const DinoKit=(()=>{
       let over=false;const done=Read.once(first=>{if(over)return;asking=null;Modes.shut(el);el.remove();readOne(!!first,o.gems==null?1:o.gems);res({ok:true,first:!!first});});
       asking=()=>{over=true;asking=null;Modes.shut(el);el.remove();res({ok:false});};
       let k=o.kind||"any";if(k==="any")k=["pic","wordPick","build"].concat(currentTier()>=2?["sentence"]:[])[Math.floor(Math.random()*(currentTier()>=2?4:3))];
-      if(k==="tag")spell(host,done,o.mix===false?{w:o.word,bone:true}:wordFor(o.word),o.art);else Read[k](host,done);
+      if(k==="tag")spell(host,done,o.q?o.q:o.mix===false?{w:o.word,bone:true}:wordFor(o.word),o.art);else Read[k](host,done);
     });
   }
   const TAG="Spell the word for this bone!",MIX="Spell this word, and the bone is yours!";
@@ -139,11 +139,11 @@ const DinoKit=(()=>{
     if(q.bone)x.b[q.w]=first?Math.min(OUT,(x.b[q.w]|0)+1):0;
     else{const m=x.mix.find(v=>v.w===q.w);if(m){m.s=first?m.s+1:0;if(m.s>=OUT){x.mix.splice(x.mix.indexOf(m),1);x.done[q.w]=1;fill();}}}
     save();}
-  // the picture, a box for each sound, and the sounds to tap in order, with two that do not belong. A wrong one says its sound and
+  // the picture, a box for each sound, and the sounds to tap in order, with two (q.more) that do not belong. A wrong one says its sound and
   // costs nothing; after two wrong for the same box the right one glows.
   function spell(host,done,q,art){
     const w=q.obj||wordObj(q.w),p=w.p,own=!q.obj&&!!mine(q.w),t0=performance.now();let at=0,miss=0,lock=false;const sm={};
-    let extra=[];try{const d=distractors(p).filter((v,i,a)=>a.indexOf(v)===i);for(let n=0;n<60&&extra.length<2&&d.length;n++){const e=pick(d);if(extra.every(v=>tileText(v)!==tileText(e)))extra.push(e);}}catch(e){}
+    const more=q.more||2;let extra=[];try{const d=distractors(p).filter((v,i,a)=>a.indexOf(v)===i);for(let n=0;n<60&&extra.length<more&&d.length;n++){const e=pick(d);if(extra.every(v=>tileText(v)!==tileText(e)))extra.push(e);}}catch(e){}
     const bank=Read.shuffle(p.concat(extra)),line=q.line||(q.bone?TAG:MIX),hear=()=>sayWord(q.w);
     host.innerHTML='<p class="wp">'+line+'</p><div class="wbig dnart">'+(q.bone||q.obj?art||"":drawWord(q.w,"q"))+'</div><div class="wslots">'+p.map(()=>'<div class="wslot"></div>').join("")+'</div>'+
       '<div class="wbank">'+bank.map((ph,i)=>'<button class="lt bank" data-i="'+i+'" data-ph="'+ph+'">'+tileText(ph)+'</button>').join("")+'</div><div class="mrow" style="justify-content:center;margin-top:8px"><button class="btn soft qhear">\u{1F442} Hear it</button></div>';
@@ -160,7 +160,25 @@ const DinoKit=(()=>{
   }
   // a word of a game's own (a food), spelled the same way: obj {w, p: its sounds}, its picture as html, the line over it
   const spellWord=(host,done,obj,art,line,key)=>spell(host,done,{w:obj.w,obj,line,key},art);
+  /* medals(key, fix): what the three-level modes of an island share (Deep Dig, Photo Safari). A mode opens on an island when its four
+     animals are alive, and each level after the first waits for another day than the one before it was finished on.
+     The save is DinoS()[key]: {<site>: {m: levels done 0-3, day: the last day one was finished, ...the mode's own, which fix(x,site) checks}} */
+  const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
+  function medals(key,fix){
+    const sites=()=>D().sites;
+    function sv(site){const S=DinoS();if(!S[key]||typeof S[key]!=="object"||Array.isArray(S[key]))S[key]={};let x=S[key][site];if(!x||typeof x!=="object"||Array.isArray(x))x=S[key][site]={};
+      x.m=x.m>=0&&x.m<=3?Math.floor(x.m):0;if(typeof x.day!=="string")x.day="";if(fix)fix(x,site);return x;}
+    const alive=site=>{const s=sites().find(s=>s.id===site);return!!s&&s.dinos.every(id=>DinoS().dinos[id].built);};
+    // locked (not all four alive), dig (ready), wait (until another day), done
+    const todo=site=>{if(!alive(site))return"locked";const x=sv(site);return x.m>=3?"done":x.m&&x.day===today()?"wait":"dig";};
+    const open=()=>sites().some(s=>alive(s.id));
+    // for the map's arrow, when nothing else is left: an animal of an island with a level ready, one he has begun first
+    const aim=begun=>{const r=sites().filter(s=>todo(s.id)==="dig"),s=(begun&&r.find(s=>begun(sv(s.id))))||r[0];return s?s.dinos[0]:null;};
+    // a level is his at once, so closing the game now loses nothing
+    const finish=(site,lv)=>{const x=sv(site);if(x.m!==lv)return false;x.m=lv+1;x.day=today();save();return true;};
+    return{sv,alive,todo,open,aim,finish};
+  }
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{TAG,MIX,spellSave:sp,wordFor,spelled,spellWord,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{medals,TAG,MIX,fillMix:fill,fitsMix,spellSave:sp,wordFor,spelled,spellWord,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();

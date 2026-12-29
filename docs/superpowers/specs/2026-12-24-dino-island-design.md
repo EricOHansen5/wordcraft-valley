@@ -47,6 +47,7 @@
 | `dino/name.js` | screen `name`, Say the big name (v10.44): the name's `syl` chunks put in order; save `DinoS().names` `{n, d}` | `DinoName` |
 | `dino/diner.js` | screen `diner`, Dino Diner (v10.45): pick the dish that fits the animal's diet, then spell it with `DinoKit.spellWord(host,done,obj,art,line,key)`; save `DinoS().diner` `{n, s, f}` | `DinoDiner` |
 | `dino/line.js` | screen `line`, Line them up (v10.46): order by `lengthM` or `mya`, then one question; save `DinoS().line` `{n}` | `DinoLine` |
+| `dino/deep.js` | screen `deep` `{site, won}`, Deep Dig (v10.47): the fossils under each island; the digging is `dig` with `{id, deep: 0-2, site}`; save `DinoS().deep` `{<site>: {m, day, bones, finds}}` | `DinoDeep` |
 | `dino/hall.js` | screen `hall`, his museum (v10.41): save `DinoS().hall` `{on, v}` | `DinoHall` |
 | `dino/swim.js` | screen `swim`, the warm sea of the whales (v10.40): save `DinoS().sea` `{n, c}` | `DinoSwim` |
 | `dino/beach.js` | screen `beach`, Mary Anning's treasure map (v10.37): save `DinoS().beach` `{n, c}` | `DinoBeach` |
