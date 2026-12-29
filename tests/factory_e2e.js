@@ -63,7 +63,7 @@ const {launch,seed,reload,waitFor,check}=require("./lib");
   const drag=async cells=>{const pts=[];for(const [c,r] of cells)pts.push(await at(c,r));
     await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:pts[0][0],y:pts[0][1]}]});
     for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];for(const f of [.5,1])await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f}]});}
-    await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await wait(80);};
+    await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await wait(500);};      // a newer Chromium takes a tap within a moment of a drag for its end
   const tapCell=async(c,r)=>{const q=await at(c,r);await p.touchscreen.tap(q[0],q[1]);await wait(80);};
   const cellOf=(c,r)=>E(([c,r])=>{const w=Factory._w(),i=r*w.W+c;return{t:w.type[i],d:w.dir[i]};},[c,r]);
   await p.tap('.fctool[data-tool="drill"]');
