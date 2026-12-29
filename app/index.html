@@ -2401,7 +2401,7 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="dino/map.js"></script>
 <script>
 "use strict";
-const APP_VERSION="wcv-2026-12-29b"; /* stamped by tools/release.js, matches sw.js VERSION */
+const APP_VERSION="wcv-2026-12-29c"; /* stamped by tools/release.js, matches sw.js VERSION */
 // escapes text a grown-up typed before it goes into innerHTML; never used on what Decode/voice read
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
@@ -3371,6 +3371,9 @@ Object.keys(OMW).forEach(k=>{ART[k]=()=>`<svg viewBox="0 0 100 100" xmlns="http:
 /* Pictures for levels 9-12 and the v8 modes: OpenMoji (openmoji.org, CC BY-SA 4.0). */
 const OMX=WCV.openmoji.OMX;   // art/openmoji.js
 Object.keys(OMX).forEach(k=>{ART[k]=()=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${OMX[k]}</svg>`;});
+/* and the 2nd grade words at levels 5-12 */
+const OMY=WCV.openmoji.OMY;   // art/openmoji.js
+Object.keys(OMY).forEach(k=>{ART[k]=()=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${OMY[k]}</svg>`;});
 
 
 Object.assign(ART,{
@@ -8574,7 +8577,7 @@ const Mine=(()=>{
     const tier=currentTier(),pool=allWords().filter(w=>!w.tricky&&WORD_ART[w.w]&&w.t>=Math.max(1,tier-1)&&w.t<=tier+1);
     const all=pool.length>=3?pool:allWords().filter(w=>!w.tricky&&WORD_ART[w.w]);
     const w=all[Math.floor(Math.random()*all.length)];
-    const LOOKS=[["hat","cap"],["cup","mug"],["rock","stone"],["log","wood","stick"],["pot","pan"],["bug","bee"],["boat","ship","sub"],["car","van","cab","jeep"],["jam","jar"]];
+    const LOOKS=WCV.words.LOOKS;
     const near=(a,b)=>LOOKS.some(g=>g.includes(a)&&g.includes(b));
     const others=allWords().filter(x=>!x.tricky&&WORD_ART[x.w]&&x.w!==w.w&&WORD_ART[x.w]!==WORD_ART[w.w]&&!near(x.w,w.w)).sort(()=>Math.random()-.5)
       .reduce((a,x)=>{if(a.length<2&&!a.some(y=>near(x.w,y.w)||WORD_ART[x.w]===WORD_ART[y.w]))a.push(x);return a;},[]);
@@ -8842,7 +8845,7 @@ const Mine=(()=>{
     return c.slice(0,n);
   }
   function picOthers(w){
-    const LOOKS=[["hat","cap"],["cup","mug"],["rock","stone"],["log","wood","stick"],["pot","pan"],["bug","bee"],["boat","ship","sub"],["car","van","cab","jeep"],["jam","jar"]];
+    const LOOKS=WCV.words.LOOKS;
     const near=(a,b)=>LOOKS.some(g=>g.includes(a)&&g.includes(b));
     return allWords().filter(x=>!x.tricky&&WORD_ART[x.w]&&x.w!==w.w&&WORD_ART[x.w]!==WORD_ART[w.w]&&!near(x.w,w.w)).sort(()=>Math.random()-.5)
       .reduce((a,x)=>{if(a.length<2&&!a.some(y=>near(x.w,y.w)||WORD_ART[x.w]===WORD_ART[y.w]))a.push(x);return a;},[]);
@@ -9346,7 +9349,9 @@ const Skills=(()=>{
   MAP.ai="ai";MAP.ay="ai";
   const VOW={a:"a",e:"e",i:"i",o:"o",u:"u"};
   // tiles that carry a later-level pattern
-  const CMAP={"c:s":"soft","g:j":"soft","y:ee":"y","y:eye":"y","ed:t":"ing","ed:d":"ing","e:i":"ing","kn:n":"silent","wr:r":"silent","ph:f":"silent","mb":"silent"};
+  const CMAP={"c:s":"soft","g:j":"soft","y:ee":"y","y:eye":"y","ed:t":"ing","ed:d":"ing","e:i":"ing","kn:n":"silent","wr:r":"silent","ph:f":"silent","mb":"silent",
+    "gn:n":"silent","gh:g":"silent","gu:g":"silent","rh:r":"silent","ch:k":"silent","ey:ee":"y","dge:j":"soft","tch:ch":"ch",
+    "ore:or":"or","oa:or":"or","or:er":"er","ui:oo":"oo","s:z":"cons","ie:eye":"igh"};
   const S=()=>state.skills;
   const isCons=t=>{const L=t.split(":")[0];return L.length&&!/[aeiouy]/.test(L)&&!MAP[L]||(MAP[L]==="cons");};
   // which skills a word practises, tile by tile
@@ -9360,8 +9365,8 @@ const Skills=(()=>{
     w.p.forEach((tile,i)=>{
       const L=tile.split(":")[0].toLowerCase(),snd=soundOf(tile);
       if(CMAP[tile]){out.push({sk:CMAP[tile],i});return;}
-      if(L==="ng"&&i===n-1&&n>4){out.push({sk:"ing",i});return;}
-      if(tile.includes(":")){if(snd==="ou")out.push({sk:"ou",i});else if(snd!==""&&!(w.syl&&w.syl.length))out.push({sk:"tricky",i});return;}
+      if(L==="ng"&&i===n-1&&(n>4||w.syl)){out.push({sk:"ing",i});return;}
+      if(tile.includes(":")){if(snd==="ou")out.push({sk:"ou",i});else if(snd!==""&&!(w.syl&&w.syl.length))out.push({sk:{eye:"igh",oh:"oa",u:"u"}[snd]||"tricky",i});return;}
       if(MAP[L])out.push({sk:MAP[L],i,tile});
       else if(VOW[L])out.push({sk:VOW[L],i,tile});
       else out.push({sk:"cons",i,tile,letter:L});
@@ -10737,7 +10742,7 @@ const Adv=(()=>{
   function newHunt(opts){
     opts=opts||{};const K=opts.kind?kinds[opts.kind]:null;
     const tier=currentTier();
-    const LOOK=[["hat","cap"],["cup","mug"],["rock","stone"],["log","wood","stick"],["pot","pan"],["bug","bee"],["boat","ship","sub"],["car","van","cab","jeep"],["jam","jar"]];
+    const LOOK=WCV.words.LOOKS;
     const near=(a,b)=>LOOK.some(g=>g.includes(a)&&g.includes(b));
     // landmarks are things, not animals, so they never look like his wandering critters
     const skip=(K&&K.avoid)||[],thing=w=>!w.tricky&&WORD_ART[w.w]&&!CRIT(w.w)&&!CRIT(WORD_ART[w.w])&&skip.indexOf(w.w)<0;
@@ -10930,7 +10935,7 @@ const Wild=(()=>{
     return w;
   }
   function others(w){
-    const LOOK=[["hat","cap"],["cup","mug"],["rock","stone"],["log","wood","stick"],["pot","pan"],["bug","bee"],["boat","ship","sub"],["car","van","cab","jeep"],["jam","jar"]];
+    const LOOK=WCV.words.LOOKS;
     const near=(a,b)=>LOOK.some(g=>g.includes(a)&&g.includes(b));
     return shuffle(allWords().filter(x=>!x.tricky&&WORD_ART[x.w]&&x.w!==w.w&&WORD_ART[x.w]!==WORD_ART[w.w]&&!near(x.w,w.w)))
       .reduce((a,x)=>{if(a.length<2&&!a.some(y=>near(x.w,y.w)||WORD_ART[x.w]===WORD_ART[y.w]))a.push(x);return a;},[]);
@@ -11062,6 +11067,9 @@ const Decode=(()=>{
   const EXTRA={and:1,has:2,ha:1,yes:2,full:3,with:3,him:2,them:3,then:3,this:3,its:2,into:3,oh:1,
     love:3,for:6,our:7,dad:1,mom:1,mum:2,ash:1,find:4,good:7,day:7,about:9,
     under:6,after:8,over:5,snack:4,treat:7,hug:2,hugs:2,kiss:2,xo:1};
+  // words his books and the animals' pages used before they joined the word list to be spelled (and paw, which the vet asks about): they are read at the level
+  // those pages were checked at (spelling "castle" with its silent t is level 12, reading it in a story is not)
+  const READ={castle:8,monkey:8,key:8,elephant:8,rhino:8,dolphin:8,giraffe:8,turkey:8,school:7,island:8,climbing:9,baseball:8,scissors:10,ghost:4,sign:4,saw:1,paw:1,wheel:7,money:8};
   const DIG=["igh","sh","ch","th","wh","ck","ng","qu","ee","ea","ai","ay","oa","ow","oo","ou","ar","or","er","ir","ur","ll","ss","ff","zz","le"];
   const TEAM=new Set(["ee","ea","ai","ay","oa","ow","oo","ou","igh"]),RC=new Set(["ar","or","er","ir","ur"]),DG=new Set(["sh","ch","th","wh","ng","qu","ll","ss","ff","zz"]);
   const V="aeiou";
@@ -11069,7 +11077,7 @@ const Decode=(()=>{
   // the hero's name, each part of it, and the whole name run together (My Own Book strips spaces)
   const heroSet=()=>{const n=heroName();if(HN!==n){HN=n;const lw=n.toLowerCase();
     HSET=new Set([lw,lw.replace(/[^a-z\u00C0-\u024F']/g,"")].concat((lw.match(/[a-z\u00C0-\u024F']+/g)||[])));}return HSET;};
-  const list=()=>{if(!LIST||SRC!==state.customWords){SRC=state.customWords;LIST={};allWords().forEach(w=>{LIST[w.w.toLowerCase()]=w.t;});}return LIST;};
+  const list=()=>{if(!LIST||SRC!==state.customWords){SRC=state.customWords;LIST={};allWords().forEach(w=>{LIST[w.w.toLowerCase()]=w.t;});Object.assign(LIST,READ);}return LIST;};
   function tier(w){
     const lw=w.toLowerCase(),L=list(),H=heroSet();
     if(H.has(lw)||(lw.endsWith("'s")&&H.has(lw.slice(0,-2))))return 1;
@@ -11206,7 +11214,7 @@ setTimeout(()=>Notes.badge(),1600);
    ================================================================ */
 const Read=(()=>{
   const shuffle=a=>a.sort(()=>Math.random()-.5);
-  const LOOK=[["hat","cap"],["cup","mug"],["rock","stone"],["log","wood","stick"],["pot","pan"],["bug","bee"],["boat","ship","sub"],["car","van","cab","jeep"],["jam","jar"],["puppy","dog"],["bunny","rabbit"],["mice","mouse"],["happy","face"],["sailboat","boat"],["lamb","sheep"]];
+  const LOOK=WCV.words.LOOKS;
   const near=(a,b)=>LOOK.some(g=>g.includes(a)&&g.includes(b));
   function word(opt){
     const tier=currentTier();opt=opt||{};let w=null;

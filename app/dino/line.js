@@ -23,9 +23,10 @@ const DinoLine=(()=>{
      size: shortest first; sized: longest first; age: the one that lived longest ago first. */
   function make(ids,n,only){
     const ds=ids.map(info).filter(d=>d&&len(d)>0&&mya(d)>0);let ks=only?[only]:kinds(n);if(!only&&ks.length>1){const c=ks.filter(k=>k!==lastK);ks=c;}
-    for(let t=0;t<60;t++){
-      const kind=K.pick(ks),far=kind==="age"?apart.age:apart.size;
-      for(let want=Math.min(many(n),ds.length);want>=NEED;want--){
+    // as many as his level says; fewer only when no such line turns up in thirty tries
+    for(let want=Math.min(many(n),ds.length);want>=NEED;want--){
+      for(let t=0;t<30;t++){
+        const kind=K.pick(ks),far=kind==="age"?apart.age:apart.size;
         // a chain: sort a shuffled handful, keep those far enough from the one before
         const pool=Read.shuffle(ds.slice()).slice(0,24).sort((a,b)=>kind==="age"?mya(b)-mya(a):len(a)-len(b)),chain=[];
         pool.forEach(d=>{if(!chain.length||far(chain[chain.length-1],d))chain.push(d);});if(chain.length<want)continue;

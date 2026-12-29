@@ -83,7 +83,7 @@ const DinoRun=(()=>{
   const fallbackId=()=>{const b=Dino.built();let id=b[b.length-1];const l=DinoS().last;if(l&&b.indexOf(l)>=0)id=l;return id||WCV.dinos.list[0].id;};
 
   // ---------- the words on the banners ----------
-  const SAME=[["hat","cap"],["cup","mug"],["rock","stone"],["log","wood","stick"],["pot","pan"],["bug","bee","ant"],["boat","ship","sub"],["car","van","cab","jeep"],["jam","jar"],["dog","pup"],["hen","chick"],["pig","hog"],["bed","cot"],["net","web"],["meat","ham"],["jet","plane"],["truck","van","car","jeep","cab"],["duck","bird","chick","hen","hawk"],["star","night","moon"],["fox","wolf"],["rain","cloud"],["shirt","coat"],["tree","leaf"],["bed","sleeping"],["snow","ice"]];
+  const SAME=WCV.words.LOOKS;
   // two words one picture could mean: a pair above, one of the game's own pairs, or one inside the other (pot, teapot)
   const inside=(a,b)=>b.length>=a.length+3&&b.indexOf(a)>=0;
   const near=(a,b)=>SAME.some(g=>g.indexOf(a)>=0&&g.indexOf(b)>=0)||inside(a,b)||inside(b,a)||!!(Read.near&&Read.near(a,b));
