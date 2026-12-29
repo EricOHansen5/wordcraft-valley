@@ -178,7 +178,9 @@ const DinoKit=(()=>{
     const finish=(site,lv)=>{const x=sv(site);if(x.m!==lv)return false;x.m=lv+1;x.day=today();save();return true;};
     return{sv,alive,todo,open,aim,finish};
   }
+  // from level 8 the clue cards of the small games are written for 2nd grade: longer sentences, and words of two parts
+  const hard=()=>{try{return currentTier()>=8;}catch(e){return false;}};
   const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,pick=a=>a[Math.floor(Math.random()*a.length)];
   const ease={out:k=>1-Math.pow(1-k,3),back:k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);},inout:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
-  return{medals,TAG,MIX,fillMix:fill,fitsMix,spellSave:sp,wordFor,spelled,spellWord,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
+  return{hard,medals,TAG,MIX,fillMix:fill,fitsMix,spellSave:sp,wordFor,spelled,spellWord,SOFT,soft,D,dino,loop,ptr,cv,freeCv,zero,still,slow,parts,say,sayWord,readOne,pay,rec,wordObj,ask,cancelAsk,calm,rnd,clamp,lerp,pick,ease};
 })();

@@ -35,24 +35,30 @@ const DinoTrek=(()=>{
      so neither end of the text gives it away. left: they did three of the four things. */
   const THING=["pond","cave","tree","rock","hill"];
   const DO={
-    pond:{did:"a drink",go:"drink",sfx:"splash",ask:[["They must drink.","drink"],["Get them a drink.","drink"],["They must have a long drink.","drink"]]},
-    grass:{did:"a snack",go:"munch",sfx:"munch",ask:[["They must munch.","munch"],["Get them a snack.","snack"],["They must have lunch.","lunch"]]},
-    cave:{did:"a nap",go:"rest",sfx:"whoosh",ask:[["They must rest.","rest"],["They must have a nap.","nap"],["Get them out of the wind.","wind"]]},
-    tree:{did:"a rub",go:"rub",sfx:"brush",ask:[["They itch! They must rub.","rub"],["They must have a rub.","rub"],["They itch a lot!","itch"]]}};
+    pond:{did:"a drink",go:"drink",sfx:"splash",ask:[["They must drink.","drink"],["Get them a drink.","drink"],["They must have a long drink.","drink"]],
+      hard:[["It was a long, hot walk. Now they need a drink of water.","drink"],["Their mouths feel like sand! Take them to get some water.","water"],["They had no water at sunset. Help them find some!","water"]]},
+    grass:{did:"a snack",go:"munch",sfx:"munch",ask:[["They must munch.","munch"],["Get them a snack.","snack"],["They must have lunch.","lunch"]],
+      hard:[["Lunch time! Take the herd to a place with food.","food"],["They did not eat at sunrise, so now they need to munch.","munch"],["The little one needs to eat. Help her find some green food.","food"]]},
+    cave:{did:"a nap",go:"rest",sfx:"whoosh",ask:[["They must rest.","rest"],["They must have a nap.","nap"],["Get them out of the wind.","wind"]],
+      hard:[["Their feet hurt from the long walk. They need to lie down and rest.","rest"],["The wind is too cold! Help them hide from it.","hide"],["The sun is down. Find them a place to sleep out of the snow.","sleep"]]},
+    tree:{did:"a rub",go:"rub",sfx:"brush",ask:[["They itch! They must rub.","rub"],["They must have a rub.","rub"],["They itch a lot!","itch"]],
+      hard:[["Their backs itch! They need to rub on a hard thing.","rub"],["There is a bug in all that hair! Help them rub it off.","rub"],["The biggest one has an itch she cannot reach. Take her to rub it.","itch"]]}};
   const HAD=[(a,b)=>`They had ${a.did}. They must ${b.go}.`,(a,b)=>`They must ${b.go}. They just had ${a.did}.`,(a,b)=>`Do not stop to ${a.go}. They must ${b.go}.`,(a,b)=>`They must ${b.go}, not ${a.go}.`];
+  // from level 8: longer sentences, and first, next, before and so to keep apart what is done and what is not
+  const HARD=[(a,b)=>`They had ${a.did} at sunset, so now they need to ${b.go}.`,(a,b)=>`They still need to ${b.go}, but they do not need ${a.did}.`,(a,b)=>`Do not stop for ${a.did}! The herd needs to ${b.go} first.`,(a,b)=>`Before they came here, they had ${a.did}. Next, they need to ${b.go}.`];
   const formOf=n=>n>=PAINT.length?K.pick(["name","need","had","left"]):n<3?"name":n<7?"need":n<10?"had":"left";
   let was=[],said="";
   function make(form){
     const T=[],N=Object.keys(DO);let text="",lit="",ans=null;
     if(form==="name"){
       const two=Read.shuffle(THING.slice()).sort((a,b)=>was.indexOf(a)-was.indexOf(b)).slice(0,2);was=was.concat(two).slice(-3);
-      ["big","small"].forEach(z=>two.forEach(n=>T.push({key:z+"|"+n,n,z})));ans=K.pick(T);text=`Go to the ${ans.z} ${ans.n}.`;
+      ["big","small"].forEach(z=>two.forEach(n=>T.push({key:z+"|"+n,n,z})));ans=K.pick(T);text=K.hard()?`Take the herd to the ${ans.z} ${ans.n}, not the ${ans.z==="big"?"small":"big"} one.`:`Go to the ${ans.z} ${ans.n}.`;
     }else{
       N.forEach(n=>T.push({key:n,n,z:""}));
       for(let i=0;i<9;i++){ans=K.pick(T);const a=DO[ans.n],o=Read.shuffle(N.filter(n=>n!==ans.n));
-        if(form==="need"){const s=K.pick(a.ask);text=s[0];lit=s[1];}
-        else if(form==="had"){text=K.pick(HAD)(DO[o[0]],a);lit=a.go;}
-        else{text=`They had ${DO[o[0]].did}, ${DO[o[1]].did} and ${DO[o[2]].did}. They must ${a.go}.`;lit=a.go;}
+        if(form==="need"){const s=K.pick(K.hard()?a.hard:a.ask);text=s[0];lit=s[1];}
+        else if(form==="had"){text=K.pick(K.hard()?HARD:HAD)(DO[o[0]],a);lit=a.go;}
+        else{text=`They had ${DO[o[0]].did}, ${DO[o[1]].did} and ${DO[o[2]].did}. ${K.hard()?"There is just one thing left to do. They need to":"They must"} ${a.go}.`;lit=a.go;}
         if(text!==said)break;}
       said=text;
     }
@@ -108,7 +114,7 @@ const DinoTrek=(()=>{
 .dnt-wall{position:absolute;right:12px;top:10px;z-index:2}
 .dnt-q{flex:none;background:#33475a;border-top:4px solid ${INK};padding:12px 12px max(14px,env(safe-area-inset-bottom));text-align:center}
 .dnt-n{display:inline-block;max-width:96%;box-sizing:border-box;background:#fff;border:4px solid ${INK};border-radius:20px;padding:6px 24px 10px;color:${INK};font:900 clamp(32px,5vw,50px)/1.28 ui-rounded,system-ui,sans-serif;min-height:1.28em;text-wrap:balance}
-.dnt-n s{text-decoration:none;display:inline-block;margin:0 .22em}.dnt-n b{display:inline-block;border-radius:12px;padding:0 .06em}.dnt-n b.lit{background:#ffd23f;box-shadow:0 0 0 5px #ffd23f}
+.dnt-n.hard{font-size:clamp(23px,3.3vw,36px);line-height:1.3}.dnt-n s{text-decoration:none;display:inline-block;margin:0 .22em}.dnt-n b{display:inline-block;border-radius:12px;padding:0 .06em}.dnt-n b.lit{background:#ffd23f;box-shadow:0 0 0 5px #ffd23f}
 .dnt-o{position:absolute;inset:0;z-index:5;background:rgba(24,32,44,.72);display:flex;align-items:center;justify-content:center;padding:12px}
 .dnt-c{background:#fffaf0;border:5px solid ${INK};border-radius:28px;padding:16px 22px 20px;text-align:center;max-width:min(620px,96%);max-height:96%;overflow:auto;color:${INK};box-sizing:border-box}
 .dnt-c>img{width:min(360px,64vw);height:auto;max-height:44vh;object-fit:contain}.dnt-c h2{margin:4px 0;font:900 clamp(28px,4.6vw,42px)/1.15 ui-rounded,system-ui,sans-serif}.dnt-c p{margin:4px 0 14px;font:700 clamp(19px,2.8vw,25px)/1.35 ui-rounded,system-ui,sans-serif}
@@ -120,7 +126,7 @@ const DinoTrek=(()=>{
   let st=null;
   function mount(b){
     if(!open()){Dino.go("map");return null;}
-    b.innerHTML=`<div class="dnt"><div class="dnt-top"><canvas></canvas><button class="dnbtn dnt-wall" aria-label="The cave wall"></button></div><div class="dnt-q"><div class="dnt-n"></div></div></div>`;
+    b.innerHTML=`<div class="dnt"><div class="dnt-top"><canvas></canvas><button class="dnbtn dnt-wall" aria-label="The cave wall"></button></div><div class="dnt-q"><div class="dnt-n${K.hard()?" hard":""}"></div></div></div>`;
     const root=b.querySelector(".dnt"),cv=b.querySelector("canvas"),host=b.querySelector(".dnt-q"),note=b.querySelector(".dnt-n"),wallB=b.querySelector(".dnt-wall"),fx=K.parts(120),timers=[];let dead=false,busy=true,card=null,shut=null;
     const later=(ms,f)=>timers.push(setTimeout(()=>{if(!dead)f();},ms));
     const S=st={q:null,miss:0,sel:-1,phase:"",storm:0,D:[],act:null,m:{x:0,y:0,dir:1,to:null}};
@@ -207,6 +213,6 @@ const DinoTrek=(()=>{
     return()=>{dead=true;timers.forEach(clearTimeout);removeEventListener("keydown",kd);L.stop();st=null;try{DinoSfx.stop();}catch(e){}};
   }
   Dino.screens.trek={title:"The mammoth herd",mount};
-  const voiceLines=()=>Object.keys(LINES).map(k=>LINES[k]).concat(PAINT.map(f=>f.say),THING,["big","small","drink","munch","snack","lunch","rest","nap","wind","rub","itch"]);
+  const voiceLines=()=>Object.keys(LINES).map(k=>LINES[k]).concat(PAINT.map(f=>f.say),THING,["big","small","drink","munch","snack","lunch","rest","nap","wind","rub","itch","water","food","hide","sleep"]);
   return{css,voiceLines,open,sv,THING,PAINT,DO,HAD,NEED,_make:make,_form:formOf,_wall:wall,_S:()=>st};
 })();

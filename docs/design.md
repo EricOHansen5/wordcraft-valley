@@ -1048,6 +1048,27 @@ The third of the three new modes for every island.
 - The lists of words whose pictures could be mixed up (lemon and lime, horse and donkey) were in six places and are now one, `WCV.words.LOOKS`. The new pictures are OpenMoji's, in the group `OMY`.
 - The skills report counts the new spellings under the right skill: dge as soft g, gh and gn as silent letters, ey as y.
 
+### v10.51 — Dino Island: Ranger Radio, a reading-speed game
+- A new tile in the games hut. Each of the twenty islands has a ranger's report of 60 to 76 words, written for level 8, 9, 10 or 11. A report comes with the first animal of its island, when it is not above his level (the level 8 ones are always there).
+- He taps Start, reads it aloud, and taps Done. He does that three times. A signal runs along a wire to the radio tower as slowly as his own best time for that report, and he tries to be done before it arrives. He is only ever compared with himself. A slow go costs nothing.
+- He can hear the report first, and he can tap any word to hear it, also while he reads.
+- After the third go there is one question about the report, so he has to know what it said. Then the message is sent and the report's signal gets a bar: one bar a day, three in all. That brings him back to the same text on another day, which is what makes repeated reading work.
+- A go is not counted when it is faster than anyone reads aloud (over 230 words a minute), or when the game is put away in the middle.
+- **For a grown-up:** the reading report shows the words a minute of his latest report, and how his first goes have moved. No one checks the words there, so it is a sign of practice. The one-minute reading check is still the one to compare with the norms.
+
+### v10.52 — Dino Island: clue cards for 2nd grade
+- At level 8 and above, the cards of Mary Anning's beach, the mammoth herd, the polar night, the warm sea and Who is it? are written in longer sentences with two-part words. Below level 8 they are the short ones from before.
+- The beach: "Walk up the beach, then turn right. Stop there and dig next to the rock." The herd: "They still need to rest, but they do not need a snack." The night: "It likes to eat leaves and other plants, but it has no long claws on its hands."
+- The warm sea now sometimes tells the second thing first: "Before you rest on the sand, get the shell." He has to work out what comes first, a skill 2nd grade asks for.
+- Who is it? always has three clues and four animals at these levels, and the other games skip their easiest kind of card.
+- The help is the same: a wrong try costs nothing, and after the second one the part that counts lights up and is read to him.
+
+### v10.53 — Twelve more storybooks, for levels 9 to 12
+- Every level from 1 to 12 now has at least five books. Before this levels 9 to 12 had two each, so at a 2nd grade level he would have run out of new ones in a week.
+- Level 9 (-ing and -ed): The Egg That Rocked, The Juggling Bear, The Hill That Snored. Level 10 (soft c and g, y): Who Ate the Cherry Pie?, The Sleepy Genie, The Giraffe and the Bridge. Level 11 (compound words): The Night the Light Went Out, Goldfish and Jellyfish, Hedgehog in the Fast Lane. Level 12 (silent letters, ph, contractions): The Ghost Who Couldn't Say Boo, The Elephant on the Phone, The Island That Moved.
+- They are longer: eight pages of two or three sentences, with talking in them, and a small surprise or a problem to solve in each.
+- Four questions at the end instead of three. Some ask what happened first or which page said a sentence, and some ask how someone felt or why.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

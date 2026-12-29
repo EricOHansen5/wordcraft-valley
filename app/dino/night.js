@@ -31,22 +31,23 @@ const DinoNight=(()=>{
 
   // ---------- the clues ----------
   /* What is true of each one: 1 yes, 0 no; one that is left out is not sure, or not easy to see, so that clue is never said of
-     it and never tells it apart. w is the word that counts. Every word is at reading level 5 or below. */
+     it and never tells it apart. w is the word that counts. Every word is at reading level 5 or below.
+     hard: the same, no and yes, as longer sentences at level 8, for a reader at level 8 or above. */
   const CLUE={
-    small:{w:"small",yes:"It is small.",no:"It is not small.",v:{leael:1,austro:0,mutta:0,koola:0}},
-    big:{w:"big",yes:"It is big.",no:"It is not big.",v:{leael:0,austro:1,mutta:1}},
-    claws:{w:"claws",yes:"It has big claws on its hands.",no:"It has no big claws.",v:{leael:0,austro:1,mutta:0,koola:0}},
-    bump:{w:"bump",yes:"It has a bump on its nose.",no:"It has no bump on its nose.",v:{leael:0,austro:0,mutta:1,koola:0}},
-    plants:{w:"plants",yes:"It chomps plants.",no:"It does not chomp plants.",v:{leael:1,austro:0,mutta:1,koola:0}},
-    hunts:{w:"hunts",yes:"It hunts.",no:"It does not hunt.",v:{leael:0,austro:1,mutta:0,koola:1}},
-    wet:{w:"wet",yes:"It has wet skin.",no:"It is not wet.",v:{leael:0,austro:0,mutta:0,koola:1}},
-    flat:{w:"flat",yes:"It has a flat skull.",no:"",v:{leael:0,austro:0,mutta:0,koola:1}},
-    fangs:{w:"fangs",yes:"It has fangs.",no:"It has no fangs.",v:{leael:0,mutta:0,koola:1}},
-    legs:{w:"legs",yes:"It runs on two legs.",no:"It does not run on two legs.",v:{leael:1,austro:1,koola:0}},
-    fast:{w:"fast",yes:"It is fast.",no:"",v:{leael:1,austro:1,koola:0}}};
-  const stm=id=>Object.keys(CLUE).map(k=>{const q=CLUE[k],v=q.v[id];return v===1?{k,neg:0,t:q.yes}:v===0&&q.no?{k,neg:1,t:q.no}:null;}).filter(Boolean);
+    small:{w:"small",yes:"It is small.",no:"It is not small.",hard:["It is not small at all.","It is so small that it can hide under a log."],v:{leael:1,austro:0,mutta:0,koola:0}},
+    big:{w:"big",yes:"It is big.",no:"It is not big.",hard:["It is not as big as a truck.","It is as big as a truck."],v:{leael:0,austro:1,mutta:1}},
+    claws:{w:"claws",yes:"It has big claws on its hands.",no:"It has no big claws.",hard:["It has no long claws on its hands.","It has long, sharp claws on its hands."],v:{leael:0,austro:1,mutta:0,koola:0}},
+    bump:{w:"bump",yes:"It has a bump on its nose.",no:"It has no bump on its nose.",hard:["It has no bump on top of its nose.","It has a big round bump on top of its nose."],v:{leael:0,austro:0,mutta:1,koola:0}},
+    plants:{w:"plants",yes:"It chomps plants.",no:"It does not chomp plants.",hard:["It does not like to eat plants.","It likes to eat leaves and other plants."],v:{leael:1,austro:0,mutta:1,koola:0}},
+    hunts:{w:"hunts",yes:"It hunts.",no:"It does not hunt.",hard:["It does not hunt for its dinner.","It hunts for its dinner."],v:{leael:0,austro:1,mutta:0,koola:1}},
+    wet:{w:"wet",yes:"It has wet skin.",no:"It is not wet.",hard:["It does not have wet skin like a frog.","It has wet skin, like a frog."],v:{leael:0,austro:0,mutta:0,koola:1}},
+    flat:{w:"flat",yes:"It has a flat skull.",no:"",hard:["","It has a wide, flat skull."],v:{leael:0,austro:0,mutta:0,koola:1}},
+    fangs:{w:"fangs",yes:"It has fangs.",no:"It has no fangs.",hard:["It has no fangs in its mouth.","It has long fangs in its mouth."],v:{leael:0,mutta:0,koola:1}},
+    legs:{w:"legs",yes:"It runs on two legs.",no:"It does not run on two legs.",hard:["It does not run on two legs.","It runs on its two back legs."],v:{leael:1,austro:1,koola:0}},
+    fast:{w:"fast",yes:"It is fast.",no:"",hard:["","It is fast when it has to run."],v:{leael:1,austro:1,koola:0}}};
+  const stm=id=>Object.keys(CLUE).map(k=>{const q=CLUE[k],v=q.v[id];return v===1?{k,neg:0,t:K.hard()?q.hard[1]:q.yes}:v===0&&q.no?{k,neg:1,t:K.hard()?q.hard[0]:q.no}:null;}).filter(Boolean);
   const fits=(s,id)=>{const v=CLUE[s.k].v[id];return v==null||v===(s.neg?0:1);},rest=(a,id)=>IDS.filter(x=>x!==id&&a.every(s=>fits(s,x)));
-  const formOf=n=>n>=FIND.length?K.pick(["is","last","not","but"]):n<3?"is":n<6?"last":n<9?"not":"but";
+  const formOf=n=>n>=FIND.length?K.pick(["is","last","not","but"]):n<3&&!K.hard()?"is":n<6?"last":n<9?"not":"but";
   let last="";
   /* is: three plain clues, the one that tells first. last: the same, but it comes last. not: at least one "not" and one plain
      clue, and no clue tells alone. but: the same, with the first two joined. */

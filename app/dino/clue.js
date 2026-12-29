@@ -4,7 +4,8 @@
    a bus."), and under it stand three or four of the animals he has built. He taps the one the clues fit. A wrong tap costs
    nothing; after two the clues are read to him and the right animal glows. Five riddles make a case.
    Every clue comes from the animal's own data (what it ate, its size, whether it swam, the bones it has), so a new animal has
-   riddles the day it is added. Every word he reads is at reading level 6 or below.
+   riddles the day it is added. Every word he reads is at reading level 6 or below; from level 8 the clues
+   are longer (h), at level 8, and there are always three.
    The save is DinoS().clue: {n: riddles solved, c: cases closed}.
    ================================================================ */
 const DinoClue=(()=>{
@@ -14,14 +15,14 @@ const DinoClue=(()=>{
   function sv(){const s=DinoS();if(!s.clue||typeof s.clue!=="object"||Array.isArray(s.clue))s.clue={};const x=s.clue;x.n=x.n>=0&&x.n<1e6?Math.floor(x.n):0;x.c=x.c>=0&&x.c<1e6?Math.floor(x.c):0;return x;}
   // ---------- the clues ----------
   const len=d=>+fact(d.id).lengthM||0,has=b=>d=>d.bones.indexOf(b)>=0,plants=d=>d.diet!=="meat";
-  const CLUES=[{k:"plants",t:"It ate plants.",f:plants},{k:"noplants",t:"It ate no plants.",f:d=>!plants(d)},
-    {k:"swam",t:"It swam.",f:d=>!!d.swim},{k:"noswim",t:"It did not swim.",f:d=>!d.swim&&!d.wet&&d.kind!=="fish"&&!["flipper","fin","shell","gill"].some(b=>d.bones.indexOf(b)>=0)},
-    {k:"bus",t:"It was as long as a bus.",f:d=>len(d)>=9&&len(d)<=15},{k:"cat",t:"It was as small as a cat.",f:d=>len(d)>0&&len(d)<=1},{k:"fish",t:"It was a fish.",f:d=>d.kind==="fish"},
-    {k:"horn",t:"It had horns.",f:has("horn")},{k:"plate",t:"It had plates on its back.",f:has("plate")},{k:"spike",t:"It had spikes.",f:has("spike")},{k:"claw",t:"It had big claws.",f:has("claw")},
-    {k:"wing",t:"It had wings.",f:has("wing")},{k:"neck",t:"It had a long neck.",f:has("neck")},{k:"shell",t:"It had a shell.",f:has("shell")},{k:"tusk",t:"It had tusks.",f:has("tusk")},{k:"fin",t:"It had fins.",f:has("fin")},{k:"crest",t:"It had a crest.",f:has("crest")}];
+  const CLUES=[{k:"plants",t:"It ate plants.",h:"It ate leaves and other green plants.",f:plants},{k:"noplants",t:"It ate no plants.",h:"It did not like to eat plants at all.",f:d=>!plants(d)},
+    {k:"swam",t:"It swam.",h:"It went into the water to swim.",f:d=>!!d.swim},{k:"noswim",t:"It did not swim.",h:"Its home was on land, not in the water.",f:d=>!d.swim&&!d.wet&&d.kind!=="fish"&&!["flipper","fin","shell","gill"].some(b=>d.bones.indexOf(b)>=0)},
+    {k:"bus",t:"It was as long as a bus.",h:"From its nose to its tail, it was as long as a bus.",f:d=>len(d)>=9&&len(d)<=15},{k:"cat",t:"It was as small as a cat.",h:"It was as small as a cat, or even smaller.",f:d=>len(d)>0&&len(d)<=1},{k:"fish",t:"It was a fish.",h:"It was a fish, so it had to stay in the water.",f:d=>d.kind==="fish"},
+    {k:"horn",t:"It had horns.",h:"It had at least one horn on its head.",f:has("horn")},{k:"plate",t:"It had plates on its back.",h:"It had flat, hard plates on its back.",f:has("plate")},{k:"spike",t:"It had spikes.",h:"It had sharp spikes to help keep it safe.",f:has("spike")},{k:"claw",t:"It had big claws.",h:"It had huge, hard claws.",f:has("claw")},
+    {k:"wing",t:"It had wings.",h:"It had wings, but it was not a bird.",f:has("wing")},{k:"neck",t:"It had a long neck.",h:"It had a long neck to help it reach far.",f:has("neck")},{k:"shell",t:"It had a shell.",h:"It had a hard shell to keep it safe.",f:has("shell")},{k:"tusk",t:"It had tusks.",h:"It had tusks that stuck out of its mouth.",f:has("tusk")},{k:"fin",t:"It had fins.",h:"It had fins to help it turn in the water.",f:has("fin")},{k:"crest",t:"It had a crest.",h:"There was a crest on top of its head.",f:has("crest")}];
   // two clues that say the same thing twice are no riddle
   const SAME=[["swam","fish"],["swam","fin"],["fish","fin"],["noswim","wing"]],same=(a,b)=>SAME.some(s=>s.indexOf(a)>=0&&s.indexOf(b)>=0&&a!==b);
-  const level=n=>n<5?{a:3,c:2}:n<15?{a:4,c:2}:{a:4,c:3};
+  const level=n=>K.hard()?{a:4,c:3}:n<5?{a:3,c:2}:n<15?{a:4,c:2}:{a:4,c:3};
   let last="";
   /* a riddle for these animals after n solved: {id: the answer, ids: who stands there, clues: [{k,t}]}. The clues fit the answer
      and no other animal that stands there; where it can be done, every clue fits some other animal too, so no clue is enough alone. */
@@ -35,7 +36,7 @@ const DinoClue=(()=>{
       const pickd=[];cl.forEach(c=>{if(pickd.length<want&&!pickd.some(c.f)){const d=out.find(x=>c.f(x)&&pickd.indexOf(x)<0);if(d)pickd.push(d);}});
       out.forEach(d=>{if(pickd.length<want&&pickd.indexOf(d)<0)pickd.push(d);});
       const score=cl.filter(c=>pickd.some(c.f)).length*10+cl.length*3+pickd.length+Math.random();
-      if(!best||score>best.score)best={score,id:A.id,ids:Read.shuffle([A].concat(pickd)).map(d=>d.id),clues:cl.map(c=>({k:c.k,t:c.t}))};
+      if(!best||score>best.score)best={score,id:A.id,ids:Read.shuffle([A].concat(pickd)).map(d=>d.id),clues:cl.map(c=>({k:c.k,t:K.hard()?c.h:c.t,w:bare(c.t.split(" ").pop())}))};
     }
     if(best){last=best.id;delete best.score;}return best;
   }
@@ -74,12 +75,12 @@ const DinoClue=(()=>{
     function readAll(){const me=++run,q=S.q;let p=Promise.resolve();q.clues.forEach(c=>{p=p.then(()=>me===run&&!dead?K.say(c.t):null);});return p;}
     function tap(e){
       const q=S.q;if(dead||!q||S.won)return;const id=e.dataset.id;
-      if(id!==q.id){S.miss++;Sound.sfx.nope();e.classList.add("bad");later(450,()=>e.classList.remove("bad"));q.clues.forEach(c=>K.rec(bare(c.t.split(" ").pop()),false,S.miss));
+      if(id!==q.id){S.miss++;Sound.sfx.nope();e.classList.add("bad");later(450,()=>e.classList.remove("bad"));q.clues.forEach(c=>K.rec(c.w,false,S.miss));
         if(S.miss<2)return K.say(LINES.wrong);
         note.classList.add("lit");const x=grid.querySelector(`[data-id="${q.id}"]`);if(x)x.classList.add("glow");return readAll();}
       // right: the others step back, and the notebook names it
       S.won=true;run++;const x=sv();x.n++;const whole=x.n%CASE===0;if(whole)x.c++;save();
-      q.clues.forEach(c=>K.rec(bare(c.t.split(" ").pop()),true,S.miss,{ms:performance.now()-S.t0}));K.readOne(!S.miss,1);sfx("sparkle");try{DinoSfx.voice(id,"happy");}catch(z){}
+      q.clues.forEach(c=>K.rec(c.w,true,S.miss,{ms:performance.now()-S.t0}));K.readOne(!S.miss,1);sfx("sparkle");try{DinoSfx.voice(id,"happy");}catch(z){}
       delete grid.dataset.ans;grid.querySelectorAll("[data-id]").forEach(a=>{a.classList.remove("glow");a.classList.add(a===e?"yes":"off");});stamps();if(whole)top.querySelectorAll("i").forEach(i=>i.classList.add("on"));
       note.className="dnc-n";note.innerHTML=`<h4>${esc(info(id).short)}!</h4>${q.clues.map(c=>`<p>${esc(c.t)}</p>`).join("")}<button class="dnbtn go" data-ok>${whole?"\u{1F4D3} New case":"\u{1F50D} Next"}</button>`;
       if(whole){try{confetti();}catch(z){}sfx("levelup");K.say(LINES.done);}else K.say(info(id).name);
@@ -95,6 +96,6 @@ const DinoClue=(()=>{
   }
   Dino.screens.clue={title:"Who is it?",up:"games",mount};
   DinoGames.add({id:"clue",name:"Who is it?",icon:"\u{1F50D}",sub:"Read the clues",order:1,open});
-  const voiceLines=()=>Object.keys(LINES).map(k=>LINES[k]).concat(CLUES.map(c=>c.t));
+  const voiceLines=()=>Object.keys(LINES).map(k=>LINES[k]).concat(CLUES.map(c=>c.t),CLUES.map(c=>c.h),[].concat(...CLUES.map(c=>c.h.split(" ").map(bare))));
   return{css,voiceLines,open,sv,level,CLUES,CASE,NEED,_make:make,_S:()=>st};
 })();

@@ -34,7 +34,7 @@ const DinoBeach=(()=>{
   /* near: up or down, and by which thing (4 places). in: up or down, in or by, and which thing (8). side: up or down, left or
      right, and by which thing (8). Every place but one breaks the note somewhere, so no word of it can be skipped
      (which is why the two things of an "in" note share that word: "in" beside "on" would give the thing away). */
-  const formOf=n=>{const side=tier()>=6?"side":"in";return n>=FOSSIL.length?K.pick(["near","in",side]):n<4?"near":n<8?"in":side;};
+  const formOf=n=>{const side=tier()>=6?"side":"in";return n>=FOSSIL.length?K.pick(["near","in",side]):n<4&&!K.hard()?"near":n<8?"in":side;};
   let was=[];
   function make(form){
     const N=Object.keys(THING),v=N.filter(n=>THING[n].t<=tier()+1),P0=v.length>=4?v:N.slice(0,4),w=form==="in"&&K.pick(["in","on"]),P=w?(P0.filter(n=>THING[n].p===w).length>1?P0:N).filter(n=>THING[n].p===w):P0,two=Read.shuffle(P.slice()).sort((a,b)=>was.indexOf(a)-was.indexOf(b)).slice(0,2);was=was.concat(two).slice(-4);
@@ -42,7 +42,11 @@ const DinoBeach=(()=>{
       ["by"].concat(form==="in"?[THING[n].p]:[]).forEach(p=>T.push({key:[up,side,p,n].join("|"),up,side,p,n,land}));});}));
     return{form,L,T,ans:K.pick(T)};
   }
-  const textOf=(a,form)=>[["Go",a.up+"."]].concat(a.side?[["Go",a.side+"."]]:[],[[form==="in"?"Look":"Dig",a.p,"the",a.n+"."]]);
+  // from level 8 the note is written in whole sentences. "next~by": the word he sees, and the part of the note it stands for
+  const hardText=(a,form)=>(a.side?[["Walk",a.up,"the","beach,"],["then","turn",a.side+"."]]:[["Walk",a.up,"the","beach."]]).concat([(form==="in"?["Stop","and","look"]:["Stop","there","and","dig"]).concat(a.p==="by"?["next~by","to"]:[a.p],["the",a.n+"."])]);
+  const textOf=(a,form)=>K.hard()?hardText(a,form):[["Go",a.up+"."]].concat(a.side?[["Go",a.side+"."]]:[],[[form==="in"?"Look":"Dig",a.p,"the",a.n+"."]]);
+
+  const html=q=>textOf(q.ans,q.form).map(s=>`<s>${s.map(v=>{const p=v.split("~"),w=p[0].toLowerCase().replace(/[^a-z]/g,"");return`<b data-s="${w}" data-k="${p[1]||w}">${p[0]}</b>`;}).join("")}</s>`).join(" ");
 
   // ---------- pictures: things stand on y=0, 100 wide ----------
   const INKS=(c,w)=>{c.strokeStyle=INK;c.lineWidth=w||4;c.lineJoin=c.lineCap="round";},poly=(c,p,f)=>{c.beginPath();p.forEach((q,i)=>c[i?"lineTo":"moveTo"](q[0],q[1]));c.closePath();c.fillStyle=f;c.fill();c.stroke();},oval=(c,x,y,a,b,f,r)=>{c.beginPath();c.ellipse(x,y,a,b,r||0,0,6.2832);if(f){c.fillStyle=f;c.fill();}c.stroke();};
@@ -99,7 +103,7 @@ const DinoBeach=(()=>{
 .dnb-shop{position:absolute;right:12px;top:10px;z-index:2;display:flex;align-items:center;gap:10px}.dnb-shop img{height:44px;width:auto;pointer-events:none}
 .dnb-q{flex:none;background:#3b2f25;border-top:4px solid ${INK};padding:12px 12px max(14px,env(safe-area-inset-bottom));text-align:center}
 .dnb-n{display:inline-block;max-width:96%;background:#fff6dc;border:4px solid ${INK};border-radius:10px 18px 12px 20px;padding:6px 26px 10px;color:${INK};font:900 clamp(34px,5.6vw,54px)/1.25 ui-rounded,system-ui,sans-serif;transform:rotate(-.5deg);min-height:1.25em}
-.dnb-n s{text-decoration:none;display:inline-block;margin:0 .3em}.dnb-n b{display:inline-block;margin:0 .13em;border-radius:12px;padding:0 .06em}.dnb-n b.lit{background:#ffd23f;box-shadow:0 0 0 5px #ffd23f}
+.dnb-n.hard{font-size:clamp(23px,3.3vw,36px);line-height:1.3}.dnb-n s{text-decoration:none;display:inline-block;margin:0 .3em}.dnb-n b{display:inline-block;margin:0 .13em;border-radius:12px;padding:0 .06em}.dnb-n b.lit{background:#ffd23f;box-shadow:0 0 0 5px #ffd23f}
 .dnb-o{position:absolute;inset:0;z-index:5;background:rgba(40,32,24,.72);display:flex;align-items:center;justify-content:center;padding:12px}
 .dnb-c{background:#fffaf0;border:5px solid ${INK};border-radius:28px;padding:16px 22px 20px;text-align:center;max-width:min(620px,96%);max-height:96%;overflow:auto;color:${INK};box-sizing:border-box}
 .dnb-c>img{width:min(360px,64vw);height:auto;max-height:44vh;object-fit:contain}.dnb-c h2{margin:4px 0;font:900 clamp(28px,4.6vw,42px)/1.15 ui-rounded,system-ui,sans-serif}.dnb-c p{margin:4px 0 14px;font:700 clamp(19px,2.8vw,25px)/1.35 ui-rounded,system-ui,sans-serif}
@@ -111,7 +115,7 @@ const DinoBeach=(()=>{
   let st=null;
   function mount(b){
     if(!open()){Dino.go("map");return null;}
-    b.innerHTML=`<div class="dnb"><div class="dnb-top"><canvas></canvas><button class="dnbtn dnb-shop" aria-label="Mary's shop"></button></div><div class="dnb-q"><div class="dnb-n"></div></div></div>`;
+    b.innerHTML=`<div class="dnb"><div class="dnb-top"><canvas></canvas><button class="dnbtn dnb-shop" aria-label="Mary's shop"></button></div><div class="dnb-q"><div class="dnb-n${K.hard()?" hard":""}"></div></div></div>`;
     const root=b.querySelector(".dnb"),cv=b.querySelector("canvas"),host=b.querySelector(".dnb-q"),note=b.querySelector(".dnb-n"),shopB=b.querySelector(".dnb-shop"),fx=K.parts(110),timers=[];let dead=false,busy=true,card=null,shut=null;
     const later=(ms,f)=>timers.push(setTimeout(()=>{if(!dead)f();},ms));
     const S=st={q:null,miss:0,sel:-1,phase:"",wash:0,dig:0,hole:[],fly:null,m:{x:0,y:0,dir:1,to:null}};
@@ -149,7 +153,7 @@ const DinoBeach=(()=>{
     function top(){const x=sv();shopB.innerHTML=`<img alt="" src="${slab(next(),x.c).src}"><span>${x.c} / ${NEED}</span>`;}
     function ask(){
       const x=sv();S.q=make(formOf(x.n));S.miss=0;S.sel=-1;S.t0=performance.now();host.dataset.ans=S.q.ans.key;top();
-      note.innerHTML=textOf(S.q.ans,S.q.form).map(s=>`<s>${s.map(w=>`<b data-s="${w.replace(".","").toLowerCase()}">${w}</b>`).join("")}</s>`).join(" ");
+      note.innerHTML=html(S.q);
     }
     function choose(k){
       if(busy||!S.q)return;const q=S.q,x=q.T.find(y=>y.key===k),p=spot(x),z=size(q.form),{W}=at();busy=true;S.phase="walk";Sound.sfx.pop();
@@ -160,7 +164,7 @@ const DinoBeach=(()=>{
       const q=S.q,ok=x===q.ans;S.hole.push({x:p.x,y:p.y,r:z*.26,key:x.key});
       if(!ok){S.miss++;Sound.sfx.nope();S.phase="ask";busy=false;if(x.n!==q.ans.n)K.rec(q.ans.n,false,S.miss,{confused:x.n});
         // the second time, the first word he missed lights up and is said, and its place glows
-        if(S.miss<2)return K.say(LINES.again);const w=["up","side","p","n"].map(k=>x[k]!==q.ans[k]?q.ans[k]:"").filter(Boolean)[0];note.querySelectorAll("b").forEach(e=>e.classList.toggle("lit",e.dataset.s===w));K.sayWord(w);return;}
+        if(S.miss<2)return K.say(LINES.again);const w=["up","side","p","n"].map(k=>x[k]!==q.ans[k]?q.ans[k]:"").filter(Boolean)[0];let lit=w;note.querySelectorAll("b").forEach(e=>{const on=e.dataset.k===w;e.classList.toggle("lit",on);if(on)lit=e.dataset.s;});K.sayWord(lit);return;}
       const s=sv(),i=next();S.phase="found";delete host.dataset.ans;K.rec(q.ans.n,true,S.miss,{ms:performance.now()-S.t0});K.readOne(!S.miss,1);
       s.c++;const whole=s.c>=NEED;if(whole){s.c=0;s.n++;}save();sfx("sparkle");fx.burst(p.x,p.y-10,20,{size:9,speed:190,shape:"star",colors:["#ffd23f","#fff3b0","#ffffff"]});
       S.fly={im:slab(i,whole?NEED:s.c),x:p.x,y:p.y,t:0,then(){fx.burst(at().W-70,40,10,{size:7,speed:120,colors:["#ffd23f","#fff"]});if(whole)show(i);else{top();tide();}}};
@@ -183,12 +187,12 @@ const DinoBeach=(()=>{
     K.ptr(cv,{down(X,Y){if(busy||!S.q||card)return;const v=S.q.T.map(x=>{const p=spot(x);return[Math.hypot(X-p.x,Y-p.y),x.key];}).sort((a,b)=>a[0]-b[0])[0];if(v[0]<Math.max(64,size(S.q.form)*.7))choose(v[1]);}});
     const kd=e=>{if(Modes.top()!=="dino")return;const k=e.key,go=/^(ArrowRight|ArrowDown|d|s)$/i.test(k)?1:/^(ArrowLeft|ArrowUp|a|w)$/i.test(k)?-1:0,hit=k===" "||k==="Enter";if(!go&&!hit)return;e.preventDefault();if(e.repeat&&hit)return;
       if(card){if(hit)card.querySelector("[data-ok]").click();return;}if(busy||!S.q)return;const n=S.q.T.length;S.key=1;if(go)S.sel=S.sel<0?(go>0?0:n-1):(S.sel+go+n)%n;else if(S.sel>=0)choose(S.q.T[S.sel].key);};
-    addEventListener("keydown",kd);S._spot=spot;S._ask=f=>{S.q=make(f);S.miss=0;S.hole=[];host.dataset.ans=S.q.ans.key;note.innerHTML=textOf(S.q.ans,S.q.form).map(s=>`<s>${s.map(w=>`<b data-s="${w.replace(".","").toLowerCase()}">${w}</b>`).join("")}</s>`).join(" ");L.size();};S._busy=()=>busy;
+    addEventListener("keydown",kd);S._spot=spot;S._ask=f=>{S.q=make(f);S.miss=0;S.hole=[];host.dataset.ans=S.q.ans.key;note.innerHTML=html(S.q);L.size();};S._busy=()=>busy;
     {const q=at();home(q.W,q.H);}ask();busy=false;S.phase="ask";L.size();const T=DinoS().tut;if(!T.beach){T.beach=1;save();Promise.resolve(K.say(LINES.hello)).then(()=>{if(!dead&&S.phase==="ask"&&!S.miss)K.say(LINES.read);});}else K.say(LINES.read);
     try{DinoSfx.music("map");}catch(e){}
     return()=>{dead=true;timers.forEach(clearTimeout);removeEventListener("keydown",kd);L.stop();st=null;try{DinoSfx.stop();}catch(e){}};
   }
   Dino.screens.beach={title:"Mary's beach",mount};
-  const voiceLines=()=>Object.keys(LINES).map(k=>LINES[k]).concat(FOSSIL.map(f=>f.say),Object.keys(THING),["up","down","left","right","by","on","in"]);
+  const voiceLines=()=>Object.keys(LINES).map(k=>LINES[k]).concat(FOSSIL.map(f=>f.say),Object.keys(THING),["up","down","left","right","by","on","in","next"]);
   return{css,voiceLines,open,sv,THING,FOSSIL,NEED,_make:make,_form:formOf,_text:textOf,_S:()=>st};
 })();

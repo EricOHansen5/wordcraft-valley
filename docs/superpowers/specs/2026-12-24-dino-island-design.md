@@ -43,13 +43,14 @@
 | `dino/night.js` | screen `night`, the lamp in the polar night (v10.39): save `DinoS().night` `{n, c}` | `DinoNight` |
 | `dino/kit.js` spelling | `ask({kind:"tag"})` is spelled from sound tiles since v10.42; save `DinoS().spell` `{b, mix, done, last}`: the bone words' streaks and five of his valley words that change out | `DinoKit.wordFor`, `spelled`, `spellSave` |
 | `dino/games.js` | screen `games`, the games hut (v10.43): `DinoGames.add({id,name,icon,sub,order,open,screen})`; a screen with `up:"games"` goes back to it | `DinoGames` |
-| `dino/clue.js` | screen `clue`, Who is it? (v10.43): riddles made from the data; save `DinoS().clue` `{n, c}` | `DinoClue` |
+| `dino/clue.js` | screen `clue`, Who is it? (v10.43): riddles made from the data; save `DinoS().clue` `{n, c}`. At level 8 and up (`DinoKit.hard()`) this game, beach, trek, night and swim use longer cards (v10.52) | `DinoClue` |
 | `dino/name.js` | screen `name`, Say the big name (v10.44): the name's `syl` chunks put in order; save `DinoS().names` `{n, d}` | `DinoName` |
 | `dino/diner.js` | screen `diner`, Dino Diner (v10.45): pick the dish that fits the animal's diet, then spell it with `DinoKit.spellWord(host,done,obj,art,line,key)`; save `DinoS().diner` `{n, s, f}` | `DinoDiner` |
 | `dino/line.js` | screen `line`, Line them up (v10.46): order by `lengthM` or `mya`, then one question; save `DinoS().line` `{n}` | `DinoLine` |
 | `dino/deep.js` | screen `deep` `{site, won}`, Deep Dig (v10.47): the fossils under each island; the digging is `dig` with `{id, deep: 0-2, site}`; save `DinoS().deep` `{<site>: {m, day, bones, finds}}` | `DinoDeep` |
 | `dino/safari.js` | screen `safari` `{site, won}` (the album) and `{site, play}` (the camera), Photo Safari (v10.48): he reads which of six animals to snap; save `DinoS().safari` `{<site>: {m, day, pics}}` | `DinoSafari` |
 | `dino/race.js` | screen `race` `{site, won}` (the start page) and `{site, id, run}` (the race), Big Race (v10.49): six reading questions, a boost for each right one; save `DinoS().race` `{<site>: {m, day, low}}` | `DinoRace` |
+| `dino/radio.js` | screen `radio` `{}` (the reports) and `{site}` (one of them), Ranger Radio (v10.51): a report from `content/radio.js` read aloud three times against his own best time, then a question; save `DinoS().radio` `{r: {<site>: {n, day, best}}, log}` | `DinoRadio` |
 | `dino/hall.js` | screen `hall`, his museum (v10.41): save `DinoS().hall` `{on, v}` | `DinoHall` |
 | `dino/swim.js` | screen `swim`, the warm sea of the whales (v10.40): save `DinoS().sea` `{n, c}` | `DinoSwim` |
 | `dino/beach.js` | screen `beach`, Mary Anning's treasure map (v10.37): save `DinoS().beach` `{n, c}` | `DinoBeach` |

@@ -15,7 +15,7 @@ const FOUR=["ichthy","plesi","dimor","sceli"];
           if(q.T.length!==(form==="near"?4:8)||new Set(q.T.map(x=>x.key)).size!==q.T.length)out.push(form+" has "+q.T.length);if(q.T.filter(x=>fits(x)).length!==1)out.push("not one answer "+q.ans.key);
           ["up","n"].concat(form==="side"?["side"]:form==="in"?["p"]:[]).forEach(k=>{if(q.T.filter(x=>fits(x,k)).length!==2)out.push(q.ans.key+" can be found without reading "+k);});
           if(tier>=4&&q.L.some(l=>B.THING[l.n].t>tier+1))out.push(q.L.map(l=>l.n)+" at level "+tier);}});
-          for(let n=0;n<12;n++){const f=B._form(n);if(f==="side"&&tier<6||n<4&&f!=="near")out.push(f+" for fossil "+n+" at level "+tier);}});state.settings.tierOverride=was;return{out,n:seen.size};});
+          for(let n=0;n<12;n++){const f=B._form(n);if(f==="side"&&tier<6||n<4&&tier<8&&f!=="near")out.push(f+" for fossil "+n+" at level "+tier);}});state.settings.tierOverride=was;return{out,n:seen.size};});
       t.ok(!fair.out.length&&fair.n>60,"960 notes: one right place, and no word can be skipped ("+fair.n+" kinds) "+fair.out.slice(0,3));
       t.ok(await E(()=>{const r=[undefined,5,"x",[],{n:"no",c:9},{n:-3,c:-1},{n:4,c:2}].map(v=>{DinoS().beach=v;const x=DinoBeach.sv();return x.n+"/"+x.c;}).join();DinoS().beach={};return r;})==="0/0,0/0,0/0,0/0,0/0,0/0,4/2","a save without a beach, or with a broken one, opens");
     }
