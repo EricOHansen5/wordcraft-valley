@@ -23,7 +23,7 @@ const {launch,check,waitFor}=require("./lib");
         return{out,kinds:Object.keys(seen).length};});
       t.ok(!r.out.length&&r.kinds>=12,"the clues can be read, fit the answer and only the answer ("+r.kinds+" kinds) "+r.out.slice(0,3).join(" | "));
       t.ok(await E(()=>{const r=[undefined,5,"x",[],{n:-2,c:"no"},{n:7.9,c:1}].map(v=>{DinoS().clue=v;const x=DinoClue.sv();return x.n+"/"+x.c;});DinoS().clue={};return r.join()==="0/0,0/0,0/0,0/0,0/0,7/1";}),"a save without riddles, or with broken ones, opens");
-      await build(2);await E(()=>Dino.go("map"));t.ok(await E(()=>!document.querySelector("[data-games]")&&!DinoGames.open()),"two animals built: no Games button yet");
+      await build(2);await E(()=>Dino.go("map"));t.ok(await E(()=>!DinoGames.list().some(g=>g.id==="clue")),"two animals built: the riddle game is not in the hut yet");
       await E(()=>Dino.go("clue"));t.ok(await E(()=>Dino.cur()==="map"),"and the game sends him back to the map");
     }
     await build(wide?3:80);await E(()=>Dino.go("map"));

@@ -1,7 +1,7 @@
 /* ================================================================
    DINO ISLAND: the hub. One overlay (#ovDino, mode "dino"); Dino.go(screen,args) swaps the screen inside it.
    A screen is Dino.screens.<id>={title, mount(body,args)} -> unmount(); body fills the space under the bar.
-   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night. swim {}: the warm sea of the whales. hall {}: his museum. games {}: the games hut (a screen with up:"games" goes back to it); clue {}: Who is it? name {}: Say the big name. diner {}: Dino Diner. line {}: Line them up. deep {site}: Deep Dig, the fossils under an island. safari {site}: Photo Safari, and {site, play} with the camera. race {site}: the Big Race, and {site, id, run} the race itself.
+   dig {id} -> lab {id} -> the dinosaur is alive: run {id}, park {}, book {id}. track {}: Track Detective. nest {id}: the nests of Egg Mountain. beach {}: Mary Anning's beach. trek {}: the mammoth herd. night {}: the lamp in the polar night. swim {}: the warm sea of the whales. hall {}: his museum. games {}: the games hut (a screen with up:"games" goes back to it); clue {}: Who is it? name {}: Say the big name. diner {}: Dino Diner. line {}: Line them up. radio {}: Ranger Radio, and {site} its report. deep {site}: Deep Dig, the fossils under an island. safari {site}: Photo Safari, and {site, play} with the camera. race {site}: the Big Race, and {site, id, run} the race itself.
    The save is state.dino (DinoS() fills it for any save).
    ================================================================ */
 function DinoS(){

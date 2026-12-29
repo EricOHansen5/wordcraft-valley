@@ -30,7 +30,7 @@ const DinoSwim=(()=>{
   const one=()=>K.pick([()=>THING[K.pick(Object.keys(THING))],()=>THING[K.pick(Object.keys(THING))],()=>Math.random()<.5?fish(null,+(Math.random()<.5)):fish(+(Math.random()<.5),null)])();
   const two=()=>fish(+(Math.random()<.5),+(Math.random()<.5)),not=()=>Math.random()<.5?fish(null,0,"pink"):fish(0,null,"big");
   const fits=(s,e)=>s.t===e.t&&(s.t==="fish"?(s.big==null||s.big===e.big)&&(s.pink==null||s.pink===e.pink):s.k===e.k),same=(a,b)=>a.say===b.say;
-  const formOf=n=>n>=PAGES.length?K.pick(["one","two","then","not"]):n<3?"one":n<6?"two":n<9?"then":"not";
+  const formOf=n=>n>=PAGES.length?K.pick(["one","two","then","not"]):n<3&&!K.hard()?"one":n<6&&!K.hard()?"two":n<9?"then":"not";
   let last="";
   function make(form){
     let st=null;
@@ -39,12 +39,17 @@ const DinoSwim=(()=>{
       // no step twice, and no two fish in one line: the second would be hard to tell from the first
       if(st.every((a,i)=>st.every((b,j)=>i===j||(!same(a,b)&&!(a.t==="fish"&&b.t==="fish"))))&&st.map(s=>s.say).join()!==last)break;
     }
-    last=st.map(s=>s.say).join();const parts=st.map((s,i)=>(i?"then "+s.say:s.say.charAt(0).toUpperCase()+s.say.slice(1))+(i<st.length-1?",":"."));
+    last=st.map(s=>s.say).join();
+    // from level 8 the line can tell the second thing first ("Before you rest on the sand, get the shell."). i is the step each part tells
+    if(K.hard()&&st.length>1){const a=st[0].say,b=st[1].say,up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+      const h=st.length>2?[["First, "+a+".",0],["Next, "+b+".",1],["Last of all, "+st[2].say+".",2]]:K.pick([[["Before you "+b+",",1],[a+".",0]],[[up(b)+",",1],["but first, "+a+".",0]],[["After you "+a+",",0],[b+".",1]],[["First, "+a+".",0],["After that, "+b+".",1]]]);
+      return{form,st,parts:h.map(x=>x[0]),i:h.map(x=>x[1]),text:h.map(x=>x[0]).join(" ")};}
+    const parts=st.map((s,i)=>(i?"then "+s.say:s.say.charAt(0).toUpperCase()+s.say.slice(1))+(i<st.length-1?",":"."));
     return{form,st,parts,text:parts.join(" ")};
   }
   // the fish a step wants: its own kind, or the first kind that fits
   const KINDS=[[1,1],[0,1],[1,0],[0,0]],keyOf=s=>s.t==="fish"?"f"+KINDS.find(k=>fits(s,{t:"fish",big:k[0],pink:k[1]})).join(""):s.k;
-  const bare=w=>w.toLowerCase().replace(/[^a-z]/g,""),html=q=>q.parts.map((p,i)=>`<s data-i="${i}">${p.split(" ").map(w=>`<b data-s="${bare(w)}">${w}</b>`).join(" ")}</s>`).join(" ");
+  const bare=w=>w.toLowerCase().replace(/[^a-z]/g,""),html=q=>q.parts.map((p,i)=>`<s data-i="${q.i?q.i[i]:i}">${p.split(" ").map(w=>`<b data-s="${bare(w)}">${w}</b>`).join(" ")}</s>`).join(" ");
 
   const css=`
 .dnw{position:absolute;inset:0;display:flex;flex-direction:column;background:#1d6f93}
@@ -146,7 +151,7 @@ const DinoSwim=(()=>{
     }
     // ---------- what happens ----------
     function top(){bookB.innerHTML=`\u{1F433} <span>${sv().c} / ${NEED}</span>`;}
-    const marks=()=>note.querySelectorAll("s").forEach((e,i)=>{e.classList.toggle("done",i<S.i);});
+    const marks=()=>note.querySelectorAll("s").forEach(e=>{e.classList.toggle("done",+e.dataset.i<S.i);});
     function put(q){S.q=q;S.i=0;S.miss=0;S.hint=0;S.t0=performance.now();S.In={};Object.keys(zone).forEach(k=>{if(inZone(k,S.p))S.In[k]=9;});host.dataset.ans=q.st.map(keyOf).join(",");note.innerHTML=html(q);}
     function ask(){S.id=who(sv().n);put(make(formOf(sv().n)));top();}
     function act(e){
@@ -155,7 +160,7 @@ const DinoSwim=(()=>{
       // only what could have been the answer is a miss: the wrong fish, the wrong place, or a later step too soon
       const soon=q.st.slice(S.i+1).some(s=>fits(s,e));if(e.t!==cur.t&&!soon)return;
       S.miss++;Sound.sfx.nope();const w=soon&&e.t!==cur.t?"then":cur.w||(cur.pink!==e.pink?(cur.pink?"pink":"blue"):(cur.big?"big":"small"));K.rec(w,false,S.miss);
-      if(S.miss<2)return K.say(soon?LINES.order:LINES.again);note.querySelectorAll("s").forEach((x,i)=>x.classList.toggle("lit",i===S.i));S.hint=1;K.sayWord(w==="then"?cur.w||"fish":w);
+      if(S.miss<2)return K.say(soon?LINES.order:LINES.again);note.querySelectorAll("s").forEach(x=>x.classList.toggle("lit",+x.dataset.i===S.i));S.hint=1;K.sayWord(w==="then"?cur.w||"fish":w);
     }
     function won(){
       const s=sv(),q=S.q,i=s.n%PAGES.length;busy=true;delete host.dataset.ans;K.rec(q.st[q.st.length-1].w||"fish",true,S.miss,{ms:performance.now()-S.t0});K.readOne(!S.miss,1);
