@@ -1069,6 +1069,14 @@ The third of the three new modes for every island.
 - They are longer: eight pages of two or three sentences, with talking in them, and a small surprise or a problem to solve in each.
 - Four questions at the end instead of three. Some ask what happened first or which page said a sentence, and some ask how someone felt or why.
 
+### v10.54 — Dino Island: four word games for 2nd grade
+Four islands that had no game of their own have one now. Each opens when the four animals of its island are alive, from the island's card and from the games hut.
+- **Tar Pits, Sticky Words.** An animal is stuck in the tar, and so are the words. He taps where two words meet (sun|set), or finds the two words a short one stands for (can't, can not). Three pull the animal out.
+- **Big River, Bridge Builder.** He reads what a word means ("not happy") and picks the part that makes it: un, re, pre, mis, dis, ful, less, ly, er, est. The new word becomes a plank of the bridge.
+- **Bug Forest, Bug Catcher.** "I see two red ___." Three giant dragonflies carry foxes, foxs and fox, and he catches the right one. It covers endings that change (babies, leaves, hopped, baking) and words like feet and mice.
+- **Ghost Ranch, Sound Twins.** Two caves, two words that sound the same (sea, see). Only the meaning of the sentence tells which, so hearing the word cannot help. The wrong cave has a friendly ghost.
+- **The same in all four:** a miss costs nothing, after two the right one glows, and a word he missed comes back sooner. Three right ones make a find, something that was really dug up at that place, and eight finds fill the island's book.
+
 ### Desktop edition — the start of a Steam version
 - The game can now be built as an app for Windows, Mac and Linux (`desktop/`). It is the same game from the same files; the iPad and the home server are unchanged.
 - It is for any child: it asks for a name on the first start, "Dad" is "a grown-up", and there is no home server, no iPad advice and nothing online.
