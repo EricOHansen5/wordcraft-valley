@@ -1077,6 +1077,13 @@ Four islands that had no game of their own have one now. Each opens when the fou
 - **Ghost Ranch, Sound Twins.** Two caves, two words that sound the same (sea, see). Only the meaning of the sentence tells which, so hearing the word cannot help. The wrong cave has a friendly ghost.
 - **The same in all four:** a miss costs nothing, after two the right one glows, and a word he missed comes back sooner. Three right ones make a find, something that was really dug up at that place, and eight finds fill the island's book.
 
+### v10.55 — Dino Island: four more word games
+The same kind of game as in v10.54, on four more islands. Eight islands have a word game now, and five have a bigger game of their own, so seven are left without one.
+- **Shell Bay, Sentence Dive.** The words of a sentence float in bubbles, mixed up. He pops them in order. The capital letter starts it and the stop ends it. Three sentences open a treasure chest.
+- **Shark Cove, Shark Bite.** The shark bit letters out of a word: r__n. He hears the word and puts back ai, ay or ea. The words practise vowel teams and vowels with r, the sounds he mixes up most. A little fish swims free for each.
+- **Feather Lake, ABC Glide.** Four words to tap in ABC order. After twelve of them come words that start with the same letter, so he has to look at the second one.
+- **Giant Land, Giant Steps.** "The opposite of hot", "the same as big". Each right word is a stepping stone for a giant.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

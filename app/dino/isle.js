@@ -9,6 +9,7 @@
                       button with data-v; ui.ans(v) says which one is right
      draw(c,dt,t,W,H,S,ui)   the scene. S: {q, prog: 0 to 3, won: seconds since the right answer or -1, bad: the same for a wrong one, who}
      right(q,ui)      after the right answer: show it whole, and return the words to say
+     step(q,ui,e)     (a question of many taps) after each right tap: set the next ui.ans and return true, or false at the last one
      help(q)          what is said after the second miss (or nothing)
    The save is DinoS().isle[id]: {n: finds, c: right ones towards the next, w: {key: how well he knows it, -2 to 3}}.
    ================================================================ */
@@ -58,7 +59,7 @@ const DinoIsle=(()=>{
     const actor=()=>{const L=(g.who||ids).filter(i=>i!==S.who);S.who=K.pick(L.length?L:ids);};
     function ask(q){
       const x=sv(g.id);if(!x.c||!S.who)actor();q=q||next(g,was);was.push(q.k);if(was.length>4)was.shift();
-      S.q=q;S.prog=x.c;S.won=S.bad=-1;S.miss=0;S.sel=-1;S.m={};S.t0=performance.now();ui.note.innerHTML=ui.tray.innerHTML=ui.over.innerHTML="";g.panel(q,ui);busy=false;top();wire();
+      S.q=q;S.prog=x.c;S.won=S.bad=-1;S.miss=S.slips=0;S.sel=-1;S.m={};S.t0=performance.now();ui.note.innerHTML=ui.tray.innerHTML=ui.over.innerHTML="";g.panel(q,ui);busy=false;top();wire();
     }
     const wire=()=>ui.buttons().forEach(e=>e.onclick=()=>choose(e));
     function choose(e){
@@ -68,7 +69,8 @@ const DinoIsle=(()=>{
         if(S.miss<2){K.say(LINES.again);return;}
         ui.buttons().forEach(o=>o.classList.toggle("glow",o.dataset.v===host.dataset.ans));K.say(g.help&&g.help(q)||LINES.again);return;
       }
-      busy=true;delete host.dataset.ans;S.won=0;S.prog=x.c+1;x.w[q.k]=K.clamp((x.w[q.k]|0)+(S.miss?-1:1),-2,3);if(q.rec)K.rec(q.rec,true,S.miss,{ms:performance.now()-S.t0});
+      if(g.step&&g.step(q,ui,e)){S.slips+=S.miss;S.miss=0;Sound.sfx.pop();ui.buttons().forEach(o=>o.classList.remove("glow"));return;}
+      S.miss+=S.slips;busy=true;delete host.dataset.ans;S.won=0;S.prog=x.c+1;x.w[q.k]=K.clamp((x.w[q.k]|0)+(S.miss?-1:1),-2,3);if(q.rec)K.rec(q.rec,true,S.miss,{ms:performance.now()-S.t0});
       x.c++;const whole=x.c>=NEED,i=x.n;if(whole){x.c=0;x.n++;}save();K.readOne(!S.miss,1);
       ui.buttons().forEach(o=>{o.classList.remove("glow");if(o!==e)o.classList.add("off");});sfx("sparkle");voice(S.who,"happy");
       const say=g.right(q,ui,e);bookB.querySelector("span").textContent=(whole?NEED:x.c)+" / "+NEED;
