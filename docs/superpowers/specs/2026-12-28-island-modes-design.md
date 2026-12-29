@@ -34,11 +34,19 @@ His level is `currentTier()`.
 - The save: `DinoS().deep = {<site>: {m: fossils found 0-3, day: the last day one was finished, bones, finds}}`; `bones` is what he has of the next one, so leaving half way loses nothing.
 - "Fossil", not "skeleton", in what is said: the animals of the Strange Sea and the bugs have no bones.
 
-## 2. Photo Safari (next)
+## 2. Photo Safari (`app/dino/safari.js`)
 He reads a card ("Snap the big one by the pond."), finds that animal in the island's own old world and takes its picture. The pictures go in an album. Bronze: one thing to match. Silver: two. Gold: three, or a "not".
+- Four things can be told of an animal: size, colour, what it does, what it is by. They belong to the scene, not to the species, so every card is true on every island and new each time. Red, green, blue and purple only: no animal has those as its second colour.
+- For each part of a card there is an animal that fits all the others but not that one, so no part can be skipped.
+- Each animal has its thing on its left, on one patch of ground, so "by the rocks" is never the neighbour's rocks.
+- The save: `DinoS().safari = {<site>: {m, day, pics}}`; a picture is `animal|colour|size|act|place` and is drawn again from that.
+- `DinoKit.medals(key, fix)` holds what the modes share: the levels, the days, what the map's arrow points to.
 
-## 3. Big Race (after that)
+## 3. Big Race (`app/dino/race.js`)
 He runs against the island's other three animals. A picture asks, he reads the banners, and the right word is a boost. A wrong one is only no boost. He always finishes.
+- Rivals are passed at 2, 3 and 4 boosts of 6, so the place he sees while he runs is the place he gets.
+- First place wins the island's next medal. Each race without one takes a boost off what the next race needs (`low`, at most 2).
+- The save: `DinoS().race = {<site>: {m, day, low}}`.
 
 ## Left to the builder
 The look of the cave, the metals and the album; the exact lines.

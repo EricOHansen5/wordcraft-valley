@@ -1026,6 +1026,21 @@ He had built all eighty animals, won every star and finished digging before the 
 - **The eighty animal lines are longer and harder**: the field guide's page and the museum's labels. They were at levels 3 to 6; most are at 8 or 9 now, and a few reach 11 ("It was sitting on its nest, keeping its own eggs safe.").
 - **Not raised:** the clues of the beach, the herd, the night, the whales' sea and the riddles have their own fixed words at levels 5 and 6.
 
+### v10.48 — Dino Island: Photo Safari
+The second of the three new modes for every island.
+- **A *Safari* button on every island's card**, once its four animals are alive. Six of the island's animals stand about in its old world, each in a colour, huge or tiny, asleep, jumping, roaring or still, by some rocks, a log or a tree (by weeds or a clam in the sea).
+- **A card says which one to snap, and he reads it himself.** Bronze: "Find the animal by the rocks." Silver: "Snap the giant blue one." Gold: "Take a picture of the purple one that is snoozing but not beside the log." Only one animal fits, and every part of the card counts: for each part there is an animal that fits all the rest. The words are at levels 8 to 10.
+- **A wrong picture costs nothing.** The second time, the part of the card that rules it out lights up and is said, and the right animal stands on a golden spot. After a miss he can tap any word to hear it.
+- **Five pictures fill a page of the album**, bronze, silver and gold, a page a day on each island. He can look through his pictures, and each one tells a fact.
+
+### v10.49 — Dino Island: the Big Race
+The third of the three new modes for every island.
+- **A *Race* button on every island's card**, once its four animals are alive. He picks which of the four he wants to be and runs against the other three through the island's old world.
+- **Six times they slow down and he reads.** A picture asks for its word, then a word asks for its picture. The wrong answers look like the right word, so the whole word has to be read. Right at the first try is a boost, and boosts are what pass the others. A wrong one is only no boost, and he is shown the right one. Nothing hurries him.
+- **Bronze** asks for words up to his level (the ones he skipped come along here), **silver** for words of his level, **gold** for words one level above.
+- **First place wins the medal**, a medal a day on each island. He needs four boosts of six. After a race he does not win he needs one less, down to two, and he can race again at once. Between medals he can race for fun.
+- A log lies in his lane between the questions, and a tap jumps it. That is only for fun and changes nothing.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
