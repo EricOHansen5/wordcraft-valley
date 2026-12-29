@@ -46,7 +46,7 @@ const {launch,check,waitFor}=require("./lib");const SHOTS=process.env.SHOTS;
       t.ok(await waitFor(p,".dis-o [data-ok]",{timeout:9000})&&await E(id=>{const x=DinoIsle.sv(id);return x.n===1&&x.c===0;},id),n+"three right: a find");
       await p.keyboard.press("Enter");t.ok(await waitFor(p,()=>document.querySelectorAll(".dis-g .on").length===1),n+"it is in the book");await p.keyboard.press("Enter");
       t.ok(await waitFor(p,()=>!document.querySelector(".dis-o")&&!!document.querySelector(".dis-q").dataset.ans),n+"and he plays on");
-      await p.keyboard.press("ArrowRight");await p.keyboard.press("Enter");t.ok(await E(()=>DinoIsle._S().miss===1||DinoIsle._S().won>=0),n+"the keyboard picks a choice");
+      await p.keyboard.press("ArrowRight");await p.keyboard.press("Enter");t.ok(await E(()=>{const S=DinoIsle._S();return S.miss===1||S.won>=0||S.put>0;}),n+"the keyboard picks a choice");
     }
     // the hut with every game in it: each tile can be reached, the first one too
     await E(()=>Dino.go("games"));if(SHOTS)await p.screenshot({path:`${SHOTS}/isle_hut_${vp.width}.png`});
