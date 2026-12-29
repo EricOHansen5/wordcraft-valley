@@ -42,8 +42,11 @@ He reads a card ("Snap the big one by the pond."), finds that animal in the isla
 - The save: `DinoS().safari = {<site>: {m, day, pics}}`; a picture is `animal|colour|size|act|place` and is drawn again from that.
 - `DinoKit.medals(key, fix)` holds what the modes share: the levels, the days, what the map's arrow points to.
 
-## 3. Big Race (after that)
+## 3. Big Race (`app/dino/race.js`)
 He runs against the island's other three animals. A picture asks, he reads the banners, and the right word is a boost. A wrong one is only no boost. He always finishes.
+- Rivals are passed at 2, 3 and 4 boosts of 6, so the place he sees while he runs is the place he gets.
+- First place wins the island's next medal. Each race without one takes a boost off what the next race needs (`low`, at most 2).
+- The save: `DinoS().race = {<site>: {m, day, low}}`.
 
 ## Left to the builder
 The look of the cave, the metals and the album; the exact lines.
