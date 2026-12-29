@@ -1069,6 +1069,11 @@ The third of the three new modes for every island.
 - They are longer: eight pages of two or three sentences, with talking in them, and a small surprise or a problem to solve in each.
 - Four questions at the end instead of three. Some ask what happened first or which page said a sentence, and some ask how someone felt or why.
 
+### Desktop edition — the start of a Steam version
+- The game can now be built as an app for Windows, Mac and Linux (`desktop/`). It is the same game from the same files; the iPad and the home server are unchanged.
+- It is for any child: it asks for a name on the first start, "Dad" is "a grown-up", and there is no home server, no iPad advice and nothing online.
+- Progress is kept on the computer, with a second copy in files that Steam Cloud can carry to another computer.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).

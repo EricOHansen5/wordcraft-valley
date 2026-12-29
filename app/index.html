@@ -2257,7 +2257,7 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
   <div class="pane" id="pane-notes"></div>
   <div class="pane" id="pane-set">
     <div class="row"><div class="grow"><div class="lbl">Hero name</div>
-      <div class="meta">The name in the storybooks and in My Own Book. The game voice knows the name Asher; other names use the iPad voice.</div></div>
+      <div class="meta" data-desktop="The name in the storybooks and in My Own Book. The game voice knows the name Ash; other names use the computer's voice.">The name in the storybooks and in My Own Book. The game voice knows the name Asher; other names use the iPad voice.</div></div>
       <input id="optHero" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" style="width:140px"></div>
     <div class="row"><div class="grow"><div class="lbl">Birthday</div>
       <div class="meta">The week of his birthday (the day and the six before it) brings a 🎂 party: his animals at a cake, a book in his name and a free party hat. Leave it blank for none.</div></div>
@@ -2291,7 +2291,7 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
       <button class="btn soft" id="packDl" style="min-height:40px;padding:6px 12px;margin-top:6px">⬇️ Save for offline</button></div>
       <label class="switch"><input type="checkbox" id="optPack" checked></label></div>
     <div class="row"><div class="grow"><div class="lbl">Device voice (backup)</div>
-      <div class="meta" id="voiceMeta">Best installed voice is chosen automatically. For the most natural sound, download an Enhanced voice in iPad Settings → Accessibility → Spoken Content → Voices → English.</div>
+      <div class="meta" id="voiceMeta" data-desktop="The best voice on this computer is chosen automatically. It reads the lines the game voice has no recording of, such as your child's name.">Best installed voice is chosen automatically. For the most natural sound, download an Enhanced voice in iPad Settings → Accessibility → Spoken Content → Voices → English.</div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
         <select id="optVoice"><option value="">Auto (best available)</option></select>
         <button class="btn soft" id="voicePreview" style="min-height:44px;padding:8px 14px">▶ Preview</button>
@@ -2305,10 +2305,10 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
       <div class="meta">Soft wind, birds by day, crickets at night.</div></div>
       <label class="switch"><input type="checkbox" id="optNature" checked></label></div>
     <div class="row"><div class="grow"><div class="lbl">Read aloud with the microphone</div>
-      <div class="meta">Adds a "Say it" button on Read-it words. It listens through the home server's listener or matches his voice on the iPad (in Safari, its own recogniser too), and shows only when one of them can.</div></div>
+      <div class="meta" data-desktop="Adds a &quot;Say it&quot; button on Read-it words. The game matches your child's voice on this computer; nothing is sent anywhere.">Adds a "Say it" button on Read-it words. It listens through the home server's listener or matches his voice on the iPad (in Safari, its own recogniser too), and shows only when one of them can.</div></div>
       <label class="switch"><input type="checkbox" id="optSpeech"></label></div>
     <div class="row"><div class="grow"><div class="lbl">Talk to me</div>
-      <div class="meta">A 🎤 Talk to me button in the crates: he answers out loud and the buddy listens. At home the NAS listens (server/README.md, "The listener"); anywhere else the iPad matches his voice to the answers; the browser's recogniser is the last resort. A misheard answer costs nothing: he taps instead. After some stories it asks what he thinks, never judged; his answers wait for you in Progress → 🎤 inbox.</div></div>
+      <div class="meta" data-desktop="A 🎤 Talk to me button in the crates: your child answers out loud and the buddy listens. The voice is matched on this computer; nothing is sent anywhere. A misheard answer costs nothing: tap instead. After some stories it asks an open question, never judged; the answers wait for you in Progress → 🎤 inbox.">A 🎤 Talk to me button in the crates: he answers out loud and the buddy listens. At home the NAS listens (server/README.md, "The listener"); anywhere else the iPad matches his voice to the answers; the browser's recogniser is the last resort. A misheard answer costs nothing: he taps instead. After some stories it asks what he thinks, never judged; his answers wait for you in Progress → 🎤 inbox.</div></div>
       <label class="switch"><input type="checkbox" id="optTalk"></label></div>
     <div class="row" id="rowEyes"><div class="grow"><div class="lbl">Eyes-free</div>
       <div class="meta">For the car: every question is spoken, listening starts by itself, one big button, and the next question comes by itself.</div></div>
@@ -2319,7 +2319,7 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
       <button class="btn soft" id="micTestBtn" style="min-height:44px;padding:8px 14px">Test</button></div>
     <div class="row" id="teachRow"><div class="grow"><div class="lbl">Teach the game his voice</div>
       <div class="meta" id="teachMeta"></div>
-      <div class="meta">Sit with him for a few minutes: he reads his words out loud one at a time and you tap ✓ when he said it right. Say it and Talk to me then know how he sounds, even when the home server isn't sure.</div></div>
+      <div class="meta" data-desktop="Sit together for a few minutes: your child reads words out loud one at a time and you tap ✓ when one was said right. Say it and Talk to me then know how your child sounds.">Sit with him for a few minutes: he reads his words out loud one at a time and you tap ✓ when he said it right. Say it and Talk to me then know how he sounds, even when the home server isn't sure.</div></div>
       <button class="btn soft" id="teachBtn" style="min-height:44px;padding:8px 14px">Start</button></div>
     <div class="row"><div class="grow"><div class="lbl">Spelling crates</div>
       <div class="meta">How often a crate asks him to build the word from its sounds.</div></div>
@@ -2403,7 +2403,10 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="dino/map.js"></script>
 <script>
 "use strict";
-const APP_VERSION="wcv-2026-12-29d"; /* stamped by tools/release.js, matches sw.js VERSION */
+const APP_VERSION="wcv-2026-12-29e"; /* stamped by tools/release.js, matches sw.js VERSION */
+/* DESKTOP: the Steam version (desktop/), where the preload script sets window.WCV_DESKTOP; null on the iPad, the home
+   server and the public copy. It is for any child and never goes online: see DESKTOP EDITION for what it changes. */
+const DESKTOP=window.WCV_DESKTOP||null;
 // escapes text a grown-up typed before it goes into innerHTML; never used on what Decode/voice read
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
@@ -4500,7 +4503,7 @@ const def=()=>({v:SAVE_V,wordsRead:0,gems:0,crateCount:0,rows:ROWS_START,biome:0
   // VALLEY ADVENTURE: the Word-Dex and the treasure hunt
   adv:{dex:{},hunt:null,huntDay:null,hunts:0,caught:0},
   // NOTES FROM HOME: the notes and who signs them
-  notes:[],noteFrom:"Dad",
+  notes:[],noteFrom:DESKTOP?"Home":"Dad",
   // VALLEY QUEST: chapter of "The Letter Thief"
   quest:{ch:0,day:null,active:null,done:false},
   // VALLEY QUEST arc 2, "The Sleepy Volcano": same shape; got = chapters whose prize was paid
@@ -4508,7 +4511,7 @@ const def=()=>({v:SAVE_V,wordsRead:0,gems:0,crateCount:0,rows:ROWS_START,biome:0
   // MY OWN BOOK: the books he wrote
   mybooks:[],
   // STORYBOOKS: the hero's name, where the books say {hero} (Grown-up settings)
-  hero:"Asher",
+  hero:DESKTOP?"Ash":"Asher",
   // WRITE IT: each letter's practice, and words written
   write:{},writes:0,
   // TODAY'S READING (7c): words read today toward the goal (a finished book completes it),
@@ -4581,7 +4584,7 @@ const allWords=()=>state.customWords.length?WORDS.concat(state.customWords):WORD
 // The hero of the storybooks and My Own Book. The recorded game voice says "Ash" in the
 // lines it has, so for the default name a line with no clip of its own is tried with "Ash"
 // (heroLegacy); any other name goes to the device voice.
-const HERO="Asher";
+const HERO=DESKTOP?"Ash":"Asher";      // the voice has lines for both names
 const heroName=()=>String(state.hero||"").trim()||HERO;
 const heroLegacy=t=>heroName().toLowerCase()===HERO.toLowerCase()&&/\basher\b/i.test(t)?t.replace(/\basher\b/gi,m=>m[0]==="a"?"ash":"Ash"):null;
 
@@ -6715,7 +6718,7 @@ async function sayOut(w,tok){
    miss never costs anything because recognisers are unreliable with
    small voices, and he can always fall back to "I read it". */
 const Speech=(()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const SR=DESKTOP?null:window.SpeechRecognition||window.webkitSpeechRecognition;      // a browser's own sends the sound to its maker
   let rec=null;
   return{
     available:()=>!!SR,
@@ -9557,7 +9560,7 @@ const Books=(()=>{
   // state.togetherDays. tg is null for an ordinary read.
   // the grown-up's name on screen, in one place so it can become a setting (the spoken lines are
   // fixed recorded lines that say "Dad": a different name would need its own lines)
-  const GROWNUP="Dad",TG_IC="👨‍👦";
+  const GROWNUP=DESKTOP?"a grown-up":"Dad",GROWNUP1=DESKTOP?"A grown-up":"Dad",TG_IC=DESKTOP?"📖":"👨‍👦";      // GROWNUP1 starts a sentence
   let tg=null,tgPicking=false;       // tg: {way:"turns"|"echo", echoed:{page:true}}
   const tgWay=()=>{const w=state.settings.together;return w==="turns"||w==="echo"?w:"";};
   function tgShelf(){
@@ -9571,7 +9574,7 @@ const Books=(()=>{
     b.onclick=()=>{tgPicking=!tgPicking;Sound.sfx.pop();
       b.classList.toggle("on",tgPicking);grid.classList.toggle("tgpicking",tgPicking);
       b.textContent=tgPicking?"✕ Cancel":TG_IC+" Read together";sub.textContent=tgPicking?`Pick a book to read with ${GROWNUP}.`:said;
-      if(tgPicking)Sound.speak("Pick a book to read with Dad.",.95);};
+      if(tgPicking)Sound.speak(DESKTOP?"Pick a book to read with a grown-up.":"Pick a book to read with Dad.",.95);};
   }
   function tgPick(id){if(tgWay())tgStart(id);else tgChoose(id,false);}
   function tgStart(id){tg={way:tgWay()||"turns",echoed:{}};tgPicking=false;openBook(id);}
@@ -9582,7 +9585,7 @@ const Books=(()=>{
       <p class="sub"><b>${esc(fill(b.title,b.t))}</b>: how shall we read it?</p>
       <div class="tgways">
         <button class="tgway${cur==="turns"?" on":""}" data-way="turns"><i>🔁</i><b>Take turns</b><span>You read a page, then ${GROWNUP} reads a page.</span></button>
-        <button class="tgway${cur==="echo"?" on":""}" data-way="echo"><i>🗣️</i><b>Echo</b><span>${GROWNUP} reads each page first, then you read it.</span></button>
+        <button class="tgway${cur==="echo"?" on":""}" data-way="echo"><i>🗣️</i><b>Echo</b><span>${GROWNUP1} reads each page first, then you read it.</span></button>
       </div>
       <p class="tgnote">The game remembers this. Change it any time on the book's cover.</p></div>`;
     ov.classList.add("on");Modes.open("book",ov);view="tgask";
@@ -9608,15 +9611,15 @@ const Books=(()=>{
     stopAudio();const [text,items]=book.pages[page],t=book.t,words=fill(text,t),echo=tg.way==="echo";
     ov.innerHTML=`<div class="bpage tgdad" data-who="grownup"><div class="bhead"><button class="bx" id="bClose">✕</button><div class="bdots">${book.pages.map((_,i)=>`<i class="${i<page?"d":i===page?"c":""}"></i>`).join("")}</div></div>
       ${scene(book.bg,items,t)}
-      <div class="tgwho">${TG_IC} ${echo?`${GROWNUP} reads it first`:`${GROWNUP} reads this page`}</div>
+      <div class="tgwho">${TG_IC} ${echo?`${GROWNUP1} reads it first`:`${GROWNUP1} reads this page`}</div>
       <div class="btext tgbig">${esc(words)}</div>
-      <div class="mrow bctl"><button class="btn primary big" id="bDad">✓ ${GROWNUP} read it</button></div></div>`;
+      <div class="mrow bctl"><button class="btn primary big" id="bDad">✓ ${GROWNUP1} read it</button></div></div>`;
     view="page";ov.querySelector("#bClose").onclick=close;
     let gone=false;
     ov.querySelector("#bDad").onclick=()=>{if(gone||!tg)return;gone=true;Sound.sfx.pop();
       if(echo){tg.echoed[page]=true;showPage();}
       else{page++;if(page<book.pages.length)showPage();else quiz();}};
-    if(!echo)Sound.speak("Dad reads this page.",.95);else if(page===0)Sound.speak("Dad first, then you.",.95);
+    if(!echo)Sound.speak(DESKTOP?"A grown-up reads this page.":"Dad reads this page.",.95);else if(page===0)Sound.speak(DESKTOP?"A grown-up first, then you.":"Dad first, then you.",.95);
   }
   // his page when reading together: the ordinary page, marked as his turn
   function tgKid(){
@@ -9866,6 +9869,9 @@ const MicCheck=(()=>{
   function text(r){
     if(!r)return "Tests the microphone the way the game uses it, and says what is stopping it if it doesn't work.";
     const at=r.at?when(r)+": ":"",e=r.err||"";
+    if(DESKTOP)return at+(r.ok?(r.peak<MIC_START?"the microphone opened but heard almost nothing. Turn it up in the computer's sound settings, move closer and test again.":"the microphone works.")
+      :/NotFound|DevicesNotFound/i.test(e)?"the computer found no microphone.":/NotReadable|Abort|TrackStart/i.test(e)?"another app is using the microphone. Close it and test again."
+      :"the microphone did not open ("+e+"). Check that the computer's privacy settings let Wordcraft Valley use it.");
     if(r.ok)return at+(r.peak<MIC_START?"the microphone opened but heard almost nothing. Talk close to the top edge of the iPad and test again."
       :"the microphone works. Talk to me and the book recordings can hear him.");
     if(e==="not https")return at+"this copy of the game is open at "+r.origin+", and iPadOS only lets https:// pages use the microphone. Open the game at your https:// address (the ts.net one), add that to the Home Screen, and restore his save there from the backup.";
@@ -11129,7 +11135,7 @@ const Notes=(()=>{
   // ---------- grown-up side ----------
   function renderPane(){
     const pane=document.getElementById("pane-notes");if(!pane)return;Decode.reset();
-    const from=state.noteFrom||"Dad";
+    const from=state.noteFrom||(DESKTOP?"Home":"Dad");
     pane.innerHTML=`<p class="hint">Write a note for him to find in the valley. Hide a real surprise and tell him where in the note:
         <i>"Look in the red box by the bed."</i> Every word is checked against his reading level as you type.</p>
       <div class="row"><div class="grow"><div class="lbl">From</div></div><input id="noteFrom" value="${esc(from)}" maxlength="16" style="width:140px"></div>
@@ -11146,7 +11152,7 @@ const Notes=(()=>{
       ck.innerHTML=r.map(x=>`<span class="nw ${x.ok?"ok":x.t<=lvl+2?"near":"far"}" title="needs level ${x.t}">${x.w}</span>`).join(" ")+
         `<div class="meta" style="margin-top:6px">${hard.length?`${hard.length} word${hard.length>1?"s are":" is"} above level ${lvl}. He can tap any word to hear it, but a note he can read alone feels best.`:"✓ He can read every word."}</div>`;};
     ta.oninput=upd;upd();
-    pane.querySelector("#noteFrom").onchange=e=>{state.noteFrom=e.target.value.replace(/[<>&"]/g,"").trim()||"Dad";save();};
+    pane.querySelector("#noteFrom").onchange=e=>{state.noteFrom=e.target.value.replace(/[<>&"]/g,"").trim()||(DESKTOP?"Home":"Dad");save();};
     const rb=pane.querySelector("#noteRec");
     if(rb)rb.onclick=async()=>{
       if(rb.classList.contains("on")){rb.classList.remove("on");recBlob=await Rec.stop();rb.textContent=recBlob&&recBlob.size>800?"✓ Recorded — tap to redo":"🎤 Record it in your voice";return;}
@@ -11155,7 +11161,7 @@ const Notes=(()=>{
       const text=ta.value.trim().replace(/[<>&"]/g,"").replace(/\s+/g," ");if(!text){toast("Write a note first");return;}
       const id="n"+Date.now().toString(36);
       if(recBlob&&recBlob.size>800){await DB.set("blobs","note:"+id,recBlob);}
-      L().push({id,text,from:state.noteFrom||"Dad",at:Date.now(),voice:!!(recBlob&&recBlob.size>800),read:false,found:false});recBlob=null;
+      L().push({id,text,from:state.noteFrom||(DESKTOP?"Home":"Dad"),at:Date.now(),voice:!!(recBlob&&recBlob.size>800),read:false,found:false});recBlob=null;
       save();badge();toast("💌 Sent! It will be waiting in Adventure.");Sound.sfx.chime();renderPane();};
     const list=pane.querySelector("#noteList");
     list.innerHTML=L().slice().reverse().map(n=>`<div class="row"><div class="grow"><div class="lbl">“${esc(n.text)}”</div>
@@ -17445,7 +17451,7 @@ const Talk=(()=>{
     return Promise.race([go,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms+50))])
       .then(r=>{clearTimeout(t);return r;},e=>{clearTimeout(t);throw late?new Error("timeout"):e;});
   }
-  const aLive=()=>Date.now()-A.ok<TEN,aDown=()=>Date.now()-A.down<TEN;
+  const aLive=()=>Date.now()-A.ok<TEN,aDown=()=>!!DESKTOP||Date.now()-A.down<TEN;      // no NAS on the desktop
   function down(){A.ok=0;A.down=Date.now();}
   // each time the NAS doesn't answer, for the report: state.talk.aErr {at, why, ms}, the last 20 (why: slow, offline,
   // http <status>, bad reply; "probe ..." when it was the question whether it is listening)
@@ -17956,7 +17962,7 @@ const Talk=(()=>{
   }
   // Grown-up menu → Progress → 🎤 Dad's inbox: each answer with its question, book and day, to play or remove
   let ib=null;
-  const inboxName=()=>String(state.noteFrom||"Dad").trim()||"Dad";
+  const inboxName=()=>DESKTOP?"Grown-up":String(state.noteFrom||"Dad").trim()||"Dad";
   function inboxOpen(){
     if(!ib){ib=document.createElement("div");ib.className="overlay";ib.id="ovInbox";document.body.appendChild(ib);}
     const list=IB().slice().reverse(),title=b=>{const x=BOOKS.find(k=>k.id===b);return x?Books.fill(x.title,x.t):"";};
@@ -18179,7 +18185,8 @@ const Teach=(()=>{
    ================================================================ */
 const Sync=(()=>{
   const C=()=>state.sync;
-  const base=()=>(C().url||location.origin).replace(/\/+$/,"");
+  // DESKTOP: the app itself answers /api/* and keeps the copies as files (desktop/saves.js), so an address in an imported save is not used
+  const base=()=>((!DESKTOP&&C().url)||location.origin).replace(/\/+$/,"");
   let found=null,busy=false;
   // this device's id lives outside the save, so loading another device's progress doesn't take it
   const myId=(()=>{try{let d=localStorage.getItem("wcv-device");if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem("wcv-device",d);}return d;}catch(e){return"dev";}})();
@@ -18192,25 +18199,29 @@ const Sync=(()=>{
   async function backup(manual){
     if(busy)return false;busy=true;
     try{
-      if(!(await ping())){if(manual)toast("Can't reach the home server");return false;}
+      if(!(await ping())){if(manual)toast(DESKTOP?"The copy could not be made":"Can't reach the home server");return false;}
       // an automatic backup never replaces newer progress from another device
       if(!manual){if(!state.wordsRead)return false;
         try{const h=await call("/api/head");if(h&&h.device&&h.device!==myId&&(h.words||0)>state.wordsRead)return false;}catch(e){}}
       state.deviceId=myId;const data=await fullBackup();
       const j=await call("/api/backup",{method:"POST",body:JSON.stringify(data),long:true});
       C().last=Date.now();C().lastFile=j.file;C().seenHead=j.file;save();
-      if(manual)toast(`Backed up to the home server ✓ (${j.blobs} recordings)`);
+      if(manual)toast(DESKTOP?"Copy made ✓":`Backed up to the home server ✓ (${j.blobs} recordings)`);
       renderRow();return true;
     }catch(e){if(manual)toast("Backup failed: "+e.message);return false;}
     finally{busy=false;}
   }
   async function restore(){
-    if(!confirm("Replace this iPad's valley with the newest backup from the home server?"))return;
-    try{const j=await call("/api/latest",{long:true});await restoreBackup(j);openParent();toast("Restored from the home server ✓");}
+    if(!confirm(DESKTOP?"Replace the valley with the last copy?":"Replace this iPad's valley with the newest backup from the home server?"))return;
+    try{const j=await call("/api/latest",{long:true});await restoreBackup(j);openParent();toast(DESKTOP?"The last copy is back ✓":"Restored from the home server ✓");}
     catch(e){alert("Restore failed: "+e.message);}
   }
   function renderRow(){
     const el=document.getElementById("syncRow");if(!el)return;const c=C();
+    if(DESKTOP){el.innerHTML=`<div class="grow"><div class="lbl">Saved progress</div>
+        <div class="meta">Everything is kept on this computer. A second copy is made every 20 minutes and when the game closes.${c.last?` Last copy: ${new Date(c.last).toLocaleString()}.`:""}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn soft" id="syncNow">Make a copy now</button><button class="btn soft" id="syncGet">Go back to the last copy</button></div></div>`;
+      el.querySelector("#syncNow").onclick=()=>backup(true);el.querySelector("#syncGet").onclick=restore;return;}
     el.innerHTML=`<div class="grow"><div class="lbl">Home server backup</div>
       <div class="meta">${found===false?"Not found at "+esc(base())+". Set the address of your NAS below.":found?"Connected to "+esc(base())+".":"Checking…"}
         ${c.last?` Last backup: ${new Date(c.last).toLocaleString()}.`:""}</div>
@@ -18228,17 +18239,19 @@ const Sync=(()=>{
   }
   // automatic: once a day, and when the app is put away
   function tick(force){
-    const c=C();if(!c.auto)return;
+    const c=C();if(!c.auto&&!DESKTOP)return;
     const age=Date.now()-(c.last||0);
     // after every session (at most every 5 minutes), so the next device gets the newest valley
-    if(age>20*3600e3||(force&&age>5*60e3))backup(false);
+    if(age>(DESKTOP?19*60e3:20*3600e3)||(force&&age>5*60e3))backup(false);
   }
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")tick(true);});
   // played on another device? offer to carry on from there
   async function checkOther(){
-    try{const h=await call("/api/head");if(!h||!h.file||h.file===C().seenHead||h.device===myId||(h.words||0)<=state.wordsRead)return;
+    // DESKTOP: an empty valley beside a copy with words in it: its own storage was lost, or this is a new computer
+    const lost=!!DESKTOP&&!state.wordsRead;
+    try{const h=await call("/api/head");if(!h||!h.file||h.file===C().seenHead||(h.device===myId&&!lost)||(h.words||0)<=state.wordsRead||document.getElementById("ovSync"))return;
       const ov=document.createElement("div");ov.className="overlay on";ov.id="ovSync";ov.innerHTML=`<div class="sheet" style="max-width:520px;text-align:center">
-        <div style="font-size:64px">📲</div><h2>You played on another device!</h2><p class="sub">There you have read <b>${h.words}</b> words (here: ${state.wordsRead}). Carry on from there?</p>
+        <div style="font-size:64px">📲</div><h2>${lost?"We found your valley!":"You played on another device!"}</h2><p class="sub">There you have read <b>${h.words}</b> words (here: ${state.wordsRead}). Carry on from there?</p>
         <div class="mrow" style="justify-content:center;display:flex;gap:10px"><button class="btn soft" id="soNo">Not now</button><button class="btn primary big" id="soYes">Yes, load it</button></div></div>`;
       document.body.appendChild(ov);Modes.open("other",ov);
       ov.querySelector("#soNo").onclick=()=>{C().seenHead=h.file;save();ov.remove();Modes.close("other",ov);};
@@ -18248,7 +18261,7 @@ const Sync=(()=>{
   }
   setTimeout(()=>{ping().then(async ok=>{renderRow();if(ok){await checkOther();tick(false);}});},4000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&found)checkOther();});
-  setInterval(()=>tick(false),30*60e3);
+  setInterval(()=>tick(false),(DESKTOP?20:30)*60e3);
   return{backup,restore,renderRow,ping,checkOther,_C:C,myId};
 })();
 
@@ -20788,7 +20801,7 @@ async function renderStudio(){
     row.appendChild(p);row.appendChild(rec);list.appendChild(row);
   });
   document.getElementById("studioCount").textContent=
-    `${doneN} of ${items.length} recorded in your voice. Missing letter sounds use the built-in sound maker; missing words use the iPad voice.`;
+    `${doneN} of ${items.length} recorded in your voice. Missing letter sounds use the built-in sound maker; missing words use the ${DESKTOP?"computer's":"iPad"} voice.`;
 }
 async function toggleRecord(key,btn){
   if(recorder&&recorder.state==="recording"){recorder.stop();return;}
@@ -20805,7 +20818,7 @@ async function toggleRecord(key,btn){
     recorder.start();
   }catch(e){try{MicCheck.note("studio",e);}catch(x){}
     let why="";try{why=MicCheck.explain(e);}catch(x){}
-    alert("The microphone didn't start. "+(why||"On iPad this needs Safari over HTTPS."));}
+    alert("The microphone didn't start. "+(why||(DESKTOP?"":"On iPad this needs Safari over HTTPS.")));}
 }
 async function renderPackPane(){
   const st=document.getElementById("packStatus"),gr=document.getElementById("packGrid");gr.innerHTML="";
@@ -21020,6 +21033,52 @@ const Update=(()=>{
 })();
 
 /* ================================================================
+   DESKTOP EDITION — what the Steam version changes (desktop/ holds the app itself)
+   With no window.WCV_DESKTOP this does nothing. Elsewhere DESKTOP picks the hero's name (Ash), "a grown-up" for Dad,
+   no NAS and no browser recogniser, and Sync's copies in files. Here: the settings that make no sense on a computer
+   are put away, [data-desktop] texts replace the iPad's, Home gets a way out, the first start asks for a name, and
+   closing the window saves first.
+   ================================================================ */
+const Desktop=(()=>{
+  if(!DESKTOP)return{on:false};
+  const el=id=>document.getElementById(id);
+  document.querySelectorAll("[data-desktop]").forEach(n=>{n.textContent=n.dataset.desktop;});
+  ["batRow","packDl"].forEach(id=>{const n=el(id);if(n)n.style.display="none";});
+  {const r=el("updBtn").closest(".row");if(r)r.style.display="none";}
+  function sheet(id,html){const ov=document.createElement("div");ov.className="overlay on";ov.id=id;
+    ov.innerHTML=`<div class="sheet" style="max-width:480px;text-align:center">${html}</div>`;document.body.appendChild(ov);Modes.open("other",ov);
+    return{ov,shut:()=>{ov.remove();Modes.close("other",ov);}};}
+  // a tap on ⏻ asks first, so a stray one doesn't end the game
+  function askQuit(){
+    if(el("ovQuit"))return;Sound.sfx.pop();
+    const s=sheet("ovQuit",`<h2>Stop playing?</h2><p class="sub">Your valley is saved.</p>
+      <div style="display:flex;gap:10px;justify-content:center"><button class="btn soft" id="quitNo">Keep playing</button><button class="btn primary" id="quitYes">Stop</button></div>`);
+    s.ov.querySelector("#quitNo").onclick=s.shut;s.ov.querySelector("#quitYes").onclick=()=>DESKTOP.quit();
+  }
+  function homeButton(){
+    const bar=document.querySelector("#ovHome .hbar");if(!bar||el("hQuit"))return;
+    const b=document.createElement("button");b.className="hpill hgear";b.id="hQuit";b.style.marginLeft="0";b.textContent="⏻";b.setAttribute("aria-label","Stop playing");b.onclick=askQuit;bar.appendChild(b);
+  }
+  // the first start: a name for the hero, before the tour
+  function askName(){return new Promise(ok=>{
+    const s=sheet("ovName",`<h2>What is your name?</h2><p class="sub">You are the hero of the stories here.</p>
+      <input id="nameIn" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Your name" style="text-align:center;font-size:30px;font-weight:800;width:100%">
+      <div style="margin-top:16px"><button class="btn primary big" id="nameGo">Let's play!</button></div>`);
+    const i=s.ov.querySelector("#nameIn"),go=()=>{const n=i.value.replace(/[<>&"]/g,"").replace(/\s+/g," ").trim();
+      state.hero=n||HERO;state.named=true;save();try{Books.refresh();}catch(e){}s.shut();ok();};
+    s.ov.querySelector("#nameGo").onclick=go;i.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")go();};setTimeout(()=>i.focus(),50);});}
+  // (a copy already on its way answers false at once: try again until this one is made, 2 s at most)
+  DESKTOP.onClosing(async()=>{await saveNow();if(!state.wordsRead)return;
+    for(let i=0;i<20&&!(await Sync.backup(false));i++)await new Promise(r=>setTimeout(r,100));});
+  return{on:true,async start(){
+    homeButton();if(state.wordsRead)return;
+    // a valley from another computer comes first: it brings its own name
+    await Sync.checkOther();while(el("ovSync"))await new Promise(r=>setTimeout(r,200));
+    if(!state.named&&!state.wordsRead)await askName();
+  }};
+})();
+
+/* ================================================================
    10. BOOT
    ================================================================ */
 let rz;const relayout=()=>{clearTimeout(rz);
@@ -21205,9 +21264,10 @@ function loadSave(saved){
   if((state.tour||0)>=TOUR.length){ // returning players: any keeper for an open land wakes now
     for(let b=0;b<=state.biome;b++)if(!state.guardians.includes(b)){setTimeout(()=>wakeGuardian(b),1500);break;}
   }
-  if((state.tour||0)<TOUR.length)setTimeout(()=>Coach.show(),900);
+  if((state.tour||0)<TOUR.length&&!DESKTOP)setTimeout(()=>Coach.show(),900);      // DESKTOP: after the name, below
   // HOME: the game opens on Home; the valley's drag tip waits until he goes to the valley (Home.valley)
-  setTimeout(()=>{try{Home.start();}catch(e){console.warn("Home did not start:",e&&e.message);}},0);
+  setTimeout(()=>{try{Home.start();}catch(e){console.warn("Home did not start:",e&&e.message);}
+    if(DESKTOP)Desktop.start().then(()=>{if((state.tour||0)<TOUR.length)setTimeout(()=>Coach.show(),400);});},0);
   document.body.addEventListener("touchstart",()=>Nature.start(),{once:true});
   document.body.addEventListener("pointerdown",()=>Nature.start(),{once:true});
   try{ if(navigator.audioSession)navigator.audioSession.type="playback"; }catch(e){}

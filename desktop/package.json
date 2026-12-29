@@ -1,0 +1,17 @@
+{
+  "name": "wordcraft-valley-desktop",
+  "productName": "Wordcraft Valley",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wordcraft Valley for Windows, Mac and Linux",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/saves.js && node test/app.js",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}

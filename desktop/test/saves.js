@@ -1,0 +1,22 @@
+// The save files (desktop/saves.js), without Electron: node desktop/test/saves.js
+"use strict";
+const fs=require("fs"),os=require("os"),path=require("path"),make=require("../saves");
+let bad=0;const ok=(c,m)=>{console.log((c?"PASS ":"FAIL ")+m);if(!c)bad++;};
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),"wcv-saves-")),b64=s=>Buffer.from(s).toString("base64");
+const copy=(words,blobs,at)=>({kind:"wordcraft-backup",v:1,savedAt:at||new Date().toISOString(),words,state:{wordsRead:words,deviceId:"pc1"},blobs:blobs||{}});
+const s=make(dir),post=o=>s.answer("POST","/api/backup",JSON.stringify(o)),recs=()=>fs.readdirSync(path.join(dir,"recordings"));
+ok(s.answer("GET","/api/ping","").body.app==="wordcraft","ping");
+ok(s.answer("GET","/api/latest","").code===404&&!s.head().file,"nothing there yet");
+ok(post({hello:1}).code===400&&s.answer("POST","/api/backup","{half").code===400,"something else is refused");
+post(copy(5,{"aud:cat":{type:"audio/webm",data:b64("meow")}},"2026-01-01T00:00:00Z"));
+const h=s.head();ok(h.words===5&&h.device==="pc1"&&!!h.file,"head says who and how much");
+ok(Buffer.from(s.latest().blobs["aud:cat"].data,"base64").toString()==="meow","a recording comes back whole");
+post(copy(9,{"aud:dog":{type:"audio/webm",data:b64("woof")}},"2026-01-02T00:00:00Z"));
+ok(s.latest().words===9&&recs().length===2,"the copy before keeps its recordings");
+fs.writeFileSync(path.join(dir,"valley.json"),'{"kind":"wordc');
+ok(s.latest().words===5&&s.latest().blobs["aud:cat"],"a damaged file: the one before it is used");
+post(copy(10));ok(s.latest().words===10&&JSON.parse(fs.readFileSync(path.join(dir,"valley.prev.json"))).words===5,"a damaged file never replaces the good one before it");
+post(copy(11));ok(recs().length===0,"recordings nothing needs are removed");
+fs.writeFileSync(path.join(dir,"valley.json"),JSON.stringify({...copy(12),refs:{x:{type:"a",hash:"../../valley.json"}}}));
+ok(!s.latest().blobs.x,"a made-up recording name can't read another file");
+fs.rmSync(dir,{recursive:true,force:true});process.exit(bad?1:0);
