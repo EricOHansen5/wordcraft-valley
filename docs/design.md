@@ -1077,6 +1077,11 @@ Four islands that had no game of their own have one now. Each opens when the fou
 - **Ghost Ranch, Sound Twins.** Two caves, two words that sound the same (sea, see). Only the meaning of the sentence tells which, so hearing the word cannot help. The wrong cave has a friendly ghost.
 - **The same in all four:** a miss costs nothing, after two the right one glows, and a word he missed comes back sooner. Three right ones make a find, something that was really dug up at that place, and eight finds fill the island's book.
 
+### Desktop edition — the start of a Steam version
+- The game can now be built as an app for Windows, Mac and Linux (`desktop/`). It is the same game from the same files; the iPad and the home server are unchanged.
+- It is for any child: it asks for a name on the first start, "Dad" is "a grown-up", and there is no home server, no iPad advice and nothing online.
+- Progress is kept on the computer, with a second copy in files that Steam Cloud can carry to another computer.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
