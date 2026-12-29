@@ -1026,6 +1026,13 @@ He had built all eighty animals, won every star and finished digging before the 
 - **The eighty animal lines are longer and harder**: the field guide's page and the museum's labels. They were at levels 3 to 6; most are at 8 or 9 now, and a few reach 11 ("It was sitting on its nest, keeping its own eggs safe.").
 - **Not raised:** the clues of the beach, the herd, the night, the whales' sea and the riddles have their own fixed words at levels 5 and 6.
 
+### v10.48 — Dino Island: Photo Safari
+The second of the three new modes for every island.
+- **A *Safari* button on every island's card**, once its four animals are alive. Six of the island's animals stand about in its old world, each in a colour, huge or tiny, asleep, jumping, roaring or still, by some rocks, a log or a tree (by weeds or a clam in the sea).
+- **A card says which one to snap, and he reads it himself.** Bronze: "Find the animal by the rocks." Silver: "Snap the giant blue one." Gold: "Take a picture of the purple one that is snoozing but not beside the log." Only one animal fits, and every part of the card counts: for each part there is an animal that fits all the rest. The words are at levels 8 to 10.
+- **A wrong picture costs nothing.** The second time, the part of the card that rules it out lights up and is said, and the right animal stands on a golden spot. After a miss he can tap any word to hear it.
+- **Five pictures fill a page of the album**, bronze, silver and gold, a page a day on each island. He can look through his pictures, and each one tells a fact.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
