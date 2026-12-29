@@ -2371,6 +2371,7 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="content/sentences.js"></script>
 <script src="content/fluency.js"></script>
 <script src="content/radio.js"></script>
+<script src="content/wordwork.js"></script>
 <script src="content/dungeons.js"></script>
 <script src="content/dinos.js"></script>
 <script src="dino/kit.js"></script>
@@ -2400,16 +2401,21 @@ body.saver .advland.note .env{filter:none;text-shadow:0 0 10px rgba(255,120,160,
 <script src="dino/safari.js"></script>
 <script src="dino/race.js"></script>
 <script src="dino/radio.js"></script>
+<script src="dino/isle.js"></script>
+<script src="dino/tar.js"></script>
+<script src="dino/river.js"></script>
+<script src="dino/net.js"></script>
+<script src="dino/canyon.js"></script>
 <script src="dino/map.js"></script>
 <script>
 "use strict";
-const APP_VERSION="wcv-2026-12-29d"; /* stamped by tools/release.js, matches sw.js VERSION */
+const APP_VERSION="wcv-2026-12-29e"; /* stamped by tools/release.js, matches sw.js VERSION */
 // escapes text a grown-up typed before it goes into innerHTML; never used on what Decode/voice read
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* The data is in its own files (art/*.js, content/*.js), loaded by the <script src> tags just above this script;
    each sets one part of window.WCV. If one did not arrive (a bad deploy, or a first visit that lost the network
    half-way), say so and stop here, rather than leave a blank valley. */
-const DATA_SETS=["openmoji","fluent","words","books","sentences","fluency","dungeons","dinos","radio"];
+const DATA_SETS=["openmoji","fluent","words","books","sentences","fluency","dungeons","dinos","radio","wordwork"];
 {const W=window.WCV||{},gone=DATA_SETS.filter(k=>!W[k]);
   if(gone.length){
     const box=document.createElement("div");box.id="dataMissing";
