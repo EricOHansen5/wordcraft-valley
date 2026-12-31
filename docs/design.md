@@ -1084,6 +1084,16 @@ The same kind of game as in v10.54, on four more islands. Eight islands have a w
 - **Feather Lake, ABC Glide.** Four words to tap in ABC order. After twelve of them come words that start with the same letter, so he has to look at the second one.
 - **Giant Land, Giant Steps.** "The opposite of hot", "the same as big". Each right word is a stepping stone for a giant.
 
+### v10.56 — Dino Island: a word game for the last seven islands
+Every island now has a special game of its own. These seven work like those of v10.54 and v10.55: they open when the four animals of the island are alive, a miss costs nothing, after two misses the right one glows, and three right ones make a find for the island's book.
+- **Bone Creek, Campfire Tales.** He reads a story of two or three sentences and answers a question. Most answers are not in the words, so he has to work them out: "Sam put on his boots and his rain hat. What is the weather like?" Dinosaurs come to the fire to listen.
+- **Rock Ridge, Odd Rock Out.** Three of four words go together, and he taps the one that does not. A dinosaur breaks the boulder.
+- **Red Sands, Flag Run.** A sentence lost its end mark. Does it tell, ask or shout? The mark goes up on a flag, and the dinosaur runs to it.
+- **River Bend, Raft Ride.** "The cup fell, so ..." He picks the end that makes sense, and the raft floats on. The sentences use because, so, but, before, after, when and if.
+- **Mud Pond, Mud Sort.** Is the word a thing, an action or a describing word? The game says why each time, and a frog jumps out of the mud.
+- **Strange Sea, Pearl Words.** Words that do not follow the rules, such as said, because and friend. He looks at the word, it hides, and he spells it letter by letter. Once he has spelled it right, the next time it is only said. Short words come first; the longer ones after twelve.
+- **Snake Swamp, Glow Rhymes.** Words that rhyme but are spelled differently (blue and shoe), next to words that only look alike. A flower lights up in the dark swamp.
+
 ### Still on the list (v4 roadmap, in build order)
 1. ~~Write it~~ (done in v8).
 2. ~~Understanding checks~~ (done in v6: Picture it, book questions).
